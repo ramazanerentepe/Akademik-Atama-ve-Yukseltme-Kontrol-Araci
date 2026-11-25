@@ -5,17 +5,22 @@
   "description": "Express REST API: kural setlerini sunar ve admin panelini besler. Hesaplama yapmaz.",
   "type": "module",
   "dependencies": {
+    "@akademik-puan/hesaplama": "*",
+    "@prisma/client": "5.22.0",
     "dotenv": "16.4.7",
     "express": "4.21.2",
-    "zod": "3.23.8",
-    "@akademik-puan/hesaplama": "*"
+    "zod": "3.23.8"
   },
   "devDependencies": {
+    "prisma": "5.22.0",
     "supertest": "7.0.0",
     "vitest": "3.2.4"
   },
   "scripts": {
     "test": "vitest run",
-    "dev": "node --watch src/sunucu.js"
+    "dev": "node --watch src/sunucu.js",
+    "db:migrate": "node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate dev",
+    "db:seed": "node --env-file-if-exists=../.env prisma/seed.js",
+    "postinstall": "prisma generate"
   }
 }
