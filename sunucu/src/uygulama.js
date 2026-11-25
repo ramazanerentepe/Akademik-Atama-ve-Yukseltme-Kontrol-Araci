@@ -1,6 +1,7 @@
 // @ts-check
 import express from 'express';
 import { HttpHatasi, hataYakalayici } from './ara-katman/hata.js';
+import { kuralSetiRotasi } from './rotalar/kuralSeti.js';
 
 /**
  * Express uygulamasını kurar. listen() çağrılmaz; sunucu.js başlatır.
@@ -15,7 +16,9 @@ export function uygulamaOlustur({ depo, ayarlar }) {
     res.json({ durum: 'ok' });
   });
 
-  // Rotalar sonraki görevlerde buraya eklenir.
+  app.use('/api', kuralSetiRotasi({ depo }));
+
+  // Diğer rotalar sonraki görevlerde buraya eklenir.
 
   app.use('/api', (req, res, next) => {
     next(new HttpHatasi(404, 'Bulunamadı'));
