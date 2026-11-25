@@ -2,14 +2,15 @@
   "name": "@akademik-puan/hesaplama",
   "version": "0.1.0",
   "private": true,
-  "description": "Saf hesaplama motoru: faaliyetleri ve kural setini alır, koşul bazında gerekli/mevcut/eksik puanları döndürür.",
+  "description": "Saf hesaplama motoru: eserleri ve kural setini alır, koşul bazında gerekli/mevcut/eksik puanları döndürür.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "ornek": "node ornek/docentlik-ornegi.js"
   },
   "devDependencies": {
     "vitest": "3.2.4"
