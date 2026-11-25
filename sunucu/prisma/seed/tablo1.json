@@ -1,0 +1,923 @@
+[
+  {
+    "kod": "A-1a",
+    "ad": "%10’luk dilimde yer alan dergilerde yayımlanmış özgün araştırma makalesi / Q1 kategorisindeki dergilerde yayımlanmış özgün araştırma makalesi",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q1 ve Q2 çeyreklik dilimi kategorisine giren dergilerde yer alan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; SCI, SCI-exp. ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 1,
+    "secenekler": [
+      {
+        "secenekKodu": "yuzde10",
+        "etiket": "%10’luk dilim",
+        "puan": 90
+      },
+      {
+        "secenekKodu": "Q1",
+        "etiket": "Q1",
+        "puan": 60
+      }
+    ]
+  },
+  {
+    "kod": "A-1b",
+    "ad": "Q2, AHCI kategorisindeki dergilerde yayımlanmış özgün araştırma makalesi",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q1 ve Q2 çeyreklik dilimi kategorisine giren dergilerde yer alan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; SCI, SCI-exp. ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 2,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 40
+      }
+    ]
+  },
+  {
+    "kod": "A-1c",
+    "ad": "Q1/Q2, AHCI kategorisindeki dergilerde yayımlanmış derleme",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q1 ve Q2 çeyreklik dilimi kategorisine giren dergilerde yer alan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; SCI, SCI-exp. ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 3,
+    "secenekler": [
+      {
+        "secenekKodu": "Q1",
+        "etiket": "Q1",
+        "puan": 40
+      },
+      {
+        "secenekKodu": "Q2",
+        "etiket": "Q2, AHCI",
+        "puan": 30
+      }
+    ]
+  },
+  {
+    "kod": "A-1d",
+    "ad": "Q1/Q2, AHCI kategorisindeki dergilerde yayımlanmış ‘Short Communication= Brief Communication’",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q1 ve Q2 çeyreklik dilimi kategorisine giren dergilerde yer alan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; SCI, SCI-exp. ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 4,
+    "secenekler": [
+      {
+        "secenekKodu": "Q1",
+        "etiket": "Q1",
+        "puan": 30
+      },
+      {
+        "secenekKodu": "Q2",
+        "etiket": "Q2, AHCI",
+        "puan": 25
+      }
+    ]
+  },
+  {
+    "kod": "A-1e",
+    "ad": "Q1/Q2, AHCI kategorisindeki dergilerde yayımlanmış kongreye ait (tam metin / bildiri özeti) makale",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q1 ve Q2 çeyreklik dilimi kategorisine giren dergilerde yer alan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; SCI, SCI-exp. ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.\n\n- Bu kategoride beyan edilen, konferans/sempozyum/kongrede sunulsun veya sunulmasın proceeding paper başlığı altında dergide yayımlanan makaleler, özgün araştırma makalesi olarak değerlendirilemez. Bunlardan konferans/sempozyum/kongrede sunulmuş olan bildiriler, uluslararası bildiriler kategorisinde beyan edilmiş ve puanlanmış ise bu kategoride tekrar puanlanamaz.\n- WoS tarafından kullanılan database kapsamında proceeding paper başlığı altında yayımlanan çalışmalar",
+    "sira": 5,
+    "secenekler": [
+      {
+        "secenekKodu": "Q1-tamMetin",
+        "etiket": "Q1 – tam metin",
+        "puan": 25
+      },
+      {
+        "secenekKodu": "Q1-ozet",
+        "etiket": "Q1 – bildiri özeti",
+        "puan": 13
+      },
+      {
+        "secenekKodu": "Q2-tamMetin",
+        "etiket": "Q2, AHCI – tam metin",
+        "puan": 15
+      },
+      {
+        "secenekKodu": "Q2-ozet",
+        "etiket": "Q2, AHCI – bildiri özeti",
+        "puan": 8
+      }
+    ]
+  },
+  {
+    "kod": "A-1f",
+    "ad": "Q1/Q2, AHCI kategorisindeki dergilerde yayımlanmış Vaka-Vaka Serisi Raporu, Teknik Not, Editöre Mektup, Kitap veya Makale Tahlili, Tartışma",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q1 ve Q2 çeyreklik dilimi kategorisine giren dergilerde yer alan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; SCI, SCI-exp. ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 6,
+    "secenekler": [
+      {
+        "secenekKodu": "Q1",
+        "etiket": "Q1",
+        "puan": 25
+      },
+      {
+        "secenekKodu": "Q2",
+        "etiket": "Q2, AHCI",
+        "puan": 20
+      }
+    ]
+  },
+  {
+    "kod": "A-2a",
+    "ad": "Q3 kategorisindeki dergilerde yayımlanmış özgün araştırma makalesi",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q3 ve Q4 çeyreklik dilimi kategorisine giren dergilerde yeralan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; AHCI, SCI, SCI-exp., ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 7,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 30
+      }
+    ]
+  },
+  {
+    "kod": "A-2b",
+    "ad": "Q4 kategorisindeki dergilerde yayımlanmış özgün araştırma makalesi (Bakınız Temel İlkeler Madde 2.8)",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q3 ve Q4 çeyreklik dilimi kategorisine giren dergilerde yeralan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; AHCI, SCI, SCI-exp., ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 8,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 25
+      }
+    ]
+  },
+  {
+    "kod": "A-2c",
+    "ad": "Q3/Q4 kategorisindeki dergilerde yayımlanmış derleme",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q3 ve Q4 çeyreklik dilimi kategorisine giren dergilerde yeralan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; AHCI, SCI, SCI-exp., ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 9,
+    "secenekler": [
+      {
+        "secenekKodu": "Q3",
+        "etiket": "Q3",
+        "puan": 25
+      },
+      {
+        "secenekKodu": "Q4",
+        "etiket": "Q4",
+        "puan": 20
+      }
+    ]
+  },
+  {
+    "kod": "A-2d",
+    "ad": "Q3/Q4 kategorisindeki dergilerde yayımlanmış ‘Short Communication = Brief Communication’",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q3 ve Q4 çeyreklik dilimi kategorisine giren dergilerde yeralan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; AHCI, SCI, SCI-exp., ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 10,
+    "secenekler": [
+      {
+        "secenekKodu": "Q3",
+        "etiket": "Q3",
+        "puan": 20
+      },
+      {
+        "secenekKodu": "Q4",
+        "etiket": "Q4",
+        "puan": 15
+      }
+    ]
+  },
+  {
+    "kod": "A-2e",
+    "ad": "Q3/Q4 kategorisindeki dergilerde yayımlanmış kongrede basılmış (tam metin / bildiri özeti) makale",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q3 ve Q4 çeyreklik dilimi kategorisine giren dergilerde yeralan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; AHCI, SCI, SCI-exp., ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.\n\n- Bu kategoride beyan edilen, konferans/sempozyum/kongrede sunulsun veya sunulmasın proceeding paper başlığı altında dergide yayımlanan makaleler, özgün araştırma makalesi olarak değerlendirilemez. Bunlardan konferans/sempozyum/kongrede sunulmuş olan bildiriler, uluslararası bildiriler kategorisinde beyan edilmiş ve puanlanmış ise bu kategoride tekrar puanlanamaz.\n- WoS tarafından kullanılan database kapsamında proceeding paper başlığı altında yayımlanan çalışmalar",
+    "sira": 11,
+    "secenekler": [
+      {
+        "secenekKodu": "Q3-tamMetin",
+        "etiket": "Q3 – tam metin",
+        "puan": 15
+      },
+      {
+        "secenekKodu": "Q3-ozet",
+        "etiket": "Q3 – bildiri özeti",
+        "puan": 8
+      },
+      {
+        "secenekKodu": "Q4-tamMetin",
+        "etiket": "Q4 – tam metin",
+        "puan": 10
+      },
+      {
+        "secenekKodu": "Q4-ozet",
+        "etiket": "Q4 – bildiri özeti",
+        "puan": 5
+      }
+    ]
+  },
+  {
+    "kod": "A-2f",
+    "ad": "Q3/Q4 kategorisindeki dergilerde yayımlanmış Vaka-Vaka Serisi Raporu, Teknik Not, Editöre Mektup, Kitap veya Makale Tahlili, Tartışma",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "SCI, SCI-expanded, SSCI veya AHCI kapsamında ki uluslararası dergilerde, yayımlanmış olduğu yılda Q3 ve Q4 çeyreklik dilimi kategorisine giren dergilerde yeralan basılmış / elektronik ortamda tam metni yayımlanmış (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde sunulmalı / eserlerin yayın tarihi başvuru tarihinden sonra olamaz) makaleler ve diğer çalışmalar.\n- Dergilerin hangi çeyrekte oldukları; AHCI, SCI, SCI-exp., ve SSCI kapsamındaki dergiler için WoS tarafından kullanılan database “Journal Citation Report” 'a göre belirlenir.\n- Q çeyreklik diliminin belirlenmesinde; yayının yayımlandığı yıl dikkate alınır.\n- Yayının çıktığı yıla ait Q değeri yoksa derginin mevcut olan ilk “Q” değeri üzerinden değerlendirme yapılır.\n- Son yıl içindeki yayınlar derginin mevcut olan son “Q” değeri üzerinden değerlendirilir.\n- Birden fazla kategoride yeralan dergi yayın yılındaki yüksek “Q” değerinden değerlendirilir.\n- Çalışmanın yayınlandığı yıl derginin Q çeyreklik sınıfına ait belge eklenmelidir.",
+    "sira": 12,
+    "secenekler": [
+      {
+        "secenekKodu": "Q3",
+        "etiket": "Q3",
+        "puan": 15
+      },
+      {
+        "secenekKodu": "Q4",
+        "etiket": "Q4",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "A-3a",
+    "ad": "ESCI, SCOPUS kategorisindeki dergilerde yayımlanmış özgün araştırma makalesi",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "ESCI, SCOPUS, AIAP, AI, DAAI, ICONDA, Ergo-Abs kategorisindeki dergilerde yer alan (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde yayımlanmış) makaleler ve diğer çalışmalar.",
+    "sira": 13,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 25
+      }
+    ]
+  },
+  {
+    "kod": "A-3b",
+    "ad": "AIAP, AI, DAAI, ICONDA, Ergo-Abs kategorisindeki dergilerde yayımlanmış özgün araştırma makalesi",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "ESCI, SCOPUS, AIAP, AI, DAAI, ICONDA, Ergo-Abs kategorisindeki dergilerde yer alan (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde yayımlanmış) makaleler ve diğer çalışmalar.",
+    "sira": 14,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 20
+      }
+    ]
+  },
+  {
+    "kod": "A-3c",
+    "ad": "ESCI, SCOPUS kategorisindeki dergilerde yayımlanmış Derleme, Short Communication=Brief Communication, Vaka/Vaka Serisi Raporu, Teknik Not, Editöre Mektup, Kitap veya Makale Tahlili, Tartışma, Kongreye ait tam metin bildiri",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "ESCI, SCOPUS, AIAP, AI, DAAI, ICONDA, Ergo-Abs kategorisindeki dergilerde yer alan (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde yayımlanmış) makaleler ve diğer çalışmalar.",
+    "sira": 15,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 15
+      }
+    ]
+  },
+  {
+    "kod": "A-3d",
+    "ad": "AIAP, AI, DAAI, ICONDA, Ergo-Abs kategorisindeki dergilerde yayımlanmış Derleme, Short Communication=Brief Communication, Vaka/Vaka Serisi Raporu, Teknik Not, Editöre Mektup, Kitap veya Makale Tahlili, Tartışma, Kongreye ait tam metin bildiri",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "ESCI, SCOPUS, AIAP, AI, DAAI, ICONDA, Ergo-Abs kategorisindeki dergilerde yer alan (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde yayımlanmış) makaleler ve diğer çalışmalar.",
+    "sira": 16,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "A-4a",
+    "ad": "Diğer ulaslararası indeksler kategorisindeki dergilerde yayımlanmış özgün araştırma makalesi",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "Uluslararası indekslerinde taranan dergilerde yer alan (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde yayımlanmış) makaleler ve diğer çalışmalar.",
+    "sira": 17,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 15
+      }
+    ]
+  },
+  {
+    "kod": "A-4b",
+    "ad": "Diğer uluslararası indeksler kategorisindeki dergilerde yayımlanmış Derleme, Short Communication=Brief Communication, Vaka/Vaka Serisi Raporu, Teknik Not, Editöre Mektup, Kitap veya Makale Tahlili, Tartışma, Kongreye ait tam metin bildiri",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "Uluslararası indekslerinde taranan dergilerde yer alan (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde yayımlanmış) makaleler ve diğer çalışmalar.",
+    "sira": 18,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 8
+      }
+    ]
+  },
+  {
+    "kod": "A-5",
+    "ad": "Diğer uluslararası indeksler kategorisine girmeyen uluslararası dergiler ile Mesleki ve Kurumsal dergilerde yayımlanan makaleler",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "A-1, A-2, A-3, A-4 kategorisinde tanımlanmayan, Mesleki, akademik, sanatsal kültürel vb. alanda yayın yapan uluslararası süreli dergilerde yer alan (cilt, sayfa ve yıl bilgileri ile künyesi açık bir şekilde yayımlanmış) makaleler.\nUluslararası hakemli dergi, bir editörü ya da editör kurulu olan, dünyanın farklı ülke ve üniversitelerini temsil eden ve araştırmalarıyla alanında saygınlık kazanmış araştırmacı ya da öğretim üyelerinden oluşan bilim ya da danışma kuruluna sahip olan ve bilimsel araştırmaların sonuçlarını yayımlamayı hedefleyen süreli bir dergidir.",
+    "sira": 19,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 4
+      }
+    ]
+  },
+  {
+    "kod": "A-6",
+    "ad": "Başvurulan bilim alanında Uluslararası özgün tasarım çalışmaları ve sanat eserleri ile jürili olarak fuar, festival, çalıştay (workshop), gösteri, bienal, trienal gibi etkinliğe bir çalışma ile katılmak",
+    "kategoriKod": "A",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": null,
+    "sira": 20,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 15
+      }
+    ]
+  },
+  {
+    "kod": "B-1",
+    "ad": "Tam metin bildiriler / Davetli konuşmacı bildirileri (Sözlü sunulan ve tam metni yayınlananlar)",
+    "kategoriKod": "B",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli uluslararası bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından yabancı dilde sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında (proceedings) yayımlanmış uluslararası bildiriler; kitapçık veya CDROM içinde yayımlanmış özetler (Abstract).\n- İçeriğinde Türk dili ve/veya Türk tarihi v.b. konuların yer aldığı bilimsel toplantılar uluslararası özellikleri taşıyorsa, sunum Türk dilinde de yapılsa bu kapsamda değerlendirilir.\n- Adayın, aynı uluslararası bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır. Makale/Kitapta bölüm olarak puanlandırılan faaliyetin hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 21,
+    "secenekler": [
+      {
+        "secenekKodu": "tamMetin",
+        "etiket": "Tam metin bildiri",
+        "puan": 13
+      },
+      {
+        "secenekKodu": "davetli",
+        "etiket": "Davetli konuşmacı bildirisi",
+        "puan": 15
+      }
+    ]
+  },
+  {
+    "kod": "B-2",
+    "ad": "Sözlü sunulan ve özeti yayınlananlar",
+    "kategoriKod": "B",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli uluslararası bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından yabancı dilde sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında (proceedings) yayımlanmış uluslararası bildiriler; kitapçık veya CDROM içinde yayımlanmış özetler (Abstract).\n- İçeriğinde Türk dili ve/veya Türk tarihi v.b. konuların yer aldığı bilimsel toplantılar uluslararası özellikleri taşıyorsa, sunum Türk dilinde de yapılsa bu kapsamda değerlendirilir.\n- Adayın, aynı uluslararası bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır. Makale/Kitapta bölüm olarak puanlandırılan faaliyetin hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 22,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 5
+      }
+    ]
+  },
+  {
+    "kod": "B-3",
+    "ad": "Poster olarak sunulan ve tam metin olarak yayınlananlar",
+    "kategoriKod": "B",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli uluslararası bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından yabancı dilde sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında (proceedings) yayımlanmış uluslararası bildiriler; kitapçık veya CDROM içinde yayımlanmış özetler (Abstract).\n- İçeriğinde Türk dili ve/veya Türk tarihi v.b. konuların yer aldığı bilimsel toplantılar uluslararası özellikleri taşıyorsa, sunum Türk dilinde de yapılsa bu kapsamda değerlendirilir.\n- Adayın, aynı uluslararası bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır. Makale/Kitapta bölüm olarak puanlandırılan faaliyetin hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 23,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 6
+      }
+    ]
+  },
+  {
+    "kod": "B-4",
+    "ad": "Poster olarak sunulan ve özeti yayınlananlar",
+    "kategoriKod": "B",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli uluslararası bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından yabancı dilde sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında (proceedings) yayımlanmış uluslararası bildiriler; kitapçık veya CDROM içinde yayımlanmış özetler (Abstract).\n- İçeriğinde Türk dili ve/veya Türk tarihi v.b. konuların yer aldığı bilimsel toplantılar uluslararası özellikleri taşıyorsa, sunum Türk dilinde de yapılsa bu kapsamda değerlendirilir.\n- Adayın, aynı uluslararası bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır. Makale/Kitapta bölüm olarak puanlandırılan faaliyetin hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 24,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 3
+      }
+    ]
+  },
+  {
+    "kod": "C-1",
+    "ad": "Kitap yazarlığı (BKCI, Scopus / ECM, PQEC, Jstor, DOAB)",
+    "kategoriKod": "C",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Başvurulan bilim alanında olmak üzere, hakem süzgecinden geçtiği kanıtlanmış, uluslararası saygınlığı olan yayınevlerince basılmış ISBN numarasına sahip elektronik veya basılı kitaplar ile bu tür eserlerde yazılan bölümler ve bu tür kitapların editörlüğü bu kapsamda değerlendirilir.\n- BKCI: Uluslararası kitaplarda Books Citation Index tarafından taranan kitapları tanımlar.\n- Diğer uluslararası indeksler: BKCI, Scopus / ECM, PQEC, Jstor, DOAB’ta yer almayan indekslerde taranan kitapları tanımlar.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi bir kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Kitap yazarlığı başlıca eser olarak kullanılacaksa en fazla üç yazar tarafından yazılmış olma şartı aranır.\n- Kitap bölüm yazarlığı başlıca eser olarak kullanılacaksa tek yazar olma şartı aranır.",
+    "sira": 25,
+    "secenekler": [
+      {
+        "secenekKodu": "bkciScopus",
+        "etiket": "BKCI, Scopus",
+        "puan": 60
+      },
+      {
+        "secenekKodu": "ecmPqecJstorDoab",
+        "etiket": "ECM, PQEC, Jstor, DOAB",
+        "puan": 30
+      }
+    ]
+  },
+  {
+    "kod": "C-2",
+    "ad": "Kitap içinde bölüm yazarlığı (BKCI, Scopus / ECM, PQEC, Jstor, DOAB)",
+    "kategoriKod": "C",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Başvurulan bilim alanında olmak üzere, hakem süzgecinden geçtiği kanıtlanmış, uluslararası saygınlığı olan yayınevlerince basılmış ISBN numarasına sahip elektronik veya basılı kitaplar ile bu tür eserlerde yazılan bölümler ve bu tür kitapların editörlüğü bu kapsamda değerlendirilir.\n- BKCI: Uluslararası kitaplarda Books Citation Index tarafından taranan kitapları tanımlar.\n- Diğer uluslararası indeksler: BKCI, Scopus / ECM, PQEC, Jstor, DOAB’ta yer almayan indekslerde taranan kitapları tanımlar.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi bir kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Kitap yazarlığı başlıca eser olarak kullanılacaksa en fazla üç yazar tarafından yazılmış olma şartı aranır.\n- Kitap bölüm yazarlığı başlıca eser olarak kullanılacaksa tek yazar olma şartı aranır.",
+    "sira": 26,
+    "secenekler": [
+      {
+        "secenekKodu": "bkciScopus",
+        "etiket": "BKCI, Scopus",
+        "puan": 30
+      },
+      {
+        "secenekKodu": "ecmPqecJstorDoab",
+        "etiket": "ECM, PQEC, Jstor, DOAB",
+        "puan": 15
+      }
+    ]
+  },
+  {
+    "kod": "C-3",
+    "ad": "C-1 ve C-2 kapsamında olmayan diğer indeksli uluslararası kitaplar, kongre ve sempozyum bildirilerinden seçilmiş kitap bölüm yazarlığı (Kongre kitapçığı hariç)",
+    "kategoriKod": "C",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Başvurulan bilim alanında olmak üzere, hakem süzgecinden geçtiği kanıtlanmış, uluslararası saygınlığı olan yayınevlerince basılmış ISBN numarasına sahip elektronik veya basılı kitaplar ile bu tür eserlerde yazılan bölümler ve bu tür kitapların editörlüğü bu kapsamda değerlendirilir.\n- BKCI: Uluslararası kitaplarda Books Citation Index tarafından taranan kitapları tanımlar.\n- Diğer uluslararası indeksler: BKCI, Scopus / ECM, PQEC, Jstor, DOAB’ta yer almayan indekslerde taranan kitapları tanımlar.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi bir kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Kitap yazarlığı başlıca eser olarak kullanılacaksa en fazla üç yazar tarafından yazılmış olma şartı aranır.\n- Kitap bölüm yazarlığı başlıca eser olarak kullanılacaksa tek yazar olma şartı aranır.",
+    "sira": 27,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "C-4",
+    "ad": "Editörlük (BKCI, Scopus / ECM, PQEC, Jstor, DOAB / Diğer indeksler)",
+    "kategoriKod": "C",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Başvurulan bilim alanında olmak üzere, hakem süzgecinden geçtiği kanıtlanmış, uluslararası saygınlığı olan yayınevlerince basılmış ISBN numarasına sahip elektronik veya basılı kitaplar ile bu tür eserlerde yazılan bölümler ve bu tür kitapların editörlüğü bu kapsamda değerlendirilir.\n- BKCI: Uluslararası kitaplarda Books Citation Index tarafından taranan kitapları tanımlar.\n- Diğer uluslararası indeksler: BKCI, Scopus / ECM, PQEC, Jstor, DOAB’ta yer almayan indekslerde taranan kitapları tanımlar.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi bir kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Kitap yazarlığı başlıca eser olarak kullanılacaksa en fazla üç yazar tarafından yazılmış olma şartı aranır.\n- Kitap bölüm yazarlığı başlıca eser olarak kullanılacaksa tek yazar olma şartı aranır.",
+    "sira": 28,
+    "secenekler": [
+      {
+        "secenekKodu": "bkciScopus",
+        "etiket": "BKCI, Scopus",
+        "puan": 30
+      },
+      {
+        "secenekKodu": "ecmPqecJstorDoab",
+        "etiket": "ECM, PQEC, Jstor, DOAB",
+        "puan": 20
+      },
+      {
+        "secenekKodu": "digerIndeks",
+        "etiket": "Diğer indeksler",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "C-5",
+    "ad": "Yabancı dile çevrilmiş kitap yazarlığı (BKCI, Scopus / ECM, PQEC, Jstor, DOAB / Diğer indeksler)",
+    "kategoriKod": "C",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Başvurulan bilim alanında olmak üzere, hakem süzgecinden geçtiği kanıtlanmış, uluslararası saygınlığı olan yayınevlerince basılmış ISBN numarasına sahip elektronik veya basılı kitaplar ile bu tür eserlerde yazılan bölümler ve bu tür kitapların editörlüğü bu kapsamda değerlendirilir.\n- BKCI: Uluslararası kitaplarda Books Citation Index tarafından taranan kitapları tanımlar.\n- Diğer uluslararası indeksler: BKCI, Scopus / ECM, PQEC, Jstor, DOAB’ta yer almayan indekslerde taranan kitapları tanımlar.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi bir kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Kitap yazarlığı başlıca eser olarak kullanılacaksa en fazla üç yazar tarafından yazılmış olma şartı aranır.\n- Kitap bölüm yazarlığı başlıca eser olarak kullanılacaksa tek yazar olma şartı aranır.",
+    "sira": 29,
+    "secenekler": [
+      {
+        "secenekKodu": "bkciScopus",
+        "etiket": "BKCI, Scopus",
+        "puan": 30
+      },
+      {
+        "secenekKodu": "ecmPqecJstorDoab",
+        "etiket": "ECM, PQEC, Jstor, DOAB",
+        "puan": 20
+      },
+      {
+        "secenekKodu": "digerIndeks",
+        "etiket": "Diğer indeksler",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "C-6",
+    "ad": "Yabancı dile kitap çeviri editörlüğü (BKCI, Scopus / ECM, PQEC, Jstor, DOAB / Diğer indeksler)",
+    "kategoriKod": "C",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Başvurulan bilim alanında olmak üzere, hakem süzgecinden geçtiği kanıtlanmış, uluslararası saygınlığı olan yayınevlerince basılmış ISBN numarasına sahip elektronik veya basılı kitaplar ile bu tür eserlerde yazılan bölümler ve bu tür kitapların editörlüğü bu kapsamda değerlendirilir.\n- BKCI: Uluslararası kitaplarda Books Citation Index tarafından taranan kitapları tanımlar.\n- Diğer uluslararası indeksler: BKCI, Scopus / ECM, PQEC, Jstor, DOAB’ta yer almayan indekslerde taranan kitapları tanımlar.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi bir kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Kitap yazarlığı başlıca eser olarak kullanılacaksa en fazla üç yazar tarafından yazılmış olma şartı aranır.\n- Kitap bölüm yazarlığı başlıca eser olarak kullanılacaksa tek yazar olma şartı aranır.",
+    "sira": 30,
+    "secenekler": [
+      {
+        "secenekKodu": "bkciScopus",
+        "etiket": "BKCI, Scopus",
+        "puan": 20
+      },
+      {
+        "secenekKodu": "ecmPqecJstorDoab",
+        "etiket": "ECM, PQEC, Jstor, DOAB",
+        "puan": 10
+      },
+      {
+        "secenekKodu": "digerIndeks",
+        "etiket": "Diğer indeksler",
+        "puan": 5
+      }
+    ]
+  },
+  {
+    "kod": "C-7",
+    "ad": "Yabancı dile kitap bölümü çevirisi (BKCI, Scopus / ECM, PQEC, Jstor, DOAB / Diğer indeksler)",
+    "kategoriKod": "C",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Başvurulan bilim alanında olmak üzere, hakem süzgecinden geçtiği kanıtlanmış, uluslararası saygınlığı olan yayınevlerince basılmış ISBN numarasına sahip elektronik veya basılı kitaplar ile bu tür eserlerde yazılan bölümler ve bu tür kitapların editörlüğü bu kapsamda değerlendirilir.\n- BKCI: Uluslararası kitaplarda Books Citation Index tarafından taranan kitapları tanımlar.\n- Diğer uluslararası indeksler: BKCI, Scopus / ECM, PQEC, Jstor, DOAB’ta yer almayan indekslerde taranan kitapları tanımlar.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi bir kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Kitap yazarlığı başlıca eser olarak kullanılacaksa en fazla üç yazar tarafından yazılmış olma şartı aranır.\n- Kitap bölüm yazarlığı başlıca eser olarak kullanılacaksa tek yazar olma şartı aranır.",
+    "sira": 31,
+    "secenekler": [
+      {
+        "secenekKodu": "bkciScopus",
+        "etiket": "BKCI, Scopus",
+        "puan": 15
+      },
+      {
+        "secenekKodu": "ecmPqecJstorDoab",
+        "etiket": "ECM, PQEC, Jstor, DOAB",
+        "puan": 8
+      },
+      {
+        "secenekKodu": "digerIndeks",
+        "etiket": "Diğer indeksler",
+        "puan": 5
+      }
+    ]
+  },
+  {
+    "kod": "D-1",
+    "ad": "Özgün araştırma makalesi (TR Dizinlerde yer alan).",
+    "kategoriKod": "D",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "Hakem heyeti bulunan, sürekli ve periyodik olarak ulusal dergilerde yayımlanan makaleler. Çeviri makaleler bu kapsamda değerlendirilmez.",
+    "sira": 32,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 20
+      }
+    ]
+  },
+  {
+    "kod": "D-2",
+    "ad": "Derleme, Vaka takdimi, Teknik Not, Kısa Makale, Kitap veya Makale Tahlili, Editöre Mektup, Özet, Tartışma, TR dizinlerinde yeralan dergilerde yayımlanmış kongreye ait tam metin bildiriler.",
+    "kategoriKod": "D",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": null,
+    "sira": 33,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 8
+      }
+    ]
+  },
+  {
+    "kod": "D-3",
+    "ad": "Araştırma makalesi (hakemli)",
+    "kategoriKod": "D",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "Hakem heyeti bulunan, sürekli ve periyodik olarak ulusal dergilerde yayımlanan makaleler. Çeviri makaleler bu kapsamda değerlendirilmez.",
+    "sira": 34,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "D-4",
+    "ad": "Derleme, Vaka takdimi, Teknik Not, Kısa Makale, Kitap veya Makale Tahlili, Editöre Mektup, Özet, Tartışma.",
+    "kategoriKod": "D",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": null,
+    "sira": 35,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 5
+      }
+    ]
+  },
+  {
+    "kod": "D-5",
+    "ad": "Mesleki veya Kurumsal dergilerde makale.",
+    "kategoriKod": "D",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "Mesleki, akademik, sanatsal kültürel vb. başvurulan bilim alanında yayın yapan ulusal süreli dergilerde yayımlanan makaleler",
+    "sira": 36,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 4
+      }
+    ]
+  },
+  {
+    "kod": "D-6",
+    "ad": "Başvurulan bilim alanında Ulusal özgün tasarım çalışmaları ve sanat eserleri ile jürili olarak fuar, festival, çalıştay (workshop), gösteri, bienal, trienal gibi etkinliğe bir çalışma ile katılmak.",
+    "kategoriKod": "D",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": null,
+    "sira": 37,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 8
+      }
+    ]
+  },
+  {
+    "kod": "E-1",
+    "ad": "Tam metinli bildiriler/Davetli konuşmacı bildirileri (Sözlü sunulan ve tam metin yayınlananlar)",
+    "kategoriKod": "E",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli ulusal bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında yayımlanmış tam metinli ulusal bildiriler ve özetler.\n- Adayın, aynı ulusal bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır ve hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 38,
+    "secenekler": [
+      {
+        "secenekKodu": "tamMetin",
+        "etiket": "Tam metin bildiri",
+        "puan": 13
+      },
+      {
+        "secenekKodu": "davetli",
+        "etiket": "Davetli konuşmacı bildirisi",
+        "puan": 15
+      }
+    ]
+  },
+  {
+    "kod": "E-2",
+    "ad": "Özet (Sözlü sunulan ve özeti yayınlananlar)",
+    "kategoriKod": "E",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli ulusal bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında yayımlanmış tam metinli ulusal bildiriler ve özetler.\n- Adayın, aynı ulusal bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır ve hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 39,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 5
+      }
+    ]
+  },
+  {
+    "kod": "E-3",
+    "ad": "Poster olarak sunulan ve tam metin / poster olarak yayınlananlar",
+    "kategoriKod": "E",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli ulusal bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında yayımlanmış tam metinli ulusal bildiriler ve özetler.\n- Adayın, aynı ulusal bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır ve hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 40,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 6
+      }
+    ]
+  },
+  {
+    "kod": "E-4",
+    "ad": "Poster olarak sunulan ve özeti yayınlananlar",
+    "kategoriKod": "E",
+    "puanlamaYontemi": "YAZAR_CARPANLI",
+    "yontemParametreleri": {},
+    "aciklama": "- Hakemli ulusal bilimsel toplantılarda katılımcı veya davetli konuşmacı tarafından sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında yayımlanmış tam metinli ulusal bildiriler ve özetler.\n- Adayın, aynı ulusal bilimsel toplantıda sunulmuş olan en fazla 2 adet bildirisi puanlama kapsamında değerlendirilebilir.\n- Bildirilerin daha sonra makale/kitapta bölüm olarak da yayımlanması durumunda, her iki eser de dosyada yer alır, bunlardan sadece biri puanlandırılır ve hangi bildiriden alındığı belirtilir.\n- Uluslararası kongrelerde sunulup Türkçe basılan bildiriler “E“ kategorisinde değerlendirilmelidir.",
+    "sira": 41,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 3
+      }
+    ]
+  },
+  {
+    "kod": "F-1",
+    "ad": "Kitap yazarlığı",
+    "kategoriKod": "F",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Ders notu hariç olmak üzere, başvurulan bilim alanında yazılmış, ulusal saygınlığı olan yayın evlerince (En az 4 yıl ulusal düzeyde düzenli faaliyet yürüten, yayınları Türkiye’deki üniversite kütüphanelerinde kataloglanan ve daha önce aynı alanda farklı yazarlara ait en az 20 kitap yayımlamış yayınevi) basılmış, onaylı telif ve çeviri, ISBN numarasına sahip elektronik veya basılı kitaplar, bu tür eserlerde yazılan bölümler ve kitap editörlüğü bu kapsamda değerlendirilir.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Bu kapsamdaki faaliyetler yayıneviyle yapılan sözleşme, kitapevinden ya da editörden gelen davet mektubu gibi evraklarla belgelenmelidir.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Yabancı dilden çevrilmiş kitap yazarlığında çevirenin ismi kitapta yer almalı ve çevrilen kitap için izin alındığı belgelenmeli.",
+    "sira": 42,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 20
+      }
+    ]
+  },
+  {
+    "kod": "F-2",
+    "ad": "Kitap içinde bölüm yazarlığı",
+    "kategoriKod": "F",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Ders notu hariç olmak üzere, başvurulan bilim alanında yazılmış, ulusal saygınlığı olan yayın evlerince (En az 4 yıl ulusal düzeyde düzenli faaliyet yürüten, yayınları Türkiye’deki üniversite kütüphanelerinde kataloglanan ve daha önce aynı alanda farklı yazarlara ait en az 20 kitap yayımlamış yayınevi) basılmış, onaylı telif ve çeviri, ISBN numarasına sahip elektronik veya basılı kitaplar, bu tür eserlerde yazılan bölümler ve kitap editörlüğü bu kapsamda değerlendirilir.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Bu kapsamdaki faaliyetler yayıneviyle yapılan sözleşme, kitapevinden ya da editörden gelen davet mektubu gibi evraklarla belgelenmelidir.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Yabancı dilden çevrilmiş kitap yazarlığında çevirenin ismi kitapta yer almalı ve çevrilen kitap için izin alındığı belgelenmeli.",
+    "sira": 43,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "F-3",
+    "ad": "Kongre ve sempozyum bildirilerinden seçilmiş kitap bölüm yazarlığı (Kongre kitapçığı hariç)",
+    "kategoriKod": "F",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Ders notu hariç olmak üzere, başvurulan bilim alanında yazılmış, ulusal saygınlığı olan yayın evlerince (En az 4 yıl ulusal düzeyde düzenli faaliyet yürüten, yayınları Türkiye’deki üniversite kütüphanelerinde kataloglanan ve daha önce aynı alanda farklı yazarlara ait en az 20 kitap yayımlamış yayınevi) basılmış, onaylı telif ve çeviri, ISBN numarasına sahip elektronik veya basılı kitaplar, bu tür eserlerde yazılan bölümler ve kitap editörlüğü bu kapsamda değerlendirilir.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Bu kapsamdaki faaliyetler yayıneviyle yapılan sözleşme, kitapevinden ya da editörden gelen davet mektubu gibi evraklarla belgelenmelidir.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Yabancı dilden çevrilmiş kitap yazarlığında çevirenin ismi kitapta yer almalı ve çevrilen kitap için izin alındığı belgelenmeli.",
+    "sira": 44,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 5
+      }
+    ]
+  },
+  {
+    "kod": "F-4",
+    "ad": "Editörlük",
+    "kategoriKod": "F",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Ders notu hariç olmak üzere, başvurulan bilim alanında yazılmış, ulusal saygınlığı olan yayın evlerince (En az 4 yıl ulusal düzeyde düzenli faaliyet yürüten, yayınları Türkiye’deki üniversite kütüphanelerinde kataloglanan ve daha önce aynı alanda farklı yazarlara ait en az 20 kitap yayımlamış yayınevi) basılmış, onaylı telif ve çeviri, ISBN numarasına sahip elektronik veya basılı kitaplar, bu tür eserlerde yazılan bölümler ve kitap editörlüğü bu kapsamda değerlendirilir.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Bu kapsamdaki faaliyetler yayıneviyle yapılan sözleşme, kitapevinden ya da editörden gelen davet mektubu gibi evraklarla belgelenmelidir.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Yabancı dilden çevrilmiş kitap yazarlığında çevirenin ismi kitapta yer almalı ve çevrilen kitap için izin alındığı belgelenmeli.",
+    "sira": 45,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "F-5",
+    "ad": "Yabancı dilden çevrilmiş kitap yazarlığı",
+    "kategoriKod": "F",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Ders notu hariç olmak üzere, başvurulan bilim alanında yazılmış, ulusal saygınlığı olan yayın evlerince (En az 4 yıl ulusal düzeyde düzenli faaliyet yürüten, yayınları Türkiye’deki üniversite kütüphanelerinde kataloglanan ve daha önce aynı alanda farklı yazarlara ait en az 20 kitap yayımlamış yayınevi) basılmış, onaylı telif ve çeviri, ISBN numarasına sahip elektronik veya basılı kitaplar, bu tür eserlerde yazılan bölümler ve kitap editörlüğü bu kapsamda değerlendirilir.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Bu kapsamdaki faaliyetler yayıneviyle yapılan sözleşme, kitapevinden ya da editörden gelen davet mektubu gibi evraklarla belgelenmelidir.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Yabancı dilden çevrilmiş kitap yazarlığında çevirenin ismi kitapta yer almalı ve çevrilen kitap için izin alındığı belgelenmeli.",
+    "sira": 46,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 10
+      }
+    ]
+  },
+  {
+    "kod": "F-6",
+    "ad": "Yabancı dilden kitap çeviri editörlüğü",
+    "kategoriKod": "F",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Ders notu hariç olmak üzere, başvurulan bilim alanında yazılmış, ulusal saygınlığı olan yayın evlerince (En az 4 yıl ulusal düzeyde düzenli faaliyet yürüten, yayınları Türkiye’deki üniversite kütüphanelerinde kataloglanan ve daha önce aynı alanda farklı yazarlara ait en az 20 kitap yayımlamış yayınevi) basılmış, onaylı telif ve çeviri, ISBN numarasına sahip elektronik veya basılı kitaplar, bu tür eserlerde yazılan bölümler ve kitap editörlüğü bu kapsamda değerlendirilir.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Bu kapsamdaki faaliyetler yayıneviyle yapılan sözleşme, kitapevinden ya da editörden gelen davet mektubu gibi evraklarla belgelenmelidir.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Yabancı dilden çevrilmiş kitap yazarlığında çevirenin ismi kitapta yer almalı ve çevrilen kitap için izin alındığı belgelenmeli.",
+    "sira": 47,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 8
+      }
+    ]
+  },
+  {
+    "kod": "F-7",
+    "ad": "Yabancı dilden kitap bölümü çevirisi",
+    "kategoriKod": "F",
+    "puanlamaYontemi": "YAZAR_BOLUMLU",
+    "yontemParametreleri": {
+      "yeniBaskiCarpani": 0.5
+    },
+    "aciklama": "- Ders notu hariç olmak üzere, başvurulan bilim alanında yazılmış, ulusal saygınlığı olan yayın evlerince (En az 4 yıl ulusal düzeyde düzenli faaliyet yürüten, yayınları Türkiye’deki üniversite kütüphanelerinde kataloglanan ve daha önce aynı alanda farklı yazarlara ait en az 20 kitap yayımlamış yayınevi) basılmış, onaylı telif ve çeviri, ISBN numarasına sahip elektronik veya basılı kitaplar, bu tür eserlerde yazılan bölümler ve kitap editörlüğü bu kapsamda değerlendirilir.\n- Genişletilmiş yeni baskılar için puanın yarısı alınır.\n- Bu kapsamdaki faaliyetler yayıneviyle yapılan sözleşme, kitapevinden ya da editörden gelen davet mektubu gibi evraklarla belgelenmelidir.\n- Kongre, sempozyum ve konferans kitapçıkları bu kapsamda değerlendirilmez.\n- Ansiklopedi bölümleri / 3 veya daha fazla maddesi kitap bölümü kapsamında değerlendirilir.\n- Kitap/kitap bölümü yazarı ve editör aynı kişi ise puan sadece beyan edilen tek bir kategoriden hesaplanır.\n- Bu kategorideki puanlar yazar sayısına bölünürek hesaplanır.\n- Yabancı dilden çevrilmiş kitap yazarlığında çevirenin ismi kitapta yer almalı ve çevrilen kitap için izin alındığı belgelenmeli.",
+    "sira": 48,
+    "secenekler": [
+      {
+        "secenekKodu": "standart",
+        "etiket": "Standart",
+        "puan": 5
+      }
+    ]
+  }
+]
