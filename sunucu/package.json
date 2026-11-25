@@ -3,5 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "description": "Express REST API: kural setlerini sunar ve admin panelini besler. Hesaplama yapmaz.",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "zod": "3.23.8",
+    "@akademik-puan/hesaplama": "*"
+  },
+  "devDependencies": {
+    "supertest": "7.0.0",
+    "vitest": "3.2.4"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "dev": "node --watch src/sunucu.js"
+  }
 }

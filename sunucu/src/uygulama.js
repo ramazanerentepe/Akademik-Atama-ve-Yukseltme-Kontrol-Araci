@@ -1,0 +1,26 @@
+// @ts-check
+import express from 'express';
+import { HttpHatasi, hataYakalayici } from './ara-katman/hata.js';
+
+/**
+ * Express uygulamasını kurar. listen() çağrılmaz; sunucu.js başlatır.
+ * @param {{ depo: any, ayarlar: ReturnType<typeof import('./ayarlar.js').ayarlariOku> }} bagimliliklar
+ * @returns {import('express').Express}
+ */
+export function uygulamaOlustur({ depo, ayarlar }) {
+  const app = express();
+  app.use(express.json());
+
+  app.get('/api/saglik', (req, res) => {
+    res.json({ durum: 'ok' });
+  });
+
+  // Rotalar sonraki görevlerde buraya eklenir.
+
+  app.use('/api', (req, res, next) => {
+    next(new HttpHatasi(404, 'Bulunamadı'));
+  });
+
+  app.use(hataYakalayici);
+  return app;
+}

@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: akademik-puan-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_turkish_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: akademik_puan
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_veri:/var/lib/mysql
+
+volumes:
+  mysql_veri:
