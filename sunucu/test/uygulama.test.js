@@ -1,5 +1,5 @@
 // @ts-check
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import request from 'supertest';
 import { z } from 'zod';
 import { uygulamaOlustur } from '../src/uygulama.js';
@@ -24,8 +24,11 @@ describe('uygulama iskeleti', () => {
 });
 
 describe('hataYakalayici', () => {
+  afterEach(() => vi.restoreAllMocks());
+
   function testUygulamasi() {
     const app = express();
+    app.use(express.json({ limit: '10b' }));
     app.get('/http', () => {
       throw new HttpHatasi(409, 'Çakışma', { alan: 'ad' });
     });
@@ -35,6 +38,7 @@ describe('hataYakalayici', () => {
     app.get('/beklenmeyen', () => {
       throw new Error('veritabanı parolası: gizli');
     });
+    app.post('/govde', (req, res) => res.json(req.body));
     app.use(hataYakalayici);
     return app;
   }
@@ -52,11 +56,31 @@ describe('hataYakalayici', () => {
     expect(res.body.ayrinti[0].path).toEqual(['ad']);
   });
 
+  test('bozuk JSON gövdesi 400 döner ve sunucu hatası olarak günlüklenmez', async () => {
+    const gunluk = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = await request(testUygulamasi())
+      .post('/govde')
+      .set('Content-Type', 'application/json')
+      .send('{bozuk');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ hata: 'Geçersiz istek' });
+    expect(gunluk).not.toHaveBeenCalled();
+  });
+
+  test('çok büyük gövde 413 döner', async () => {
+    const gunluk = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = await request(testUygulamasi())
+      .post('/govde')
+      .send({ uzun: 'x'.repeat(100) });
+    expect(res.status).toBe(413);
+    expect(res.body).toEqual({ hata: 'İstek gövdesi çok büyük' });
+    expect(gunluk).not.toHaveBeenCalled();
+  });
+
   test('beklenmeyen hata 500 döner ve iç ayrıntı sızdırmaz', async () => {
     const gunluk = vi.spyOn(console, 'error').mockImplementation(() => {});
     const res = await request(testUygulamasi()).get('/beklenmeyen');
     expect(gunluk).toHaveBeenCalledOnce();
-    gunluk.mockRestore();
     expect(res.status).toBe(500);
     expect(res.body).toEqual({ hata: 'Sunucu hatası' });
     expect(JSON.stringify(res.body)).not.toContain('parola');
