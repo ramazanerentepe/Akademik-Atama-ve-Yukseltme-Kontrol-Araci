@@ -1,0 +1,94 @@
+import { describe, expect, test } from 'vitest';
+import { Aday } from '../src/modeller/Aday.js';
+import { Faaliyet } from '../src/modeller/Faaliyet.js';
+import { PuanliFaaliyet } from '../src/modeller/PuanliFaaliyet.js';
+import { Filtre } from '../src/modeller/Filtre.js';
+import { Havuz } from '../src/modeller/Havuz.js';
+
+let sayac = 0;
+function pf(kod, ek = {}, puan = 10) {
+  const faaliyet = Faaliyet.olustur({ id: `f${++sayac}`, kod, ...ek });
+  return new PuanliFaaliyet(faaliyet, puan);
+}
+const aday = Aday.olustur({
+  kadro: 'doktor', temelAlan: 'x', doktoraTarihi: '2018-06-01', docentlikTarihi: null,
+});
+
+describe('Filtre', () => {
+  test('kod veya kategori eşleşmesi', () => {
+    const filtre = new Filtre({ kodlar: ['A-1a'], kategoriler: ['C'] });
+    expect(filtre.eslesir(pf('A-1a'), aday)).toBe(true);
+    expect(filtre.eslesir(pf('C-2'), aday)).toBe(true);
+    expect(filtre.eslesir(pf('B-1'), aday)).toBe(false);
+    expect(filtre.nedenler(pf('B-1'), aday)).toEqual(['türü bu koşulda sayılmıyor']);
+  });
+
+  test('boş filtre tüm türleri eşler ve aday null olabilir', () => {
+    expect(new Filtre().eslesir(pf('Z-9'), null)).toBe(true);
+  });
+
+  test('bilinmeyen anahtarlar yok sayılır', () => {
+    const f = new Filtre({ kodlar: ['A-1a'], esik: 5, baska: 1 });
+    expect(f.eslesir(pf('A-1a'), null)).toBe(true);
+  });
+
+  test('doktora sınırı: önceki eser nedeniyle reddedilir', () => {
+    expect(new Filtre({ tarihSiniri: 'doktora' }).nedenler(pf('A-1a', { tarih: '2017-01-01' }), aday))
+      .toEqual(['doktora tarihinden önce']);
+  });
+
+  test('sınır tarihinin kendisi sayılır (kesin sonra kuralı)', () => {
+    expect(new Filtre({ tarihSiniri: 'doktora' }).eslesir(pf('A-1a', { tarih: '2018-06-01' }), aday)).toBe(false);
+    expect(new Filtre({ tarihSiniri: 'doktora' }).eslesir(pf('A-1a', { tarih: '2018-06-02' }), aday)).toBe(true);
+  });
+
+  test('doçentlik tarihi null iken docentlik sınırı çökmez, gerekçe verir', () => {
+    expect(new Filtre({ tarihSiniri: 'docentlik' }).nedenler(pf('A-1a', { tarih: '2024-01-01' }), aday))
+      .toEqual(['doçentlik tarihi girilmemiş']);
+  });
+
+  test('doçentlik sınırından önceki eser reddedilir', () => {
+    const a = Aday.olustur({ kadro: 'doçent', temelAlan: 'x', docentlikTarihi: '2020-01-01' });
+    expect(new Filtre({ tarihSiniri: 'docentlik' }).nedenler(pf('A-1a', { tarih: '2019-01-01' }), a))
+      .toEqual(['doçentlik tarihinden önce']);
+  });
+
+  test('tarihi olmayan faaliyet tarih sınırlı filtrede sayılmaz', () => {
+    expect(new Filtre({ tarihSiniri: 'doktora' }).nedenler(pf('A-1a'), aday)).toEqual(['tarih girilmemiş']);
+  });
+
+  test('kendiTezindenHaric', () => {
+    const f = new Filtre({ kendiTezindenHaric: true });
+    expect(f.nedenler(pf('A-1a', { ozellikler: { kendiTezinden: true } }), aday))
+      .toEqual(['kendi tezinden üretilmiş']);
+    expect(f.eslesir(pf('A-1a'), aday)).toBe(true);
+  });
+
+  test('tüm nedenler sırayla döner: tür, tarih, tez', () => {
+    const f = new Filtre({ kodlar: ['A-1a'], tarihSiniri: 'doktora', kendiTezindenHaric: true });
+    expect(f.nedenler(pf('B-1', { tarih: '2017-01-01', ozellikler: { kendiTezinden: true } }), aday))
+      .toEqual(['türü bu koşulda sayılmıyor', 'doktora tarihinden önce', 'kendi tezinden üretilmiş']);
+  });
+});
+
+describe('Havuz', () => {
+  test('kullanılanlar varsayılan olarak dışarıda, kullanilanlarDahil ile içeride', () => {
+    const h = new Havuz([pf('A-1a', { id: 'x' }, 90), pf('A-1b', { id: 'y' }, 60)]);
+    h.kullan(['x']);
+    expect(h.kullanildiMi('x')).toBe(true);
+    expect(h.kullanildiMi('y')).toBe(false);
+    expect(h.uygunlar(new Filtre(), aday).map((p) => p.id)).toEqual(['y']);
+    expect(h.toplam(new Filtre(), aday, { kullanilanlarDahil: true })).toBe(150);
+    expect(h.uygunlar(new Filtre(), aday, { kullanilanlarDahil: true }).map((p) => p.id)).toEqual(['x', 'y']);
+  });
+
+  test('Havuz.toplam ondalık hatasını yuvarlar', () => {
+    const h = new Havuz([pf('A-1a', {}, 61.1), pf('A-1b', {}, 8.9)]);
+    expect(h.toplam(new Filtre(), aday)).toBe(70);
+  });
+
+  test('toplam yalnızca filtreye uyanları sayar', () => {
+    const h = new Havuz([pf('A-1a', {}, 10), pf('B-1', {}, 20)]);
+    expect(h.toplam(new Filtre({ kategoriler: ['B'] }), aday)).toBe(20);
+  });
+});
