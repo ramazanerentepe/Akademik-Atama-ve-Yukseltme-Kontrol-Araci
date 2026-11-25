@@ -64,6 +64,27 @@ describe('Ek-1, bölme ve miktar yöntemleri', () => {
     expect(new MiktarliPuanlama().hesapla(f, ks)).toBe(72);
   });
 
+  test('MiktarliPuanlama minMiktar varsayılanı yoktur: küçük miktar da puanlanır', () => {
+    const y = new MiktarliPuanlama({ birim: 'ay' });
+    expect(y.minMiktar).toBeNull();
+    expect(y.hesapla(Faaliyet.olustur({ id: '4', kod: 'G-1', miktar: 1 }), ks)).toBe(3);
+  });
+
+  test('MiktarliPuanlama minMiktar altında 0 verir ve nedenini açıklar', () => {
+    const y = new MiktarliPuanlama({ birim: 'ay', minMiktar: 2 });
+    const az = Faaliyet.olustur({ id: '4', kod: 'G-1', miktar: 1 });
+    expect(y.hesapla(az, ks)).toBe(0);
+    expect(y.aciklama(az, ks)).toBe('en az 2 ay gerekir → 0');
+  });
+
+  test('MiktarliPuanlama minMiktar sınırında ve üstünde taban × miktar', () => {
+    const y = new MiktarliPuanlama({ birim: 'ay', minMiktar: 2 });
+    const sinirda = Faaliyet.olustur({ id: '4', kod: 'G-1', miktar: 2 });
+    expect(y.hesapla(sinirda, ks)).toBe(6);
+    expect(y.aciklama(sinirda, ks)).toBe('6');
+    expect(y.hesapla(Faaliyet.olustur({ id: '4', kod: 'G-1', miktar: 5 }), ks)).toBe(15);
+  });
+
   test('PuanlamaYontemi doğrudan oluşturulamaz', () => {
     expect(() => new PuanlamaYontemi()).toThrow(/soyut/);
   });
