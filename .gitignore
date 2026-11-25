@@ -1,0 +1,22 @@
+# bağımlılıklar
+node_modules/
+
+# derleme çıktıları
+dist/
+build/
+coverage/
+
+# ortam değişkenleri
+.env
+.env.*
+!.env.example
+
+# günlükler
+*.log
+npm-debug.log*
+
+# işletim sistemi ve editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

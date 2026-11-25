@@ -1,0 +1,7 @@
+{
+  "name": "@akademik-puan/sunucu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Express REST API: kural setlerini sunar ve admin panelini besler. Hesaplama yapmaz.",
+  "type": "module"
+}

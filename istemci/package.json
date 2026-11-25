@@ -1,0 +1,7 @@
+{
+  "name": "@akademik-puan/istemci",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React + Vite arayüzü: faaliyet girişi, sonuç raporu ve admin ekranları.",
+  "type": "module"
+}
