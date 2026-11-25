@@ -1280,7 +1280,8 @@
     "kategoriKod": "K",
     "puanlamaYontemi": "MIKTARLI",
     "yontemParametreleri": {
-      "birim": "ay"
+      "birim": "ay",
+      "minMiktar": 2
     },
     "aciklama": "Yükseköğretim kurumu ile ulusal/uluslararası kurum ve kuruluşların yazılı mutabakatı veya onayı ile başlatılmış, araştırmacıların kendi kurumu dışında bir üniversite ya da araştırma kurumunda görevlendirilmek suretiyle en az iki ay süreyle yeni bilgiler üretilmesi, teknolojik problemlerin çözümlenmesi/analiz edilmesi, yenilikçi ürün, süreç, eser veya tasarımlar geliştirilmesi amacıyla bilimsel esaslara uygun olarak yürütülmüş ve sonuç raporu ilgili kurumların yetkili mercilerince başarılı bulunarak sonuçlandırılmış ve bu yönetmelikteki diğer faaliyet türlerine girmeyen sistematik çalışmalardır. Araştırmalar ay üzerinden değerlendirilir.",
     "sira": 67,
@@ -1609,7 +1610,8 @@
     "kategoriKod": "N",
     "puanlamaYontemi": "MIKTARLI",
     "yontemParametreleri": {
-      "birim": "ay"
+      "birim": "ay",
+      "minMiktar": 3
     },
     "aciklama": "Üniversite yönetim kurulunca onaylanmış mesleki danışmanlık ve eğiticilik hizmetlerinin en az 3 aylık sürekliliğinin olması durumunda Tablo 1’deki puan için hesaplama yapılır.",
     "sira": 80,

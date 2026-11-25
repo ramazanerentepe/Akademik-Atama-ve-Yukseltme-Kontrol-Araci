@@ -9,6 +9,10 @@ const YONTEMLER = ['YAZAR_CARPANLI', 'YAZAR_BOLUMLU', 'MIKTARLI', 'ROL', 'DURUM_
 /** @type {any[]} */
 const tablo1 = seedOku('tablo1.json', []);
 const kuralSetiSeed = seedOku('kural-seti.json', { kuralSeti: {}, kategoriler: [] });
+/** @type {any[]} */
+const ek1 = seedOku('ek1.json', []);
+/** @type {any[]} */
+const tavanlar = seedOku('tavanlar.json', []);
 
 /** Tasarım 3.1: kategori → puanlama yöntemi (A–F). */
 const A_F_YONTEMLERI = {
@@ -83,13 +87,22 @@ const MIKTAR_BIRIMLERI = {
   'S-1': 'adet', 'S-2': 'yil', 'S-3': 'yil', 'S-4': 'yil', 'S-5': 'yil', 'S-6': 'yil', 'S-7': 'yil',
 };
 
+/** En az süre şartı (Tablo 2): K-6 "en az iki ay", N-1 "en az 3 aylık süreklilik". */
+const MIN_MIKTARLAR = { 'K-6': 2, 'N-1': 3 };
+
 /**
  * G–S için beklenen yöntem ve parametreler (tasarım 3.1; K-5 ve P için rapordaki karar).
  * @param {string} kod
  * @returns {[string, Object<string, any>]}
  */
 function beklenenYontem(kod) {
-  if (Object.hasOwn(MIKTAR_BIRIMLERI, kod)) return ['MIKTARLI', { birim: MIKTAR_BIRIMLERI[/** @type {keyof typeof MIKTAR_BIRIMLERI} */ (kod)] }];
+  if (Object.hasOwn(MIKTAR_BIRIMLERI, kod)) {
+    const birim = MIKTAR_BIRIMLERI[/** @type {keyof typeof MIKTAR_BIRIMLERI} */ (kod)];
+    if (Object.hasOwn(MIN_MIKTARLAR, kod)) {
+      return ['MIKTARLI', { birim, minMiktar: MIN_MIKTARLAR[/** @type {keyof typeof MIN_MIKTARLAR} */ (kod)] }];
+    }
+    return ['MIKTARLI', { birim }];
+  }
   if (Object.hasOwn(K_ROLLERI, kod)) return ['ROL', { roller: K_ROLLERI[/** @type {keyof typeof K_ROLLERI} */ (kod)], bursiyerMinAy: 6 }];
   if (kod.startsWith('L-')) return ['DURUM_CARPANLI', { carpanlar: { basvuru: 0.25, onay: 0.5, tescil: 1, ticari: 2 } }];
   if (kod.startsWith('M-')) return ['EKIP', { ekipCarpani: 0.5 }];
@@ -234,6 +247,110 @@ describe('tablo1.json', () => {
   });
 });
 
+/** PDF sayfa 17, Tablo 3: [yazarSayisiMin, yazarSayisiMax, ilkIsim, digerleri]. */
+const TABLO_3 = [
+  [1, 1, 1, null], [2, 2, 0.95, 0.75], [3, 3, 0.75, 0.5], [4, 4, 0.65, 0.4], [5, 5, 0.55, 0.3],
+  [6, 6, 0.5, 0.25], [7, 7, 0.48, 0.22], [8, 8, 0.45, 0.2], [9, 9, 0.43, 0.18], [10, 10, 0.41, 0.16],
+  [11, 99, 0.15, 0.05], [100, null, 0.1, 0.01],
+];
+
+describe('ek1.json', () => {
+  test('Ek-1 Tablo 3 ile birebir (PDF sayfa 17)', async () => {
+    expect(ek1.map((s) => [s.yazarSayisiMin, s.yazarSayisiMax, s.ilkIsim, s.digerleri])).toEqual(TABLO_3);
+    for (const s of ek1) expect(Object.keys(s).sort()).toEqual(['digerleri', 'ilkIsim', 'yazarSayisiMax', 'yazarSayisiMin']);
+
+    const ks = KuralSeti.jsondanOlustur(kuralSetiJsonu(await seedDepo().kuralSetiSatirlari()));
+    expect(ks.ek1Carpani(4, 2)).toBe(0.4);
+    expect(ks.ek1Carpani(50, 1)).toBe(0.15);
+    expect(ks.ek1Carpani(120, 3)).toBe(0.01);
+    expect(ks.ek1Carpani(1, 1)).toBe(1);
+    expect(ks.ek1Carpani(10, 10)).toBe(0.16);
+    expect(ks.ek1Carpani(11, 1)).toBe(0.15);
+    expect(ks.ek1Carpani(99, 99)).toBe(0.05);
+    expect(ks.ek1Carpani(100, 1)).toBe(0.1);
+    // Tek yazarlı satırda "diğerleri" yoktur ("-").
+    expect(() => ks.ek1Carpani(1, 2)).toThrow('Ek-1 çarpanı tanımsız');
+  });
+});
+
+const KADROLAR = ['DR_OGR_UYESI', 'DR_OGR_YENIDEN', 'DOCENT', 'PROFESOR'];
+
+/** Tavan tipi → hesaplama paketindeki sınıf ve açıkça yazılması gereken parametre adları. */
+const TAVAN_TIPLERI = {
+  KATEGORI: ['KategoriTavani', ['pencereYil', 'ustSinir']],
+  ORANSAL: ['OransalTavan', ['oran']],
+  DONEMSEL_ADET: ['DonemselAdetTavani', ['donem', 'maxAdet']],
+  TOPLAM_ADET: ['ToplamAdetTavani', ['maxAdet']],
+  GRUP_ADET: ['GrupAdetTavani', ['grupAlani', 'maxAdet']],
+};
+
+/** "O-1, 7" satırındaki hakemlik kodları (Tablo 2, PDF sayfa 16). */
+const O_HAKEMLIK_KODLARI = ['O-1.1', 'O-1.2', 'O-1.3', 'O-1.4', 'O-1.5', 'O-7.1', 'O-7.2', 'O-7.3', 'O-7.4'];
+
+/**
+ * Tablo 1 başlıkları, Tablo 2 ve Madde 8'deki üst sınırlar, uygulama sırasıyla.
+ * Adet ve grup sınırları önce, toplam puan sınırları sonra gelir; Madde 8 en sondadır.
+ * Son alan açıklamada geçmesi gereken kaynak atfıdır.
+ */
+const BEKLENEN_TAVANLAR = [
+  ['GRUP_ADET', { kategoriler: ['B'] }, { grupAlani: 'toplanti', maxAdet: 2 }, null, '(Tablo 2, B)'],
+  ['GRUP_ADET', { kategoriler: ['E'] }, { grupAlani: 'toplanti', maxAdet: 2 }, null, '(Tablo 2, E)'],
+  ['GRUP_ADET', { kodlar: ['O-5', 'O-11'] }, { grupAlani: 'toplanti', maxAdet: 1 }, null, '(Tablo 2, O-5, 11)'],
+  ['DONEMSEL_ADET', { kodlar: ['N-3'] }, { maxAdet: 4, donem: 'yil' }, null, '(Tablo 2, N-3)'],
+  ['TOPLAM_ADET', { kodlar: ['N-4'] }, { maxAdet: 10 }, null, '(Tablo 2, N-4)'],
+  ['DONEMSEL_ADET', { kodlar: O_HAKEMLIK_KODLARI }, { maxAdet: 10, donem: 'yil' }, null, '(Tablo 2, O-1, 7)'],
+  ['KATEGORI', { kodlar: ['H-1'] }, { ustSinir: 20, pencereYil: 2 }, null, '(Tablo 2, H-1)'],
+  ['KATEGORI', { kategoriler: ['O'] }, { ustSinir: 100, pencereYil: null }, null, '(Tablo 1, O başlığı)'],
+  ['ORANSAL', { kategoriler: ['G'] }, { oran: 0.2 }, null, '(Tablo 1 ve Tablo 2, G başlığı)'],
+  ['KATEGORI', { kodlar: ['H-1'] }, { ustSinir: 5, pencereYil: null }, 'DR_OGR_YENIDEN', '(Madde 8)'],
+  ['KATEGORI', { kodlar: ['G-1', 'G-2'] }, { ustSinir: 5, pencereYil: null }, 'DR_OGR_YENIDEN', '(Madde 8)'],
+];
+
+describe('tavanlar.json', () => {
+  test('Tablo 1 başlıkları, Tablo 2 ve Madde 8 üst sınırları uygulama sırasıyla', () => {
+    expect(tavanlar.map((t) => [t.tip, t.kapsam, t.parametreler, t.kadro])).toEqual(
+      BEKLENEN_TAVANLAR.map(([tip, kapsam, parametreler, kadro]) => [tip, kapsam, parametreler, kadro]),
+    );
+    tavanlar.forEach((t, i) => expect(t.aciklama, t.aciklama).toContain(BEKLENEN_TAVANLAR[i][4]));
+  });
+
+  test('her tavan kaydı geçerli alanlar taşır, kapsamı boş değildir ve tablo1 kodlarına başvurur', () => {
+    const kodlar = new Set(tablo1.map((t) => t.kod));
+    const kategoriKodlari = new Set(kuralSetiSeed.kategoriler.map((/** @type {any} */ k) => k.kod));
+    expect(tavanlar.length).toBeGreaterThan(0);
+    for (const t of tavanlar) {
+      expect(Object.keys(t).sort(), t.aciklama).toEqual(['aciklama', 'kadro', 'kapsam', 'parametreler', 'tip']);
+      expect(Object.hasOwn(TAVAN_TIPLERI, t.tip), t.aciklama).toBe(true);
+      const [, parametreAdlari] = TAVAN_TIPLERI[/** @type {keyof typeof TAVAN_TIPLERI} */ (t.tip)];
+      expect(Object.keys(t.parametreler).sort(), t.aciklama).toEqual(parametreAdlari);
+      expect(t.kadro === null || KADROLAR.includes(t.kadro), t.aciklama).toBe(true);
+      expect(t.aciklama.length).toBeGreaterThan(0);
+      expect(t.aciklama.length, t.aciklama).toBeLessThanOrEqual(255);
+      expect(t.aciklama, t.aciklama).toMatch(/\((Tablo [12]|Madde 8)/);
+      expect(Object.keys(t.kapsam).every((k) => k === 'kodlar' || k === 'kategoriler'), t.aciklama).toBe(true);
+      const kapsamKodlari = t.kapsam.kodlar ?? [];
+      const kapsamKategorileri = t.kapsam.kategoriler ?? [];
+      expect(kapsamKodlari.length + kapsamKategorileri.length, t.aciklama).toBeGreaterThan(0);
+      for (const k of kapsamKodlari) expect(kodlar.has(k), k).toBe(true);
+      for (const k of kapsamKategorileri) expect(kategoriKodlari.has(k), k).toBe(true);
+    }
+  });
+
+  test('her tavan kaydı hesaplama paketinde doğru sınıfla ve parametrelerle kurulur', async () => {
+    const ks = KuralSeti.jsondanOlustur(kuralSetiJsonu(await seedDepo().kuralSetiSatirlari()));
+    expect(ks.tavanlar).toHaveLength(tavanlar.length);
+    ks.tavanlar.forEach((/** @type {any} */ nesne, i) => {
+      const kayit = tavanlar[i];
+      const [sinifAdi] = TAVAN_TIPLERI[/** @type {keyof typeof TAVAN_TIPLERI} */ (kayit.tip)];
+      expect(nesne.constructor.name, kayit.aciklama).toBe(sinifAdi);
+      for (const [ad, deger] of Object.entries(kayit.parametreler)) expect(nesne[ad], `${kayit.aciklama} ${ad}`).toBe(deger);
+      expect(nesne.kadro).toBe(kayit.kadro);
+      expect(nesne.aciklama).toBe(kayit.aciklama);
+      expect(nesne.kapsam.kodlar.size + nesne.kapsam.kategoriler.size, kayit.aciklama).toBeGreaterThan(0);
+    });
+  });
+});
+
 describe('seedDepo', () => {
   test('id atanmış bellekDepo satırları kurar', async () => {
     const satirlar = await seedDepo().kuralSetiSatirlari();
@@ -255,11 +372,7 @@ describe('seedDepo', () => {
   });
 
   test('elle hesaplanmış senaryo: A, B, C, D, E, F kategorilerinden birer faaliyet', async () => {
-    const json = kuralSetiJsonu(await seedDepo().kuralSetiSatirlari());
-    // Ek-1 (Tablo 3) seed'e ayrı görevde girer; burada yalnız Tablo 1 taban puanları sınanır.
-    // Tek yazarlı satırın çarpanı yönetmelikte 1,00'dır.
-    json.yazarCarpanlari = [{ id: 1, yazarSayisiMin: 1, yazarSayisiMax: 1, ilkIsim: 1, digerleri: null }];
-    const motor = new HesaplamaMotoru(KuralSeti.jsondanOlustur(json));
+    const motor = new HesaplamaMotoru(KuralSeti.jsondanOlustur(kuralSetiJsonu(await seedDepo().kuralSetiSatirlari())));
 
     const senaryolar = [
       // [faaliyet, beklenen puan, elle hesap]
@@ -282,14 +395,14 @@ describe('seedDepo', () => {
     expect(hamPuanlar).toEqual(Object.fromEntries(senaryolar.map(([f, puan]) => [/** @type {any} */ (f).id, puan])));
   });
 
-  test('elle hesaplanmış senaryo: G–S kategorilerinden faaliyetler (tavanlar ayrı görevde)', async () => {
+  test('elle hesaplanmış senaryo: G–S kategorilerinden faaliyetler (ham puan, tavan öncesi)', async () => {
     const motor = new HesaplamaMotoru(KuralSeti.jsondanOlustur(kuralSetiJsonu(await seedDepo().kuralSetiSatirlari())));
 
     const senaryolar = [
       // [faaliyet, beklenen ham puan, elle hesap]
-      [{ id: 'g1', kod: 'G-1', miktar: 60 }, 180], // 60 atıf × 3 (G tavanı Tablo 2'de, ayrı görev)
+      [{ id: 'g1', kod: 'G-1', miktar: 60 }, 180], // 60 atıf × 3 (G tavanı ham puanı değiştirmez)
       [{ id: 'g5', kod: 'G-5', miktar: 2 }, 8], // patente 2 atıf × 4
-      [{ id: 'h1', kod: 'H-1', miktar: 26 }, 26], // 26 ders-yarıyıl × 1 (20 tavanı ayrı görev)
+      [{ id: 'h1', kod: 'H-1', miktar: 26 }, 26], // 26 ders-yarıyıl × 1 (20 tavanı ham puanı değiştirmez)
       [{ id: 'h2', kod: 'H-2', secenek: 'doktora' }, 2], // doktora jüri üyeliği
       [{ id: 'h4', kod: 'H-4', secenek: 'yurtDisinda' }, 10], // yurt dışında yabancı dilde ders
       [{ id: 'i1', kod: 'I-1', secenek: 'turkce', ozellikler: { ikinciDanisman: true } }, 2.5], // 5 × 0,5
@@ -301,12 +414,15 @@ describe('seedDepo', () => {
       [{ id: 'k4', kod: 'K-2', ozellikler: { rol: 'koordinatorDanisman' } }, 100], // koordinatör-danışman
       [{ id: 'k5', kod: 'K-5' }, 20], // TÜBİTAK öğrenci projesi danışmanlığı
       [{ id: 'k6', kod: 'K-6', secenek: 'uluslararasi', miktar: 3 }, 12], // 3 ay × 4
+      [{ id: 'k7', kod: 'K-6', secenek: 'ulusal', miktar: 1 }, 0], // 1 ay < en az 2 ay → 0
+      [{ id: 'k8', kod: 'K-6', secenek: 'ulusal', miktar: 2 }, 4], // 2 ay × 2, sınırda puanlanır
       [{ id: 'l1', kod: 'L-2', secenek: 'patent', ozellikler: { durum: 'basvuru' } }, 20], // tasarım 5.1: 80 × ¼
       [{ id: 'l2', kod: 'L-1', secenek: 'faydaliModel', ozellikler: { durum: 'ticari' } }, 120], // 60 × 2
       [{ id: 'l3', kod: 'L-3', secenek: 'ulusal', ozellikler: { durum: 'onay' } }, 10], // 20 × ½
       [{ id: 'm1', kod: 'M-1', secenek: 'uluslararasi', ozellikler: { ekip: true } }, 30], // 60 × 0,5
       [{ id: 'm2', kod: 'M-4', secenek: 'ulusal' }, 8], // ulusal sergileme, bireysel
       [{ id: 'n1', kod: 'N-1', miktar: 6 }, 24], // 6 ay × 4
+      [{ id: 'n3', kod: 'N-1', miktar: 2 }, 0], // 2 ay < en az 3 ay → 0
       [{ id: 'n2', kod: 'N-4', miktar: 3 }, 6], // 3 bilirkişilik × 2
       [{ id: 'o1', kod: 'O-1.1', miktar: 10 }, 50], // 10 hakemlik × 5
       [{ id: 'o2', kod: 'O-6.1', secenek: 'editorYardimcisi', miktar: 2 }, 30], // 2 yıl × 15
@@ -324,5 +440,83 @@ describe('seedDepo', () => {
     expect(rapor.uyarilar).toEqual([]);
     const hamPuanlar = Object.fromEntries(rapor.liste.map((pf) => [pf.id, pf.hamPuan]));
     expect(hamPuanlar).toEqual(Object.fromEntries(senaryolar.map(([f, puan]) => [/** @type {any} */ (f).id, puan])));
+  });
+
+  /**
+   * Seed kural setiyle motor kurar. Koşullar ayrı görevde seed'e girer; G tavanının eşiği
+   * Madde 11h'deki referans toplam (Doçentlik, Mühendislik: 650) olarak burada verilir.
+   */
+  async function seedMotoru() {
+    const json = kuralSetiJsonu(await seedDepo().kuralSetiSatirlari());
+    json.kosullar = [{
+      id: 1, kadro: 'DOCENT', temelAlan: 'MUH', ustKosulId: null, maddeNo: '11h', sira: 1, tip: 'MIN_PUAN',
+      aciklama: 'Toplam puan', parametreler: { esik: 650 }, tuketir: false, referansToplam: true, mesajSablonu: null,
+    }];
+    return new HesaplamaMotoru(KuralSeti.jsondanOlustur(json));
+  }
+
+  /**
+   * @param {any} rapor
+   * @returns {Object<string, number>}
+   */
+  const puanlar = (rapor) => Object.fromEntries(rapor.liste.map((/** @type {any} */ pf) => [pf.id, pf.puan]));
+
+  test('tasarım 5.1 senaryoları gerçek Ek-1 ve tavanlarla', async () => {
+    const motor = await seedMotoru();
+    const rapor = motor.calistir([
+      { id: 'e3', kod: 'E-3', yazarSayisi: 4, yazarSirasi: 2 }, // 6 × 0,40 = 2,40 (tasarımdaki 0,50 tahmini yerine Tablo 3)
+      { id: 'g1', kod: 'G-1', miktar: 60 }, // 60 × 3 = 180 → 650 × %20 = 130
+      { id: 'h1', kod: 'H-1', miktar: 26, tarih: '2026-01-15' }, // son 2 yılda 26 → 20
+    ], { kadro: 'DOCENT', temelAlan: 'MUH', basvuruTarihi: '2027-05-01' });
+    expect(rapor.uyarilar).toEqual([]);
+    expect(puanlar(rapor)).toEqual({ e3: 2.4, g1: 130, h1: 20 });
+    expect(rapor.liste.find((pf) => pf.id === 'g1')?.notlar).toEqual([`${tavanlar[8].aciklama}: 180 → 130`]);
+  });
+
+  test('elle hesaplanmış senaryo: Tablo 2 adet, grup ve bölüm tavanları', async () => {
+    const motor = await seedMotoru();
+    const senaryolar = [
+      // [faaliyet, tavan sonrası puan, elle hesap]
+      [{ id: 'h1', kod: 'H-1', miktar: 3, tarih: '2024-01-10' }, 0], // son 2 yıl dışında
+      [{ id: 'h2', kod: 'H-1', miktar: 12, tarih: '2026-10-01' }, 12], // pencerede, 20'nin altında
+      [{ id: 'b1', kod: 'B-1', secenek: 'tamMetin', ozellikler: { toplanti: 'ICC' } }, 13],
+      [{ id: 'b2', kod: 'B-1', secenek: 'davetli', ozellikler: { toplanti: 'ICC' } }, 15],
+      [{ id: 'b3', kod: 'B-1', secenek: 'tamMetin', ozellikler: { toplanti: 'ICC' } }, 0], // aynı toplantıdan 3. bildiri
+      [{ id: 'b4', kod: 'B-1', secenek: 'tamMetin', ozellikler: { toplanti: 'ECC' } }, 13], // başka toplantı
+      [{ id: 'e1', kod: 'E-2', ozellikler: { toplanti: 'UMK' } }, 5],
+      [{ id: 'e2', kod: 'E-2', ozellikler: { toplanti: 'UMK' } }, 5],
+      [{ id: 'e3', kod: 'E-2', ozellikler: { toplanti: 'UMK' } }, 0], // aynı ulusal toplantıdan 3. bildiri
+      [{ id: 'n1', kod: 'N-3', miktar: 5, tarih: '2026-03-01' }, 40], // 2026'da 5 faaliyetin 4'ü: 50 → 40
+      [{ id: 'n2', kod: 'N-3', miktar: 1, tarih: '2025-03-01' }, 10], // 2025 ayrı yıl
+      [{ id: 'n3', kod: 'N-4', miktar: 8 }, 16], // 8 bilirkişilik × 2
+      [{ id: 'n4', kod: 'N-4', miktar: 4 }, 4], // toplam 10'dan kalan 2 adet: 8 × 2/4
+      [{ id: 'o1', kod: 'O-1.1', miktar: 8, tarih: '2026-02-01' }, 40], // 8 hakemlik × 5
+      [{ id: 'o2', kod: 'O-7.4', miktar: 4, tarih: '2026-06-01' }, 2], // 2026'da kalan 2 hakemlik: 4 × 2/4
+      [{ id: 'o3', kod: 'O-1.2', miktar: 3, tarih: '2025-05-01' }, 6], // 2025 ayrı yıl: 3 × 2
+      [{ id: 'o4', kod: 'O-5', secenek: 'kurulBaskani', ozellikler: { toplanti: 'ICC' } }, 20],
+      [{ id: 'o5', kod: 'O-5', secenek: 'editor', ozellikler: { toplanti: 'ICC' } }, 0], // aynı toplantıda ikinci görev
+      [{ id: 'o6', kod: 'O-4' }, 20], // O toplamı 40 + 2 + 6 + 20 + 0 + 20 = 88
+      [{ id: 'o7', kod: 'O-10' }, 12], // O ≤ 100: 15 → 12
+    ];
+    const rapor = motor.calistir(senaryolar.map(([f]) => f), {
+      kadro: 'DOCENT', temelAlan: 'MUH', basvuruTarihi: '2027-05-01',
+    });
+    expect(rapor.uyarilar).toEqual([]);
+    expect(puanlar(rapor)).toEqual(Object.fromEntries(senaryolar.map(([f, puan]) => [/** @type {any} */ (f).id, puan])));
+  });
+
+  test('Madde 8 tavanları yalnız yeniden atamada uygulanır', async () => {
+    const motor = await seedMotoru();
+    const faaliyetler = [
+      { id: 'h1', kod: 'H-1', miktar: 8, tarih: '2026-09-01' }, // 8 → yeniden atamada 5
+      { id: 'g1', kod: 'G-1', miktar: 2 }, // 6 → G-1 + G-2 ≤ 5
+      { id: 'g2', kod: 'G-2', miktar: 2 }, // 4 → kalan 0
+    ];
+    const aday = { temelAlan: 'MUH', basvuruTarihi: '2027-05-01' };
+    const yeniden = motor.calistir(faaliyetler, { ...aday, kadro: 'DR_OGR_YENIDEN' });
+    expect(puanlar(yeniden)).toEqual({ h1: 5, g1: 5, g2: 0 });
+    expect(yeniden.liste.find((pf) => pf.id === 'h1')?.notlar).toEqual([`${tavanlar[9].aciklama}: 8 → 5`]);
+    // Doçentlikte Madde 8 sınırları yoktur; G toplamı 650 × %20 = 130'un altındadır.
+    expect(puanlar(motor.calistir(faaliyetler, { ...aday, kadro: 'DOCENT' }))).toEqual({ h1: 8, g1: 6, g2: 4 });
   });
 });
