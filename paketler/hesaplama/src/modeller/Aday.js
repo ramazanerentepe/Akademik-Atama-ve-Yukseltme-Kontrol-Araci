@@ -7,7 +7,7 @@ import { tarihCoz } from '../tarih.js';
 export class Aday {
   /**
    * @param {{kadro: string, temelAlan: string, doktoraTarihi: Date|null,
-   *   docentlikTarihi: Date|null, basvuruTarihi: Date,
+   *   docentlikTarihi: Date|null, basvuruTarihi: Date, sonAtamaTarihi?: Date|null,
    *   beyanlar: Object<string, any>}} alanlar
    */
   constructor(alanlar) {
@@ -16,6 +16,8 @@ export class Aday {
     this.doktoraTarihi = alanlar.doktoraTarihi;
     this.docentlikTarihi = alanlar.docentlikTarihi;
     this.basvuruTarihi = alanlar.basvuruTarihi;
+    /** Dr. öğretim üyesi yeniden atamada son atama tarihi (Madde 8); isteğe bağlı. */
+    this.sonAtamaTarihi = alanlar.sonAtamaTarihi ?? null;
     this.beyanlar = alanlar.beyanlar;
   }
 
@@ -39,6 +41,7 @@ export class Aday {
       doktoraTarihi: tarihCoz(veri.doktoraTarihi, 'doktoraTarihi'),
       docentlikTarihi: tarihCoz(veri.docentlikTarihi, 'docentlikTarihi'),
       basvuruTarihi: tarihCoz(veri.basvuruTarihi, 'basvuruTarihi') ?? new Date(bugun),
+      sonAtamaTarihi: tarihCoz(veri.sonAtamaTarihi, 'sonAtamaTarihi'),
       beyanlar: veri.beyanlar ?? {},
     });
   }
@@ -53,12 +56,13 @@ export class Aday {
 
   /**
    * Faaliyetlerin sayılacağı alt sınır tarihi.
-   * @param {'doktora'|'docentlik'} tip
+   * @param {'doktora'|'docentlik'|'sonAtama'} tip
    * @returns {Date|null}
    */
   sinirTarihi(tip) {
     if (tip === 'doktora') return this.doktoraTarihi;
     if (tip === 'docentlik') return this.docentlikTarihi;
+    if (tip === 'sonAtama') return this.sonAtamaTarihi;
     throw new Error(`Bilinmeyen sınır tarihi tipi: ${tip}`);
   }
 }

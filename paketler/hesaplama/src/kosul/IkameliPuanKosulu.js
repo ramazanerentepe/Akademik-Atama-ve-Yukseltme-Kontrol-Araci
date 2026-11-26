@@ -13,7 +13,7 @@ export class IkameliPuanKosulu extends Kosul {
   /**
    * @param {ConstructorParameters<typeof Kosul>[0] & {esik: number,
    *   ikameFiltre: import('../modeller/Filtre.js').Filtre,
-   *   altEsik?: {esik: number, tarihSiniri: 'doktora'|'docentlik'}|null}} p
+   *   altEsik?: {esik: number, tarihSiniri: 'doktora'|'docentlik'|'sonAtama'}|null}} p
    */
   constructor(p) {
     super(p);

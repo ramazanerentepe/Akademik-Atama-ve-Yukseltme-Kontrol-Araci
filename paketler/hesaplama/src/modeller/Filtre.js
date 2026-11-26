@@ -1,12 +1,15 @@
 // @ts-check
 
+/** Tarih sınırı → gerekçe metinlerinde geçen ad. @type {Object<string, string>} */
+const TARIH_SINIRI_ADLARI = { doktora: 'doktora', docentlik: 'doçentlik', sonAtama: 'son atama' };
+
 /**
  * Bir puanlı faaliyetin bir tavan ya da koşul kapsamında sayılıp sayılmadığını belirler.
  */
 export class Filtre {
   /**
    * Bilinmeyen anahtarlar yok sayılır; böylece tüm parametre nesnesi verilebilir.
-   * @param {{kodlar?: string[], kategoriler?: string[], tarihSiniri?: 'doktora'|'docentlik'|null,
+   * @param {{kodlar?: string[], kategoriler?: string[], tarihSiniri?: 'doktora'|'docentlik'|'sonAtama'|null,
    *   kendiTezindenHaric?: boolean}} [secenekler]
    */
   constructor({ kodlar = [], kategoriler = [], tarihSiniri = null, kendiTezindenHaric = false } = {}) {
@@ -33,7 +36,7 @@ export class Filtre {
     }
 
     if (this.tarihSiniri !== null) {
-      const ad = this.tarihSiniri === 'doktora' ? 'doktora' : 'doçentlik';
+      const ad = TARIH_SINIRI_ADLARI[this.tarihSiniri];
       if (pf.faaliyet.tarih === null) {
         nedenler.push('tarih girilmemiş');
       } else {

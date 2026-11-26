@@ -38,6 +38,15 @@ test('Aday beyan ve sinirTarihi', () => {
   expect(a.sinirTarihi('doktora')).toEqual(new Date('2018-06-01'));
   expect(() => a.sinirTarihi('x')).toThrow(Error);
 });
+test('Aday sonAtamaTarihi: isteğe bağlı, tarihCoz ile çözülür, sinirTarihi(sonAtama) döner', () => {
+  const a = Aday.olustur({ kadro: 'DR_OGR_YENIDEN', temelAlan: 'MUH', sonAtamaTarihi: '2023-09-01' });
+  expect(a.sonAtamaTarihi).toEqual(new Date('2023-09-01'));
+  expect(a.sinirTarihi('sonAtama')).toEqual(new Date('2023-09-01'));
+  expect(Aday.olustur({ kadro: 'DOCENT', temelAlan: 'MUH' }).sinirTarihi('sonAtama')).toBeNull();
+  expect(Aday.olustur({ kadro: 'DOCENT', temelAlan: 'MUH', sonAtamaTarihi: '' }).sonAtamaTarihi).toBeNull();
+  expect(() => Aday.olustur({ kadro: 'DOCENT', temelAlan: 'MUH', sonAtamaTarihi: '2023-13-01' }))
+    .toThrow(/sonAtamaTarihi/);
+});
 test('PuanliFaaliyet.kirp yalnız düşürür ve not ekler', () => {
   const pf = new PuanliFaaliyet(Faaliyet.olustur({ id: 'f', kod: 'G-1' }), 180);
   pf.kirp(130, 'atıf tavanı');

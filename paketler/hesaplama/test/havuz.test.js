@@ -53,6 +53,14 @@ describe('Filtre', () => {
       .toEqual(['doçentlik tarihinden önce']);
   });
 
+  test('son atama sınırı: tarih yoksa ya da öncesindeyse gerekçe verir, sonrasını sayar (Madde 8)', () => {
+    const f = new Filtre({ tarihSiniri: 'sonAtama' });
+    expect(f.nedenler(pf('A-1a', { tarih: '2024-01-01' }), aday)).toEqual(['son atama tarihi girilmemiş']);
+    const a = Aday.olustur({ kadro: 'DR_OGR_YENIDEN', temelAlan: 'x', sonAtamaTarihi: '2023-09-01' });
+    expect(f.nedenler(pf('A-1a', { tarih: '2023-09-01' }), a)).toEqual(['son atama tarihinden önce']);
+    expect(f.eslesir(pf('A-1a', { tarih: '2023-09-02' }), a)).toBe(true);
+  });
+
   test('tarihi olmayan faaliyet tarih sınırlı filtrede sayılmaz', () => {
     expect(new Filtre({ tarihSiniri: 'doktora' }).nedenler(pf('A-1a'), aday)).toEqual(['tarih girilmemiş']);
   });
