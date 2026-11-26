@@ -105,7 +105,7 @@ export default function FaaliyetFormu({ tur, kuralSetiVeri, kuralSeti, aday, bas
           }
           return <TextField key={alan.ad} {...ortak} />;
         })}
-      {gecerli && <PuanOnizleme faaliyet={taslak} kuralSeti={kuralSeti} aday={aday} />}
+      {gecerli && <PuanOnizleme faaliyet={taslak} kuralSeti={kuralSeti} />}
       <Box sx={{ display: 'flex', gap: 2 }}>
         <Button variant="contained" onClick={kaydet}>
           Kaydet

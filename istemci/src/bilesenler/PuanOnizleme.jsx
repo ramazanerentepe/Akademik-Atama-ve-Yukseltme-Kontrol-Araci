@@ -4,22 +4,15 @@ import { HesaplamaMotoru } from '@akademik-puan/hesaplama';
 import { sayiMetni } from './SayiMetni.jsx';
 
 /**
- * Taslak faaliyetin tek başına puanını (tavanlar uygulanmadan önce) hesaplar.
- * Hesap hata verirse (ör. Ek-1 tanımsız, asgari miktar altı) hata metnini gösterir.
- * @param {{ faaliyet: any, kuralSeti: any, aday: any }} props
+ * Taslak faaliyetin tek başına puanını (tavanlar uygulanmadan önce) ve formülünü gösterir.
+ * Hesap hata verirse (ör. tanımsız seçenek, asgari miktar altı) hata metnini gösterir.
+ * @param {{ faaliyet: any, kuralSeti: any }} props
  */
-export default function PuanOnizleme({ faaliyet, kuralSeti, aday }) {
-  const sonuc = useMemo(() => {
-    try {
-      const rapor = new HesaplamaMotoru(kuralSeti).calistir([{ ...faaliyet, id: 'onizleme' }], aday).toJSON();
-      const uyari = rapor.uyarilar[0]?.mesaj;
-      if (uyari) return { hata: uyari };
-      const satir = rapor.faaliyetler[0];
-      return satir ? { hamPuan: satir.hamPuan } : { hata: 'Puan hesaplanamadı' };
-    } catch (err) {
-      return { hata: err instanceof Error ? err.message : String(err) };
-    }
-  }, [faaliyet, kuralSeti, aday]);
+export default function PuanOnizleme({ faaliyet, kuralSeti }) {
+  const sonuc = useMemo(
+    () => new HesaplamaMotoru(kuralSeti).onizle({ ...faaliyet, id: 'onizleme' }),
+    [faaliyet, kuralSeti],
+  );
 
   if (sonuc.hata) {
     return (
@@ -31,6 +24,7 @@ export default function PuanOnizleme({ faaliyet, kuralSeti, aday }) {
   return (
     <Alert severity="info" data-testid="puan-onizleme">
       Bu faaliyetin puanı (tavanlardan önce): {sayiMetni(sonuc.hamPuan)}
+      {sonuc.aciklama ? ` (${sonuc.aciklama})` : ''}
     </Alert>
   );
 }
