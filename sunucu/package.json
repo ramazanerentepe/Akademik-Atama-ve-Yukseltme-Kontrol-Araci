@@ -22,7 +22,11 @@
     "test": "vitest run",
     "dev": "node --watch src/sunucu.js",
     "db:migrate": "node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate dev",
+    "db:uygula": "node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate deploy",
     "db:seed": "node --env-file-if-exists=../.env prisma/seed.js",
     "postinstall": "prisma generate"
+  },
+  "engines": {
+    "node": ">=20.18"
   }
 }
