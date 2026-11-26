@@ -1,6 +1,8 @@
 // @ts-check
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
+import { PrismaClient } from '@prisma/client';
+import { prismaDepo } from './depo/prismaDepo.js';
 import { ayarlariOku } from './ayarlar.js';
 import { uygulamaOlustur } from './uygulama.js';
 
@@ -9,8 +11,7 @@ import { uygulamaOlustur } from './uygulama.js';
 dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)) });
 
 const ayarlar = ayarlariOku();
-// Veritabanı deposu sonraki görevde bağlanır.
-const app = uygulamaOlustur({ depo: {}, ayarlar });
+const app = uygulamaOlustur({ depo: prismaDepo(new PrismaClient()), ayarlar });
 
 app.listen(ayarlar.port, () => {
   console.log(`Sunucu ${ayarlar.port} portunda çalışıyor`);

@@ -20,6 +20,23 @@ Kullanıcı kadrosunu (doktor öğretim üyesi, doçent, profesör) ve temel ala
 | `sunucu` | Node.js, Express, Prisma | Katsayıları MySQL'den okuyup sunar, admin panelini besler. Hesap yapmaz. |
 | `istemci` | React, Vite | Faaliyet girişi, sonuç raporu ve admin paneli. Hesabı tarayıcıda yapar. |
 
+## Çalıştırma
+
+Gereksinimler: Node.js 20+ ve Docker Desktop (MySQL için).
+
+```bash
+npm install
+cp .env.example .env        # değerleri doldurun: MYSQL_ROOT_PASSWORD (DATABASE_URL ile aynı parola), JWT_GIZLI, ADMIN_EPOSTA, ADMIN_SIFRE
+npm run db:baslat           # MySQL 8 konteynerini başlatır (docker compose)
+npm run db:migrate -w @akademik-puan/sunucu -- --name ilk   # tabloları oluşturur
+npm run db:seed -w @akademik-puan/sunucu                    # kural setini ve admin hesabını yükler
+npm run sunucu              # API http://localhost:3001 adresinde açılır
+```
+
+`db:seed` tüm kural seti tablolarını ve admin hesabını baştan yükler; yeniden çalıştırmak güvenlidir ama paneldeki değişiklikleri sıfırlar. `.env` dosyası commit edilmez.
+
+Katsayılar (puanlar, Ek-1 çarpanları, tavanlar, koşul eşikleri) admin panelinden ya da doğrudan veritabanından değiştirilebilir; kod değişikliği gerekmez.
+
 ## Geliştirme
 
 Gereksinim: Node.js 20 veya üzeri.

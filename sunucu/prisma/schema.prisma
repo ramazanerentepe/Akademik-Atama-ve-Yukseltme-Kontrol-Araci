@@ -1,9 +1,10 @@
 // Akademik Puan sunucu şeması (MySQL 8).
 //
 // Karakter seti ve sıralama: tablolar utf8mb4 / utf8mb4_turkish_ci olmalıdır.
-// Prisma sıralamayı şemada tanımlayamadığı için ilk migration SQL'inde
-// (Task 10) her tabloya "DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci"
-// eklenir ya da veritabanı bu sıralamayla oluşturulur.
+// Prisma sıralamayı şemada tanımlayamadığı için ilk migration SQL'indeki her
+// CREATE TABLE "DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci" ile
+// elle düzeltilmiştir (Prisma varsayılan olarak utf8mb4_unicode_ci üretir). Yeni
+// migration'larda yeni tablolar için aynı düzeltme yapılmalıdır.
 //
 // Kullanıcı verisi (kadro, tarihler, faaliyetler) veritabanına yazılmaz;
 // burada yalnızca admin hesabı ve kural seti verisi bulunur.

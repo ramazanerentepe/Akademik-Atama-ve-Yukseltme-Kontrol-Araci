@@ -10,6 +10,8 @@
     "istemci"
   ],
   "scripts": {
+    "db:baslat": "docker compose up -d mysql",
+    "sunucu": "npm run dev -w @akademik-puan/sunucu",
     "test": "npm run test --workspaces --if-present"
   },
   "engines": {
