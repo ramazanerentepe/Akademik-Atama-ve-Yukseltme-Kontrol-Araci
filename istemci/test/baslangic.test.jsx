@@ -29,11 +29,14 @@ function yanit(govde, durum = 200) {
   );
 }
 
+let istemciSon;
+
 function uygulamayiCiz() {
   const istemci = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  istemciSon = istemci;
   return render(
     <QueryClientProvider client={istemci}>
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={['/']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <App />
       </MemoryRouter>
     </QueryClientProvider>,
@@ -73,6 +76,44 @@ describe('Başlangıç sayfası', () => {
 
     expect(await screen.findByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).toBeInTheDocument();
     expect(fetchSahte).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('Dayanıklılık', () => {
+  it('arka plan yenilemesi başarısız olsa da sayfa görünür kalır', async () => {
+    const fetchSahte = vi
+      .fn()
+      .mockImplementationOnce(() => yanit(kuralSetiJson))
+      .mockRejectedValue(new TypeError('Failed to fetch'));
+    vi.stubGlobal('fetch', fetchSahte);
+    uygulamayiCiz();
+    expect(await screen.findByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).toBeInTheDocument();
+
+    await istemciSon.refetchQueries({ queryKey: ['kural-seti'] });
+
+    expect(fetchSahte).toHaveBeenCalledTimes(2);
+    expect(screen.getByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).toBeInTheDocument();
+    expect(screen.queryByText(/Kural seti yüklenemedi/)).not.toBeInTheDocument();
+  });
+
+  it('bozuk kural seti yükü hata ve "Tekrar dene" olarak görünür', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => yanit({ ...kuralSetiJson, faaliyetTurleri: [{ kod: 'X', ad: 'x', kategori: 'A', puanlamaYontemi: 'YOK_BOYLE' }] })));
+    uygulamayiCiz();
+    expect(await screen.findByText(/Kural seti yüklenemedi/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tekrar dene' })).toBeInTheDocument();
+  });
+
+  it('bilinmeyen yol ana sayfaya yönlenir', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
+    const istemci = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={istemci}>
+        <MemoryRouter initialEntries={['/yok']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <App />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByRole('button', { name: 'Hesaplamaya başla' })).toBeInTheDocument();
   });
 });
 

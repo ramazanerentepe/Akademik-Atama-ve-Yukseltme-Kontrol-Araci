@@ -34,6 +34,9 @@ export async function apiIstek(yol, { method = 'GET', govde, token } = {}) {
   if (!yanit.ok) {
     throw hataOlustur(yanit.status, veri?.hata ?? `İstek başarısız (${yanit.status}).`);
   }
+  if (veri === null && method === 'GET') {
+    throw hataOlustur(yanit.status, 'Geçersiz yanıt');
+  }
   return veri;
 }
 

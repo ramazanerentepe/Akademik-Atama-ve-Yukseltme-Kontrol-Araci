@@ -1,5 +1,5 @@
 import { Container, CssBaseline, ThemeProvider, createTheme } from '@mui/material';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import KuralSetiYukleniyor from './bilesenler/KuralSetiYukleniyor.jsx';
 import Baslangic from './sayfalar/Baslangic.jsx';
 
@@ -16,6 +16,8 @@ export default function App() {
         <KuralSetiYukleniyor>
           <Routes>
             <Route path="/" element={<Baslangic />} />
+            {/* Geçici: Task 4 /hesapla yolunu ekleyecek */}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </KuralSetiYukleniyor>
       </Container>

@@ -3,7 +3,7 @@ import { useKuralSeti } from '../api/kancalar.js';
 
 /** Kural seti hazır olana kadar spinner, hata olursa yeniden deneme düğmesi gösterir. */
 export default function KuralSetiYukleniyor({ children }) {
-  const { yukleniyor, hata, yenidenDene } = useKuralSeti();
+  const { veri, yukleniyor, hata, yenidenDene } = useKuralSeti();
 
   if (yukleniyor) {
     return (
@@ -13,7 +13,7 @@ export default function KuralSetiYukleniyor({ children }) {
     );
   }
 
-  if (hata) {
+  if (hata && !veri) {
     return (
       <Alert
         severity="error"
