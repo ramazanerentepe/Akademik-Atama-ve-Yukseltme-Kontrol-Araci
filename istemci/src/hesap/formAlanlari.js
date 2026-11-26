@@ -200,6 +200,33 @@ function grupAlanlari(tur, kuralSetiVeri) {
 }
 
 /**
+ * Kadro grubuna ve temel alana uyan başlıca eser kuralları. Kadro ya da alan verilmezse o ölçüt uygulanmaz.
+ * @param {any} kuralSetiVeri
+ * @param {string} [kadro]
+ * @param {string} [temelAlan]
+ * @returns {any[]}
+ */
+function uygunBaslicaEserKurallari(kuralSetiVeri, kadro, temelAlan) {
+  const grup = /** @type {Object<string, string>} */ (KADRO_GRUBU)[kadro ?? ''];
+  return (kuralSetiVeri?.baslicaEserKurallari ?? []).filter(
+    (/** @type {any} */ r) => (!grup || r.kadroGrubu === grup) && (!temelAlan || r.temelAlan === temelAlan),
+  );
+}
+
+/**
+ * Seçili kadro ve temel alanda başlıca eser olabilen faaliyet kodları (formdaki kutuyla aynı kural).
+ * @param {any} kuralSetiVeri
+ * @param {string} [kadro]
+ * @param {string} [temelAlan]
+ * @returns {Set<string>}
+ */
+export function baslicaEserKodlari(kuralSetiVeri, kadro, temelAlan) {
+  return new Set(
+    uygunBaslicaEserKurallari(kuralSetiVeri, kadro, temelAlan).flatMap((/** @type {any} */ r) => r.faaliyetKodlari),
+  );
+}
+
+/**
  * Başlıca eser kutusu ve şart onayları; yalnızca kod `baslicaEserKurallari`'nda geçiyorsa.
  * @param {string} kod
  * @param {any} kuralSetiVeri
@@ -209,9 +236,8 @@ function grupAlanlari(tur, kuralSetiVeri) {
  */
 function baslicaEserAlanlari(kod, kuralSetiVeri, kadro, temelAlan) {
   const grup = /** @type {Object<string, string>} */ (KADRO_GRUBU)[kadro ?? ''];
-  const kurallar = (kuralSetiVeri?.baslicaEserKurallari ?? []).filter(
-    (/** @type {any} */ r) => r.faaliyetKodlari.includes(kod) && (!grup || r.kadroGrubu === grup) &&
-      (!temelAlan || r.temelAlan === temelAlan),
+  const kurallar = uygunBaslicaEserKurallari(kuralSetiVeri, kadro, temelAlan).filter(
+    (/** @type {any} */ r) => r.faaliyetKodlari.includes(kod),
   );
   if (kurallar.length === 0) return [];
 

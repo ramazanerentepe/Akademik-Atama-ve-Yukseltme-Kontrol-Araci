@@ -1,7 +1,10 @@
-import { Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import {
+  Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tooltip, Typography,
+} from '@mui/material';
 import { tarihYaz } from '../tarih.js';
 import { sayiMetni } from './SayiMetni.jsx';
 
+const TUR_YOK_MESAJI = 'Bu tür artık kural setinde yok; silebilirsiniz';
 const TARIHSIZ_UYARI = 'Tarih girilmedi — tarih sınırlı koşullarda sayılmaz';
 
 /**
@@ -9,10 +12,11 @@ const TARIHSIZ_UYARI = 'Tarih girilmedi — tarih sınırlı koşullarda sayılm
  * Tavanla kırpılan satırda ⓘ simgesi ve not görünür.
  * @param {{
  *   faaliyetler: any[], rapor: any|null,
+ *   bilinenKodlar?: Set<string>,  // verilirse bu kümede olmayan türün Düzenle düğmesi pasif olur
  *   onDuzenle: (faaliyet: any) => void, onSil: (faaliyet: any) => void,
  * }} props
  */
-export default function FaaliyetTablosu({ faaliyetler, rapor, onDuzenle, onSil }) {
+export default function FaaliyetTablosu({ faaliyetler, rapor, bilinenKodlar, onDuzenle, onSil }) {
   const puanlar = new Map((rapor?.faaliyetler ?? []).map((s) => [s.id, s]));
   const uyarilar = new Map((rapor?.uyarilar ?? []).map((u) => [u.faaliyetId, u.mesaj]));
 
@@ -63,9 +67,19 @@ export default function FaaliyetTablosu({ faaliyetler, rapor, onDuzenle, onSil }
                   )}
                 </TableCell>
                 <TableCell align="right">
-                  <Button size="small" aria-label={`Düzenle: ${f.baslik}`} onClick={() => onDuzenle(f)}>
-                    Düzenle
-                  </Button>
+                  {bilinenKodlar && !bilinenKodlar.has(f.kod) ? (
+                    <Tooltip title={TUR_YOK_MESAJI}>
+                      <span>
+                        <Button size="small" disabled aria-label={`Düzenle: ${f.baslik}`}>
+                          Düzenle
+                        </Button>
+                      </span>
+                    </Tooltip>
+                  ) : (
+                    <Button size="small" aria-label={`Düzenle: ${f.baslik}`} onClick={() => onDuzenle(f)}>
+                      Düzenle
+                    </Button>
+                  )}
                   <Button size="small" color="error" aria-label={`Sil: ${f.baslik}`} onClick={() => onSil(f)}>
                     Sil
                   </Button>

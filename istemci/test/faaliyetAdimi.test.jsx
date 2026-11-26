@@ -200,6 +200,50 @@ describe('Kategori ağacı', () => {
     const makale = screen.getByRole('button', { name: /^A-1a\b/ });
     expect(within(makale).getByLabelText('Başlıca eser olabilir')).toBeInTheDocument();
   });
+
+  it('★ kadro ve temel alana göre süzülür: Doçent / Mühendislikte A-3a başlıca eser olamaz', async () => {
+    await faaliyetAdiminaGel();
+    await userEvent.type(arama(), 'A-3a');
+    const tur = screen.getByRole('button', { name: /^A-3a\b/ });
+    expect(within(tur).queryByLabelText('Başlıca eser olabilir')).not.toBeInTheDocument();
+  });
+});
+
+describe('Kural setinde olmayan türdeki faaliyet', () => {
+  const MESAJ = 'Bu tür artık kural setinde yok; silebilirsiniz';
+
+  async function eskiKayitla() {
+    localStorage.setItem(
+      'akademik-puan-kayit',
+      JSON.stringify({
+        surum: 1,
+        kuralSetiGuncellenme: kuralSetiJson.guncellenmeTarihi,
+        aday: { kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2015-06-01' },
+        faaliyetler: [
+          { id: 'eski', kod: 'Z-9', baslik: 'Eski tür', tarih: '2022-01-01' },
+          { id: 'yeni', kod: 'G-1', baslik: 'Güncel tür', miktar: 3, tarih: '2022-01-01' },
+        ],
+      }),
+    );
+    ciz();
+    await screen.findByRole('radio', { name: 'Doçent' });
+    await userEvent.click(ileri());
+    await userEvent.click(ileri());
+    await screen.findByRole('table', { name: 'Eklenen faaliyetler' });
+  }
+
+  it('Düzenle pasiftir ve gerekçesi görünür; Sil çalışır, bilinen türde Düzenle açıktır', async () => {
+    await eskiKayitla();
+    const duzenle = screen.getByRole('button', { name: 'Düzenle: Eski tür' });
+    expect(duzenle).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Düzenle: Güncel tür' })).toBeEnabled();
+
+    await userEvent.hover(screen.getByLabelText(MESAJ));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(MESAJ);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sil: Eski tür' }));
+    expect(screen.queryByText('Eski tür')).not.toBeInTheDocument();
+  });
 });
 
 describe('Sihirbaz ek davranışları', () => {

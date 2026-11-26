@@ -4,6 +4,7 @@ import CanliOzet from '../../bilesenler/CanliOzet.jsx';
 import FaaliyetFormu from '../../bilesenler/FaaliyetFormu.jsx';
 import FaaliyetTablosu from '../../bilesenler/FaaliyetTablosu.jsx';
 import KategoriAgaci from '../../bilesenler/KategoriAgaci.jsx';
+import { baslicaEserKodlari } from '../../hesap/formAlanlari.js';
 
 /**
  * Adım 3: tür seçimi, faaliyet formu, eklenenler tablosu ve canlı özet.
@@ -12,8 +13,12 @@ import KategoriAgaci from '../../bilesenler/KategoriAgaci.jsx';
 export default function FaaliyetAdimi({ kuralSetiVeri, kuralSeti, durum, rapor, hata, gonder }) {
   const [mod, setMod] = useState(null);
   const { aday, faaliyetler } = durum;
-  const baslicaEserKodlari = useMemo(
-    () => new Set((kuralSetiVeri?.baslicaEserKurallari ?? []).flatMap((r) => r.faaliyetKodlari)),
+  const yildizliKodlar = useMemo(
+    () => baslicaEserKodlari(kuralSetiVeri, aday.kadro, aday.temelAlan),
+    [kuralSetiVeri, aday.kadro, aday.temelAlan],
+  );
+  const bilinenKodlar = useMemo(
+    () => new Set(kuralSetiVeri.faaliyetTurleri.map((t) => t.kod)),
     [kuralSetiVeri],
   );
 
@@ -52,7 +57,7 @@ export default function FaaliyetAdimi({ kuralSetiVeri, kuralSeti, durum, rapor, 
             <KategoriAgaci
               kategoriler={kuralSetiVeri.kategoriler}
               turler={kuralSetiVeri.faaliyetTurleri}
-              baslicaEserKodlari={baslicaEserKodlari}
+              baslicaEserKodlari={yildizliKodlar}
               onSec={(tur) => setMod({ tur })}
             />
             {faaliyetler.length > 0 && (
@@ -62,6 +67,7 @@ export default function FaaliyetAdimi({ kuralSetiVeri, kuralSeti, durum, rapor, 
                 </Typography>
                 <FaaliyetTablosu
                   faaliyetler={faaliyetler}
+                  bilinenKodlar={bilinenKodlar}
                   rapor={rapor}
                   onDuzenle={duzenle}
                   onSil={(f) => gonder({ tur: 'FAALIYET_SIL', id: f.id })}

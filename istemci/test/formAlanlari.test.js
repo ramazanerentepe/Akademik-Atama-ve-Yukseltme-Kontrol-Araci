@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { beyanAlanlari } from '../src/hesap/beyanAlanlari.js';
 import { etiket } from '../src/hesap/etiketler.js';
-import { alanYaz, faaliyetDogrula, formAlanlari } from '../src/hesap/formAlanlari.js';
+import { alanYaz, baslicaEserKodlari, faaliyetDogrula, formAlanlari } from '../src/hesap/formAlanlari.js';
 import { kuralSeti, turBul } from './yardimcilar/kuralSeti.js';
 
 const adlar = (kod, kadro = 'DOCENT') => formAlanlari(turBul(kod), kuralSeti, kadro).map((a) => a.ad);
@@ -302,5 +302,21 @@ describe('düzeltmeler: toplantı alanı, doğrulama, temel alan süzmesi', () =
     expect(formAlanlari(tur, kuralSeti, 'DOCENT').find((a) => a.ad === 'miktar').yardim).toContain('En az 9 ay');
     delete tur.yontemParametreleri.bursiyerMinAy;
     expect(formAlanlari(tur, kuralSeti, 'DOCENT').find((a) => a.ad === 'miktar').yardim).toContain('En az 6 ay');
+  });
+});
+
+describe('baslicaEserKodlari', () => {
+  it('kadro grubu ve temel alana göre süzer (A-3a yalnız Dr. Öğr. Üyesi / Mühendislikte)', () => {
+    expect(baslicaEserKodlari(kuralSeti, 'DOCENT', 'MUH').has('A-1a')).toBe(true);
+    expect(baslicaEserKodlari(kuralSeti, 'DOCENT', 'MUH').has('A-3a')).toBe(false);
+    expect(baslicaEserKodlari(kuralSeti, 'DR_OGR_UYESI', 'MUH').has('A-3a')).toBe(true);
+    expect(baslicaEserKodlari(kuralSeti, 'DOCENT', 'MIM_SOS_SAG').has('A-3a')).toBe(true);
+    expect(baslicaEserKodlari(kuralSeti, 'DOCENT', 'MUH').has('D-1')).toBe(false);
+    expect(baslicaEserKodlari(kuralSeti, 'DR_OGR_YENIDEN', 'MIM_SOS_SAG').has('D-1')).toBe(true);
+  });
+
+  it('kadro ve alan verilmezse tüm kuralların kodlarını döner', () => {
+    expect(baslicaEserKodlari(kuralSeti).has('D-1')).toBe(true);
+    expect(baslicaEserKodlari(kuralSeti).has('A-3a')).toBe(true);
   });
 });
