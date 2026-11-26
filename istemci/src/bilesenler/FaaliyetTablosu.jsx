@@ -1,4 +1,5 @@
 import { Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { tarihYaz } from '../tarih.js';
 import { sayiMetni } from './SayiMetni.jsx';
 
 /**
@@ -33,7 +34,7 @@ export default function FaaliyetTablosu({ faaliyetler, rapor, onDuzenle, onSil }
               <TableRow key={f.id}>
                 <TableCell>{f.kod}</TableCell>
                 <TableCell>{f.baslik}</TableCell>
-                <TableCell>{f.tarih ? new Date(f.tarih).toLocaleDateString('tr-TR') : ''}</TableCell>
+                <TableCell>{tarihYaz(f.tarih)}</TableCell>
                 <TableCell align="right">
                   {satir ? <span>{sayiMetni(satir.puan)}</span> : <span>—</span>}
                   {satir && satir.notlar.length > 0 && (

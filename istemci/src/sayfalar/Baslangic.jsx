@@ -2,11 +2,7 @@ import { Box, Button, Stack, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useKuralSeti } from '../api/kancalar.js';
 import JsonYukleDugmesi from '../bilesenler/JsonYukleDugmesi.jsx';
-
-function tarihYaz(iso) {
-  if (!iso) return '';
-  return new Date(iso).toLocaleDateString('tr-TR');
-}
+import { tarihYaz } from '../tarih.js';
 
 export default function Baslangic() {
   const { veri } = useKuralSeti();
