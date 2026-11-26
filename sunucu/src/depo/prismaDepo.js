@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { HttpHatasi } from '../ara-katman/hata.js';
 
 const BAGLANTI_KODLARI = new Set(['P1001', 'P1002']);
+const KAYIT_YOK_KODU = 'P2025';
 
 /**
  * Prisma bağlantı hatalarını 503'e çevirir, diğerlerini olduğu gibi bırakır.
@@ -13,6 +14,7 @@ function hataCevir(hata) {
   if (hata instanceof Prisma.PrismaClientInitializationError || BAGLANTI_KODLARI.has(hata?.code)) {
     return new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
   }
+  if (hata?.code === KAYIT_YOK_KODU) return new HttpHatasi(404, 'Kayıt bulunamadı');
   return hata;
 }
 
@@ -56,6 +58,88 @@ export function prismaDepo(prisma) {
           where: { eposta },
           select: { id: true, eposta: true, sifreHash: true, aktif: true },
         });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * @param {number} id
+     * @param {{ puan?: number, etiket?: string }} degisiklik
+     */
+    async puanSecenegiGuncelle(id, { puan, etiket }) {
+      try {
+        await prisma.puanSecenegi.update({ where: { id }, data: { puan, etiket } });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * @param {number} id
+     * @param {{ yontemParametreleri?: any, aktif?: boolean, aciklama?: string|null }} degisiklik
+     */
+    async faaliyetTuruGuncelle(id, { yontemParametreleri, aktif, aciklama }) {
+      try {
+        await prisma.faaliyetTuru.update({ where: { id }, data: { yontemParametreleri, aktif, aciklama } });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * Tüm Ek-1 tablosunu verilen satırlarla değiştirir.
+     * @param {{ yazarSayisiMin: number, yazarSayisiMax: number|null, ilkIsim: number, digerleri: number|null }[]} satirlar
+     */
+    async yazarCarpanlariniDegistir(satirlar) {
+      try {
+        const kuralSeti = await prisma.kuralSeti.findFirst({ orderBy: { id: 'asc' } });
+        if (!kuralSeti) throw new HttpHatasi(404, 'Kural seti bulunamadı');
+        await prisma.yazarCarpani.deleteMany({ where: { kuralSetiId: kuralSeti.id } });
+        await prisma.yazarCarpani.createMany({
+          data: satirlar.map((s) => ({
+            kuralSetiId: kuralSeti.id,
+            yazarSayisiMin: s.yazarSayisiMin,
+            yazarSayisiMax: s.yazarSayisiMax,
+            ilkIsim: s.ilkIsim,
+            digerleri: s.digerleri,
+          })),
+        });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * @param {number} id
+     * @param {{ parametreler?: any }} degisiklik
+     */
+    async tavanGuncelle(id, { parametreler }) {
+      try {
+        await prisma.tavan.update({ where: { id }, data: { parametreler } });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * @param {number} id
+     * @param {{ parametreler?: any, mesajSablonu?: string, aciklama?: string }} degisiklik
+     */
+    async kosulGuncelle(id, { parametreler, mesajSablonu, aciklama }) {
+      try {
+        await prisma.kosul.update({ where: { id }, data: { parametreler, mesajSablonu, aciklama } });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /** Kural setinin `guncellenmeTarihi` alanını şimdiye çeker. */
+    async kuralSetiDokun() {
+      try {
+        const kuralSeti = await prisma.kuralSeti.findFirst({ orderBy: { id: 'asc' } });
+        if (!kuralSeti) throw new HttpHatasi(404, 'Kural seti bulunamadı');
+        await prisma.kuralSeti.update({ where: { id: kuralSeti.id }, data: { guncellenmeTarihi: new Date() } });
       } catch (hata) {
         throw hataCevir(hata);
       }

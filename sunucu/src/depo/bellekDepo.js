@@ -1,6 +1,29 @@
 // @ts-check
 import { HttpHatasi } from '../ara-katman/hata.js';
 
+const BULUNAMADI = () => new HttpHatasi(404, 'Kayıt bulunamadı');
+
+/**
+ * @param {any[]} dizi
+ * @param {number} id
+ */
+function bul(dizi, id) {
+  const satir = dizi.find((s) => s.id === id);
+  if (!satir) throw BULUNAMADI();
+  return satir;
+}
+
+/**
+ * Yalnızca tanımlı alanları yazar.
+ * @param {any} satir
+ * @param {Object<string, any>} degisiklik
+ */
+function uygula(satir, degisiklik) {
+  for (const [alan, deger] of Object.entries(degisiklik)) {
+    if (deger !== undefined) satir[alan] = structuredClone(deger);
+  }
+}
+
 /**
  * Testlerde kullanılan bellek içi depo. Decimal alanlar sayı olarak tutulur.
  * @param {any} baslangic kuralSetiSatirlari() biçiminde satırlar
@@ -19,6 +42,34 @@ export function bellekDepo(baslangic, { hataVer = false } = {}) {
       if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
       const admin = (veri.adminler ?? []).find((/** @type {any} */ a) => a.eposta === eposta);
       return admin ? structuredClone(admin) : null;
+    },
+
+    async puanSecenegiGuncelle(/** @type {number} */ id, /** @type {{ puan?: number, etiket?: string }} */ degisiklik) {
+      const secenek = veri.faaliyetTurleri.flatMap((/** @type {any} */ t) => t.secenekler ?? []).find((/** @type {any} */ s) => s.id === id);
+      if (!secenek) throw BULUNAMADI();
+      uygula(secenek, degisiklik);
+    },
+
+    async faaliyetTuruGuncelle(/** @type {number} */ id, /** @type {{ yontemParametreleri?: any, aktif?: boolean, aciklama?: string|null }} */ degisiklik) {
+      uygula(bul(veri.faaliyetTurleri, id), degisiklik);
+    },
+
+    /** @param {any[]} satirlar */
+    async yazarCarpanlariniDegistir(satirlar) {
+      let sonrakiId = Math.max(0, ...veri.yazarCarpanlari.map((/** @type {any} */ c) => c.id)) + 1;
+      veri.yazarCarpanlari = satirlar.map((s) => ({ id: sonrakiId++, kuralSetiId: veri.kuralSeti.id, ...s }));
+    },
+
+    async tavanGuncelle(/** @type {number} */ id, /** @type {{ parametreler?: any }} */ degisiklik) {
+      uygula(bul(veri.tavanlar, id), degisiklik);
+    },
+
+    async kosulGuncelle(/** @type {number} */ id, /** @type {{ parametreler?: any, mesajSablonu?: string, aciklama?: string }} */ degisiklik) {
+      uygula(bul(veri.kosullar, id), degisiklik);
+    },
+
+    async kuralSetiDokun() {
+      veri.kuralSeti.guncellenmeTarihi = new Date();
     },
 
     /**
