@@ -1,5 +1,6 @@
 import { Paper, Stack, Typography } from '@mui/material';
 import { useAdminGuncelle, useAdminKuralSeti } from '../../api/kancalar.js';
+import { etiket } from '../../hesap/etiketler.js';
 import AdminSayfa from './AdminSayfa.jsx';
 import SayisalParametreDuzenleyici from './SayisalParametreDuzenleyici.jsx';
 
@@ -14,7 +15,7 @@ function TavanKarti({ tavan }) {
         {tavan.aciklama && <Typography variant="body2">{tavan.aciklama}</Typography>}
         <Typography variant="body2" color="text.secondary">
           Kapsam: {JSON.stringify(tavan.kapsam)}
-          {tavan.kadro ? ` · Kadro: ${tavan.kadro}` : ''}
+          {tavan.kadro ? ` · Kadro: ${etiket('kadro', tavan.kadro)}` : ''}
         </Typography>
         <SayisalParametreDuzenleyici
           deger={tavan.parametreler}

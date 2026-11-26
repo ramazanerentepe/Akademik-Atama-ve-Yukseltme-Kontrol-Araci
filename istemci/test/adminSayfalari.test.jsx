@@ -124,6 +124,18 @@ describe('Puanlar sayfası', () => {
     await waitFor(() => expect(screen.getByRole('textbox', { name: puanAdi })).toHaveValue('90'));
   });
 
+  it('odak kaybında değişen geçerli puan kaydedilir', async () => {
+    const { yazmalar } = sahteSunucu();
+    ciz('/admin/puanlar');
+    const alan = await screen.findByRole('textbox', { name: puanAdi });
+    const kullanici = userEvent.setup();
+    await kullanici.clear(alan);
+    await kullanici.type(alan, '88');
+    await kullanici.tab();
+    await waitFor(() => expect(yazmalar).toHaveLength(1));
+    expect(yazmalar[0].govde).toEqual({ puan: 88 });
+  });
+
   it('kod ya da ada göre arama yapar', async () => {
     sahteSunucu();
     ciz('/admin/puanlar');
@@ -237,6 +249,27 @@ describe('Tavanlar sayfası', () => {
     await kullanici.click(within(alan.closest('form')).getByRole('button', { name: 'Kaydet' }));
     expect(await screen.findByText('Bu alan tam sayı olmalıdır: maxAdet')).toBeInTheDocument();
     expect(yazmalar).toHaveLength(0);
+  });
+});
+
+describe('Arka plan yenilemesi', () => {
+  it('yenileme başarısız olursa düzenleyiciler ve girilen değer korunur, hata kapatılabilir bir uyarıdır', async () => {
+    let get = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => (++get === 1 ? yanit(seed) : yanit({ hata: 'Sunucu hatası' }, 500))),
+    );
+    ciz('/admin/tavanlar');
+    const kullanici = userEvent.setup();
+    const alan = await screen.findByRole('textbox', { name: 'Tavan 9 oran' });
+    await kullanici.clear(alan);
+    await kullanici.type(alan, '0,4');
+    window.dispatchEvent(new Event('visibilitychange'));
+    expect(await screen.findByText('Sunucu hatası')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Tavan 9 oran' })).toHaveValue('0,4');
+    await kullanici.click(screen.getByRole('button', { name: 'Kapat' }));
+    await waitFor(() => expect(screen.queryByText('Sunucu hatası')).not.toBeInTheDocument());
+    expect(screen.getByRole('textbox', { name: 'Tavan 9 oran' })).toHaveValue('0,4');
   });
 });
 

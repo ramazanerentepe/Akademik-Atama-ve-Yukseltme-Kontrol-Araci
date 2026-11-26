@@ -23,7 +23,7 @@ function kucukHarf(metin) {
   return String(metin ?? '').toLocaleLowerCase('tr-TR');
 }
 
-/** Puan hücresi: Enter kaydeder, Escape ve odak kaybı vazgeçirir; hata olursa eski değere döner. */
+/** Puan hücresi: Enter kaydeder, odak kaybı da değişmişse kaydeder, Escape vazgeçirir; hata olursa eski değere döner. */
 function PuanHucresi({ tur, secenek, hataBildir }) {
   const guncelle = useAdminGuncelle(`/api/admin/puan-secenekleri/${secenek.id}`);
   const [girdi, setGirdi] = useState(/** @type {string | null} */ (null));
@@ -54,7 +54,6 @@ function PuanHucresi({ tur, secenek, hataBildir }) {
     <TextField
       size="small"
       value={girdi ?? sayiYaz(secenek.puan)}
-      disabled={guncelle.isPending}
       onChange={(o) => setGirdi(o.target.value)}
       onKeyDown={(o) => {
         if (o.key === 'Enter') {
@@ -65,9 +64,11 @@ function PuanHucresi({ tur, secenek, hataBildir }) {
         }
       }}
       onBlur={() => {
-        if (!guncelle.isPending) setGirdi(null);
+        if (!guncelle.isPending) kaydet();
       }}
-      slotProps={{ htmlInput: { inputMode: 'decimal', 'aria-label': `${tur.kod} ${secenek.etiket} puanı` } }}
+      slotProps={{
+        htmlInput: { inputMode: 'decimal', readOnly: guncelle.isPending, 'aria-label': `${tur.kod} ${secenek.etiket} puanı` },
+      }}
       sx={{ width: 110 }}
     />
   );
