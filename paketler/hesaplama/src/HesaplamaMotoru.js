@@ -16,6 +16,28 @@ export class HesaplamaMotoru {
   }
 
   /**
+   * Tek faaliyetin puanını tavanlar uygulanmadan önce hesaplar (form önizlemesi için).
+   * Geçersiz veri ya da tanımsız kod fırlatmaz; `hata` alanında mesaj olarak döner.
+   * @param {Object} faaliyetVerisi
+   * @returns {{hamPuan: number|null, aciklama: string|null, hata: string|null}}
+   */
+  onizle(faaliyetVerisi) {
+    try {
+      const faaliyet = Faaliyet.olustur(faaliyetVerisi);
+      const tur = this.kuralSeti.faaliyetTuru(faaliyet.kod);
+      if (tur === null) throw new FaaliyetHatasi(`Bilinmeyen faaliyet kodu: ${faaliyet.kod}`);
+      return {
+        hamPuan: tur.yontem.hesapla(faaliyet, this.kuralSeti),
+        aciklama: tur.yontem.aciklama(faaliyet, this.kuralSeti),
+        hata: null,
+      };
+    } catch (err) {
+      if (!(err instanceof FaaliyetHatasi)) throw err;
+      return { hamPuan: null, aciklama: null, hata: err.message };
+    }
+  }
+
+  /**
    * Girdi sözleşmesi: faaliyet `id`'leri metindir ve benzersiz olmalıdır (yinelenen id'nin
    * ikincisi atlanır); tarihler `YYYY-MM-DD` metnidir ('' eksik sayılır, null/undefined gibi).
    * Yalnızca FaaliyetHatasi (geçersiz faaliyet verisi), tanımsız kod ve yinelenen id uyarıya

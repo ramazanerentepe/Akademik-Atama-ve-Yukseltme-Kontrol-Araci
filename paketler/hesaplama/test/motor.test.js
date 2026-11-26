@@ -200,6 +200,32 @@ describe('HesaplamaMotoru', () => {
   });
 });
 
+describe('HesaplamaMotoru.onizle', () => {
+  test('tek faaliyetin tavansız puanını ve formül açıklamasını verir', () => {
+    const r = new HesaplamaMotoru(ks).onizle({
+      id: 'x', kod: 'A-1a', secenek: 'Q1', yazarSayisi: 4, yazarSirasi: 2, tarih: '2022-05-01',
+    });
+    expect(r).toEqual({ hamPuan: 36, aciklama: '90 × 0,40 = 36,00', hata: null });
+  });
+
+  test('G tavanı uygulanmaz: 60 atıf 180 ham puan verir', () => {
+    const r = new HesaplamaMotoru(ks).onizle({ id: 'g', kod: 'G-1', miktar: 60 });
+    expect(r.hamPuan).toBe(180);
+    expect(r.hata).toBeNull();
+  });
+
+  test('bilinmeyen kod hata metni döner', () => {
+    expect(new HesaplamaMotoru(ks).onizle({ id: 'z', kod: 'Z-9' }))
+      .toEqual({ hamPuan: null, aciklama: null, hata: 'Bilinmeyen faaliyet kodu: Z-9' });
+  });
+
+  test('geçersiz faaliyet verisi hata metni döner', () => {
+    expect(new HesaplamaMotoru(ks).onizle({ id: 'a', kod: 'A-1a', secenek: 'yok' }))
+      .toEqual({ hamPuan: null, aciklama: null, hata: 'A-1a için tanımsız seçenek: yok' });
+    expect(new HesaplamaMotoru(ks).onizle({ kod: 'A-1a' }).hata).toBe('Faaliyet id eksik');
+  });
+});
+
 describe('kosulOlustur', () => {
   test('bilinmeyen tipte hata fırlatır', () => {
     expect(() => kosulOlustur({ tip: 'XYZ', maddeNo: '1' })).toThrow('Bilinmeyen koşul tipi: XYZ');
