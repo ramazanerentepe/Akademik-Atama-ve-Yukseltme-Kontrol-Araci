@@ -22,7 +22,7 @@ Kullanıcı kadrosunu (doktor öğretim üyesi, doçent, profesör) ve temel ala
 
 ## Çalıştırma
 
-Gereksinimler: Node.js 20.18 veya üzeri ve Docker Desktop (MySQL için).
+Gereksinimler: Node.js 20.19 veya üzeri ve Docker Desktop (MySQL için).
 
 ```bash
 npm install
@@ -33,6 +33,8 @@ npm run db:seed -w @akademik-puan/sunucu                    # kural setini ve ad
 npm run sunucu              # API http://localhost:3001 adresinde açılır
 ```
 
+`JWT_GIZLI` uzun ve rastgele bir değer olmalıdır (en az 32 karakter); `JWT_SURE` isteğe bağlıdır (varsayılan `8h`).
+
 `db:seed` tüm kural seti tablolarını ve admin hesabını baştan yükler; yeniden çalıştırmak güvenlidir ama paneldeki değişiklikleri sıfırlar. `.env` dosyası commit edilmez.
 
 Şema değiştirirken yeni migration üretmek için `npm run db:migrate -w @akademik-puan/sunucu -- --name <ad>` kullanılır (geliştirme).
@@ -41,7 +43,7 @@ Katsayılar (puanlar, Ek-1 çarpanları, tavanlar, koşul eşikleri) admin panel
 
 ## Geliştirme
 
-Gereksinim: Node.js 20.18 veya üzeri.
+Gereksinim: Node.js 20.19 veya üzeri.
 
 ```bash
 npm install

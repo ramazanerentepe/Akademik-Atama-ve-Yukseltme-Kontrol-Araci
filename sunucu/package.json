@@ -27,6 +27,6 @@
     "postinstall": "prisma generate"
   },
   "engines": {
-    "node": ">=20.18"
+    "node": ">=20.19"
   }
 }
