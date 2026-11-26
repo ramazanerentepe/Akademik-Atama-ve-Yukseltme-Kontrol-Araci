@@ -26,7 +26,10 @@ const FAALIYET_SEMASI = z
   .strict()
   .refine(enAzBirAlan, ENAZ_BIR);
 
-const CARPAN = z.number().min(0).max(1);
+/** çarpan: 0–1, en fazla üç ondalık (DECIMAL(4,3)); veritabanı sessizce yuvarlamasın. */
+const CARPAN = z.number().min(0).max(1).refine((c) => Math.abs(Math.round(c * 1000) - c * 1000) < 1e-6, {
+  message: 'En fazla üç ondalık basamak',
+});
 const YAZAR_SATIRI = z
   .object({
     yazarSayisiMin: z.number().int().min(1),

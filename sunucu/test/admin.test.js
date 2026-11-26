@@ -200,6 +200,15 @@ describe('PUT yazar-carpanlari', () => {
     expect(acik.yazarCarpanlari).toHaveLength(3);
   });
 
+  test('seed Ek-1 tablosu değişmeden geri gönderilince 200 döner', async () => {
+    const t = yeni();
+    const once = await t.yonetim();
+    const govde = once.yazarCarpanlari.map(({ id, ...s }) => s);
+    const res = await t.put('/api/admin/yazar-carpanlari', govde);
+    expect(res.status).toBe(200);
+    expect(res.body.yazarCarpanlari.map(({ id, ...s }) => s)).toEqual(govde);
+  });
+
   test('sırasız gönderilse de kabul edilir', async () => {
     const t = yeni();
     expect((await t.put('/api/admin/yazar-carpanlari', [...GECERLI].reverse())).status).toBe(200);
@@ -213,6 +222,7 @@ describe('PUT yazar-carpanlari', () => {
     ['ortada açık aralık', [GECERLI[0], { ...GECERLI[1], yazarSayisiMax: null }, GECERLI[2]]],
     ['max < min', [GECERLI[0], { ...GECERLI[1], yazarSayisiMax: 1 }, GECERLI[2]]],
     ['1.2 çarpan', [{ ...GECERLI[0], ilkIsim: 1.2 }, GECERLI[1], GECERLI[2]]],
+    ['üç ondalıktan fazla çarpan', [{ ...GECERLI[0], ilkIsim: 0.9555 }, GECERLI[1], GECERLI[2]]],
     ['negatif çarpan', [GECERLI[0], { ...GECERLI[1], digerleri: -0.1 }, GECERLI[2]]],
     ['ondalık yazar sayısı', [GECERLI[0], { ...GECERLI[1], yazarSayisiMin: 2.5 }, GECERLI[2]]],
     ['çok yazarlı satırda digerleri yok', [GECERLI[0], { ...GECERLI[1], digerleri: null }, GECERLI[2]]],
