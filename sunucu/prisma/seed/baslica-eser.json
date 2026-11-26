@@ -24,12 +24,30 @@
     "kadroGrubu": "DR_OGR",
     "secenekNo": 2,
     "faaliyetKodlari": [
-      "C-1",
+      "C-1"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
       "C-2"
     ],
     "gerekliAdet": null,
-    "sartlar": {},
-    "aciklama": "2) C-1 türü kitap ya da C-2 kapsamında kitapta bölüm yazarlığı"
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar"
+      ]
+    },
+    "aciklama": "2) C-2 kapsamında kitapta bölüm yazarlığı: tek yazarlı (Tablo 2, C)"
   },
   {
     "temelAlan": "MUH",
@@ -75,8 +93,12 @@
       "C-1"
     ],
     "gerekliAdet": null,
-    "sartlar": {},
-    "aciklama": "2) C-1 türü kitap (C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz)"
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C); C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz"
   },
   {
     "temelAlan": "MIM_SOS_SAG",
@@ -104,12 +126,30 @@
     "kadroGrubu": "DR_OGR",
     "secenekNo": 2,
     "faaliyetKodlari": [
-      "C-1",
+      "C-1"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
       "C-2"
     ],
     "gerekliAdet": null,
-    "sartlar": {},
-    "aciklama": "2) C-1 türü kitap ya da C-2 kapsamında kitapta bölüm yazarlığı"
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar"
+      ]
+    },
+    "aciklama": "2) C-2 kapsamında kitapta bölüm yazarlığı: tek yazarlı (Tablo 2, C)"
   },
   {
     "temelAlan": "MIM_SOS_SAG",
@@ -169,8 +209,12 @@
       "C-1"
     ],
     "gerekliAdet": null,
-    "sartlar": {},
-    "aciklama": "2) C-1 türü kitap (C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz)"
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C); C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz"
   },
   {
     "temelAlan": "MIM_SOS_SAG",

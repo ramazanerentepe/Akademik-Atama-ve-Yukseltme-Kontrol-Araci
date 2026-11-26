@@ -220,7 +220,7 @@
     "maddeNo": "8",
     "sira": 1,
     "tip": "MIN_PUAN",
-    "aciklama": "Son atamadan bu yana her bir yıllık atama süresi için A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, A-4a, B-1, B-2, C-1, C-2, D-1, E-1, F-1, H-1, G-1, G-2 faaliyetlerinden en az 25 puan (H-1 en fazla 5, G-1 ve G-2 en fazla 5 puan)",
+    "aciklama": "Son atama tarihinden sonra yapılan A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, A-4a, B-1, B-2, C-1, C-2, D-1, E-1, F-1, H-1, G-1, G-2 faaliyetlerinden her bir yıllık atama süresi için en az 25 puan (H-1 en fazla 5, G-1 ve G-2 en fazla 5 puan)",
     "parametreler": {
       "kodlar": [
         "A-1a",
@@ -242,7 +242,8 @@
         "G-2"
       ],
       "esik": 25,
-      "esikCarpaniBeyan": "ATAMA_YIL"
+      "esikCarpaniBeyan": "ATAMA_YIL",
+      "tarihSiniri": "sonAtama"
     },
     "tuketir": false,
     "referansToplam": true,
@@ -281,7 +282,8 @@
         "A-2b",
         "A-3a"
       ],
-      "esik": 60
+      "esik": 60,
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -401,7 +403,8 @@
           "A-2b",
           "A-3a"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -512,7 +515,8 @@
         "C-2",
         "D-1"
       ],
-      "esik": 60
+      "esik": 60,
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -616,7 +620,8 @@
           "C-1",
           "C-2"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -784,7 +789,8 @@
         "kategoriler": [
           "A"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -814,7 +820,8 @@
           "A-2a",
           "A-2b"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -987,7 +994,7 @@
     "maddeNo": "12d",
     "sira": 4,
     "tip": "IKAMELI_PUAN",
-    "aciklama": "B, C, D, E, F kategorilerinden en az 35’i doktora sonrası olmak üzere toplam 70 puan; eksik kısım 12a–12c’de sayılmamış A kategorisi faaliyetlerinden tamamlanabilir",
+    "aciklama": "B, C, D, E, F kategorilerinden en az 35’i doktora sonrası olmak üzere toplam 70 puan; eksik kısım 12a–12c’de sayılmamış A kategorisi faaliyetlerinden tamamlanabilir (metindeki “yoksa”, 11d gibi kısmi ikame sayıldı)",
     "parametreler": {
       "kategoriler": [
         "B",
@@ -1005,7 +1012,8 @@
         "kategoriler": [
           "A"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -1037,7 +1045,8 @@
           "A-3a",
           "A-3b"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -1195,7 +1204,8 @@
           "A-2a",
           "A-2b"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
@@ -1458,7 +1468,8 @@
           "A-3b",
           "C-1"
         ]
-      }
+      },
+      "kullanilanlarDahil": true
     },
     "tuketir": true,
     "referansToplam": false,
