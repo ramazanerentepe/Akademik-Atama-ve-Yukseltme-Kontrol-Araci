@@ -9,10 +9,14 @@ import { sayiMetni } from './SayiMetni.jsx';
  * @param {{ faaliyet: any, kuralSeti: any }} props
  */
 export default function PuanOnizleme({ faaliyet, kuralSeti }) {
-  const sonuc = useMemo(
-    () => new HesaplamaMotoru(kuralSeti).onizle({ ...faaliyet, id: 'onizleme' }),
-    [faaliyet, kuralSeti],
-  );
+  const sonuc = useMemo(() => {
+    try {
+      return new HesaplamaMotoru(kuralSeti).onizle({ ...faaliyet, id: 'onizleme' });
+    } catch (err) {
+      // Motorun beklenmeyen hataları (ör. eksik rol tablosu) formu çökertmesin.
+      return { hamPuan: null, aciklama: null, hata: err instanceof Error ? err.message : String(err) };
+    }
+  }, [faaliyet, kuralSeti]);
 
   if (sonuc.hata) {
     return (

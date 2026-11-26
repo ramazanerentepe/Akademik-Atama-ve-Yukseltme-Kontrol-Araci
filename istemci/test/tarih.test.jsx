@@ -9,8 +9,12 @@ describe('tarihYaz', () => {
     expect(tarihYaz('2027-12-31')).toBe('31.12.2027');
   });
 
-  it('ISO tarih-saat metninde yalnızca tarih kısmını alır', () => {
-    expect(tarihYaz('2026-11-25T14:32:00.000Z')).toBe('25.11.2026');
+  it('ISO tarih-saat metnini yerel saate çevirip yerel tarihi yazar', () => {
+    const metin = '2026-11-25T22:30:00Z';
+    const an = new Date(metin);
+    const iki = (n) => String(n).padStart(2, '0');
+    const beklenen = `${iki(an.getDate())}.${iki(an.getMonth() + 1)}.${an.getFullYear()}`;
+    expect(tarihYaz(metin)).toBe(beklenen);
   });
 
   it('boş ya da tanınmayan girdide boş metin döner', () => {
@@ -18,6 +22,7 @@ describe('tarihYaz', () => {
     expect(tarihYaz(null)).toBe('');
     expect(tarihYaz(undefined)).toBe('');
     expect(tarihYaz('dün')).toBe('');
+    expect(tarihYaz('Tarihsiz')).toBe('');
   });
 });
 

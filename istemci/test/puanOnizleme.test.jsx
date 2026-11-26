@@ -25,6 +25,12 @@ describe('PuanOnizleme', () => {
     expect(screen.getByTestId('puan-onizleme')).toHaveTextContent('A-1a için tanımsız seçenek: yok');
   });
 
+  it('motorun beklenmeyen hatası formu çökertmez, uyarı olarak gösterilir', () => {
+    const bozuk = { faaliyetTuru() { throw new Error('Rol tablosu eksik'); } };
+    render(<PuanOnizleme kuralSeti={bozuk} faaliyet={{ kod: 'K-3' }} />);
+    expect(screen.getByTestId('puan-onizleme')).toHaveTextContent('Rol tablosu eksik');
+  });
+
   it('tanımsız kodda hata metnini gösterir', () => {
     render(<PuanOnizleme kuralSeti={kuralSeti} faaliyet={{ kod: 'Z-9' }} />);
     expect(screen.getByTestId('puan-onizleme')).toHaveTextContent('Bilinmeyen faaliyet kodu: Z-9');

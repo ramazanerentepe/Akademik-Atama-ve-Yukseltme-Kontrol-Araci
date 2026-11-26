@@ -20,7 +20,7 @@ function ekSatirlar(sonuc, ad) {
   if ('altSartGerekli' in detay) {
     satirlar.push(`Alt şart: ${sayiMetni(detay.altSartMevcut)} / ${sayiMetni(detay.altSartGerekli)}`);
   }
-  if (detay.saglayan) satirlar.push(`Sağlayan: ${detay.saglayan}`);
+  if (detay.saglayan) satirlar.push(`Sağlayan: Madde ${detay.saglayan}`);
   if (detay.enAzBiriSonraSaglandi === false) {
     satirlar.push('Sayılan eserlerden en az biri gerekli sınır tarihinden sonra olmalı');
   }
@@ -98,10 +98,10 @@ export default function KosulKarti({ sonuc, faaliyetler, ic = false }) {
               {`${acik ? 'Sayılan faaliyetleri gizle' : 'Sayılan faaliyetleri göster'} (${sonuc.kullanilanlar.length})`}
             </Button>
             <Box component="ul" className="sayilan-liste" hidden={!acik} sx={{ m: 0, pl: 3 }}>
-              {sonuc.kullanilanlar.map((id) => {
+              {sonuc.kullanilanlar.map((id, sira) => {
                 const f = bul.get(id);
                 return (
-                  <li key={id}>
+                  <li key={`${id}-${sira}`}>
                     <Typography variant="body2">
                       {ad(id)}
                       {f?.puan != null && ` — ${sayiMetni(f.puan)} puan`}

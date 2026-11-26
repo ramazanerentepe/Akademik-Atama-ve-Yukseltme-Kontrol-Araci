@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HesaplamaMotoru, KuralSeti } from '@akademik-puan/hesaplama';
+import KosulKarti from '../src/bilesenler/KosulKarti.jsx';
 import SonucAdimi, { DEGERLENDIRME_NOTU } from '../src/sayfalar/hesap/SonucAdimi.jsx';
 import { kuralSeti as kuralSetiJson } from './yardimcilar/kuralSeti.js';
 
@@ -110,5 +111,28 @@ describe('Sonuç adımı', () => {
     const { jsonIndir } = ciz(docent, []);
     await userEvent.click(screen.getByRole('button', { name: 'JSON indir' }));
     expect(jsonIndir).toHaveBeenCalledWith('2026-11-25T14:32:00.000Z');
+  });
+});
+
+describe('KosulKarti', () => {
+  const kosul = (ek) => ({
+    maddeNo: '7', aciklama: 'Birinden biri', gerekli: 1, mevcut: 1, saglandi: true, eksik: 0, mesaj: '',
+    kullanilanlar: [], detay: {}, altSonuclar: [], ...ek,
+  });
+
+  it('sağlayan alt koşulu "Madde <no>" olarak yazar', () => {
+    render(<KosulKarti sonuc={kosul({ detay: { saglayan: '7b' } })} faaliyetler={[]} />);
+    expect(screen.getByText('Sağlayan: Madde 7b')).toBeInTheDocument();
+  });
+
+  it('aynı faaliyet kimliği yinelense de anahtar çakışması uyarısı vermez', () => {
+    const hata = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <KosulKarti
+        sonuc={kosul({ kullanilanlar: ['a', 'a'] })}
+        faaliyetler={[{ id: 'a', kod: 'A-1a', baslik: 'Makale', puan: 10 }]}
+      />,
+    );
+    expect(hata).not.toHaveBeenCalled();
   });
 });
