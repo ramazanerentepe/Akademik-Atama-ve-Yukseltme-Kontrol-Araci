@@ -67,6 +67,19 @@ describe('BaslicaEserTanimi', () => {
     expect(r.nedenler).toEqual(['danışmanı ile yazılmamış', 'K projesinden üretilmemiş']);
     expect(r.uygun).toBe(false);
   });
+
+  test('enFazla3Yazar: en çok üç yazarlı kitap uygun, dört yazarlı reddedilir (Tablo 2, C)', () => {
+    const kitap = new BaslicaEserTanimi({
+      temelAlan: 'x', kadroGrubu: 'y',
+      secenekler: [{ kodlar: ['C-1'], gerekliAdet: null, sartlar: { herhangiBiri: ['enFazla3Yazar'] } }],
+    });
+    for (const yazarSayisi of [1, 3]) {
+      expect(kitap.degerlendirEser(pf('x', 'C-1', 1, { yazarSayisi })), String(yazarSayisi))
+        .toEqual({ uygun: true, secenekIndeksi: 0, nedenler: [] });
+    }
+    expect(kitap.degerlendirEser(pf('x', 'C-1', 1, { yazarSayisi: 4 })))
+      .toEqual({ uygun: false, secenekIndeksi: 0, nedenler: ['üçten fazla yazarlı'] });
+  });
 });
 
 describe('BaslicaEserKosulu', () => {

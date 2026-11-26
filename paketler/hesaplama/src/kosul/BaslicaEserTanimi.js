@@ -8,6 +8,8 @@ const SARTLAR = {
   tekYazar: { kontrol: (f) => f.yazarSayisi === 1, ret: 'tek yazarlı değil' },
   danismaniIle: { kontrol: (f) => Boolean(f.ozellik('danismaniIle')), ret: 'danışmanı ile yazılmamış' },
   kProjesinden: { kontrol: (f) => Boolean(f.ozellik('kProjesinden')), ret: 'K projesinden üretilmemiş' },
+  /** Tablo 2, C: başlıca eser olarak kullanılan kitap en fazla üç yazarlı olmalıdır. */
+  enFazla3Yazar: { kontrol: (f) => f.yazarSayisi <= 3, ret: 'üçten fazla yazarlı' },
 };
 
 /**
