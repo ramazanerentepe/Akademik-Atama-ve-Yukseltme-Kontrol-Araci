@@ -77,9 +77,10 @@ export function alanYaz(faaliyet, alan, ham) {
  * @param {any} tur kural setindeki faaliyet türü
  * @param {any} kuralSetiVeri kural seti JSON'u
  * @param {string} [kadro] seçili kadro; başlıca eser kuralları kadro grubuna göre süzülür
+ * @param {string} [temelAlan] seçili temel alan; verilirse başlıca eser kuralları alana göre de süzülür
  * @returns {Alan[]}
  */
-export function formAlanlari(tur, kuralSetiVeri, kadro) {
+export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
   const p = tur.yontemParametreleri ?? {};
   /** @type {Alan[]} */
   const alanlar = [{ ad: 'baslik', etiket: 'Başlık', tip: 'metin', zorunlu: true }];
@@ -131,6 +132,7 @@ export function formAlanlari(tur, kuralSetiVeri, kadro) {
         tip: 'sayi',
         zorunlu: true,
         min: 0,
+        yardim: `En az ${p.bursiyerMinAy ?? 6} ay olmalıdır (daha kısa sürede puan verilmez)`,
         kosul: (f) => f.ozellikler?.rol === 'bursiyer',
       });
       break;
@@ -150,7 +152,7 @@ export function formAlanlari(tur, kuralSetiVeri, kadro) {
       alanlar.push({ ad: 'ozellikler.ekip', etiket: 'Ekip çalışması', tip: 'onay', zorunlu: false });
       break;
     case 'SECENEKLI':
-      if (p.ikinciDanismanCarpani < 1) {
+      if ((p.ikinciDanismanCarpani ?? 0.5) < 1) {
         alanlar.push({ ad: 'ozellikler.ikinciDanisman', etiket: 'İkinci danışmanım', tip: 'onay', zorunlu: false });
       }
       break;
@@ -158,6 +160,9 @@ export function formAlanlari(tur, kuralSetiVeri, kadro) {
       break;
   }
 
+  for (const grupAlani of grupAlanlari(tur, kuralSetiVeri)) {
+    alanlar.push({ ad: `ozellikler.${grupAlani}`, etiket: 'Toplantı / etkinlik adı', tip: 'metin', zorunlu: false });
+  }
   alanlar.push({ ad: 'tarih', etiket: 'Tarih', tip: 'tarih', zorunlu: false });
   alanlar.push({
     ad: 'ozellikler.kendiTezinden',
@@ -166,8 +171,26 @@ export function formAlanlari(tur, kuralSetiVeri, kadro) {
     zorunlu: false,
   });
 
-  alanlar.push(...baslicaEserAlanlari(tur.kod, kuralSetiVeri, kadro));
+  alanlar.push(...baslicaEserAlanlari(tur.kod, kuralSetiVeri, kadro, temelAlan));
   return alanlar;
+}
+
+/**
+ * Türün girdiği GRUP_ADET tavanlarının gruplama alanları (varsayılan 'toplanti').
+ * @param {any} tur
+ * @param {any} kuralSetiVeri
+ * @returns {string[]}
+ */
+function grupAlanlari(tur, kuralSetiVeri) {
+  const kategori = String(tur.kod).split('-')[0];
+  const alanlar = (kuralSetiVeri?.tavanlar ?? [])
+    .filter(
+      (/** @type {any} */ t) =>
+        t.tip === 'GRUP_ADET' &&
+        ((t.kapsam?.kodlar ?? []).includes(tur.kod) || (t.kapsam?.kategoriler ?? []).includes(kategori)),
+    )
+    .map((/** @type {any} */ t) => t.parametreler?.grupAlani ?? 'toplanti');
+  return [...new Set(alanlar)];
 }
 
 /**
@@ -175,12 +198,14 @@ export function formAlanlari(tur, kuralSetiVeri, kadro) {
  * @param {string} kod
  * @param {any} kuralSetiVeri
  * @param {string} [kadro]
+ * @param {string} [temelAlan]
  * @returns {Alan[]}
  */
-function baslicaEserAlanlari(kod, kuralSetiVeri, kadro) {
+function baslicaEserAlanlari(kod, kuralSetiVeri, kadro, temelAlan) {
   const grup = /** @type {Object<string, string>} */ (KADRO_GRUBU)[kadro ?? ''];
   const kurallar = (kuralSetiVeri?.baslicaEserKurallari ?? []).filter(
-    (/** @type {any} */ r) => r.faaliyetKodlari.includes(kod) && (!grup || r.kadroGrubu === grup),
+    (/** @type {any} */ r) => r.faaliyetKodlari.includes(kod) && (!grup || r.kadroGrubu === grup) &&
+      (!temelAlan || r.temelAlan === temelAlan),
   );
   if (kurallar.length === 0) return [];
 
@@ -213,12 +238,20 @@ export function faaliyetDogrula(faaliyet, alanlar) {
     if (alan.kosul && !alan.kosul(faaliyet)) continue;
     if (alan.zorunlu && bos(alanOku(faaliyet, alan.ad))) hatalar[alan.ad] = 'Bu alan zorunludur';
   }
+  /** @type {(ad: string) => Alan|undefined} */
+  const gorunen = (ad) => alanlar.find((a) => a.ad === ad && (!a.kosul || a.kosul(faaliyet)));
+  for (const ad of ['yazarSayisi', 'yazarSirasi']) {
+    const deger = faaliyet[ad];
+    if (hatalar[ad] || bos(deger) || !gorunen(ad)) continue;
+    if (!Number.isInteger(deger)) hatalar[ad] = 'Tam sayı olmalıdır';
+    else if (deger < 1) hatalar[ad] = 'En az 1 olmalıdır';
+  }
   const sayi = faaliyet.yazarSayisi;
   const sira = faaliyet.yazarSirasi;
-  if (!hatalar.yazarSirasi && !bos(sayi) && !bos(sira) && sira > sayi) {
+  if (!hatalar.yazarSirasi && !hatalar.yazarSayisi && gorunen('yazarSirasi') && !bos(sayi) && !bos(sira) && sira > sayi) {
     hatalar.yazarSirasi = 'Sıranız yazar sayısından büyük olamaz';
   }
-  if (!hatalar.miktar && !bos(faaliyet.miktar) && faaliyet.miktar < 0) {
+  if (!hatalar.miktar && gorunen('miktar') && !bos(faaliyet.miktar) && faaliyet.miktar < 0) {
     hatalar.miktar = 'Negatif olamaz';
   }
   return hatalar;

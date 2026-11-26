@@ -236,3 +236,71 @@ describe('etiket', () => {
     expect(etiket('durum', 'toString')).toBe('toString');
   });
 });
+
+describe('düzeltmeler: toplantı alanı, doğrulama, temel alan süzmesi', () => {
+  it('GRUP_ADET tavan kapsamındaki türlerde toplantı alanı çıkar', () => {
+    for (const kod of ['B-1', 'E-1', 'O-5', 'O-11']) {
+      const a = alan(kod, 'ozellikler.toplanti');
+      expect(a, kod).toMatchObject({ tip: 'metin', zorunlu: false, etiket: 'Toplantı / etkinlik adı' });
+    }
+    for (const kod of ['A-1a', 'C-1', 'O-4', 'G-1']) expect(adlar(kod), kod).not.toContain('ozellikler.toplanti');
+  });
+
+  it('grupAlani tavan parametresinden okunur, yoksa toplanti olur', () => {
+    const ks = {
+      tavanlar: [{ tip: 'GRUP_ADET', kapsam: { kodlar: ['X-1'] }, parametreler: { grupAlani: 'dergi' } }],
+      baslicaEserKurallari: [],
+    };
+    const adlari = formAlanlari({ kod: 'X-1', puanlamaYontemi: 'EKIP', yontemParametreleri: {}, secenekler: [] }, ks, 'DOCENT');
+    expect(adlari.map((a) => a.ad)).toContain('ozellikler.dergi');
+  });
+
+  it('yazar alanları en az 1 ve tam sayı olmalıdır', () => {
+    const alanlar = formAlanlari(turBul('A-1a'), kuralSeti, 'DOCENT');
+    const taban = { baslik: 'x', secenek: 'Q1' };
+    expect(faaliyetDogrula({ ...taban, yazarSayisi: 0, yazarSirasi: 1 }, alanlar)).toEqual({
+      yazarSayisi: 'En az 1 olmalıdır',
+    });
+    expect(faaliyetDogrula({ ...taban, yazarSayisi: 2, yazarSirasi: 0 }, alanlar)).toEqual({
+      yazarSirasi: 'En az 1 olmalıdır',
+    });
+    expect(faaliyetDogrula({ ...taban, yazarSayisi: 2.5, yazarSirasi: 1 }, alanlar)).toEqual({
+      yazarSayisi: 'Tam sayı olmalıdır',
+    });
+    expect(faaliyetDogrula({ ...taban, yazarSayisi: 3, yazarSirasi: 1.5 }, alanlar)).toEqual({
+      yazarSirasi: 'Tam sayı olmalıdır',
+    });
+  });
+
+  it('gizli alanlar kaydetmeyi engellemez', () => {
+    const a = formAlanlari(turBul('K-3'), kuralSeti, 'DOCENT');
+    expect(faaliyetDogrula({ baslik: 'x', miktar: -2, ozellikler: { rol: 'yurutucu' } }, a)).toEqual({});
+    expect(faaliyetDogrula({ baslik: 'x', miktar: -2, ozellikler: { rol: 'bursiyer' } }, a)).toEqual({
+      miktar: 'Negatif olamaz',
+    });
+  });
+
+  it('başlıca eser kutusu temel alana göre de süzülür', () => {
+    const al = (kod, kadro, temelAlan) =>
+      formAlanlari(turBul(kod), kuralSeti, kadro, temelAlan).map((a) => a.ad);
+    // A-3a: MUH DR_OGR ve MIM_SOS_SAG DR_OGR/DOC_PROF kurallarında var; D-1 yalnız MIM_SOS_SAG DR_OGR
+    expect(al('D-1', 'DR_OGR_UYESI', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    expect(al('D-1', 'DR_OGR_UYESI', 'MUH')).not.toContain('baslicaEser');
+    expect(al('A-3a', 'DOCENT', 'MUH')).not.toContain('baslicaEser');
+    expect(al('A-3a', 'DOCENT', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    expect(al('A-3a', 'DOCENT')).toContain('baslicaEser');
+  });
+
+  it('SECENEKLI: ikinciDanismanCarpani yoksa varsayılan 0.5 ile onay gösterilir', () => {
+    const tur = { kod: 'Z-1', puanlamaYontemi: 'SECENEKLI', yontemParametreleri: {}, secenekler: [] };
+    expect(formAlanlari(tur, kuralSeti, 'DOCENT').map((a) => a.ad)).toContain('ozellikler.ikinciDanisman');
+  });
+
+  it('ROL: bursiyer süre alanı bursiyerMinAy yardım metnini taşır (varsayılan 6)', () => {
+    expect(alan('K-3', 'miktar').yardim).toBe('En az 6 ay olmalıdır (daha kısa sürede puan verilmez)');
+    const tur = { kod: 'Z-2', puanlamaYontemi: 'ROL', yontemParametreleri: { roller: { bursiyer: 1 }, bursiyerMinAy: 9 }, secenekler: [] };
+    expect(formAlanlari(tur, kuralSeti, 'DOCENT').find((a) => a.ad === 'miktar').yardim).toContain('En az 9 ay');
+    delete tur.yontemParametreleri.bursiyerMinAy;
+    expect(formAlanlari(tur, kuralSeti, 'DOCENT').find((a) => a.ad === 'miktar').yardim).toContain('En az 6 ay');
+  });
+});
