@@ -1,6 +1,7 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useKuralSeti } from '../api/kancalar.js';
+import JsonYukleDugmesi from '../bilesenler/JsonYukleDugmesi.jsx';
 
 function tarihYaz(iso) {
   if (!iso) return '';
@@ -32,9 +33,7 @@ export default function Baslangic() {
         <Button variant="contained" onClick={() => gec('/hesapla')}>
           Hesaplamaya başla
         </Button>
-        <Button variant="outlined" onClick={() => gec('/hesapla')}>
-          JSON yükle
-        </Button>
+        <JsonYukleDugmesi onYuklendi={({ uyari }) => gec('/hesapla', { state: { uyari } })} />
       </Stack>
     </Stack>
   );

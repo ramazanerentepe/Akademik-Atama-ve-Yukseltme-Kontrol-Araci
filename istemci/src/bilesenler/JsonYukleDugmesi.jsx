@@ -1,0 +1,45 @@
+import { useRef, useState } from 'react';
+import { Alert, Button } from '@mui/material';
+import { useKuralSeti } from '../api/kancalar.js';
+import { useKayit } from '../kayit/KayitSaglayici.jsx';
+
+/**
+ * Dosya seçtirip kayıtlı JSON'u yükler. Başarıda `onYuklendi({ uyari })` çağrılır;
+ * dosya okunamazsa "Dosya okunamadı" gösterilir.
+ */
+export default function JsonYukleDugmesi({ onYuklendi }) {
+  const { veri } = useKuralSeti();
+  const { jsonYukle } = useKayit();
+  const girdi = useRef(null);
+  const [hata, setHata] = useState(false);
+
+  async function dosyaSecildi(olay) {
+    const dosya = olay.target.files?.[0];
+    olay.target.value = '';
+    if (!dosya) return;
+    try {
+      const sonuc = await jsonYukle(dosya, veri?.guncellenmeTarihi ?? null);
+      setHata(false);
+      onYuklendi?.(sonuc);
+    } catch {
+      setHata(true);
+    }
+  }
+
+  return (
+    <>
+      <Button variant="outlined" onClick={() => girdi.current?.click()}>
+        JSON yükle
+      </Button>
+      <input
+        ref={girdi}
+        type="file"
+        accept="application/json,.json"
+        hidden
+        data-testid="json-dosyasi"
+        onChange={dosyaSecildi}
+      />
+      {hata && <Alert severity="error">Dosya okunamadı</Alert>}
+    </>
+  );
+}
