@@ -1,9 +1,11 @@
-import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Alert, Box, Button, Paper, Stack, Step, StepLabel, Stepper, Typography } from '@mui/material';
 import { useKuralSeti } from '../../api/kancalar.js';
 import JsonYukleDugmesi from '../../bilesenler/JsonYukleDugmesi.jsx';
 import { useKayit } from '../../kayit/KayitSaglayici.jsx';
+import { useHesap } from '../../hesap/useHesap.js';
+import FaaliyetAdimi from './FaaliyetAdimi.jsx';
 import KadroAlanAdimi from './KadroAlanAdimi.jsx';
 import TarihBeyanAdimi from './TarihBeyanAdimi.jsx';
 
@@ -15,18 +17,43 @@ function adimHazirMi(adim, aday) {
   return true;
 }
 
+/** Gereksinimi karşılanmamış ilk adım; hepsi hazırsa son adım. */
+function ulasilabilirSonAdim(aday) {
+  const eksik = ADIMLAR.findIndex((_, adim) => !adimHazirMi(adim, aday));
+  return eksik === -1 ? ADIMLAR.length - 1 : eksik;
+}
+
 export default function HesapSihirbazi() {
-  const { veri } = useKuralSeti();
+  const { veri, kuralSeti } = useKuralSeti();
   const { durum, gonder, jsonIndir } = useKayit();
+  const { rapor, hata } = useHesap(kuralSeti, durum);
   const konum = useLocation();
-  const [adim, setAdim] = useState(0);
+  const gec = useNavigate();
+  const [istenenAdim, setAdim] = useState(0);
   const [uyari, setUyari] = useState(konum.state?.uyari ?? null);
   const { aday } = durum;
+  // JSON yüklemesi gibi bir değişiklik gereksinimi bozarsa adım ilk eksik adıma çekilir.
+  const sinir = ulasilabilirSonAdim(aday);
+  const adim = Math.min(istenenAdim, sinir);
   const sonAdim = adim === ADIMLAR.length - 1;
+
+  useEffect(() => {
+    if (istenenAdim > sinir) setAdim(sinir);
+  }, [istenenAdim, sinir]);
+
+  // Başlangıç sayfasından taşınan uyarı bir kez okunur, gezinme durumundan silinir.
+  useEffect(() => {
+    if (konum.state?.uyari) gec(konum.pathname, { replace: true, state: null });
+  }, [konum.state, konum.pathname, gec]);
 
   return (
     <Stack spacing={3}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' } }}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        useFlexGap
+        sx={{ alignItems: { sm: 'center' }, flexWrap: 'wrap' }}
+      >
         <Typography sx={{ flexGrow: 1 }}>🔒 Veriler yalnızca bu tarayıcıda</Typography>
         <Button variant="outlined" onClick={() => jsonIndir(veri?.guncellenmeTarihi ?? null)}>
           JSON indir
@@ -57,7 +84,16 @@ export default function HesapSihirbazi() {
             onBeyanDegis={(anahtar, deger) => gonder({ tur: 'BEYAN_GUNCELLE', anahtar, deger })}
           />
         )}
-        {adim === 2 && <Typography color="text.secondary">Faaliyet girişi bu adımda yer alacak.</Typography>}
+        {adim === 2 && (
+          <FaaliyetAdimi
+            kuralSetiVeri={veri}
+            kuralSeti={kuralSeti}
+            durum={durum}
+            rapor={rapor}
+            hata={hata}
+            gonder={gonder}
+          />
+        )}
         {adim === 3 && <Typography color="text.secondary">Sonuç raporu bu adımda yer alacak.</Typography>}
       </Paper>
       <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>

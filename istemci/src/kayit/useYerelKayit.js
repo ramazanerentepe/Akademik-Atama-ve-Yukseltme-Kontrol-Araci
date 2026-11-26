@@ -150,7 +150,8 @@ export function useYerelKayit() {
       baglanti.click();
     } finally {
       baglanti.remove();
-      URL.revokeObjectURL(url);
+      // İndirme başlamadan URL geçersiz olmasın diye bir sonraki turda serbest bırakılır.
+      setTimeout(() => URL.revokeObjectURL(url), 0);
     }
   }, []);
 

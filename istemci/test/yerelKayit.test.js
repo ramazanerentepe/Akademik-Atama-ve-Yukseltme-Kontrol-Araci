@@ -87,7 +87,7 @@ describe('useYerelKayit', () => {
   });
 
   it('jsonIndir doğru adla dosya indirir ve URL serbest bırakılır', () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout'] });
     vi.setSystemTime(new Date('2026-03-04T12:00:00'));
     URL.createObjectURL = vi.fn(() => 'blob:x');
     URL.revokeObjectURL = vi.fn();
@@ -100,8 +100,11 @@ describe('useYerelKayit', () => {
     expect(indirilen).toBe('akademik-puan-2026-03-04.json');
     expect(URL.createObjectURL).toHaveBeenCalledOnce();
     expect(URL.createObjectURL.mock.calls[0][0]).toBeInstanceOf(Blob);
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:x');
     expect(document.querySelector('a[download]')).toBeNull();
+    // İndirmenin başlaması için URL bir sonraki turda serbest bırakılır.
+    expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(0);
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:x');
   });
 
   it('indirilen dosya geri yüklenince aynı durum elde edilir', async () => {

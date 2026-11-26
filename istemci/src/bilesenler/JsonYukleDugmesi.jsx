@@ -39,7 +39,11 @@ export default function JsonYukleDugmesi({ onYuklendi }) {
         data-testid="json-dosyasi"
         onChange={dosyaSecildi}
       />
-      {hata && <Alert severity="error">Dosya okunamadı</Alert>}
+      {hata && (
+        <Alert severity="error" sx={{ flexBasis: '100%' }}>
+          Dosya okunamadı
+        </Alert>
+      )}
     </>
   );
 }

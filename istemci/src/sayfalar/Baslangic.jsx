@@ -29,7 +29,7 @@ export default function Baslangic() {
           </Typography>
         </Box>
       )}
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <Button variant="contained" onClick={() => gec('/hesapla')}>
           Hesaplamaya başla
         </Button>
