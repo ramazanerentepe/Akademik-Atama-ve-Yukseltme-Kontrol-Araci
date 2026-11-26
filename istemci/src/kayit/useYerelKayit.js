@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react';
+import { bugunMetni } from '../tarih.js';
 
 const ANAHTAR = 'akademik-puan-kayit';
-const SURUM_UYARISI = 'Bu kayıt farklı bir kural seti sürümüyle oluşturulmuş, sonuçlar değişebilir.';
+export const SURUM_UYARISI = 'Bu kayıt farklı bir kural seti sürümüyle oluşturulmuş, sonuçlar değişebilir.';
 
 function bosAday() {
   return {
@@ -42,7 +43,17 @@ function bosFaaliyet(alanlar) {
   };
 }
 
+/**
+ * Eylemde `damga` (güncel kural seti sürümü) varsa kayıt bu sürümle damgalanır; böylece kayıt
+ * en son hangi kural setiyle düzenlendiği bilinir. YUKLE ve SIFIRLA kendi damgasını belirler.
+ */
 export function kayitReducer(durum, eylem) {
+  const yeni = eylemUygula(durum, eylem);
+  if (!eylem.damga || eylem.tur === 'YUKLE' || eylem.tur === 'SIFIRLA') return yeni;
+  return { ...yeni, kuralSetiGuncellenme: eylem.damga };
+}
+
+function eylemUygula(durum, eylem) {
   switch (eylem.tur) {
     case 'ADAY_GUNCELLE':
       return { ...durum, aday: { ...durum.aday, ...eylem.alanlar } };
@@ -64,6 +75,8 @@ export function kayitReducer(durum, eylem) {
       return eylem.durum;
     case 'SIFIRLA':
       return baslangicDurumu();
+    case 'SURUM_DAMGALA':
+      return durum;
     default:
       return durum;
   }
@@ -116,18 +129,17 @@ function dosyaMetni(dosya) {
   });
 }
 
-function bugunMetni() {
-  const t = new Date();
-  const iki = (n) => String(n).padStart(2, '0');
-  return `${t.getFullYear()}-${iki(t.getMonth() + 1)}-${iki(t.getDate())}`;
-}
-
 /**
  * Kullanıcının girdiği verileri tarayıcıda (localStorage) saklar, JSON olarak indirir ve yükler.
  * Hiçbir veri sunucuya gönderilmez.
+ * @param {string|null} [guncelSurum] Yüklü kural setinin sürümü; verilirse her düzenleme kaydı bu sürümle damgalar.
  */
-export function useYerelKayit() {
-  const [durum, gonder] = useReducer(kayitReducer, undefined, kayitOku);
+export function useYerelKayit(guncelSurum) {
+  const [durum, dispatch] = useReducer(kayitReducer, undefined, kayitOku);
+  const gonder = useCallback(
+    (eylem) => dispatch(guncelSurum ? { ...eylem, damga: guncelSurum } : eylem),
+    [guncelSurum],
+  );
   const durumRef = useRef(durum);
   durumRef.current = durum;
 
@@ -167,7 +179,7 @@ export function useYerelKayit() {
       yeni = null;
     }
     if (!yeni) throw new Error('Dosya okunamadı');
-    gonder({ tur: 'YUKLE', durum: yeni });
+    dispatch({ tur: 'YUKLE', durum: yeni });
     const uyari = guncelSurum !== undefined && yeni.kuralSetiGuncellenme !== guncelSurum ? SURUM_UYARISI : null;
     return { uyari };
   }, []);

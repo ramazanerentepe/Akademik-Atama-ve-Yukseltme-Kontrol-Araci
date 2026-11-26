@@ -151,6 +151,68 @@ describe('Zorunlu tarihler', () => {
   });
 });
 
+describe('Kural seti sürüm uyarısı', () => {
+  const UYARI = /farklı bir kural seti sürümüyle oluşturulmuş/;
+  const depola = (damga) =>
+    localStorage.setItem(
+      'akademik-puan-kayit',
+      JSON.stringify({
+        surum: 1,
+        kuralSetiGuncellenme: damga,
+        aday: { kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2015-06-01' },
+        faaliyetler: [],
+      }),
+    );
+  const damga = () => JSON.parse(localStorage.getItem('akademik-puan-kayit')).kuralSetiGuncellenme;
+
+  it('kayıtlı damga güncel sürümden farklıysa açılışta uyarır; kapatınca damga yenilenir', async () => {
+    depola('2020-01-01T00:00:00.000Z');
+    const ilk = ciz();
+    expect(await screen.findByText(UYARI)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
+    await waitFor(() => expect(damga()).toBe(kuralSetiJson.guncellenmeTarihi));
+
+    ilk.unmount();
+    ciz();
+    await screen.findByRole('radio', { name: 'Doçent' });
+    expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
+  });
+
+  it('bir sonraki düzenleme uyarıyı kaldırır ve damgayı yeniler', async () => {
+    depola('2020-01-01T00:00:00.000Z');
+    ciz();
+    expect(await screen.findByText(UYARI)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: 'Mimarlık, Sosyal, Beşeri, İdari ve Sağlık Bilimleri' }));
+    expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
+    await waitFor(() => expect(damga()).toBe(kuralSetiJson.guncellenmeTarihi));
+  });
+
+  it('damga güncel sürümle aynıysa ya da hiç yoksa uyarmaz', async () => {
+    depola(kuralSetiJson.guncellenmeTarihi);
+    const ilk = ciz();
+    await screen.findByRole('radio', { name: 'Doçent' });
+    expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
+    ilk.unmount();
+    depola(null);
+    ciz();
+    await screen.findByRole('radio', { name: 'Doçent' });
+    expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
+  });
+
+  it('JSON yüklemeden gelen uyarı tek bir uyarı olarak görünür', async () => {
+    ciz();
+    await screen.findByRole('radio', { name: 'Doçent' });
+    const dosya = new File(
+      [JSON.stringify({ surum: 1, kuralSetiGuncellenme: '2020-01-01T00:00:00.000Z', aday: { kadro: 'DOCENT' }, faaliyetler: [] })],
+      'k.json',
+      { type: 'application/json' },
+    );
+    await userEvent.upload(screen.getByTestId('json-dosyasi'), dosya);
+    expect(await screen.findAllByText(UYARI)).toHaveLength(1);
+  });
+});
+
 describe('Verileri temizle', () => {
   it('onay sorar; onaylanınca veriler silinir ve 1. adıma dönülür', async () => {
     await sihirbaziAc();

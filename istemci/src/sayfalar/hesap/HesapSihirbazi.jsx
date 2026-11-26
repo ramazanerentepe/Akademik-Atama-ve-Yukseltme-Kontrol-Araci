@@ -6,6 +6,7 @@ import {
 } from '@mui/material';
 import { useKuralSeti } from '../../api/kancalar.js';
 import JsonYukleDugmesi from '../../bilesenler/JsonYukleDugmesi.jsx';
+import { SURUM_UYARISI } from '../../kayit/useYerelKayit.js';
 import { useKayit } from '../../kayit/KayitSaglayici.jsx';
 import { useHesap } from '../../hesap/useHesap.js';
 import FaaliyetAdimi from './FaaliyetAdimi.jsx';
@@ -42,6 +43,11 @@ export default function HesapSihirbazi() {
   const [temizleniyor, setTemizleniyor] = useState(false);
   const [uyari, setUyari] = useState(konum.state?.uyari ?? null);
   const { aday } = durum;
+  // Kayıt başka bir kural seti sürümüyle düzenlenmişse uyarılır; kapatmak ya da düzenlemek damgayı yeniler.
+  const surumEski = Boolean(
+    veri?.guncellenmeTarihi && durum.kuralSetiGuncellenme && durum.kuralSetiGuncellenme !== veri.guncellenmeTarihi,
+  );
+  const gorunenUyari = uyari ?? (surumEski ? SURUM_UYARISI : null);
   // JSON yüklemesi gibi bir değişiklik gereksinimi bozarsa adım ilk eksik adıma çekilir.
   const sinir = ulasilabilirSonAdim(aday);
   const adim = Math.min(istenenAdim, sinir);
@@ -55,6 +61,11 @@ export default function HesapSihirbazi() {
   useEffect(() => {
     if (konum.state?.uyari) gec(konum.pathname, { replace: true, state: null });
   }, [konum.state, konum.pathname, gec]);
+
+  function uyariyiKapat() {
+    setUyari(null);
+    gonder({ tur: 'SURUM_DAMGALA' });
+  }
 
   function temizle() {
     gonder({ tur: 'SIFIRLA' });
@@ -93,9 +104,9 @@ export default function HesapSihirbazi() {
           </Button>
         </DialogActions>
       </Dialog>
-      {uyari && (
-        <Alert severity="warning" onClose={() => setUyari(null)}>
-          {uyari}
+      {gorunenUyari && (
+        <Alert severity="warning" onClose={uyariyiKapat}>
+          {gorunenUyari}
         </Alert>
       )}
       <Stepper className="yazdirma-gizle" activeStep={adim} alternativeLabel>

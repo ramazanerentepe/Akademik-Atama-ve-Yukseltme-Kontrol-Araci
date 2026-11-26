@@ -170,3 +170,47 @@ describe('useYerelKayit', () => {
     expect(sonuc.uyari).toBeNull();
   });
 });
+
+describe('kural seti sürüm damgası', () => {
+  const kayitliDamga = () => JSON.parse(localStorage.getItem(ANAHTAR)).kuralSetiGuncellenme;
+
+  it('kural seti yüklüyken yapılan her değişiklik güncel sürümü damgalar', () => {
+    const { result } = renderHook(() => useYerelKayit('2026-11-25T14:32:00.000Z'));
+    act(() => result.current.gonder({ tur: 'ADAY_GUNCELLE', alanlar: { kadro: 'DOCENT' } }));
+    expect(result.current.durum.kuralSetiGuncellenme).toBe('2026-11-25T14:32:00.000Z');
+    expect(kayitliDamga()).toBe('2026-11-25T14:32:00.000Z');
+
+    act(() => result.current.gonder({ tur: 'BEYAN_GUNCELLE', anahtar: 'X', deger: 1 }));
+    act(() => result.current.gonder({ tur: 'FAALIYET_EKLE', faaliyet: { kod: 'A-1a' } }));
+    expect(result.current.durum.kuralSetiGuncellenme).toBe('2026-11-25T14:32:00.000Z');
+  });
+
+  it('sürüm verilmezse damga değişmez', () => {
+    const { result } = renderHook(() => useYerelKayit());
+    act(() => result.current.gonder({ tur: 'ADAY_GUNCELLE', alanlar: { kadro: 'DOCENT' } }));
+    expect(result.current.durum.kuralSetiGuncellenme).toBeNull();
+  });
+
+  it('SURUM_DAMGALA yalnızca damgayı yeniler', () => {
+    localStorage.setItem(
+      ANAHTAR,
+      JSON.stringify({ surum: 1, kuralSetiGuncellenme: 'eski', aday: { kadro: 'DOCENT' }, faaliyetler: [] }),
+    );
+    const { result } = renderHook(() => useYerelKayit('yeni'));
+    expect(result.current.durum.kuralSetiGuncellenme).toBe('eski');
+    act(() => result.current.gonder({ tur: 'SURUM_DAMGALA' }));
+    expect(result.current.durum.kuralSetiGuncellenme).toBe('yeni');
+    expect(result.current.durum.aday.kadro).toBe('DOCENT');
+  });
+
+  it('SIFIRLA damgayı da temizler, JSON yükleme dosyadaki damgayı korur', async () => {
+    const { result } = renderHook(() => useYerelKayit('yeni'));
+    act(() => result.current.gonder({ tur: 'ADAY_GUNCELLE', alanlar: { kadro: 'DOCENT' } }));
+    act(() => result.current.gonder({ tur: 'SIFIRLA' }));
+    expect(result.current.durum.kuralSetiGuncellenme).toBeNull();
+    await act(() =>
+      result.current.jsonYukle(dosya('{"surum":1,"kuralSetiGuncellenme":"dosya","aday":{},"faaliyetler":[]}'), 'yeni'),
+    );
+    expect(result.current.durum.kuralSetiGuncellenme).toBe('dosya');
+  });
+});
