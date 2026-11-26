@@ -12,6 +12,7 @@
   "scripts": {
     "db:baslat": "docker compose up -d --wait mysql",
     "sunucu": "npm run dev -w @akademik-puan/sunucu",
+    "istemci": "npm run dev -w @akademik-puan/istemci",
     "test": "npm run test --workspaces --if-present"
   },
   "engines": {
