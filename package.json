@@ -13,9 +13,13 @@
     "db:baslat": "docker compose up -d --wait mysql",
     "sunucu": "npm run dev -w @akademik-puan/sunucu",
     "istemci": "npm run dev -w @akademik-puan/istemci",
+    "dev": "npm run db:baslat && concurrently -k -n sunucu,istemci -c blue,green \"npm run sunucu\" \"npm run istemci\"",
     "test": "npm run test --workspaces --if-present"
   },
   "engines": {
     "node": ">=20.19"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.0"
   }
 }
