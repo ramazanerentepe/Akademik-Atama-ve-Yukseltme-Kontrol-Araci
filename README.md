@@ -34,7 +34,7 @@ npm run db:uygula -w @akademik-puan/sunucu    # migration'ları uygular (tablola
 npm run db:seed -w @akademik-puan/sunucu      # kural setini ve admin hesabını yükler
 ```
 
-`JWT_GIZLI` uzun ve rastgele olmalıdır (en az 32 karakter); `JWT_SURE` isteğe bağlıdır (varsayılan `8h`). `.env` dosyası commit edilmez.
+`JWT_GIZLI` uzun ve rastgele olmalıdır (en az 32 karakter); `JWT_SURE` isteğe bağlıdır (varsayılan `8h`). `SUNUCU_PORT` API'nin portudur (varsayılan `3001`); arayüzün geliştirme proxy'si de aynı değişkeni kök `.env` dosyasından okur, portu değiştirirseniz ikisi birlikte güncellenir. Genel `PORT` değişkeni kullanılmaz. `.env` dosyası commit edilmez.
 
 ### Her gün
 
@@ -42,16 +42,18 @@ npm run db:seed -w @akademik-puan/sunucu      # kural setini ve admin hesabını
 npm run dev
 ```
 
-Komut MySQL'i başlatır, ardından API'yi (`http://localhost:3001`) ve arayüzü birlikte açar. Tarayıcıda **http://localhost:5173** adresini açın. Durdurmak için `Ctrl+C`.
+Komut MySQL'i başlatır, ardından API'yi (varsayılan `http://localhost:3001`) ve arayüzü birlikte açar. Tarayıcıda **http://localhost:5173** adresini açın. Durdurmak için `Ctrl+C`.
 
 ### Site nasıl kullanılır
 
-1. Kadroyu seçin (doktor öğretim üyesi, doçent, profesör).
-2. Temel alanı seçin.
-3. Yayın, proje ve diğer faaliyetlerinizi girin.
-4. Sonuç raporunda her koşul için gerekli, mevcut ve eksik puanı görün; raporu yazdırabilirsiniz.
+1. **Kadro ve alan:** kadroyu (doktor öğretim üyesi, doktor öğretim üyesi yeniden atama, doçent, profesör) ve temel alanı seçin.
+2. **Tarihler ve beyanlar:** doktora tarihini girin; profesör için doçentlik tarihi, yeniden atama için son atama tarihi de zorunludur. Kadroya göre istenen beyanları (dil puanı, post-doktora süresi vb.) doldurun. Tarih sınırlı koşullar bu tarihlere bakar; girilmezse o koşullarda faaliyet sayılmaz ve rapor bunu söyler.
+3. **Faaliyetler:** yayın, proje ve diğer faaliyetlerinizi girin. Tarihi olmayan faaliyet tarih sınırlı koşullarda sayılmaz.
+4. **Sonuç:** her koşul için gerekli, mevcut ve eksik puanı görün; raporu yazdırabilirsiniz.
 
-Girdiğiniz veriler yalnızca tarayıcınızda saklanır, sunucuya gönderilmez. **JSON indir** ile kaydedip **JSON yükle** ile geri alabilirsiniz.
+Girdiğiniz veriler yalnızca tarayıcınızda saklanır, sunucuya gönderilmez. **JSON indir** ile kaydedip **JSON yükle** ile geri alabilirsiniz; **Verileri temizle** kayıtlı verileri siler (önce JSON indirin). Kayıt farklı bir kural seti sürümüyle oluşturulmuşsa site bunu uyarıyla bildirir.
+
+Açık duran kullanıcı sekmeleri admin panelindeki değişiklikleri sayfa yenilenince alır; yenilenmezse sekmeye geri dönüldüğünde, yüklü kural seti 5 dakikadan eskiyse yeniden çekilir.
 
 ### Admin paneli
 

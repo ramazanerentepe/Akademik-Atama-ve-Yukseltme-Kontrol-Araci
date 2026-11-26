@@ -24,7 +24,7 @@ function KullaniciYollari() {
         <Routes>
           <Route path="/" element={<Baslangic />} />
           <Route path="/hesapla" element={<HesapSihirbazi />} />
-          {/* Geçici: diğer yollar eklenene kadar bilinmeyen yollar ana sayfaya yönlenir */}
+          {/* Bilinmeyen yollar ana sayfaya yönlenir */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </KayitSaglayici>
