@@ -6,7 +6,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import App from '../src/App.jsx';
 import AdminKorumasi from '../src/sayfalar/admin/AdminKorumasi.jsx';
 import AdminGiris from '../src/sayfalar/admin/AdminGiris.jsx';
-import { useAdminIstek } from '../src/api/kancalar.js';
+import { adminOturumunuSifirla, useAdminIstek } from '../src/api/kancalar.js';
 
 const ANAHTAR = 'akademik-puan-admin';
 const ayarlar = { v7_startTransition: true, v7_relativeSplatPath: true };
@@ -35,7 +35,10 @@ async function girisDoldur(eposta, sifre) {
   await kullanici.click(screen.getByRole('button', { name: 'Giriş yap' }));
 }
 
-beforeEach(() => sessionStorage.clear());
+beforeEach(() => {
+  sessionStorage.clear();
+  adminOturumunuSifirla();
+});
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Admin girişi', () => {
@@ -81,7 +84,57 @@ describe('Admin girişi', () => {
   });
 });
 
+describe('Giriş sağlamlığı', () => {
+  it('sessionStorage hata verirse oturum sekme ömrü boyunca bellekte çalışır', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('kota');
+    });
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('erişim yok');
+    });
+    vi.stubGlobal('fetch', vi.fn(() => yanit({ token: 'bellek-token' })));
+    uygulamayiCiz('/admin/giris');
+    await girisDoldur('admin@ktun.edu.tr', 'sifre123');
+    expect(await screen.findByRole('heading', { name: 'Puanlar' })).toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+
+  it('token içermeyen 200 yanıtı formda Geçersiz yanıt hatası gösterir', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => yanit({})));
+    uygulamayiCiz('/admin/giris');
+    await girisDoldur('admin@ktun.edu.tr', 'sifre123');
+    expect(await screen.findByText('Geçersiz yanıt')).toBeInTheDocument();
+    expect(sessionStorage.getItem(ANAHTAR)).toBeNull();
+  });
+});
+
 describe('401 yanıtı', () => {
+  it('eski token için gelen geç 401 yeni oturumu kapatmaz', async () => {
+    sessionStorage.setItem(ANAHTAR, 'eski');
+    let bitir;
+    vi.stubGlobal('fetch', vi.fn(() => new Promise((coz) => { bitir = () => coz(new Response('{"hata":"x"}', { status: 401 })); })));
+    function Probe() {
+      const istek = useAdminIstek();
+      return <button onClick={() => istek('/api/admin/puanlar').catch(() => {})}>Getir</button>;
+    }
+    render(
+      <MemoryRouter initialEntries={['/admin/x']} future={ayarlar}>
+        <Routes>
+          <Route path="/admin/giris" element={<AdminGiris />} />
+          <Route path="/admin" element={<AdminKorumasi />}>
+            <Route path="x" element={<Probe />} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Getir' }));
+    sessionStorage.setItem(ANAHTAR, 'yeni');
+    bitir();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(sessionStorage.getItem(ANAHTAR)).toBe('yeni');
+    expect(screen.getByRole('button', { name: 'Getir' })).toBeInTheDocument();
+  });
+
   function Sorgu() {
     const istek = useAdminIstek();
     return <button onClick={() => istek('/api/admin/puanlar').catch(() => {})}>Getir</button>;

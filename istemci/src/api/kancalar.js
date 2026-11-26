@@ -45,20 +45,26 @@ const SURE_DOLDU_MESAJI = 'Oturum süresi doldu, yeniden giriş yapın';
 const dinleyiciler = new Set();
 let oturumMesaji = '';
 
+// sessionStorage okunamaz ya da yazılamazsa (gizli mod, kota, politika) token sekme ömrü boyunca bellekte tutulur.
+let bellekToken = '';
+
 function tokenOku() {
   try {
-    return sessionStorage.getItem(OTURUM_ANAHTARI) ?? '';
+    const kayitli = sessionStorage.getItem(OTURUM_ANAHTARI);
+    if (kayitli) return kayitli;
   } catch {
-    return '';
+    // Bellekteki token kullanılır.
   }
+  return bellekToken;
 }
 
 function tokenYaz(token) {
+  bellekToken = '';
   try {
     if (token) sessionStorage.setItem(OTURUM_ANAHTARI, token);
     else sessionStorage.removeItem(OTURUM_ANAHTARI);
   } catch {
-    // Depolama kullanılamıyorsa token kaydedilemez; oturum yenilemede kaybolur.
+    bellekToken = token;
   }
 }
 
@@ -91,6 +97,12 @@ export function useAdminOturum() {
     /** @param {string} eposta @param {string} sifre */
     async girisYap(eposta, sifre) {
       const yanit = await apiIstek('/api/admin/giris', { method: 'POST', govde: { eposta, sifre } });
+      if (typeof yanit?.token !== 'string' || !yanit.token) {
+        const hata = new Error('Geçersiz yanıt');
+        hata.durum = 0;
+        hata.mesaj = 'Geçersiz yanıt';
+        throw hata;
+      }
       tokenYaz(yanit.token);
       oturumMesaji = '';
       bildir();
@@ -107,11 +119,20 @@ export function useAdminOturum() {
  */
 export function useAdminIstek() {
   return useCallback(async (/** @type {string} */ yol, secenekler = {}) => {
+    const kullanilan = tokenOku();
     try {
-      return await apiIstek(yol, { ...secenekler, token: tokenOku() });
+      return await apiIstek(yol, { ...secenekler, token: kullanilan });
     } catch (err) {
-      if (err?.durum === 401) oturumuKapat(SURE_DOLDU_MESAJI);
+      // Eski token'dan gelen geç 401, yeni oturumu kapatmamalıdır.
+      if (err?.durum === 401 && tokenOku() === kullanilan) oturumuKapat(SURE_DOLDU_MESAJI);
       throw err;
     }
   }, []);
+}
+
+/** Yalnızca testler için: modül düzeyindeki oturum durumunu sıfırlar. */
+export function adminOturumunuSifirla() {
+  bellekToken = '';
+  oturumMesaji = '';
+  bildir();
 }
