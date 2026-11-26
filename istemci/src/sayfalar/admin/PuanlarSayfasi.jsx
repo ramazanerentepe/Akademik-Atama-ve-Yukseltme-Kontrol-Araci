@@ -29,7 +29,7 @@ function PuanHucresi({ tur, secenek, hataBildir }) {
   const [girdi, setGirdi] = useState(/** @type {string | null} */ (null));
 
   async function kaydet() {
-    if (girdi === null) return;
+    if (guncelle.isPending || girdi === null) return;
     const puan = sayiCoz(girdi);
     if (puan === null) {
       hataBildir(`${tur.kod} ${secenek.etiket}: geçerli bir puan girin`);
@@ -63,9 +63,7 @@ function PuanHucresi({ tur, secenek, hataBildir }) {
           setGirdi(null);
         }
       }}
-      onBlur={() => {
-        if (!guncelle.isPending) kaydet();
-      }}
+      onBlur={kaydet}
       slotProps={{
         htmlInput: { inputMode: 'decimal', readOnly: guncelle.isPending, 'aria-label': `${tur.kod} ${secenek.etiket} puanı` },
       }}

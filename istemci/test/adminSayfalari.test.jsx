@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
@@ -99,6 +99,30 @@ describe('Puanlar sayfası', () => {
     const anahtarlar = gecersizKil.mock.calls.map(([secim]) => JSON.stringify(secim.queryKey));
     expect(anahtarlar).toContain('["kural-seti"]');
     expect(anahtarlar).toContain('["admin-kural-seti"]');
+  });
+
+  it('kayıt sürerken ikinci Enter aynı puanı yeniden göndermez', async () => {
+    const { yazmalar, fetchSahte } = sahteSunucu();
+    const gercek = fetchSahte.getMockImplementation();
+    let birak;
+    const bekle = new Promise((coz) => {
+      birak = coz;
+    });
+    fetchSahte.mockImplementation(async (yol, secenek = {}) => {
+      if ((secenek.method ?? 'GET') !== 'GET') await bekle;
+      return gercek(yol, secenek);
+    });
+    ciz('/admin/puanlar');
+    const alan = await screen.findByRole('textbox', { name: puanAdi });
+    const kullanici = userEvent.setup();
+    await kullanici.clear(alan);
+    await kullanici.type(alan, '95{Enter}');
+    fireEvent.keyDown(screen.getByRole('textbox', { name: puanAdi }), { key: 'Enter' });
+    fireEvent.keyDown(screen.getByRole('textbox', { name: puanAdi }), { key: 'Enter' });
+    birak();
+
+    await waitFor(() => expect(screen.getByRole('textbox', { name: puanAdi })).toHaveValue('95'));
+    expect(yazmalar).toHaveLength(1);
   });
 
   it('Escape değişikliği iptal eder ve istek atmaz', async () => {
