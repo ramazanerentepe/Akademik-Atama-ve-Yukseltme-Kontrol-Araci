@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material';
+import { useKaydedilmemisDegisiklik } from './KaydedilmemisDegisiklik.jsx';
 import { hataMetni, sayiCoz, sayiYaz } from './yardimcilar.js';
 
 /** Yalnızca tam sayı olabilen yaprak anahtarları (sunucudakiyle aynı). */
@@ -56,6 +57,9 @@ export default function SayisalParametreDuzenleyici({ deger, onKaydet, etiketOnE
 
   const anahtar = (yol) => yol.join('.');
   const degisenAnahtarlar = sayisal.filter((y) => anahtar(y.yol) in girdi && girdi[anahtar(y.yol)] !== sayiYaz(y.deger));
+  useKaydedilmemisDegisiklik(
+    degisenAnahtarlar.length > 0 ? `${etiketOnEki || 'Parametre'}: kaydedilmemiş düzenlemeler var` : null,
+  );
 
   async function kaydet(olay) {
     olay.preventDefault();

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Box, Button, IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
 import { useAdminGuncelle, useAdminKuralSeti } from '../../api/kancalar.js';
 import AdminSayfa from './AdminSayfa.jsx';
+import { useKaydedilmemisDegisiklik } from './KaydedilmemisDegisiklik.jsx';
 import { hataMetni, sayiCoz, sayiYaz } from './yardimcilar.js';
 
 const bosYazi = (d) => (d === null || d === undefined ? '' : sayiYaz(d));
@@ -29,6 +30,11 @@ function Ek1Tablosu({ kayitli }) {
   const guncelle = useAdminGuncelle('/api/admin/yazar-carpanlari', 'PUT');
   const [satirlar, setSatirlar] = useState(() => satirlaraCevir(kayitli));
   const [hata, setHata] = useState('');
+  useKaydedilmemisDegisiklik(
+    JSON.stringify(satirlar) !== JSON.stringify(satirlaraCevir(kayitli))
+      ? 'Ek-1 tablosunda kaydedilmemiş düzenlemeler var'
+      : null,
+  );
 
   const alanDegistir = (i, alan, deger) =>
     setSatirlar((s) => s.map((satir, j) => (j === i ? { ...satir, [alan]: deger } : satir)));

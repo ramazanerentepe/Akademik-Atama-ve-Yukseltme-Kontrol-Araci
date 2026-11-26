@@ -376,6 +376,7 @@ describe('Admin oturumu', () => {
     const kullanici = userEvent.setup();
     await kullanici.clear(alan);
     await kullanici.type(alan, '80{Enter}');
+    await kullanici.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Girişe git' }));
     expect(await screen.findByRole('heading', { name: 'Yönetim girişi' })).toBeInTheDocument();
     expect(sessionStorage.getItem(ANAHTAR)).toBeNull();
   });

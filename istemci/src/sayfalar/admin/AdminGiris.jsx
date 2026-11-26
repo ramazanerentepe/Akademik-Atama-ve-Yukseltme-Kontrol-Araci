@@ -1,17 +1,26 @@
 import { useState } from 'react';
 import { Alert, Box, Button, Paper, Stack, TextField, Typography } from '@mui/material';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAdminOturum } from '../../api/kancalar.js';
+
+const VARSAYILAN_YOL = '/admin/puanlar';
+
+/** Yalnızca yönetim alanındaki yollara dönülür; giriş sayfasının kendisine ya da dışarıya dönülmez. */
+function donusYolu(durum) {
+  const yol = durum?.from;
+  return typeof yol === 'string' && yol.startsWith('/admin/') && yol !== '/admin/giris' ? yol : VARSAYILAN_YOL;
+}
 
 export default function AdminGiris() {
   const { token, oturumMesaji, girisYap } = useAdminOturum();
   const navigate = useNavigate();
+  const donus = donusYolu(useLocation().state);
   const [eposta, setEposta] = useState('');
   const [sifre, setSifre] = useState('');
   const [hata, setHata] = useState('');
   const [gonderiliyor, setGonderiliyor] = useState(false);
 
-  if (token) return <Navigate to="/admin/puanlar" replace />;
+  if (token) return <Navigate to={donus} replace />;
 
   async function gonder(olay) {
     olay.preventDefault();
@@ -19,7 +28,7 @@ export default function AdminGiris() {
     setGonderiliyor(true);
     try {
       await girisYap(eposta, sifre);
-      navigate('/admin/puanlar', { replace: true });
+      navigate(donus, { replace: true });
     } catch (err) {
       setHata(err?.durum === 401 ? 'E-posta veya şifre hatalı' : (err?.mesaj ?? 'Giriş yapılamadı.'));
       setGonderiliyor(false);

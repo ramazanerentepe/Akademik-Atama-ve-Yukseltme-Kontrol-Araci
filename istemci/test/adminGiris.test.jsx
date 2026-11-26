@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -7,6 +7,7 @@ import App from '../src/App.jsx';
 import AdminKorumasi from '../src/sayfalar/admin/AdminKorumasi.jsx';
 import AdminGiris from '../src/sayfalar/admin/AdminGiris.jsx';
 import { adminOturumunuSifirla, useAdminIstek } from '../src/api/kancalar.js';
+import { kuralSeti as seed } from './yardimcilar/kuralSeti.js';
 
 const ANAHTAR = 'akademik-puan-admin';
 const ayarlar = { v7_startTransition: true, v7_relativeSplatPath: true };
@@ -154,10 +155,75 @@ describe('401 yanıtı', () => {
         </Routes>
       </MemoryRouter>,
     );
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Getir' }));
+    const kullanici = userEvent.setup();
+    await kullanici.click(screen.getByRole('button', { name: 'Getir' }));
+
+    // 401 sayfayı hemen kapatmaz; önce uyarı penceresi çıkar, onaydan sonra oturum temizlenir.
+    const pencere = await screen.findByRole('dialog');
+    expect(sessionStorage.getItem(ANAHTAR)).toBe('eski-token');
+    await kullanici.click(within(pencere).getByRole('button', { name: 'Girişe git' }));
 
     expect(await screen.findByText('Oturum süresi doldu, yeniden giriş yapın')).toBeInTheDocument();
     await waitFor(() => expect(sessionStorage.getItem(ANAHTAR)).toBeNull());
     expect(fetchSahte.mock.calls[0][1].headers.Authorization).toBe('Bearer eski-token');
+  });
+});
+
+describe('Süresi dolan oturumda düzenleme kaybı', () => {
+  const MESAJ = 'Oturum süresi doldu, yeniden giriş yapın';
+
+  function sunucu() {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((yol, secenek = {}) => {
+        if (yol === '/api/admin/giris') return yanit({ token: 'yeni-token' });
+        if ((secenek.method ?? 'GET') === 'GET') return yanit(seed);
+        return yanit({ hata: 'Oturum geçersiz, yeniden giriş yapın' }, 401);
+      }),
+    );
+  }
+
+  it('Ek-1 düzenlemesi sırasında 401: editör açık kalır, pencere uyarır; onayla girişe, girişten sonra Ek-1e döner', async () => {
+    sessionStorage.setItem(ANAHTAR, 'eski-token');
+    sunucu();
+    uygulamayiCiz('/admin/ek1');
+    const kullanici = userEvent.setup();
+    const alan = await screen.findByRole('textbox', { name: 'Satır 1 ilk isim' });
+    await kullanici.clear(alan);
+    await kullanici.type(alan, '0,9');
+    await kullanici.click(screen.getByRole('button', { name: 'Kaydet' }));
+
+    const pencere = await screen.findByRole('dialog');
+    expect(pencere).toHaveTextContent(MESAJ);
+    expect(pencere).toHaveTextContent('Ek-1 tablosunda kaydedilmemiş düzenlemeler var');
+    expect(pencere).toHaveTextContent('kaybolacak');
+    // Editör hâlâ bağlı ve girilen değer duruyor.
+    expect(screen.getByDisplayValue('0,9')).toBeInTheDocument();
+    expect(sessionStorage.getItem(ANAHTAR)).toBe('eski-token');
+
+    await kullanici.click(within(pencere).getByRole('button', { name: 'Girişe git' }));
+    expect(await screen.findByRole('heading', { name: 'Yönetim girişi' })).toBeInTheDocument();
+    expect(sessionStorage.getItem(ANAHTAR)).toBeNull();
+
+    await girisDoldur('admin@ktun.edu.tr', 'sifre123');
+    expect(await screen.findByRole('heading', { name: 'Ek-1' })).toBeInTheDocument();
+  });
+
+  it('düzenleme yokken pencere yine açılır ama düzenleme kaybından söz etmez', async () => {
+    sessionStorage.setItem(ANAHTAR, 'eski-token');
+    sunucu();
+    uygulamayiCiz('/admin/ek1');
+    await screen.findByRole('textbox', { name: 'Satır 1 ilk isim' });
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Kaydet' }));
+    const pencere = await screen.findByRole('dialog');
+    expect(pencere).toHaveTextContent(MESAJ);
+    expect(pencere).not.toHaveTextContent('Ek-1 tablosunda');
+  });
+
+  it('token yokken istenen yönetim sayfası girişten sonra açılır', async () => {
+    sunucu();
+    uygulamayiCiz('/admin/tavanlar');
+    await girisDoldur('admin@ktun.edu.tr', 'sifre123');
+    expect(await screen.findByRole('heading', { name: 'Tavanlar' })).toBeInTheDocument();
   });
 });

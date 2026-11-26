@@ -44,6 +44,8 @@ const SURE_DOLDU_MESAJI = 'Oturum süresi doldu, yeniden giriş yapın';
 // Oturum durumu modül düzeyinde tutulur; böylece her bileşen ve istek aynı token'ı görür.
 const dinleyiciler = new Set();
 let oturumMesaji = '';
+// 401 alındı ama kullanıcı henüz onaylamadı: token silinmez, editör açık kalır.
+let oturumSuresiDoldu = false;
 
 // sessionStorage okunamaz ya da yazılamazsa (gizli mod, kota, politika) token sekme ömrü boyunca bellekte tutulur.
 let bellekToken = '';
@@ -80,20 +82,24 @@ function abone(dinleyici) {
 function oturumuKapat(mesaj) {
   tokenYaz('');
   oturumMesaji = mesaj;
+  oturumSuresiDoldu = false;
   bildir();
 }
 
 /**
  * Admin oturumu: token `sessionStorage`'da tutulur, tarayıcı kapanınca oturum biter.
- * `oturumMesaji`, oturumun kendiliğinden kapandığı durumda giriş sayfasında gösterilir.
+ * `suresiDoldu` bir istek 401 aldığında true olur; `oturumuSonlandir()` oturumu siler ve
+ * `oturumMesaji` giriş sayfasında gösterilir.
  */
 export function useAdminOturum() {
   const token = useSyncExternalStore(abone, tokenOku);
   const mesaj = useSyncExternalStore(abone, () => oturumMesaji);
+  const suresiDoldu = useSyncExternalStore(abone, () => oturumSuresiDoldu);
 
   return {
     token,
     oturumMesaji: mesaj,
+    suresiDoldu,
     /** @param {string} eposta @param {string} sifre */
     async girisYap(eposta, sifre) {
       const yanit = await apiIstek('/api/admin/giris', { method: 'POST', govde: { eposta, sifre } });
@@ -105,17 +111,21 @@ export function useAdminOturum() {
       }
       tokenYaz(yanit.token);
       oturumMesaji = '';
+      oturumSuresiDoldu = false;
       bildir();
     },
     cikisYap() {
       oturumuKapat('');
     },
+    oturumuSonlandir() {
+      oturumuKapat(SURE_DOLDU_MESAJI);
+    },
   };
 }
 
 /**
- * Admin uçlarına token'lı istek atan fonksiyon döndürür. Herhangi bir istek 401 dönerse
- * oturum silinir; AdminKorumasi kullanıcıyı iletiyle birlikte girişe yönlendirir.
+ * Admin uçlarına token'lı istek atan fonksiyon döndürür. Herhangi bir istek 401 dönerse oturum
+ * süresi doldu olarak işaretlenir; AdminKorumasi uyarı penceresini gösterir, oturumu kullanıcı onayıyla siler.
  */
 export function useAdminIstek() {
   return useCallback(async (/** @type {string} */ yol, secenekler = {}) => {
@@ -124,7 +134,10 @@ export function useAdminIstek() {
       return await apiIstek(yol, { ...secenekler, token: kullanilan });
     } catch (err) {
       // Eski token'dan gelen geç 401, yeni oturumu kapatmamalıdır.
-      if (err?.durum === 401 && tokenOku() === kullanilan) oturumuKapat(SURE_DOLDU_MESAJI);
+      if (err?.durum === 401 && tokenOku() === kullanilan && !oturumSuresiDoldu) {
+        oturumSuresiDoldu = true;
+        bildir();
+      }
       throw err;
     }
   }, []);
@@ -134,6 +147,7 @@ export function useAdminIstek() {
 export function adminOturumunuSifirla() {
   bellekToken = '';
   oturumMesaji = '';
+  oturumSuresiDoldu = false;
   bildir();
 }
 
