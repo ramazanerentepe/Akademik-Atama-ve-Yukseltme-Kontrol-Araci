@@ -2,6 +2,7 @@
 import express from 'express';
 import { HttpHatasi, hataYakalayici } from './ara-katman/hata.js';
 import { kuralSetiRotasi } from './rotalar/kuralSeti.js';
+import { adminGirisRotasi } from './rotalar/adminGiris.js';
 
 /**
  * Express uygulamasını kurar. listen() çağrılmaz; sunucu.js başlatır.
@@ -17,6 +18,7 @@ export function uygulamaOlustur({ depo, ayarlar }) {
   });
 
   app.use('/api', kuralSetiRotasi({ depo }));
+  app.use('/api', adminGirisRotasi({ depo, ayarlar }));
 
   // Diğer rotalar sonraki görevlerde buraya eklenir.
 
