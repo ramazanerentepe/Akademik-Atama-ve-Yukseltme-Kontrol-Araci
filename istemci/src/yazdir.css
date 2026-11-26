@@ -1,0 +1,33 @@
+/* Sonuç raporunu yazdırırken yalnızca rapor görünür; gezinti ve düğmeler gizlenir. */
+@media print {
+  .yazdirma-gizle {
+    display: none !important;
+  }
+
+  /* Kapalı "sayılan faaliyetler" listeleri de kâğıda dökülür. */
+  .sayilan-liste[hidden] {
+    display: block !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .MuiContainer-root {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .MuiPaper-root {
+    box-shadow: none !important;
+  }
+
+  .kosul-karti {
+    break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

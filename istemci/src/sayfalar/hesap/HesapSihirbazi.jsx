@@ -7,6 +7,7 @@ import { useKayit } from '../../kayit/KayitSaglayici.jsx';
 import { useHesap } from '../../hesap/useHesap.js';
 import FaaliyetAdimi from './FaaliyetAdimi.jsx';
 import KadroAlanAdimi from './KadroAlanAdimi.jsx';
+import SonucAdimi from './SonucAdimi.jsx';
 import TarihBeyanAdimi from './TarihBeyanAdimi.jsx';
 
 const ADIMLAR = ['Kadro ve alan', 'Tarihler ve beyanlar', 'Faaliyetler', 'Sonuç'];
@@ -49,6 +50,7 @@ export default function HesapSihirbazi() {
   return (
     <Stack spacing={3}>
       <Stack
+        className="yazdirma-gizle"
         direction={{ xs: 'column', sm: 'row' }}
         spacing={2}
         useFlexGap
@@ -65,7 +67,7 @@ export default function HesapSihirbazi() {
           {uyari}
         </Alert>
       )}
-      <Stepper activeStep={adim} alternativeLabel>
+      <Stepper className="yazdirma-gizle" activeStep={adim} alternativeLabel>
         {ADIMLAR.map((ad) => (
           <Step key={ad}>
             <StepLabel>{ad}</StepLabel>
@@ -94,9 +96,17 @@ export default function HesapSihirbazi() {
             gonder={gonder}
           />
         )}
-        {adim === 3 && <Typography color="text.secondary">Sonuç raporu bu adımda yer alacak.</Typography>}
+        {adim === 3 && (
+          <SonucAdimi
+            kuralSetiVeri={veri}
+            rapor={rapor}
+            hata={hata}
+            faaliyetler={durum.faaliyetler}
+            jsonIndir={jsonIndir}
+          />
+        )}
       </Paper>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+      <Box className="yazdirma-gizle" sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <Button disabled={adim === 0} onClick={() => setAdim(adim - 1)}>
           Geri
         </Button>

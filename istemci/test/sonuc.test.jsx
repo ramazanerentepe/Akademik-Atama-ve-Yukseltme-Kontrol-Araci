@@ -1,0 +1,114 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { HesaplamaMotoru, KuralSeti } from '@akademik-puan/hesaplama';
+import SonucAdimi, { DEGERLENDIRME_NOTU } from '../src/sayfalar/hesap/SonucAdimi.jsx';
+import { kuralSeti as kuralSetiJson } from './yardimcilar/kuralSeti.js';
+
+const kuralSeti = KuralSeti.jsondanOlustur(kuralSetiJson);
+const veri = { ...kuralSetiJson, guncellenmeTarihi: '2026-11-25T14:32:00.000Z' };
+
+function hesapla(aday, faaliyetler) {
+  return new HesaplamaMotoru(kuralSeti).calistir(faaliyetler, aday).toJSON();
+}
+
+const docent = { kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2015-06-01' };
+const makale = {
+  id: 'a', kod: 'A-1a', baslik: 'Üç yazarlı makale', secenek: 'Q1', yazarSayisi: 3, yazarSirasi: 2,
+  baslicaEser: true, tarih: '2022-01-01',
+};
+const bilinmeyen = { id: 'z', kod: 'Z-9', baslik: 'Eski kayıt' };
+
+function ciz(aday, faaliyetler, jsonIndir = vi.fn()) {
+  const rapor = hesapla(aday, faaliyetler);
+  render(
+    <SonucAdimi kuralSetiVeri={veri} rapor={rapor} hata={null} faaliyetler={faaliyetler} jsonIndir={jsonIndir} />,
+  );
+  return { rapor, jsonIndir };
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('Sonuç adımı', () => {
+  it('sağlanmayan koşulda mesaj ve eksik görünür, özet bandı eksik koşulu söyler', () => {
+    const { rapor } = ciz(docent, [makale]);
+    const kosul = rapor.kosulSonuclari.find((k) => k.maddeNo === '11g');
+    const kart = screen.getByText(/Madde 11g/).closest('.kosul-karti');
+    expect(within(kart).getByText(kosul.mesaj)).toBeInTheDocument();
+    expect(within(kart).getByText(/^Eksik: /)).toBeInTheDocument();
+    const bant = screen.getByTestId('ozet-bandi');
+    expect(bant).toHaveTextContent('EKSİK KOŞUL VAR');
+    expect(bant).toHaveTextContent(/\d+ \/ \d+ koşul sağlandı/);
+    expect(bant).toHaveTextContent('KTÜN');
+    expect(bant).toHaveTextContent('Kural seti güncellenme: 25.11.2026');
+    expect(bant).toHaveTextContent(/Rapor tarihi: \d{2}\.\d{2}\.\d{4}/);
+  });
+
+  it('başlıca eser koşulunda uymayan eserin nedeni görünür', () => {
+    ciz(docent, [makale]);
+    expect(screen.getAllByText(/Üç yazarlı makale \(A-1a\): tek yazarlı değil/).length).toBeGreaterThan(0);
+  });
+
+  it('Madde 7 alt sonuçları iç içe kartlar olarak listelenir', () => {
+    const { rapor } = ciz(docent, [makale]);
+    const madde7 = rapor.kosulSonuclari.find((k) => k.maddeNo === '7');
+    expect(madde7.altSonuclar.length).toBeGreaterThan(0);
+    const kart = screen.getAllByText(/Madde 7\b/)[0].closest('.kosul-karti');
+    expect(kart.querySelectorAll('.kosul-karti').length).toBe(madde7.altSonuclar.length);
+  });
+
+  it('ikameli koşulda ana + ikame görünür', () => {
+    ciz(docent, [makale]);
+    expect(screen.getAllByText(/Ana \+ ikame: 0 \+ 0/).length).toBeGreaterThan(0);
+  });
+
+  it('Madde 8 için atama yılı beyanı yoksa bunu söyler', () => {
+    ciz({ ...docent, kadro: 'DR_OGR_YENIDEN' }, []);
+    expect(screen.getAllByText('Son atama yılı beyanı girilmemiş').length).toBeGreaterThan(0);
+  });
+
+  it('sayılan faaliyetler açılır listede, varsayılan gizli', async () => {
+    ciz(docent, [{ ...makale, id: 'b', baslik: 'Tek yazarlı', yazarSayisi: 1, yazarSirasi: 1 }]);
+    const dugme = screen.getAllByRole('button', { name: /Sayılan faaliyetleri göster/ })[0];
+    const liste = dugme.parentElement.querySelector('.sayilan-liste');
+    expect(liste).not.toBeVisible();
+    await userEvent.click(dugme);
+    expect(liste).toBeVisible();
+    expect(liste).toHaveTextContent('Tek yazarlı (A-1a)');
+  });
+
+  it('tanımsız kodlu (eski kayıttan gelen) faaliyet uyarılar bölümünde listelenir', () => {
+    ciz(docent, [makale, bilinmeyen]);
+    const uyarilar = screen.getByRole('region', { name: 'Uyarılar' });
+    expect(uyarilar).toHaveTextContent('Eski kayıt (Z-9): Bilinmeyen faaliyet kodu: Z-9');
+  });
+
+  it('faaliyet tablosu tarihi GG.AA.YYYY gösterir', () => {
+    ciz(docent, [makale]);
+    const tablo = screen.getByRole('table', { name: 'Rapordaki faaliyetler' });
+    expect(within(tablo).getByText('01.01.2022')).toBeInTheDocument();
+  });
+
+  it('resmî değerlendirme notu gösterilir', () => {
+    ciz(docent, []);
+    expect(screen.getByTestId('degerlendirme-notu')).toHaveTextContent(DEGERLENDIRME_NOTU);
+    expect(DEGERLENDIRME_NOTU).toBe(
+      'Yalnızca girdiğiniz değerlere göre hesaplanır, belge kontrolü yapılmaz. Resmî değerlendirmenin yerini tutmaz.',
+    );
+  });
+
+  it('yazdır düğmesi window.print çağırır', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    ciz(docent, []);
+    await userEvent.click(screen.getByRole('button', { name: 'Yazdır' }));
+    expect(print).toHaveBeenCalledTimes(1);
+  });
+
+  it('JSON indir kural seti güncellenme tarihini iletir', async () => {
+    const { jsonIndir } = ciz(docent, []);
+    await userEvent.click(screen.getByRole('button', { name: 'JSON indir' }));
+    expect(jsonIndir).toHaveBeenCalledWith('2026-11-25T14:32:00.000Z');
+  });
+});
