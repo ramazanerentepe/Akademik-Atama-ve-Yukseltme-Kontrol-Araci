@@ -20,26 +20,46 @@ Kullanıcı kadrosunu (doktor öğretim üyesi, doçent, profesör) ve temel ala
 | `sunucu` | Node.js, Express, Prisma | Katsayıları MySQL'den okuyup sunar, admin panelini besler. Hesap yapmaz. |
 | `istemci` | React, Vite | Faaliyet girişi, sonuç raporu ve admin paneli. Hesabı tarayıcıda yapar. |
 
-## Çalıştırma
+## Kullanım
 
-Gereksinimler: Node.js 20.19 veya üzeri ve Docker Desktop (MySQL için).
+Gereksinimler: Node.js 20.19 veya üzeri ve Docker Desktop (MySQL için; çalışır durumda olmalı).
+
+### İlk kurulum
 
 ```bash
 npm install
 cp .env.example .env        # değerleri doldurun: MYSQL_ROOT_PASSWORD (DATABASE_URL ile aynı parola), JWT_GIZLI, ADMIN_EPOSTA, ADMIN_SIFRE
 npm run db:baslat           # MySQL 8 konteynerini başlatır, hazır olana kadar bekler
-npm run db:uygula -w @akademik-puan/sunucu                  # hazır migration'ları uygular (tabloları oluşturur)
-npm run db:seed -w @akademik-puan/sunucu                    # kural setini ve admin hesabını yükler
-npm run sunucu              # API http://localhost:3001 adresinde açılır
+npm run db:uygula -w @akademik-puan/sunucu    # migration'ları uygular (tabloları oluşturur)
+npm run db:seed -w @akademik-puan/sunucu      # kural setini ve admin hesabını yükler
 ```
 
-`JWT_GIZLI` uzun ve rastgele bir değer olmalıdır (en az 32 karakter); `JWT_SURE` isteğe bağlıdır (varsayılan `8h`).
+`JWT_GIZLI` uzun ve rastgele olmalıdır (en az 32 karakter); `JWT_SURE` isteğe bağlıdır (varsayılan `8h`). `.env` dosyası commit edilmez.
 
-`db:seed` tüm kural seti tablolarını ve admin hesabını baştan yükler; yeniden çalıştırmak güvenlidir ama paneldeki değişiklikleri sıfırlar. `.env` dosyası commit edilmez.
+### Her gün
 
-Şema değiştirirken yeni migration üretmek için `npm run db:migrate -w @akademik-puan/sunucu -- --name <ad>` kullanılır (geliştirme).
+```bash
+npm run dev
+```
 
-Katsayılar (puanlar, Ek-1 çarpanları, tavanlar, koşul eşikleri) admin panelinden ya da doğrudan veritabanından değiştirilebilir; kod değişikliği gerekmez.
+Komut MySQL'i başlatır, ardından API'yi (`http://localhost:3001`) ve arayüzü birlikte açar. Tarayıcıda **http://localhost:5173** adresini açın. Durdurmak için `Ctrl+C`.
+
+### Site nasıl kullanılır
+
+1. Kadroyu seçin (doktor öğretim üyesi, doçent, profesör).
+2. Temel alanı seçin.
+3. Yayın, proje ve diğer faaliyetlerinizi girin.
+4. Sonuç raporunda her koşul için gerekli, mevcut ve eksik puanı görün; raporu yazdırabilirsiniz.
+
+Girdiğiniz veriler yalnızca tarayıcınızda saklanır, sunucuya gönderilmez. **JSON indir** ile kaydedip **JSON yükle** ile geri alabilirsiniz.
+
+### Admin paneli
+
+**http://localhost:5173/admin** adresinde `.env` içindeki `ADMIN_EPOSTA` ve `ADMIN_SIFRE` ile giriş yapılır. Panelden puanlar, Ek-1 çarpanları, tavanlar ve koşul eşikleri düzenlenir. Değişiklikler kaydedildiği anda sitede geçerli olur; kod değişikliği gerekmez. `db:seed` yeniden çalıştırılırsa panelde yapılan değişiklikler sıfırlanır.
+
+Şema değiştirirken yeni migration üretmek için `npm run db:migrate -w @akademik-puan/sunucu -- --name <ad>` kullanılır.
+
+> Sonuçlar yalnızca girilen değerlere göre hesaplanır; resmî değerlendirmenin yerini tutmaz.
 
 ## Geliştirme
 
