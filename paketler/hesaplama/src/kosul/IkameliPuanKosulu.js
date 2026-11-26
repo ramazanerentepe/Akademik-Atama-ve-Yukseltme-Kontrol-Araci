@@ -6,7 +6,8 @@ import { Kosul } from './Kosul.js';
 /**
  * Ana faaliyetlerin puanı `esik`e yetmezse eksik kısım `ikameFiltre`'ye uyan başka
  * faaliyetlerle tamamlanır. `altEsik` verilirse sayılan faaliyetlerin tarih sınırına
- * uyanlarının toplamı da `altEsik.esik`e ulaşmalıdır.
+ * uyanlarının toplamı da `altEsik.esik`e ulaşmalıdır. `kullanilanlarDahil` yalnız ana
+ * adaylara uygulanır; tüketen koşulda ikame adayları kullanılmış eserleri görmez.
  */
 export class IkameliPuanKosulu extends Kosul {
   /**

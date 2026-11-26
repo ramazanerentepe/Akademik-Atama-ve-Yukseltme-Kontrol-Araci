@@ -73,6 +73,24 @@ describe('HesaplamaMotoru', () => {
     expect(r.kosulSonuclari[0]).toMatchObject({ maddeNo: '8', gerekli: 50, mevcut: 0, saglandi: false });
   });
 
+  test('kullanilanlarDahil kayıt parametrelerinden okunur: 9b, 9a’nın tükettiği eseri de sayar', () => {
+    const json = ornekKuralSetiJson();
+    const kayit = (id, maddeNo, parametreler) => ({
+      id, kadro: 'DOCENT', temelAlan: 'MUH', ustKosulId: null, maddeNo, sira: id, tip: 'MIN_PUAN',
+      aciklama: maddeNo, tuketir: true, referansToplam: false, mesajSablonu: null, parametreler,
+    });
+    json.kosullar = [
+      kayit(1, '9a', { kodlar: ['A-1a'], esik: 50 }),
+      kayit(2, '9b', { kodlar: ['A-1a'], esik: 60, kullanilanlarDahil: true }),
+      kayit(3, 'x', { kodlar: ['A-1a'], esik: 1 }),
+    ];
+    const r = new HesaplamaMotoru(KuralSeti.jsondanOlustur(json))
+      .calistir([{ id: 'a', kod: 'A-1a', secenek: 'Q1', tarih: '2022-05-01' }], aday).toJSON();
+    expect(r.kosulSonuclari.map((s) => [s.maddeNo, s.mevcut, s.saglandi])).toEqual([
+      ['9a', 90, true], ['9b', 90, true], ['x', 0, false],
+    ]);
+  });
+
   test('Ek-1 tanımsız hücresine düşen faaliyet atlanır, uyarı verilir', () => {
     const json = ornekKuralSetiJson();
     json.yazarCarpanlari.find((c) => c.yazarSayisiMin === 2).digerleri = null;

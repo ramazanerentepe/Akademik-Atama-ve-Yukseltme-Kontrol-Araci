@@ -5,13 +5,15 @@ import { KosulSonucu } from '../modeller/KosulSonucu.js';
  * Bir doçentlik şartının soyut atası.
  * `tuketir` ise sağladığı faaliyetler havuzda kullanılmış işaretlenir ve sonraki
  * tüketen koşullar onları görmez; tüketmeyen koşullar tüm havuza bakar.
+ * `kullanilanlarDahil` ise tüketen koşul da önceki koşulların kullandığı eserleri görür
+ * (madde metni "…puanlanmamış" demiyorsa); kendi seçtiklerini yine tüketir.
  */
 export class Kosul {
   /**
    * @param {{maddeNo: string, aciklama?: string, filtre: import('../modeller/Filtre.js').Filtre,
-   *   tuketir?: boolean, mesajSablonu?: string|null}} p
+   *   tuketir?: boolean, kullanilanlarDahil?: boolean, mesajSablonu?: string|null}} p
    */
-  constructor({ maddeNo, aciklama = '', filtre, tuketir = false, mesajSablonu = null }) {
+  constructor({ maddeNo, aciklama = '', filtre, tuketir = false, kullanilanlarDahil = false, mesajSablonu = null }) {
     if (new.target === Kosul) {
       throw new TypeError('Kosul soyut bir sınıftır, doğrudan oluşturulamaz');
     }
@@ -19,6 +21,7 @@ export class Kosul {
     this.aciklama = aciklama;
     this.filtre = filtre;
     this.tuketir = tuketir;
+    this.kullanilanlarDahil = kullanilanlarDahil;
     this.mesajSablonu = mesajSablonu;
   }
 
@@ -40,7 +43,7 @@ export class Kosul {
    */
   adaylar(havuz, aday) {
     return havuz
-      .uygunlar(this.filtre, aday, { kullanilanlarDahil: !this.tuketir })
+      .uygunlar(this.filtre, aday, { kullanilanlarDahil: this.kullanilanlarDahil || !this.tuketir })
       .sort((a, b) => b.puan - a.puan);
   }
 
