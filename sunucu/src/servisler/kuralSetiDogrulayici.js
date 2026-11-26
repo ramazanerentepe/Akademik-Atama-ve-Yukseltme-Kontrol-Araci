@@ -8,6 +8,7 @@ const KADRO_ALAN_CIFTLERI = [
   ['DR_OGR_UYESI', 'MUH'],
   ['DR_OGR_UYESI', 'MIM_SOS_SAG'],
   ['DR_OGR_YENIDEN', 'MUH'],
+  ['DR_OGR_YENIDEN', 'MIM_SOS_SAG'],
   ['DOCENT', 'MUH'],
   ['DOCENT', 'MIM_SOS_SAG'],
   ['PROFESOR', 'MUH'],
@@ -41,7 +42,11 @@ const duzNesne = (x) => x !== null && typeof x === 'object' && !Array.isArray(x)
 /** @param {any} x */
 const negatifOlmayanSayi = (x) => typeof x === 'number' && Number.isFinite(x) && x >= 0;
 
+/** Yalnızca tam sayı olabilen yaprak anahtarları (adet, yıl ve ay sayıları). */
+const TAM_SAYI_ANAHTARLARI = new Set(['adet', 'maxAdet', 'pencereYil', 'gerekliAdet', 'bursiyerMinAy']);
+
 /**
+ * Sıfır ya da daha büyük olmayan sayı yapraklarının yollarını `sonuc`a ekler.
  * @param {any} x
  * @param {string} yol
  * @param {string[]} sonuc
@@ -53,6 +58,21 @@ function gecersizSayilariTopla(x, yol, sonuc) {
     x.forEach((e, i) => gecersizSayilariTopla(e, `${yol}[${i}]`, sonuc));
   } else if (duzNesne(x)) {
     for (const k of Object.keys(x)) gecersizSayilariTopla(x[k], yol ? `${yol}.${k}` : k, sonuc);
+  }
+}
+
+/**
+ * Tam sayı olması gereken yapraklardan tam sayı olmayanların yollarını `sonuc`a ekler.
+ * @param {any} x
+ * @param {string} yol
+ * @param {string[]} sonuc
+ */
+function tamSayiOlmayanlariTopla(x, yol, sonuc) {
+  if (!duzNesne(x)) return;
+  for (const k of Object.keys(x)) {
+    const altYol = yol ? `${yol}.${k}` : k;
+    if (typeof x[k] === 'number' && TAM_SAYI_ANAHTARLARI.has(k) && !Number.isInteger(x[k])) sonuc.push(altYol);
+    else tamSayiOlmayanlariTopla(x[k], altYol, sonuc);
   }
 }
 
@@ -102,6 +122,11 @@ export function parametreleriBirlestir(mevcut, gelen) {
   gecersizSayilariTopla(gelen, '', gecersiz);
   if (gecersiz.length > 0) {
     throw new HttpHatasi(400, 'Sayısal değerler sıfır ya da daha büyük olmalıdır', gecersiz);
+  }
+  const tamSayiOlmayan = /** @type {string[]} */ ([]);
+  tamSayiOlmayanlariTopla(gelen, '', tamSayiOlmayan);
+  if (tamSayiOlmayan.length > 0) {
+    throw new HttpHatasi(400, 'Bu alan tam sayı olmalıdır', tamSayiOlmayan);
   }
   const ihlaller = /** @type {string[]} */ ([]);
   yapiyiKarsilastir(mevcut, gelen, '', ihlaller);

@@ -16,6 +16,11 @@ describe('uygulama iskeleti', () => {
     expect(res.body).toEqual({ durum: 'ok' });
   });
 
+  test('X-Powered-By başlığı gönderilmez', async () => {
+    const res = await request(uygulamaOlustur({ depo: {}, ayarlar })).get('/api/saglik');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+
   test('tanımsız /api yolu 404', async () => {
     const res = await request(uygulamaOlustur({ depo: {}, ayarlar })).get('/api/yok');
     expect(res.status).toBe(404);

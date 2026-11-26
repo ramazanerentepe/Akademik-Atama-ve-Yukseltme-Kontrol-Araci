@@ -939,6 +939,21 @@ describe('kosullar.json', () => {
     expect([sonuc['9e'].mevcut, sonuc['9e'].kullanilanlar]).toEqual([0, []]);
   });
 
+  test('9b kullanılmış başlıca eseri sayar, taze eser 9e için kalır', async () => {
+    const motor = new HesaplamaMotoru(KuralSeti.jsondanOlustur(kuralSetiJsonu(await seedDepo().kuralSetiSatirlari())));
+    const rapor = motor.calistir(
+      [
+        { id: 'bas', kod: 'A-1a', secenek: 'Q1', tarih: '2022-01-01', baslicaEser: true }, // 60, 9a'da kullanılır
+        { id: 'taze', kod: 'A-1a', secenek: 'yuzde10', tarih: '2022-01-01' }, // 90
+      ],
+      { kadro: 'DR_OGR_UYESI', temelAlan: 'MUH', doktoraTarihi: '2018-01-01' },
+    );
+    const sonuc = Object.fromEntries(rapor.kosulSonuclari.map((s) => [s.maddeNo, s]));
+    expect([sonuc['9a'].saglandi, sonuc['9a'].kullanilanlar]).toEqual([true, ['bas']]);
+    expect([sonuc['9b'].saglandi, sonuc['9b'].kullanilanlar]).toEqual([true, ['bas']]);
+    expect([sonuc['9e'].saglandi, sonuc['9e'].kullanilanlar]).toEqual([true, ['taze']]);
+  });
+
   test('11d ana havuzu 11a’da sayılan kitabı da sayar; dört yazarlı kitap başlıca eser olmaz', async () => {
     const motor = new HesaplamaMotoru(KuralSeti.jsondanOlustur(kuralSetiJsonu(await seedDepo().kuralSetiSatirlari())));
     const aday = { kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2018-06-01', basvuruTarihi: '2027-05-01' };

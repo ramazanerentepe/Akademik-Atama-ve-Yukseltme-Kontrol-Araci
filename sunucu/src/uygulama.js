@@ -12,6 +12,7 @@ import { adminRotasi } from './rotalar/admin.js';
  */
 export function uygulamaOlustur({ depo, ayarlar }) {
   const app = express();
+  app.disable('x-powered-by');
   app.use(express.json());
 
   app.get('/api/saglik', (req, res) => {

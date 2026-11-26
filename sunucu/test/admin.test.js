@@ -1,5 +1,5 @@
 // @ts-check
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import express from 'express';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
@@ -350,10 +350,50 @@ describe('PATCH kosullar', () => {
   });
 });
 
+describe('tam sayı yaprakları', () => {
+  test.each([
+    ['kosullar', 'kosullar', (/** @type {any} */ k) => k.parametreler.adet !== undefined, { adet: 1.5 }, 'adet'],
+    ['tavanlar', 'tavanlar', (/** @type {any} */ x) => x.parametreler.maxAdet !== undefined, { maxAdet: 2.5 }, 'maxAdet'],
+  ])('%s: tam sayı olmayan %s değeri 400 ile reddedilir', async (_ad, yol, secici, parametreler, anahtar) => {
+    const t = yeni();
+    const once = await t.yonetim();
+    const kayit = once[yol].find(secici);
+    const res = await t.patch(`/api/admin/${yol}/${kayit.id}`, { parametreler });
+    expect(res.status).toBe(400);
+    expect(res.body.hata).toBe('Bu alan tam sayı olmalıdır');
+    expect(res.body.ayrinti).toEqual([anahtar]);
+    expect(await t.yonetim()).toEqual(once);
+  });
+
+  test('faaliyet türünde bursiyerMinAy kesirli olamaz, tam sayı kabul edilir', async () => {
+    const t = yeni();
+    const once = await t.yonetim();
+    const rol = once.faaliyetTurleri.find((/** @type {any} */ f) => f.yontemParametreleri.bursiyerMinAy !== undefined);
+    const yol = `/api/admin/faaliyet-turleri/${rol.id}`;
+    const red = await t.patch(yol, { yontemParametreleri: { bursiyerMinAy: 6.5 } });
+    expect(red.status).toBe(400);
+    expect(red.body.ayrinti).toEqual(['bursiyerMinAy']);
+    expect((await t.patch(yol, { yontemParametreleri: { bursiyerMinAy: 3 } })).status).toBe(200);
+  });
+});
+
 describe('doğrulama ve geri alma', () => {
   test('seed kural seti doğrulamadan geçer', async () => {
     const json = kuralSetiJsonu(await seedDepo().kuralSetiSatirlari(), { pasifleriDahilEt: true });
     expect(() => kuralSetiniDogrula(json)).not.toThrow();
+  });
+
+  test('doğrulayıcı sekiz kadro/alan çiftinin tamamını dener (DR_OGR_YENIDEN/MIM_SOS_SAG dahil)', async () => {
+    const json = kuralSetiJsonu(await seedDepo().kuralSetiSatirlari(), { pasifleriDahilEt: true });
+    const casus = vi.spyOn(KuralSeti.prototype, 'kosullar');
+    try {
+      kuralSetiniDogrula(json);
+      const ciftler = new Set(casus.mock.calls.map(([kadro, alan]) => `${kadro}/${alan}`));
+      expect(ciftler.size).toBe(8);
+      expect(ciftler.has('DR_OGR_YENIDEN/MIM_SOS_SAG')).toBe(true);
+    } finally {
+      casus.mockRestore();
+    }
   });
 
   test('bozuk kural seti 400 "Değişiklik kural setini bozuyor" ile reddedilir', async () => {
