@@ -102,9 +102,10 @@ describe('ayarlariOku', () => {
     expect(a).toEqual({ port: 3001, databaseUrl: 'mysql://x', jwtGizli: 's', jwtSure: '8h' });
   });
 
-  test('PORT ve JWT_SURE ortamdan okunur', () => {
-    const a = ayarlariOku({ DATABASE_URL: 'mysql://x', JWT_GIZLI: 's', PORT: '4000', JWT_SURE: '1h' });
+  test('SUNUCU_PORT ve JWT_SURE ortamdan okunur; genel PORT yok sayılır', () => {
+    const a = ayarlariOku({ DATABASE_URL: 'mysql://x', JWT_GIZLI: 's', SUNUCU_PORT: '4000', PORT: '5173', JWT_SURE: '1h' });
     expect(a.port).toBe(4000);
     expect(a.jwtSure).toBe('1h');
+    expect(ayarlariOku({ DATABASE_URL: 'mysql://x', JWT_GIZLI: 's', PORT: '5173' }).port).toBe(3001);
   });
 });

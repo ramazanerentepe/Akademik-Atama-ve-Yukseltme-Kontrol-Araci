@@ -10,7 +10,7 @@ export function ayarlariOku(env = process.env) {
     throw new Error('JWT_GIZLI tanımlı değil');
   }
   return {
-    port: Number(env.PORT) || 3001,
+    port: Number(env.SUNUCU_PORT) || 3001,
     databaseUrl: env.DATABASE_URL ?? '',
     jwtGizli: env.JWT_GIZLI,
     jwtSure: env.JWT_SURE || '8h',
