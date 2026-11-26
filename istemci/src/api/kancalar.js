@@ -1,5 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { KuralSeti } from '@akademik-puan/hesaplama';
 import { apiIstek } from './istemci.js';
 
@@ -135,4 +135,42 @@ export function adminOturumunuSifirla() {
   bellekToken = '';
   oturumMesaji = '';
   bildir();
+}
+
+/**
+ * Yönetim görünümündeki kural seti: pasif faaliyet türleri de dahildir.
+ */
+export function useAdminKuralSeti() {
+  const istek = useAdminIstek();
+  const sorgu = useQuery({
+    queryKey: ['admin-kural-seti'],
+    queryFn: () => istek('/api/admin/kural-seti'),
+  });
+
+  return {
+    veri: sorgu.data ?? null,
+    yukleniyor: sorgu.isPending,
+    hata: sorgu.error ?? null,
+    yenidenDene: () => sorgu.refetch(),
+  };
+}
+
+/**
+ * Admin yazma isteği için mutation. Gövde `mutateAsync(govde)` ile verilir. Başarıda sunucunun döndürdüğü
+ * güncel yönetim kural seti önbelleğe yazılır; hem yönetim hem herkese açık kural seti sorgusu geçersiz
+ * kılınır, böylece site yeni katsayıyla hesaplar. Hata `err.mesaj` (ve varsa `err.ayrinti`) taşır.
+ * @param {string} yol
+ * @param {string} [method]
+ */
+export function useAdminGuncelle(yol, method = 'PATCH') {
+  const istek = useAdminIstek();
+  const istemci = useQueryClient();
+  return useMutation({
+    mutationFn: (/** @type {unknown} */ govde) => istek(yol, { method, govde }),
+    onSuccess: (yanit) => {
+      if (yanit && typeof yanit === 'object') istemci.setQueryData(['admin-kural-seti'], yanit);
+      istemci.invalidateQueries({ queryKey: ['admin-kural-seti'] });
+      istemci.invalidateQueries({ queryKey: ['kural-seti'] });
+    },
+  });
 }

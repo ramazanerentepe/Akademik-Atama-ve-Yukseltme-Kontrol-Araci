@@ -7,7 +7,10 @@ import HesapSihirbazi from './sayfalar/hesap/HesapSihirbazi.jsx';
 import AdminDuzen from './sayfalar/admin/AdminDuzen.jsx';
 import AdminGiris from './sayfalar/admin/AdminGiris.jsx';
 import AdminKorumasi from './sayfalar/admin/AdminKorumasi.jsx';
-import AdminYerTutucu from './sayfalar/admin/AdminYerTutucu.jsx';
+import PuanlarSayfasi from './sayfalar/admin/PuanlarSayfasi.jsx';
+import Ek1Sayfasi from './sayfalar/admin/Ek1Sayfasi.jsx';
+import TavanlarSayfasi from './sayfalar/admin/TavanlarSayfasi.jsx';
+import KosullarSayfasi from './sayfalar/admin/KosullarSayfasi.jsx';
 
 const tema = createTheme({
   palette: { primary: { main: '#1a4a7a' } },
@@ -40,10 +43,10 @@ export default function App() {
           <Route path="/admin" element={<AdminKorumasi />}>
             <Route element={<AdminDuzen />}>
               <Route index element={<Navigate to="puanlar" replace />} />
-              <Route path="puanlar" element={<AdminYerTutucu baslik="Puanlar" />} />
-              <Route path="ek1" element={<AdminYerTutucu baslik="Ek-1" />} />
-              <Route path="tavanlar" element={<AdminYerTutucu baslik="Tavanlar" />} />
-              <Route path="kosullar" element={<AdminYerTutucu baslik="Koşullar" />} />
+              <Route path="puanlar" element={<PuanlarSayfasi />} />
+              <Route path="ek1" element={<Ek1Sayfasi />} />
+              <Route path="tavanlar" element={<TavanlarSayfasi />} />
+              <Route path="kosullar" element={<KosullarSayfasi />} />
               <Route path="*" element={<Navigate to="/admin/puanlar" replace />} />
             </Route>
           </Route>
