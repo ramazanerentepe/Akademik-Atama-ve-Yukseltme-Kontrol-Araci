@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Alert, Box, Button, Paper, Stack, Step, StepLabel, Stepper, Typography } from '@mui/material';
+import {
+  Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Paper, Stack, Step,
+  StepLabel, Stepper, Typography,
+} from '@mui/material';
 import { useKuralSeti } from '../../api/kancalar.js';
 import JsonYukleDugmesi from '../../bilesenler/JsonYukleDugmesi.jsx';
 import { useKayit } from '../../kayit/KayitSaglayici.jsx';
@@ -14,7 +17,12 @@ const ADIMLAR = ['Kadro ve alan', 'Tarihler ve beyanlar', 'Faaliyetler', 'Sonuç
 
 function adimHazirMi(adim, aday) {
   if (adim === 0) return Boolean(aday.kadro && aday.temelAlan);
-  if (adim === 1) return Boolean(aday.doktoraTarihi);
+  if (adim === 1) {
+    if (!aday.doktoraTarihi) return false;
+    if (aday.kadro === 'PROFESOR' && !aday.docentlikTarihi) return false;
+    if (aday.kadro === 'DR_OGR_YENIDEN' && !aday.sonAtamaTarihi) return false;
+    return true;
+  }
   return true;
 }
 
@@ -31,6 +39,7 @@ export default function HesapSihirbazi() {
   const konum = useLocation();
   const gec = useNavigate();
   const [istenenAdim, setAdim] = useState(0);
+  const [temizleniyor, setTemizleniyor] = useState(false);
   const [uyari, setUyari] = useState(konum.state?.uyari ?? null);
   const { aday } = durum;
   // JSON yüklemesi gibi bir değişiklik gereksinimi bozarsa adım ilk eksik adıma çekilir.
@@ -47,6 +56,13 @@ export default function HesapSihirbazi() {
     if (konum.state?.uyari) gec(konum.pathname, { replace: true, state: null });
   }, [konum.state, konum.pathname, gec]);
 
+  function temizle() {
+    gonder({ tur: 'SIFIRLA' });
+    setUyari(null);
+    setAdim(0);
+    setTemizleniyor(false);
+  }
+
   return (
     <Stack spacing={3}>
       <Stack
@@ -61,7 +77,22 @@ export default function HesapSihirbazi() {
           JSON indir
         </Button>
         <JsonYukleDugmesi onYuklendi={(sonuc) => setUyari(sonuc.uyari)} />
+        <Button variant="outlined" color="error" onClick={() => setTemizleniyor(true)}>
+          Verileri temizle
+        </Button>
       </Stack>
+      <Dialog open={temizleniyor} onClose={() => setTemizleniyor(false)}>
+        <DialogTitle>Verileri temizle</DialogTitle>
+        <DialogContent>
+          <DialogContentText>JSON indirmediyseniz girdiğiniz veriler silinir.</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setTemizleniyor(false)}>Vazgeç</Button>
+          <Button color="error" variant="contained" onClick={temizle}>
+            Temizle
+          </Button>
+        </DialogActions>
+      </Dialog>
       {uyari && (
         <Alert severity="warning" onClose={() => setUyari(null)}>
           {uyari}
@@ -99,6 +130,7 @@ export default function HesapSihirbazi() {
         {adim === 3 && (
           <SonucAdimi
             kuralSetiVeri={veri}
+            aday={aday}
             rapor={rapor}
             hata={hata}
             faaliyetler={durum.faaliyetler}

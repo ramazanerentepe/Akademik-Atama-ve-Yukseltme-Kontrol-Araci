@@ -4,6 +4,7 @@ import {
 import KosulKarti from '../../bilesenler/KosulKarti.jsx';
 import { sayiMetni } from '../../bilesenler/SayiMetni.jsx';
 import YazdirDugmesi from '../../bilesenler/YazdirDugmesi.jsx';
+import { etiket } from '../../hesap/etiketler.js';
 import { bugunMetni, tarihYaz } from '../../tarih.js';
 import '../../yazdir.css';
 
@@ -13,11 +14,11 @@ export const DEGERLENDIRME_NOTU =
 /**
  * Sonuç raporu: özet bandı, koşul kartları, faaliyet listesi ve uyarılar.
  * @param {{
- *   kuralSetiVeri: any, rapor: any|null, hata: string|null, faaliyetler: any[],
+ *   kuralSetiVeri: any, aday?: any, rapor: any|null, hata: string|null, faaliyetler: any[],
  *   jsonIndir: (kuralSetiGuncellenme: string|null) => void,
  * }} props
  */
-export default function SonucAdimi({ kuralSetiVeri, rapor, hata, faaliyetler, jsonIndir }) {
+export default function SonucAdimi({ kuralSetiVeri, aday, rapor, hata, faaliyetler, jsonIndir }) {
   if (hata) return <Alert severity="error">{hata}</Alert>;
   if (!rapor) return <Alert severity="info">Rapor için kadro ve temel alan seçilmelidir.</Alert>;
 
@@ -49,6 +50,11 @@ export default function SonucAdimi({ kuralSetiVeri, rapor, hata, faaliyetler, js
           </Box>
           <Box sx={{ textAlign: { sm: 'right' } }}>
             <Typography variant="subtitle2">{kuralSetiVeri?.ad}</Typography>
+            {aday?.kadro && aday?.temelAlan && (
+              <Typography variant="body2" data-testid="aday-ozeti">
+                {`${etiket('kadro', aday.kadro)} — ${etiket('temelAlan', aday.temelAlan)}`}
+              </Typography>
+            )}
             <Typography variant="body2" color="text.secondary">
               {`Kural seti güncellenme: ${tarihYaz(kuralSetiVeri?.guncellenmeTarihi)}`}
             </Typography>
@@ -71,7 +77,13 @@ export default function SonucAdimi({ kuralSetiVeri, rapor, hata, faaliyetler, js
           Koşullar
         </Typography>
         {rapor.kosulSonuclari.map((sonuc, sira) => (
-          <KosulKarti key={`${sonuc.maddeNo}-${sira}`} sonuc={sonuc} faaliyetler={satirlar} />
+          <KosulKarti
+            key={`${sonuc.maddeNo}-${sira}`}
+            sonuc={sonuc}
+            faaliyetler={satirlar}
+            kuralSetiVeri={kuralSetiVeri}
+            aday={aday}
+          />
         ))}
       </Stack>
 

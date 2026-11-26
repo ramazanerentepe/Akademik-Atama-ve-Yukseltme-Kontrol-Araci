@@ -163,7 +163,13 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
   for (const grupAlani of grupAlanlari(tur, kuralSetiVeri)) {
     alanlar.push({ ad: `ozellikler.${grupAlani}`, etiket: 'Toplantı / etkinlik adı', tip: 'metin', zorunlu: false });
   }
-  alanlar.push({ ad: 'tarih', etiket: 'Tarih', tip: 'tarih', zorunlu: false });
+  alanlar.push({
+    ad: 'tarih',
+    etiket: 'Tarih',
+    tip: 'tarih',
+    zorunlu: false,
+    yardim: 'Tarih girilmezse tarih sınırlı koşullarda sayılmaz',
+  });
   alanlar.push({
     ad: 'ozellikler.kendiTezinden',
     etiket: 'Kendi lisansüstü tezimden',

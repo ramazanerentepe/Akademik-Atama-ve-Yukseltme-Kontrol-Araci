@@ -70,6 +70,31 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe('Tarihsiz faaliyet', () => {
+  const TARIHSIZ = 'Tarih girilmedi — tarih sınırlı koşullarda sayılmaz';
+
+  it('tarihsiz satırda uyarı görünür, tarihli satırda görünmez', async () => {
+    await faaliyetAdiminaGel();
+    await makaleEkle('Tarihsiz makale');
+    const satir = within(tablo()).getByRole('row', { name: /Tarihsiz makale/ });
+    expect(within(satir).getByText(TARIHSIZ)).toBeInTheDocument();
+
+    await turSec('A —', 'A-1a');
+    await userEvent.type(screen.getByLabelText(/Başlık/), 'Tarihli makale');
+    await userEvent.selectOptions(screen.getByLabelText(/Seçenek/), 'yuzde10');
+    fireEvent.change(screen.getByLabelText('Tarih'), { target: { value: '2022-05-01' } });
+    await kaydet();
+    const tarihli = within(tablo()).getByRole('row', { name: /Tarihli makale/ });
+    expect(within(tarihli).queryByText(TARIHSIZ)).not.toBeInTheDocument();
+  });
+
+  it('formda tarih alanının altında ipucu görünür', async () => {
+    await faaliyetAdiminaGel();
+    await turSec('A —', 'A-1a');
+    expect(screen.getByText('Tarih girilmezse tarih sınırlı koşullarda sayılmaz')).toBeInTheDocument();
+  });
+});
+
 describe('Faaliyet adımı', () => {
   it('A-1a yuzde10 tek yazar eklenince listeye girer ve tavan sonrası puan 90 görünür', async () => {
     await faaliyetAdiminaGel();

@@ -33,6 +33,7 @@ export default function TarihBeyanAdimi({ aday, kuralSetiVeri, onAdayDegis, onBe
       {aday.kadro === 'PROFESOR' && (
         <TarihAlani
           etiketMetni="Doçentlik tarihi"
+          zorunlu
           deger={aday.docentlikTarihi}
           onDegis={(docentlikTarihi) => onAdayDegis({ docentlikTarihi })}
         />
@@ -40,6 +41,7 @@ export default function TarihBeyanAdimi({ aday, kuralSetiVeri, onAdayDegis, onBe
       {aday.kadro === 'DR_OGR_YENIDEN' && (
         <TarihAlani
           etiketMetni="Son atama tarihi"
+          zorunlu
           deger={aday.sonAtamaTarihi}
           yardim="Madde 8 yalnız bu tarihten sonraki faaliyetleri sayar"
           onDegis={(sonAtamaTarihi) => onAdayDegis({ sonAtamaTarihi })}

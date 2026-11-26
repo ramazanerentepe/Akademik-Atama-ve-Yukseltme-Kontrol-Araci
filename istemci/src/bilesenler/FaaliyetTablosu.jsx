@@ -2,6 +2,8 @@ import { Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRo
 import { tarihYaz } from '../tarih.js';
 import { sayiMetni } from './SayiMetni.jsx';
 
+const TARIHSIZ_UYARI = 'Tarih girilmedi — tarih sınırlı koşullarda sayılmaz';
+
 /**
  * Eklenen faaliyetler: kod, başlık, tarih ve tavan sonrası puan; düzenle ve sil işlemleriyle.
  * Tavanla kırpılan satırda ⓘ simgesi ve not görünür.
@@ -34,7 +36,14 @@ export default function FaaliyetTablosu({ faaliyetler, rapor, onDuzenle, onSil }
               <TableRow key={f.id}>
                 <TableCell>{f.kod}</TableCell>
                 <TableCell>{f.baslik}</TableCell>
-                <TableCell>{tarihYaz(f.tarih)}</TableCell>
+                <TableCell>
+                  {tarihYaz(f.tarih)}
+                  {!f.tarih && (
+                    <Typography variant="caption" color="warning.main" component="div">
+                      {TARIHSIZ_UYARI}
+                    </Typography>
+                  )}
+                </TableCell>
                 <TableCell align="right">
                   {satir ? <span>{sayiMetni(satir.puan)}</span> : <span>—</span>}
                   {satir && satir.notlar.length > 0 && (

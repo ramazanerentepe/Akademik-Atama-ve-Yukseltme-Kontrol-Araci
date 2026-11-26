@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Box, Button, Paper, Stack, Typography } from '@mui/material';
+import { eksikTarihIpucu } from '../hesap/tarihIpuclari.js';
 import { sayiMetni } from './SayiMetni.jsx';
 
 /**
@@ -35,9 +36,10 @@ function ekSatirlar(sonuc, ad) {
  *   sonuc: any,
  *   faaliyetler: { id: string, kod: string, baslik?: string, puan?: number|null }[],
  *   ic?: boolean,
+ *   kuralSetiVeri?: any, aday?: any,
  * }} props
  */
-export default function KosulKarti({ sonuc, faaliyetler, ic = false }) {
+export default function KosulKarti({ sonuc, faaliyetler, ic = false, kuralSetiVeri, aday }) {
   const [acik, setAcik] = useState(false);
   const bul = new Map(faaliyetler.map((f) => [f.id, f]));
   const ad = (id) => {
@@ -45,6 +47,7 @@ export default function KosulKarti({ sonuc, faaliyetler, ic = false }) {
     return f ? `${f.baslik || f.kod} (${f.kod})` : id;
   };
   const ek = ekSatirlar(sonuc, ad);
+  const tarihIpucu = eksikTarihIpucu(sonuc, kuralSetiVeri, aday);
   const renk = sonuc.saglandi ? 'success.main' : 'error.main';
 
   return (
@@ -73,6 +76,11 @@ export default function KosulKarti({ sonuc, faaliyetler, ic = false }) {
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
               {`Eksik: ${sayiMetni(sonuc.eksik)}`}
             </Typography>
+            {tarihIpucu && (
+              <Typography variant="body2" color="warning.main">
+                {tarihIpucu}
+              </Typography>
+            )}
           </>
         )}
         {ek.map((satir) => (
@@ -83,7 +91,14 @@ export default function KosulKarti({ sonuc, faaliyetler, ic = false }) {
         {sonuc.altSonuclar.length > 0 && (
           <Stack spacing={1} sx={{ pl: 2 }}>
             {sonuc.altSonuclar.map((alt, sira) => (
-              <KosulKarti key={`${alt.maddeNo}-${sira}`} sonuc={alt} faaliyetler={faaliyetler} ic />
+              <KosulKarti
+                key={`${alt.maddeNo}-${sira}`}
+                sonuc={alt}
+                faaliyetler={faaliyetler}
+                ic
+                kuralSetiVeri={kuralSetiVeri}
+                aday={aday}
+              />
             ))}
           </Stack>
         )}

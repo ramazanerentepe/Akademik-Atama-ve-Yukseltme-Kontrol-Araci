@@ -23,7 +23,14 @@ const bilinmeyen = { id: 'z', kod: 'Z-9', baslik: 'Eski kayıt' };
 function ciz(aday, faaliyetler, jsonIndir = vi.fn()) {
   const rapor = hesapla(aday, faaliyetler);
   render(
-    <SonucAdimi kuralSetiVeri={veri} rapor={rapor} hata={null} faaliyetler={faaliyetler} jsonIndir={jsonIndir} />,
+    <SonucAdimi
+      kuralSetiVeri={veri}
+      aday={aday}
+      rapor={rapor}
+      hata={null}
+      faaliyetler={faaliyetler}
+      jsonIndir={jsonIndir}
+    />,
   );
   return { rapor, jsonIndir };
 }
@@ -111,6 +118,39 @@ describe('Sonuç adımı', () => {
     const { jsonIndir } = ciz(docent, []);
     await userEvent.click(screen.getByRole('button', { name: 'JSON indir' }));
     expect(jsonIndir).toHaveBeenCalledWith('2026-11-25T14:32:00.000Z');
+  });
+});
+
+describe('Eksik tarih ipucu', () => {
+  const profesor = { kadro: 'PROFESOR', temelAlan: 'MUH', doktoraTarihi: '2005-06-01', docentlikTarihi: '' };
+  const IPUCU = 'Doçentlik tarihi girilmediği için bu koşulda faaliyet sayılmıyor';
+
+  it('doçentlik tarihi boşken tarih sınırlı sağlanmayan koşulda ipucu gösterir', () => {
+    const { rapor } = ciz(profesor, [makale]);
+    const kosul = rapor.kosulSonuclari.find((k) => k.maddeNo === '13d');
+    expect(kosul.saglandi).toBe(false);
+    const kart = screen.getAllByText(/Madde 13d/)[0].closest('.kosul-karti');
+    expect(within(kart).getByText(IPUCU)).toBeInTheDocument();
+  });
+
+  it('tarih girilmişse ipucu yoktur', () => {
+    ciz({ ...profesor, docentlikTarihi: '2015-01-01' }, [makale]);
+    expect(screen.queryByText(IPUCU)).not.toBeInTheDocument();
+  });
+
+  it('tarih sınırı olmayan koşulda ipucu yoktur', () => {
+    ciz(profesor, [makale]);
+    const kart = screen.getByText(/Madde 13a/).closest('.kosul-karti');
+    expect(within(kart).queryByText(IPUCU)).not.toBeInTheDocument();
+  });
+});
+
+describe('Özet bandı', () => {
+  it('kadro ve temel alan etiketlerini gösterir', () => {
+    ciz(docent, []);
+    const bant = screen.getByTestId('ozet-bandi');
+    expect(bant).toHaveTextContent('Doçent');
+    expect(bant).toHaveTextContent('Mühendislik');
   });
 });
 

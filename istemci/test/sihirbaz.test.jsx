@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
@@ -122,6 +122,57 @@ describe('Hesap sihirbazı', () => {
     await userEvent.click(ileri());
     await userEvent.click(screen.getByRole('button', { name: 'Geri' }));
     expect(screen.getByRole('radio', { name: 'Doçent' })).toBeChecked();
+  });
+});
+
+describe('Zorunlu tarihler', () => {
+  async function tarihAdimina(kadroAdi) {
+    await sihirbaziAc();
+    await userEvent.click(screen.getByRole('radio', { name: kadroAdi }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(ileri());
+    fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
+  }
+
+  it('PROFESOR için doçentlik tarihi girilmeden ilerlenmez', async () => {
+    await tarihAdimina('Profesör');
+    expect(screen.getByLabelText(/Doçentlik tarihi/)).toBeRequired();
+    expect(ileri()).toBeDisabled();
+    fireEvent.change(screen.getByLabelText(/Doçentlik tarihi/), { target: { value: '2019-03-01' } });
+    expect(ileri()).toBeEnabled();
+  });
+
+  it('DR_OGR_YENIDEN için son atama tarihi girilmeden ilerlenmez', async () => {
+    await tarihAdimina('Dr. Öğretim Üyesi (yeniden atama)');
+    expect(screen.getByLabelText(/Son atama tarihi/)).toBeRequired();
+    expect(ileri()).toBeDisabled();
+    fireEvent.change(screen.getByLabelText(/Son atama tarihi/), { target: { value: '2022-09-01' } });
+    expect(ileri()).toBeEnabled();
+  });
+});
+
+describe('Verileri temizle', () => {
+  it('onay sorar; onaylanınca veriler silinir ve 1. adıma dönülür', async () => {
+    await sihirbaziAc();
+    await userEvent.click(screen.getByRole('radio', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(ileri());
+    fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
+
+    await userEvent.click(screen.getByRole('button', { name: 'Verileri temizle' }));
+    const kutu = await screen.findByRole('dialog');
+    expect(kutu).toHaveTextContent('JSON indirmediyseniz girdiğiniz veriler silinir.');
+    await userEvent.click(within(kutu).getByRole('button', { name: 'Vazgeç' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByLabelText(/Doktora tarihi/)).toHaveValue('2015-06-01');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Verileri temizle' }));
+    await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Temizle' }));
+
+    expect(await screen.findByRole('radio', { name: 'Doçent' })).not.toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Mühendislik' })).not.toBeChecked();
+    expect(ileri()).toBeDisabled();
+    await waitFor(() => expect(JSON.parse(localStorage.getItem('akademik-puan-kayit')).aday.kadro).toBeNull());
   });
 });
 
