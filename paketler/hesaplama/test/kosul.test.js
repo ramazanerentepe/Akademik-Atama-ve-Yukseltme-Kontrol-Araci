@@ -149,6 +149,14 @@ describe('MinPuanKosulu', () => {
     expect([havuz.kullanildiMi('a60'), havuz.kullanildiMi('a10')]).toEqual([true, false]);
   });
 
+  test('kullanilanlarDahil: kullanılmış eser yeterliyse taze eser tüketilmez', () => {
+    const havuz = new Havuz([pf('taze90', 'A-1a', 90), pf('kul60', 'A-1a', 60)]);
+    havuz.kullan(['kul60']);
+    const k = new MinPuanKosulu({ maddeNo: '9b', filtre: filtreA, esik: 50, tuketir: true, kullanilanlarDahil: true });
+    expect(k.degerlendir(havuz, aday)).toMatchObject({ mevcut: 60, kullanilanlar: ['kul60'], saglandi: true });
+    expect(havuz.kullanildiMi('taze90')).toBe(false);
+  });
+
   test('kullanilanlarDahil varsayılanı false', () => {
     expect(new MinPuanKosulu({ maddeNo: '1', filtre: filtreA, esik: 1 }).kullanilanlarDahil).toBe(false);
   });
@@ -303,6 +311,19 @@ describe('IkameliPuanKosulu', () => {
     expect(s.saglandi).toBe(true);
     expect(s.kullanilanlar).toEqual(['k1', 'a1']);
     expect(havuz.kullanildiMi('a2')).toBe(false);
+  });
+
+  test('kullanilanlarDahil: ana havuzda kullanılmış eser önce gelir, taze eser tüketilmez', () => {
+    const havuz = new Havuz([pf('taze', 'C-1', 90), pf('kul', 'C-1', 60)]);
+    havuz.kullan(['kul']);
+    const k = new IkameliPuanKosulu({
+      maddeNo: '11d', filtre: new Filtre({ kategoriler: ['C'] }), esik: 50,
+      ikameFiltre: filtreA, tuketir: true, kullanilanlarDahil: true,
+    });
+    const s = k.degerlendir(havuz, ikameAday);
+    expect(s.kullanilanlar).toEqual(['kul']);
+    expect(s.saglandi).toBe(true);
+    expect(havuz.kullanildiMi('taze')).toBe(false);
   });
 
   test('kullanilanlarDahil yalnız ana adaylara uygulanır; ikame kullanılmış eseri görmez', () => {

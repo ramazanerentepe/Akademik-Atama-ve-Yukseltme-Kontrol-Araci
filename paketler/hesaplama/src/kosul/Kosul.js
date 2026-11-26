@@ -36,15 +36,22 @@ export class Kosul {
 
   /**
    * Koşulun görebildiği faaliyetler, puana göre azalan (eşitlikte havuz sırası korunur).
+   * Tüketen ve `kullanilanlarDahil` koşulda önceden kullanılmış faaliyetler başa alınır:
+   * onları saymak yeni faaliyet tüketmez, taze faaliyetler sonraki koşullara kalır.
    * @protected
    * @param {import('../modeller/Havuz.js').Havuz} havuz
    * @param {import('../modeller/Aday.js').Aday|null} aday
    * @returns {import('../modeller/PuanliFaaliyet.js').PuanliFaaliyet[]}
    */
   adaylar(havuz, aday) {
-    return havuz
+    const liste = havuz
       .uygunlar(this.filtre, aday, { kullanilanlarDahil: this.kullanilanlarDahil || !this.tuketir })
       .sort((a, b) => b.puan - a.puan);
+    if (!(this.tuketir && this.kullanilanlarDahil)) return liste;
+    return [
+      ...liste.filter((pf) => havuz.kullanildiMi(pf.id)),
+      ...liste.filter((pf) => !havuz.kullanildiMi(pf.id)),
+    ];
   }
 
   /**
