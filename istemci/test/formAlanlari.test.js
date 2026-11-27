@@ -209,6 +209,15 @@ describe('beyanAlanlari', () => {
     expect(b.find((x) => x.kod === 'ATAMA_YIL').aciklama).toMatch(/Madde 8/);
   });
 
+  it('ATAMA_YIL yardım ve açıklaması eşiği koşuldan alır', () => {
+    const kosul = kuralSeti.kosullar.find((k) => k.parametreler?.esikCarpaniBeyan === 'ATAMA_YIL');
+    const ozel = { kosullar: [{ ...kosul, parametreler: { ...kosul.parametreler, esik: 40 } }] };
+    const alan = beyanAlanlari(ozel, kosul.kadro, 'MUH')[0];
+    expect(alan.yardim).toBe('Her yıllık atama süresi için 40 puan aranır');
+    expect(alan.aciklama).toMatch(/en az 40 puan aranır/);
+    expect(alan.aciklama).not.toMatch(/25/);
+  });
+
   it('kısa etiket, birim ve tam açıklama: seed içindeki her beyan kodu sözlüktedir', () => {
     const kodlar = new Set();
     for (const k of ['DR_OGR_UYESI', 'DR_OGR_YENIDEN', 'DOCENT', 'PROFESOR']) {

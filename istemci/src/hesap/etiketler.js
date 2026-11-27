@@ -53,7 +53,7 @@ const BEYANLAR = {
   SANAYI_ISBIRLIGI: { etiket: 'Sanayi işbirliği yayını', yardim: 'Sanayi, kamu kurumu ya da meslek odasıyla ortak yayın' },
   POSTDOK_AY: { etiket: 'Post-doktora süresi', birim: 'ay', yardim: 'Araştırma / teknik üniversitelerdeki süre' },
   ARGE_PROJESI: { etiket: 'Ar-Ge projesi', yardim: 'TÜBİTAK / TÜSEB / AB / TUB ya da BAP projesi' },
-  ATAMA_YIL: { etiket: 'Son atamadan bu yana süre', birim: 'yıl', yardim: 'Her yıllık atama süresi için 25 puan aranır' },
+  ATAMA_YIL: { etiket: 'Son atamadan bu yana süre', birim: 'yıl' },
   TEZDEN_IKI_FAALIYET: { etiket: 'Tezden üretilen faaliyetler', yardim: 'En az ikisi tezlerden, biri doktora tezinden' },
   DIL_PUANI: { etiket: 'Yabancı dil puanı', birim: 'puan', yardim: 'Başvuru tarihinde geçerli sınav puanı' },
   YABANCI_DIL_BOLUM: { etiket: 'Tamamen yabancı dilde eğitim veren bölüm', yardim: 'Bu durumda daha yüksek puan aranır' },

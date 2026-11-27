@@ -20,10 +20,10 @@ function TarihAlani({ etiketMetni, deger, onDegis, zorunlu = false, yardim }) {
 }
 
 /** Tam koşul açıklamasını gösteren, klavyeyle odaklanabilen "i" düğmesi. */
-function Aciklama({ metin }) {
+function Aciklama({ etiketMetni, metin }) {
   return (
-    <Tooltip title={metin} enterTouchDelay={0} leaveTouchDelay={6000} arrow>
-      <IconButton size="small" aria-label="Açıklama" edge="end">
+    <Tooltip describeChild title={metin} enterTouchDelay={0} leaveTouchDelay={6000} arrow>
+      <IconButton size="small" aria-label={`${etiketMetni}: açıklama`} edge="end">
         <InfoOutlinedIcon fontSize="small" />
       </IconButton>
     </Tooltip>
@@ -47,7 +47,7 @@ function BeyanAlani({ alan, deger, onDegis }) {
               />
             }
           />
-          <Aciklama metin={alan.aciklama} />
+          <Aciklama etiketMetni={alan.etiket} metin={alan.aciklama} />
         </Box>
         {alan.yardim && (
           <FormHelperText id={yardimKimligi} sx={{ mt: 0, ml: 0 }}>
@@ -70,7 +70,7 @@ function BeyanAlani({ alan, deger, onDegis }) {
           endAdornment: (
             <InputAdornment position="end">
               {alan.birim && <Typography color="text.secondary">{alan.birim}</Typography>}
-              <Aciklama metin={alan.aciklama} />
+              <Aciklama etiketMetni={alan.etiket} metin={alan.aciklama} />
             </InputAdornment>
           ),
         },

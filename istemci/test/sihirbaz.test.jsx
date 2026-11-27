@@ -28,6 +28,9 @@ function ciz(yol = '/hesapla') {
   );
 }
 
+const veriEsik = () =>
+  kuralSetiJson.kosullar.find((k) => k.parametreler?.esikCarpaniBeyan === 'ATAMA_YIL').parametreler.esik;
+
 const ileri = () => screen.getByRole('button', { name: 'İleri' });
 
 async function hesapMenusunuAc() {
@@ -125,7 +128,8 @@ describe('Hesap sihirbazı', () => {
     const alan = screen.getByLabelText('Yabancı dil puanı');
     expect(alan.closest('.MuiInputBase-root')).toHaveTextContent('puan');
     expect(screen.queryByText(/Merkezi yabancı dil sınavından/)).not.toBeInTheDocument();
-    const ipucu = within(alan.closest('.MuiInputBase-root')).getByRole('button', { name: 'Açıklama' });
+    const ipucu = within(alan.closest('.MuiInputBase-root')).getByRole('button', { name: 'Yabancı dil puanı: açıklama' });
+    expect(ipucu).toHaveAccessibleDescription(/Merkezi yabancı dil sınavından/);
     await userEvent.hover(ipucu);
     expect(await screen.findByRole('tooltip')).toHaveTextContent(/Merkezi yabancı dil sınavından/);
 
@@ -141,8 +145,10 @@ describe('Hesap sihirbazı', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
     const grup = screen.getByRole('group', { name: 'Ar-Ge projesi' });
-    within(grup).getByRole('button', { name: 'Açıklama' }).focus();
+    const dugme = within(grup).getByRole('button', { name: 'Ar-Ge projesi: açıklama' });
+    dugme.focus();
     expect(await screen.findByRole('tooltip')).toHaveTextContent(/TÜBİTAK/);
+    expect(dugme).toHaveAccessibleDescription(/TÜBİTAK/);
   });
 
   it('tamamlanan adıma tıklayınca geri dönülür', async () => {
@@ -184,6 +190,12 @@ describe('Hesap sihirbazı', () => {
     expect(screen.getByLabelText(/Son atama tarihi/)).toBeInTheDocument();
     expect(screen.getByText('Madde 8 yalnız bu tarihten sonraki faaliyetleri sayar')).toBeInTheDocument();
     expect(screen.getByLabelText('Son atamadan bu yana süre')).toBeInTheDocument();
+    // Eşik kural setinden gelir: yardım metni ve tam açıklama aynı sayıyı taşır.
+    const esik = veriEsik();
+    expect(screen.getByText(`Her yıllık atama süresi için ${esik} puan aranır`)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Son atamadan bu yana süre: açıklama' })).toHaveAccessibleDescription(
+      new RegExp(`en az ${esik} puan aranır`),
+    );
   });
 
   it('girilen değerler sayfa yeniden açılınca korunur', async () => {

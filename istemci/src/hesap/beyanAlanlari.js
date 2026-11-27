@@ -17,8 +17,8 @@ import { beyanBilgisi } from './etiketler.js';
 export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
   /** @type {Map<string, { kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay', birim?: string, yardim?: string }>} */
   const alanlar = new Map();
-  /** @param {string} kod @param {string} aciklama @param {'sayi'|'onay'} tip */
-  const ekle = (kod, aciklama, tip) => {
+  /** @param {string} kod @param {string} aciklama @param {'sayi'|'onay'} tip @param {string} [yardim] sözlükteki yardım metnini geçersiz kılar */
+  const ekle = (kod, aciklama, tip, yardim) => {
     if (alanlar.has(kod)) return;
     const bilgi = beyanBilgisi(kod);
     alanlar.set(kod, {
@@ -27,7 +27,7 @@ export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
       aciklama,
       tip,
       ...(bilgi?.birim ? { birim: bilgi.birim } : {}),
-      ...(bilgi?.yardim ? { yardim: bilgi.yardim } : {}),
+      ...(yardim ?? bilgi?.yardim ? { yardim: yardim ?? bilgi?.yardim } : {}),
     });
   };
 
@@ -48,7 +48,14 @@ export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
       }
     }
     if (p.esikCarpaniBeyan) {
-      ekle(p.esikCarpaniBeyan, 'Son atamadan bu yana geçen yıl sayısı (Madde 8: her yıllık atama süresi için en az 25 puan aranır)', 'sayi');
+      // Eşik kural setinden okunur; sabit bir sayı yazılmaz.
+      const esikMetni = Number.isFinite(p.esik) ? `en az ${p.esik} puan` : 'belirli bir puan';
+      ekle(
+        p.esikCarpaniBeyan,
+        `Son atamadan bu yana geçen yıl sayısı (Madde 8: her yıllık atama süresi için ${esikMetni} aranır)`,
+        'sayi',
+        `Her yıllık atama süresi için ${Number.isFinite(p.esik) ? `${p.esik} puan` : 'belirli bir puan'} aranır`,
+      );
     }
   }
   return [...alanlar.values()];
