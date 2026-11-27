@@ -11,7 +11,11 @@ import { uygulamaOlustur } from './uygulama.js';
 dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)) });
 
 const ayarlar = ayarlariOku();
-const app = uygulamaOlustur({ depo: prismaDepo(new PrismaClient()), ayarlar });
+const app = uygulamaOlustur({
+  depo: prismaDepo(new PrismaClient()),
+  ayarlar,
+  statikKlasor: ayarlar.statikKlasor,
+});
 
 app.listen(ayarlar.port, () => {
   console.log(`Sunucu ${ayarlar.port} portunda çalışıyor`);

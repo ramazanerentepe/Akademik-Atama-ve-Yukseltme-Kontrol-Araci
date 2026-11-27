@@ -3,7 +3,7 @@
 /**
  * Ortam değişkenlerinden sunucu ayarlarını okur.
  * @param {Record<string, string | undefined>} [env]
- * @returns {{ port: number, databaseUrl: string, jwtGizli: string, jwtSure: string }}
+ * @returns {{ port: number, databaseUrl: string, jwtGizli: string, jwtSure: string, statikKlasor: string | null }}
  */
 export function ayarlariOku(env = process.env) {
   if (!env.JWT_GIZLI) {
@@ -14,5 +14,6 @@ export function ayarlariOku(env = process.env) {
     databaseUrl: env.DATABASE_URL ?? '',
     jwtGizli: env.JWT_GIZLI,
     jwtSure: env.JWT_SURE || '8h',
+    statikKlasor: env.STATIK_KLASOR || null,
   };
 }
