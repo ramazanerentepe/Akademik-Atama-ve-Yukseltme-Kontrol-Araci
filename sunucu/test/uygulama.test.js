@@ -237,8 +237,27 @@ describe('ayarlariOku', () => {
       expect(a.https).toBe(true);
       expect(a.tlsSertifika).toBe('/s.pem');
       expect(a.tlsAnahtar).toBe('/a.pem');
-      expect(ayarlariOku({ ...temel, TLS_SERTIFIKA: '/s.pem' }).https).toBe(false);
       expect(ayarlariOku({ ...temel, HTTPS: '0' }).https).toBe(false);
+    });
+
+    test('yalnızca biri verilen TLS yolu hata verir (HTTPS=1 ile de)', () => {
+      const ileti = 'TLS_SERTIFIKA ve TLS_ANAHTAR birlikte verilmeli';
+      expect(() => ayarlariOku({ ...temel, TLS_SERTIFIKA: '/s.pem' })).toThrow(ileti);
+      expect(() => ayarlariOku({ ...temel, TLS_ANAHTAR: '/a.pem' })).toThrow(ileti);
+      expect(() => ayarlariOku({ ...temel, HTTPS: '1', TLS_SERTIFIKA: '/s.pem' })).toThrow(ileti);
+    });
+
+    test('NODE_ENV büyük/küçük harfe duyarsız üretim sayılır', () => {
+      expect(() => ayarlariOku({ ...temel, NODE_ENV: 'Production' })).toThrow('JWT_GIZLI üretimde en az 32 karakter olmalı');
+      expect(() => ayarlariOku({ ...temel, NODE_ENV: 'PRODUCTION' })).toThrow('JWT_GIZLI üretimde');
+    });
+
+    test('GUVENILIR_VEKIL türleri: boolean, sayı ve metin', () => {
+      expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: 'true' }).guvenilirVekil).toBe(true);
+      expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: 'false' }).guvenilirVekil).toBe(false);
+      expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: '2' }).guvenilirVekil).toBe(2);
+      expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: '10.0.0.0/8' }).guvenilirVekil).toBe('10.0.0.0/8');
+      expect(ayarlariOku(temel).guvenilirVekil).toBeNull();
     });
 
     test('portlar ve güvenilir vekil okunur', () => {
