@@ -79,7 +79,7 @@ describe('Puanlar sayfası', () => {
   it('bilgi notunu gösterir ve faaliyetleri kategoriye göre gruplar', async () => {
     sahteSunucu();
     ciz('/admin/puanlar');
-    expect(await screen.findByText('Değişiklikler kaydedildiği anda sitede geçerli olur.')).toBeInTheDocument();
+    expect(await screen.findByText('Değişiklikler kaydedildiği anda geçerli olur')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'A · Uluslararası Çalışmalar' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: puanAdi })).toHaveValue('90');
   });
@@ -99,6 +99,18 @@ describe('Puanlar sayfası', () => {
     const anahtarlar = gecersizKil.mock.calls.map(([secim]) => JSON.stringify(secim.queryKey));
     expect(anahtarlar).toContain('["kural-seti"]');
     expect(anahtarlar).toContain('["admin-kural-seti"]');
+    expect(await screen.findByText('Kaydedildi')).toBeInTheDocument();
+  });
+
+  it('başarısız kayıttan sonra Kaydedildi bildirimi çıkmaz', async () => {
+    sahteSunucu({ hata: { durum: 400, govde: { hata: 'Geçersiz' } } });
+    ciz('/admin/puanlar');
+    const alan = await screen.findByRole('textbox', { name: puanAdi });
+    const kullanici = userEvent.setup();
+    await kullanici.clear(alan);
+    await kullanici.type(alan, '95{Enter}');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.queryByText('Kaydedildi')).not.toBeInTheDocument();
   });
 
   it('kayıt sürerken ikinci Enter aynı puanı yeniden göndermez', async () => {

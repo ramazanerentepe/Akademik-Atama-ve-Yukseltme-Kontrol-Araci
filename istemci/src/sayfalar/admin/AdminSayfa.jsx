@@ -1,21 +1,36 @@
 import { useState } from 'react';
-import { Alert, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, CircularProgress, Stack, Typography } from '@mui/material';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { hataMetni } from './yardimcilar.js';
 
 /**
  * Admin sayfalarının ortak çerçevesi: başlık, "anında geçerli" bilgisi, yükleniyor ve hata durumları.
- * @param {{ baslik: string, sorgu: { veri?: any, yukleniyor: boolean, hata: any, yenidenDene: () => void }, children: import('react').ReactNode }} props
+ * @param {{ baslik: string, aciklama?: string, sorgu: { veri?: any, yukleniyor: boolean, hata: any, yenidenDene: () => void }, children: import('react').ReactNode }} props
  */
-export default function AdminSayfa({ baslik, sorgu, children }) {
+export default function AdminSayfa({ baslik, aciklama, sorgu, children }) {
   const [kapatilan, setKapatilan] = useState(/** @type {any} */ (null));
   const veriVar = Boolean(sorgu.veri);
   const hataGorunur = sorgu.hata && (!veriVar || kapatilan !== sorgu.hata);
   return (
     <Stack spacing={2}>
-      <Typography variant="h5" component="h1">
-        {baslik}
-      </Typography>
-      <Alert severity="info">Değişiklikler kaydedildiği anda sitede geçerli olur.</Alert>
+      <Box>
+        <Typography variant="h5" component="h1">
+          {baslik}
+        </Typography>
+        {aciklama && (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            {aciklama}
+          </Typography>
+        )}
+        <Chip
+          icon={<InfoOutlinedIcon />}
+          label="Değişiklikler kaydedildiği anda geçerli olur"
+          color="info"
+          variant="outlined"
+          size="small"
+          sx={{ mt: 1.5 }}
+        />
+      </Box>
       {sorgu.yukleniyor && <CircularProgress aria-label="Yükleniyor" />}
       {hataGorunur && (
         <Alert

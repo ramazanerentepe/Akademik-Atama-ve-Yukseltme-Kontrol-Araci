@@ -95,7 +95,7 @@ export default function KosullarSayfasi() {
   const satirlar = agacSirala(sorgu.veri?.kosullar ?? [], kadro, alan);
 
   return (
-    <AdminSayfa baslik="Koşullar" sorgu={sorgu}>
+    <AdminSayfa baslik="Koşullar" aciklama="Koşulların eşik değerlerini ve ileti şablonlarını düzenleyin." sorgu={sorgu}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         <TextField select label="Kadro" slotProps={{ select: { native: true } }} size="small" value={kadro} onChange={(o) => setKadro(o.target.value)} sx={{ minWidth: 260 }}>
           {KADROLAR.map((k) => (

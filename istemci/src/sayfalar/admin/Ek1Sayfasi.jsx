@@ -3,7 +3,7 @@ import { Alert, Box, Button, IconButton, Stack, Table, TableBody, TableCell, Tab
 import { useAdminGuncelle, useAdminKuralSeti } from '../../api/kancalar.js';
 import AdminSayfa from './AdminSayfa.jsx';
 import { useKaydedilmemisDegisiklik } from './KaydedilmemisDegisiklik.jsx';
-import { hataMetni, sayiCoz, sayiYaz } from './yardimcilar.js';
+import { ZEBRA, hataMetni, sayiCoz, sayiYaz } from './yardimcilar.js';
 
 const bosYazi = (d) => (d === null || d === undefined ? '' : sayiYaz(d));
 
@@ -88,8 +88,8 @@ function Ek1Tablosu({ kayitli }) {
   return (
     <Stack spacing={2}>
       {hata && <Alert severity="error">{hata}</Alert>}
-      <Box sx={{ overflowX: 'auto' }}>
-        <Table size="small" aria-label="Yazar çarpanları">
+      <Box sx={{ overflow: 'auto', maxHeight: '70vh' }}>
+        <Table size="small" stickyHeader sx={ZEBRA} aria-label="Yazar çarpanları">
           <TableHead>
             <TableRow>
               <TableCell>Yazar sayısı (en az)</TableCell>
@@ -148,7 +148,7 @@ export default function Ek1Sayfasi() {
   const sorgu = useAdminKuralSeti();
   const kayitli = sorgu.veri?.yazarCarpanlari ?? [];
   return (
-    <AdminSayfa baslik="Ek-1" sorgu={sorgu}>
+    <AdminSayfa baslik="Ek-1" aciklama="Yazar sayısına göre ilk isim ve diğer yazar çarpanlarını düzenleyin." sorgu={sorgu}>
       <Ek1Tablosu key={JSON.stringify(kayitli)} kayitli={kayitli} />
     </AdminSayfa>
   );

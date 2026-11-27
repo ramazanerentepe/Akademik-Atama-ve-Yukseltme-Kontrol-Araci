@@ -31,7 +31,7 @@ export default function TavanlarSayfasi() {
   const sorgu = useAdminKuralSeti();
   const tavanlar = sorgu.veri?.tavanlar ?? [];
   return (
-    <AdminSayfa baslik="Tavanlar" sorgu={sorgu}>
+    <AdminSayfa baslik="Tavanlar" aciklama="Puan tavanı ve üst sınır değerlerini düzenleyin." sorgu={sorgu}>
       <Stack spacing={2}>
         {tavanlar.map((t) => (
           <TavanKarti key={t.id} tavan={t} />

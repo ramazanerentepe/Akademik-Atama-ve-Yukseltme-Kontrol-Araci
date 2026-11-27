@@ -1,4 +1,3 @@
-import { Container } from '@mui/material';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import UygulamaKabugu from './bilesenler/UygulamaKabugu.jsx';
 import KuralSetiYukleniyor from './bilesenler/KuralSetiYukleniyor.jsx';
@@ -30,21 +29,12 @@ function KullaniciYollari() {
   );
 }
 
-/** Yönetim alanı kendi iskeletine kavuşana kadar yalnızca içerik kabı kullanır. */
-function AdminKabi({ children }) {
-  return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      {children}
-    </Container>
-  );
-}
-
 export default function App() {
   return (
     <Routes>
       {/* Yönetim alanı kullanıcının kural seti ve yerel kayıt kurulumundan bağımsızdır */}
-      <Route path="/admin/giris" element={<AdminKabi><AdminGiris /></AdminKabi>} />
-      <Route path="/admin" element={<AdminKabi><AdminKorumasi /></AdminKabi>}>
+      <Route path="/admin/giris" element={<AdminGiris />} />
+      <Route path="/admin" element={<AdminKorumasi />}>
         <Route element={<AdminDuzen />}>
           <Route index element={<Navigate to="puanlar" replace />} />
           <Route path="puanlar" element={<PuanlarSayfasi />} />

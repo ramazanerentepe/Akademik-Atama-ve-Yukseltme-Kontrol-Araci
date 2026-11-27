@@ -18,6 +18,13 @@ function yanit(govde, durum = 200) {
   );
 }
 
+/** Geniş (kalıcı Drawer) ya da dar (menü düğmeli) ekranı taklit eder. */
+function ekranGenisligi(genis) {
+  vi.stubGlobal('matchMedia', (sorgu) => ({
+    matches: genis, media: sorgu, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
+  }));
+}
+
 function uygulamayiCiz(yol) {
   const istemci = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -75,6 +82,7 @@ describe('Admin girişi', () => {
   it('menüde bölümler, Siteye dön ve Çıkış bulunur; çıkış oturumu siler', async () => {
     sessionStorage.setItem(ANAHTAR, 'tok');
     vi.stubGlobal('fetch', vi.fn());
+    ekranGenisligi(true);
     uygulamayiCiz('/admin/puanlar');
     for (const ad of ['Puanlar', 'Ek-1', 'Tavanlar', 'Koşullar', 'Siteye dön']) {
       expect(await screen.findByRole('link', { name: ad })).toBeInTheDocument();
@@ -82,6 +90,27 @@ describe('Admin girişi', () => {
     await userEvent.setup().click(screen.getByRole('button', { name: 'Çıkış' }));
     expect(await screen.findByRole('heading', { name: 'Yönetim girişi' })).toBeInTheDocument();
     expect(sessionStorage.getItem(ANAHTAR)).toBeNull();
+  });
+
+  it('etkin sayfa aria-current taşır, diğerleri taşımaz', async () => {
+    sessionStorage.setItem(ANAHTAR, 'tok');
+    vi.stubGlobal('fetch', vi.fn());
+    ekranGenisligi(true);
+    uygulamayiCiz('/admin/ek1');
+    expect(await screen.findByRole('link', { name: 'Ek-1' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Puanlar' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Tavanlar' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('dar ekranda menü düğmesi geçici Drawer açar', async () => {
+    sessionStorage.setItem(ANAHTAR, 'tok');
+    vi.stubGlobal('fetch', vi.fn());
+    ekranGenisligi(false);
+    uygulamayiCiz('/admin/puanlar');
+    expect(screen.queryByRole('link', { name: 'Ek-1' })).not.toBeInTheDocument();
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Menüyü aç' }));
+    expect(await screen.findByRole('link', { name: 'Ek-1' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Puanlar' })).toHaveAttribute('aria-current', 'page');
   });
 });
 

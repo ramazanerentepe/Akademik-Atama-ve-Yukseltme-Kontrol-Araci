@@ -2,6 +2,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { KuralSeti } from '@akademik-puan/hesaplama';
 import { apiIstek } from './istemci.js';
+import { useAdminBildirim } from './adminBildirim.js';
 
 const BES_DAKIKA = 5 * 60 * 1000;
 
@@ -179,9 +180,11 @@ export function useAdminKuralSeti() {
 export function useAdminGuncelle(yol, method = 'PATCH') {
   const istek = useAdminIstek();
   const istemci = useQueryClient();
+  const { bildir } = useAdminBildirim();
   return useMutation({
     mutationFn: (/** @type {unknown} */ govde) => istek(yol, { method, govde }),
     onSuccess: (yanit) => {
+      bildir('Kaydedildi');
       if (yanit && typeof yanit === 'object') istemci.setQueryData(['admin-kural-seti'], yanit);
       istemci.invalidateQueries({ queryKey: ['admin-kural-seti'] });
       istemci.invalidateQueries({ queryKey: ['kural-seti'] });

@@ -35,3 +35,9 @@ export function hataMetni(err) {
   }
   return temel;
 }
+
+/** Yapışkan başlıklı tablolar için zebra satırları ve başlık görünümü (`Table sx`). */
+export const ZEBRA = {
+  '& tbody tr:nth-of-type(even) td': { bgcolor: 'action.hover' },
+  '& thead th': { bgcolor: 'background.paper', fontWeight: 700 },
+};

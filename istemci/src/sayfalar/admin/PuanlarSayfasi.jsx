@@ -17,7 +17,7 @@ import {
 import { useAdminGuncelle, useAdminKuralSeti } from '../../api/kancalar.js';
 import AdminSayfa from './AdminSayfa.jsx';
 import SayisalParametreDuzenleyici from './SayisalParametreDuzenleyici.jsx';
-import { hataMetni, sayiCoz, sayiYaz } from './yardimcilar.js';
+import { ZEBRA, hataMetni, sayiCoz, sayiYaz } from './yardimcilar.js';
 
 function kucukHarf(metin) {
   return String(metin ?? '').toLocaleLowerCase('tr-TR');
@@ -168,7 +168,7 @@ export default function PuanlarSayfasi() {
     .filter((g) => g.turler.length > 0);
 
   return (
-    <AdminSayfa baslik="Puanlar" sorgu={sorgu}>
+    <AdminSayfa baslik="Puanlar" aciklama="Faaliyet türlerinin puanlarını, aktiflik durumunu ve yöntem parametrelerini düzenleyin." sorgu={sorgu}>
       <TextField
         label="Kod ya da ad ile ara"
         size="small"
@@ -188,8 +188,8 @@ export default function PuanlarSayfasi() {
             <Typography variant="h6" component="h2" id={`kategori-${kategori.kod}`} sx={{ mb: 1 }}>
               {kategori.kod} · {kategori.ad}
             </Typography>
-            <Box sx={{ overflowX: 'auto' }}>
-              <Table size="small" aria-label={`${kategori.kod} puanları`}>
+            <Box sx={{ overflow: 'auto', maxHeight: '70vh' }}>
+              <Table size="small" stickyHeader sx={ZEBRA} aria-label={`${kategori.kod} puanları`}>
                 <TableHead>
                   <TableRow>
                     <TableCell>Kod</TableCell>

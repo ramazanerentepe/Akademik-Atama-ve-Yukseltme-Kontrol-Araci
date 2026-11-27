@@ -36,10 +36,13 @@ export default function AdminGiris() {
   }
 
   return (
-    <Box sx={{ maxWidth: 420, mx: 'auto', mt: 6 }}>
-      <Paper component="form" onSubmit={gonder} sx={{ p: 3 }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 2 }}>
+      <Paper component="form" onSubmit={gonder} variant="outlined" sx={{ p: 4, width: '100%', maxWidth: 420 }}>
         <Stack spacing={2}>
-          <Typography variant="h5" component="h1">
+          <Typography variant="subtitle1" component="p" sx={{ fontWeight: 700, color: 'primary.main', textAlign: 'center' }}>
+            Akademik Puan Hesaplayıcı
+          </Typography>
+          <Typography variant="h5" component="h1" sx={{ textAlign: 'center' }}>
             Yönetim girişi
           </Typography>
           {oturumMesaji && !hata && <Alert severity="info">{oturumMesaji}</Alert>}

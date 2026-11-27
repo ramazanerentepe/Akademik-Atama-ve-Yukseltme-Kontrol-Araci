@@ -1,9 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
 import {
-  Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
+  Alert, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Snackbar,
 } from '@mui/material';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAdminOturum } from '../../api/kancalar.js';
+import { AdminBildirimBaglami } from '../../api/adminBildirim.js';
 import { KaydedilmemisBaglami } from './KaydedilmemisDegisiklik.jsx';
 
 /**
@@ -25,13 +26,38 @@ export default function AdminKorumasi() {
     });
   }, []);
   const baglam = useMemo(() => ({ isaretle }), [isaretle]);
+  const [bildirim, setBildirim] = useState(/** @type {{ mesaj: string, anahtar: number } | null} */ (null));
+  const [bildirimAcik, setBildirimAcik] = useState(false);
+  const bildirBaglami = useMemo(
+    () => ({
+      bildir: (/** @type {string} */ mesaj) => {
+        setBildirim({ mesaj, anahtar: Date.now() });
+        setBildirimAcik(true);
+      },
+    }),
+    [],
+  );
 
   if (!token) return <Navigate to="/admin/giris" replace state={{ from: konum.pathname }} />;
 
   const degisiklikler = Object.values(kayitlar);
   return (
     <KaydedilmemisBaglami.Provider value={baglam}>
+      <AdminBildirimBaglami.Provider value={bildirBaglami}>
       <Outlet />
+      <Snackbar
+        key={bildirim?.anahtar}
+        open={bildirimAcik}
+        autoHideDuration={3000}
+        onClose={(_o, neden) => {
+          if (neden !== 'clickaway') setBildirimAcik(false);
+        }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert severity="success" variant="filled" onClose={() => setBildirimAcik(false)} sx={{ width: '100%' }}>
+          {bildirim?.mesaj}
+        </Alert>
+      </Snackbar>
       <Dialog open={suresiDoldu} disableEscapeKeyDown aria-labelledby="oturum-doldu-baslik">
         <DialogTitle id="oturum-doldu-baslik">Oturum süresi doldu, yeniden giriş yapın</DialogTitle>
         <DialogContent>
@@ -52,6 +78,7 @@ export default function AdminKorumasi() {
           </Button>
         </DialogActions>
       </Dialog>
+      </AdminBildirimBaglami.Provider>
     </KaydedilmemisBaglami.Provider>
   );
 }
