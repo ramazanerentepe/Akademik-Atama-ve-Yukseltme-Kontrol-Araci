@@ -1,5 +1,5 @@
-import { useCallback, useSyncExternalStore } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useContext, useSyncExternalStore } from 'react';
+import { QueryClientContext, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { KuralSeti } from '@akademik-puan/hesaplama';
 import { apiIstek } from './istemci.js';
 import { useAdminBildirim } from './adminBildirim.js';
@@ -51,14 +51,15 @@ let oturumSuresiDoldu = false;
 // sessionStorage okunamaz ya da yazılamazsa (gizli mod, kota, politika) token sekme ömrü boyunca bellekte tutulur.
 let bellekToken = '';
 
+// Bellekteki değer varsa tek kaynak odur (yalnızca sessionStorage yazılamadığında dolar);
+// aksi halde sessionStorage okunur. Böylece eski bir kayıt yeni token'ın önüne geçemez.
 function tokenOku() {
+  if (bellekToken) return bellekToken;
   try {
-    const kayitli = sessionStorage.getItem(OTURUM_ANAHTARI);
-    if (kayitli) return kayitli;
+    return sessionStorage.getItem(OTURUM_ANAHTARI) || '';
   } catch {
-    // Bellekteki token kullanılır.
+    return '';
   }
-  return bellekToken;
 }
 
 function tokenYaz(token) {
@@ -67,8 +68,30 @@ function tokenYaz(token) {
     if (token) sessionStorage.setItem(OTURUM_ANAHTARI, token);
     else sessionStorage.removeItem(OTURUM_ANAHTARI);
   } catch {
+    // Yazılamadı: depodaki eski değer okunmasın diye silmeyi dene, token bellekte tutulur.
+    try {
+      sessionStorage.removeItem(OTURUM_ANAHTARI);
+    } catch {
+      // Depo tamamen erişilemez; bellek yedeği öncelikli olduğu için sorun olmaz.
+    }
     bellekToken = token;
   }
+}
+
+/** Yönetim sorgularını (`admin-` önekli anahtarlar) siler; kullanıcı tarafındaki kural seti sorgusuna dokunmaz. */
+function adminSorgulariniSil(/** @type {import('@tanstack/react-query').QueryClient | undefined} */ istemci) {
+  istemci?.removeQueries({
+    predicate: (sorgu) => typeof sorgu.queryKey[0] === 'string' && sorgu.queryKey[0].startsWith('admin-'),
+  });
+}
+
+/**
+ * Önbelleği temizleyen fonksiyon döndürür; QueryClientProvider yoksa sessizce hiçbir şey yapmaz.
+ * Çıkış ve oturum sonunda önceki adminin verisinin sonraki girişte görünmemesi için kullanılır.
+ */
+export function useAdminOnbellekTemizle() {
+  const istemci = useContext(QueryClientContext);
+  return useCallback(() => adminSorgulariniSil(istemci), [istemci]);
 }
 
 function bildir() {
@@ -93,6 +116,7 @@ function oturumuKapat(mesaj) {
  * `oturumMesaji` giriş sayfasında gösterilir.
  */
 export function useAdminOturum() {
+  const onbellekTemizle = useAdminOnbellekTemizle();
   const token = useSyncExternalStore(abone, tokenOku);
   const mesaj = useSyncExternalStore(abone, () => oturumMesaji);
   const suresiDoldu = useSyncExternalStore(abone, () => oturumSuresiDoldu);
@@ -110,6 +134,7 @@ export function useAdminOturum() {
         hata.mesaj = 'Geçersiz yanıt';
         throw hata;
       }
+      onbellekTemizle();
       tokenYaz(yanit.token);
       oturumMesaji = '';
       oturumSuresiDoldu = false;

@@ -36,8 +36,11 @@ function sahteSunucu({ adminler, cevaplar = {} }) {
   return { yazmalar, fetchSahte };
 }
 
+let istemciSon;
+
 function ciz(yol) {
   const istemci = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  istemciSon = istemci;
   render(
     <QueryClientProvider client={istemci}>
       <MemoryRouter initialEntries={[yol]} future={ayarlar}>
@@ -109,6 +112,39 @@ describe('Hesabım sayfası', () => {
     expect(sessionStorage.getItem(ANAHTAR)).toBe('yeni-token');
     expect(alan('Mevcut şifre')).toHaveValue('');
     expect(alan('Yeni şifre')).toHaveValue('');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('gizli kullanıcı adı alanı e-postayı taşır ve erişilebilirlik ağacından gizlidir', async () => {
+    sahteSunucu({ adminler: [] });
+    await formuAc();
+    const kullanici = document.querySelector('input[name="username"]');
+    expect(kullanici).toHaveAttribute('autocomplete', 'username');
+    expect(kullanici).toHaveValue('ayse@ktun.edu.tr');
+    expect(kullanici).toHaveAttribute('readonly');
+    expect(kullanici).not.toBeVisible();
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  });
+
+  it('şifre değişiminden sonraki admin isteği yeni token ile gider ve 401 penceresi açılmaz', async () => {
+    vi.stubGlobal('matchMedia', (sorgu) => ({
+      matches: true, media: sorgu, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
+    }));
+    const { fetchSahte } = sahteSunucu({
+      adminler: [admin(1, 'Ayşe Yılmaz'), admin(2, 'Mehmet Kaya')],
+      cevaplar: { 'POST /api/admin/sifre': { govde: { token: 'yeni-token' } } },
+    });
+    const k = await formuAc();
+    await k.type(alan('Mevcut şifre'), 'eskiSifre123456');
+    await k.type(alan('Yeni şifre'), GUCLU);
+    await k.type(alan('Yeni şifre (tekrar)'), GUCLU);
+    await k.click(screen.getByRole('button', { name: 'Şifreyi değiştir' }));
+    expect(await screen.findByText('Şifre değiştirildi')).toBeInTheDocument();
+
+    await k.click(screen.getByRole('link', { name: 'Adminler' }));
+    expect(await screen.findByText('Mehmet Kaya')).toBeInTheDocument();
+    const cagri = fetchSahte.mock.calls.find(([yol]) => yol === '/api/admin/adminler');
+    expect(cagri[1].headers.Authorization).toBe('Bearer yeni-token');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
@@ -218,6 +254,67 @@ describe('Adminler sayfası', () => {
       govde: { aktif: false },
       yetki: 'Bearer eski-token',
     });
+  });
+
+  it('Pasifleştir düğmesine çift tıklamak tek istek atar ve hata uyarısı göstermez', async () => {
+    const { yazmalar } = sahteSunucu({ adminler: [admin(1, 'Ayşe Yılmaz'), admin(2, 'Mehmet Kaya')] });
+    ciz('/admin/adminler');
+    const k = userEvent.setup();
+    await screen.findByText('Mehmet Kaya');
+    await k.click(screen.getByRole('checkbox', { name: 'Mehmet Kaya aktif' }));
+    const dugme = within(await screen.findByRole('dialog')).getByRole('button', { name: 'Pasifleştir' });
+    await k.dblClick(dugme);
+    await waitFor(() => expect(yazmalar).toHaveLength(1));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.queryByText(/Cannot read/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Admin pasifleştirildi')).toBeInTheDocument();
+    expect(document.querySelector('.MuiAlert-colorError')).toBeNull();
+    expect(yazmalar).toHaveLength(1);
+  });
+
+  it('kapanırken pencere başlığı hedef adını korur', async () => {
+    sahteSunucu({ adminler: [admin(1, 'Ayşe Yılmaz'), admin(2, 'Mehmet Kaya')] });
+    ciz('/admin/adminler');
+    const k = userEvent.setup();
+    await screen.findByText('Mehmet Kaya');
+    await k.click(screen.getByRole('checkbox', { name: 'Mehmet Kaya aktif' }));
+    const pencere = await screen.findByRole('dialog');
+    await k.click(within(pencere).getByRole('button', { name: 'Vazgeç' }));
+    expect(within(pencere).getByText('Mehmet Kaya pasifleştirilsin mi?')).toBeInTheDocument();
+  });
+
+  it('kendi bilgisi yüklenene kadar tüm anahtarlar kapalıdır', async () => {
+    let benCoz;
+    const fetchSahte = vi.fn((yol) =>
+      yol.endsWith('/ben')
+        ? new Promise((coz) => {
+            benCoz = () => coz(new Response(JSON.stringify(BEN), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+          })
+        : yanit([admin(1, 'Ayşe Yılmaz'), admin(2, 'Mehmet Kaya')]),
+    );
+    vi.stubGlobal('fetch', fetchSahte);
+    ciz('/admin/adminler');
+    await screen.findByText('Mehmet Kaya');
+    expect(screen.getByRole('checkbox', { name: 'Mehmet Kaya aktif' })).toBeDisabled();
+    benCoz();
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Mehmet Kaya aktif' })).toBeEnabled());
+  });
+
+  it('çıkış yapınca yönetim sorguları silinir, kullanıcı tarafı kural seti kalır', async () => {
+    vi.stubGlobal('matchMedia', (sorgu) => ({
+      matches: true, media: sorgu, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
+    }));
+    sahteSunucu({ adminler: [admin(1, 'Ayşe Yılmaz'), admin(2, 'Mehmet Kaya')] });
+    ciz('/admin/adminler');
+    const k = userEvent.setup();
+    await screen.findByText('Mehmet Kaya');
+    await waitFor(() => expect(istemciSon.getQueryData(['admin-ben'])).toEqual(BEN));
+    istemciSon.setQueryData(['kural-seti'], { ad: 'kullanıcı' });
+    await k.click(screen.getByRole('button', { name: 'Çıkış' }));
+    expect(await screen.findByRole('heading', { name: 'Yönetim girişi' })).toBeInTheDocument();
+    await waitFor(() => expect(istemciSon.getQueryData(['admin-ben'])).toBeUndefined());
+    expect(istemciSon.getQueryData(['admin-adminler'])).toBeUndefined();
+    expect(istemciSon.getQueryData(['kural-seti'])).toEqual({ ad: 'kullanıcı' });
   });
 
   it('pasif admini onaysız etkinleştirir', async () => {

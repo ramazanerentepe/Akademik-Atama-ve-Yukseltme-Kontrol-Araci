@@ -65,6 +65,8 @@ export default function HesabimSayfasi() {
       )}
       <Paper component="form" onSubmit={gonder} variant="outlined" sx={{ p: 3 }} noValidate>
         <Stack spacing={2}>
+          {/* Parola yöneticileri şifre değişimini hesaba bağlayabilsin diye gizli kullanıcı adı alanı. */}
+          <input type="text" name="username" autoComplete="username" value={ben.data?.eposta ?? ''} readOnly hidden />
           <Typography variant="h6" component="h2">
             Şifre değiştir
           </Typography>

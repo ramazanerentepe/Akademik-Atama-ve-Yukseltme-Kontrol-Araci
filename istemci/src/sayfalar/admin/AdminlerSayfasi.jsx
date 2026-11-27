@@ -112,7 +112,9 @@ export default function AdminlerSayfasi() {
   const ben = useQuery({ queryKey: ['admin-ben'], queryFn: () => istek('/api/admin/ben') });
   const liste = useQuery({ queryKey: ANAHTAR, queryFn: () => istek('/api/admin/adminler') });
   const [ekleAcik, setEkleAcik] = useState(false);
-  const [onay, setOnay] = useState(/** @type {any} */ (null));
+  // Onay penceresinin hedefi açık/kapalı durumdan ayrı tutulur: kapanma animasyonunda içerik dolu kalır.
+  const [hedef, setHedef] = useState(/** @type {any} */ (null));
+  const [onayAcik, setOnayAcik] = useState(false);
   const [islemHatasi, setIslemHatasi] = useState('');
 
   const ekle = useMutation({
@@ -132,6 +134,7 @@ export default function AdminlerSayfasi() {
   });
 
   async function aktiflikAyarla(admin, aktif) {
+    if (!admin) return;
     setIslemHatasi('');
     try {
       await aktiflik.mutateAsync({ id: admin.id, aktif });
@@ -187,8 +190,8 @@ export default function AdminlerSayfasi() {
                     <TableCell sx={{ whiteSpace: 'nowrap' }}>
                       <Switch
                         checked={admin.aktif}
-                        disabled={Boolean(sebep) || aktiflik.isPending}
-                        onChange={(e) => (e.target.checked ? aktiflikAyarla(admin, true) : setOnay(admin))}
+                        disabled={!ben.data || Boolean(sebep) || aktiflik.isPending}
+                        onChange={(e) => (e.target.checked ? aktiflikAyarla(admin, true) : (setHedef(admin), setOnayAcik(true)))}
                         inputProps={{ 'aria-label': `${admin.adSoyad} aktif` }}
                       />
                       {admin.aktif ? 'Aktif' : 'Pasif'}
@@ -212,19 +215,20 @@ export default function AdminlerSayfasi() {
         kapat={() => setEkleAcik(false)}
         ekle={(govde) => ekle.mutateAsync(govde)}
       />
-      <Dialog open={Boolean(onay)} onClose={() => setOnay(null)} aria-labelledby="pasif-baslik">
-        <DialogTitle id="pasif-baslik">{onay?.adSoyad} pasifleştirilsin mi?</DialogTitle>
+      <Dialog open={onayAcik} onClose={() => setOnayAcik(false)} aria-labelledby="pasif-baslik">
+        <DialogTitle id="pasif-baslik">{hedef?.adSoyad} pasifleştirilsin mi?</DialogTitle>
         <DialogContent>
           <DialogContentText>Açık oturumları kapanır.</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOnay(null)}>Vazgeç</Button>
+          <Button onClick={() => setOnayAcik(false)}>Vazgeç</Button>
           <Button
             color="error"
             variant="contained"
+            disabled={aktiflik.isPending}
             onClick={() => {
-              const hedef = onay;
-              setOnay(null);
+              if (!hedef || !onayAcik) return;
+              setOnayAcik(false);
               aktiflikAyarla(hedef, false);
             }}
           >

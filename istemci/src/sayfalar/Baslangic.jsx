@@ -33,7 +33,7 @@ export default function Baslangic() {
   function yeniBaslat() {
     gonder({ tur: 'YENI_HESAP' });
     setOnay(false);
-    gec('/hesapla', { state: { yeniHesap: true } });
+    gec('/hesapla');
   }
 
   return (
@@ -83,7 +83,7 @@ export default function Baslangic() {
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => jsonIndir(veri?.guncellenmeTarihi ?? null)}>Önce JSON indir</Button>
+          <Button onClick={() => jsonIndir(veri?.guncellenmeTarihi ?? durum.kuralSetiGuncellenme)}>Önce JSON indir</Button>
           <Button onClick={() => setOnay(false)}>Vazgeç</Button>
           <Button color="error" variant="contained" onClick={yeniBaslat}>
             Sil ve yeni başlat

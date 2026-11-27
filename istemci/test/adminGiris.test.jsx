@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import App from '../src/App.jsx';
 import AdminKorumasi from '../src/sayfalar/admin/AdminKorumasi.jsx';
 import AdminGiris from '../src/sayfalar/admin/AdminGiris.jsx';
-import { adminOturumunuSifirla, useAdminIstek } from '../src/api/kancalar.js';
+import { adminOturumunuSifirla, useAdminIstek, useAdminOturum } from '../src/api/kancalar.js';
 import { kuralSeti as seed } from './yardimcilar/kuralSeti.js';
 
 const ANAHTAR = 'akademik-puan-admin';
@@ -127,6 +127,22 @@ describe('Giriş sağlamlığı', () => {
     await girisDoldur('admin@ktun.edu.tr', 'sifre123');
     expect(await screen.findByRole('heading', { name: 'Puanlar' })).toBeInTheDocument();
     vi.restoreAllMocks();
+  });
+
+  it('sessionStorage yazılamazsa eski kayıt yeni tokenın önüne geçmez', () => {
+    sessionStorage.setItem(ANAHTAR, 'eski');
+    adminOturumunuSifirla();
+    const { result } = renderHook(() => useAdminOturum());
+    expect(result.current.token).toBe('eski');
+    const yazma = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('kota');
+    });
+    act(() => result.current.tokenGuncelle('yeni'));
+    expect(result.current.token).toBe('yeni');
+    expect(sessionStorage.getItem(ANAHTAR)).toBeNull();
+    yazma.mockRestore();
+    act(() => result.current.cikisYap());
+    expect(result.current.token).toBe('');
   });
 
   it('token içermeyen 200 yanıtı formda Geçersiz yanıt hatası gösterir', async () => {

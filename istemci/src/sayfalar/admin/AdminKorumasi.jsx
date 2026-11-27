@@ -1,9 +1,9 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Snackbar,
 } from '@mui/material';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useAdminOturum } from '../../api/kancalar.js';
+import { useAdminOnbellekTemizle, useAdminOturum } from '../../api/kancalar.js';
 import { AdminBildirimBaglami } from '../../api/adminBildirim.js';
 import { KaydedilmemisBaglami } from './KaydedilmemisDegisiklik.jsx';
 
@@ -15,6 +15,11 @@ import { KaydedilmemisBaglami } from './KaydedilmemisDegisiklik.jsx';
 export default function AdminKorumasi() {
   const { token, suresiDoldu, oturumuSonlandir } = useAdminOturum();
   const konum = useLocation();
+  const onbellekTemizle = useAdminOnbellekTemizle();
+  // Çıkış ve oturum sonunda (sayfalar kapandıktan sonra) önceki adminin sorgu verisi silinir.
+  useEffect(() => {
+    if (!token) onbellekTemizle();
+  }, [token, onbellekTemizle]);
   const [kayitlar, setKayitlar] = useState(/** @type {Object<string, string>} */ ({}));
   const isaretle = useCallback((/** @type {string} */ anahtar, /** @type {string|null} */ mesaj) => {
     setKayitlar((onceki) => {
