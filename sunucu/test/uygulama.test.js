@@ -187,7 +187,20 @@ describe('ayarlariOku', () => {
 
   test('port varsayılanı 3001, jwtSure varsayılanı 8h', () => {
     const a = ayarlariOku({ DATABASE_URL: 'mysql://x', JWT_GIZLI: 's' });
-    expect(a).toEqual({ port: 3001, databaseUrl: 'mysql://x', jwtGizli: 's', jwtSure: '8h', statikKlasor: null });
+    expect(a).toEqual({
+      port: 3001,
+      databaseUrl: 'mysql://x',
+      jwtGizli: 's',
+      jwtSure: '8h',
+      statikKlasor: null,
+      nodeEnv: 'development',
+      https: false,
+      tlsSertifika: null,
+      tlsAnahtar: null,
+      httpsPort: 8443,
+      httpPort: 8080,
+      guvenilirVekil: null,
+    });
   });
 
   test('STATIK_KLASOR ortamdan okunur', () => {
@@ -200,5 +213,40 @@ describe('ayarlariOku', () => {
     expect(a.port).toBe(4000);
     expect(a.jwtSure).toBe('1h');
     expect(ayarlariOku({ DATABASE_URL: 'mysql://x', JWT_GIZLI: 's', PORT: '5173' }).port).toBe(3001);
+  });
+
+  describe('güvenlik ayarları', () => {
+    const temel = { DATABASE_URL: 'mysql://x', JWT_GIZLI: 's' };
+
+    test('üretimde 32 karakterden kısa JWT_GIZLI hata verir', () => {
+      expect(() => ayarlariOku({ ...temel, NODE_ENV: 'production' })).toThrow('JWT_GIZLI üretimde en az 32 karakter olmalı');
+    });
+
+    test('üretimde 32 karakter kabul edilir', () => {
+      const a = ayarlariOku({ ...temel, NODE_ENV: 'production', JWT_GIZLI: 'x'.repeat(32) });
+      expect(a.nodeEnv).toBe('production');
+    });
+
+    test('geliştirmede kısa JWT_GIZLI kabul edilir', () => {
+      expect(ayarlariOku({ ...temel, NODE_ENV: 'development' }).jwtGizli).toBe('s');
+    });
+
+    test('https HTTPS=1 ya da sertifika ve anahtar ile açılır', () => {
+      expect(ayarlariOku({ ...temel, HTTPS: '1' }).https).toBe(true);
+      const a = ayarlariOku({ ...temel, TLS_SERTIFIKA: '/s.pem', TLS_ANAHTAR: '/a.pem' });
+      expect(a.https).toBe(true);
+      expect(a.tlsSertifika).toBe('/s.pem');
+      expect(a.tlsAnahtar).toBe('/a.pem');
+      expect(ayarlariOku({ ...temel, TLS_SERTIFIKA: '/s.pem' }).https).toBe(false);
+      expect(ayarlariOku({ ...temel, HTTPS: '0' }).https).toBe(false);
+    });
+
+    test('portlar ve güvenilir vekil okunur', () => {
+      const a = ayarlariOku({ ...temel, HTTPS_PORT: '443', HTTP_PORT: '80', GUVENILIR_VEKIL: '1' });
+      expect(a.httpsPort).toBe(443);
+      expect(a.httpPort).toBe(80);
+      expect(a.guvenilirVekil).toBe(1);
+      expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: 'loopback' }).guvenilirVekil).toBe('loopback');
+    });
   });
 });
