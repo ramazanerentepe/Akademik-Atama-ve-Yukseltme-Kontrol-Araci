@@ -53,9 +53,11 @@ describe('Başlangıç sayfası', () => {
     vi.stubGlobal('fetch', fetchSahte);
     uygulamayiCiz();
 
-    expect(await screen.findByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { level: 1, name: 'Akademik Puan Hesaplayıcı' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Hesaplamaya başla' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'JSON yükle' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Kayıtlı hesabı yükle (JSON)' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Yönetim' })).toHaveAttribute('href', '/admin');
     expect(fetchSahte.mock.calls[0][0]).toBe('/api/kural-seti');
   });
 
@@ -74,7 +76,7 @@ describe('Başlangıç sayfası', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }));
 
-    expect(await screen.findByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).length).toBeGreaterThan(0);
     expect(fetchSahte).toHaveBeenCalledTimes(2);
   });
 });
@@ -87,12 +89,12 @@ describe('Dayanıklılık', () => {
       .mockRejectedValue(new TypeError('Failed to fetch'));
     vi.stubGlobal('fetch', fetchSahte);
     uygulamayiCiz();
-    expect(await screen.findByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).length).toBeGreaterThan(0);
 
     await istemciSon.refetchQueries({ queryKey: ['kural-seti'] });
 
     expect(fetchSahte).toHaveBeenCalledTimes(2);
-    expect(screen.getByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/)).toBeInTheDocument();
+    expect(screen.getAllByText(/KTÜN Akademik Atama-Yükseltme Ölçütleri/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/Kural seti yüklenemedi/)).not.toBeInTheDocument();
   });
 
@@ -114,6 +116,32 @@ describe('Dayanıklılık', () => {
       </QueryClientProvider>,
     );
     expect(await screen.findByRole('button', { name: 'Hesaplamaya başla' })).toBeInTheDocument();
+  });
+});
+
+describe('Kayıtlı hesap', () => {
+  afterEach(() => localStorage.clear());
+
+  it('kayıtlı hesap yokken "Kaldığın yerden devam et" görünmez', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
+    uygulamayiCiz();
+    await screen.findByRole('button', { name: 'Hesaplamaya başla' });
+    expect(screen.queryByRole('button', { name: 'Kaldığın yerden devam et' })).not.toBeInTheDocument();
+  });
+
+  it('kayıtlı hesap varken "Kaldığın yerden devam et" görünür', async () => {
+    localStorage.setItem(
+      'akademik-puan-kayit',
+      JSON.stringify({
+        surum: 1,
+        kuralSetiGuncellenme: kuralSetiJson.guncellenmeTarihi,
+        aday: { kadro: 'DOCENT', temelAlan: null, doktoraTarihi: '', docentlikTarihi: '', sonAtamaTarihi: '', beyanlar: {} },
+        faaliyetler: [],
+      }),
+    );
+    vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
+    uygulamayiCiz();
+    expect(await screen.findByRole('button', { name: 'Kaldığın yerden devam et' })).toBeInTheDocument();
   });
 });
 

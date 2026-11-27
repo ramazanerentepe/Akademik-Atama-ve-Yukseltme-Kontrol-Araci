@@ -50,7 +50,7 @@ describe('Hesap sihirbazı', () => {
     for (const ad of ['Kadro ve alan', 'Tarihler ve beyanlar', 'Faaliyetler', 'Sonuç']) {
       expect(screen.getByText(ad, { selector: '.MuiStepLabel-label' })).toBeInTheDocument();
     }
-    expect(screen.getByText(/Veriler yalnızca bu tarayıcıda/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Veriler yalnızca bu tarayıcıda/).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'JSON indir' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'JSON yükle' })).toBeInTheDocument();
   });

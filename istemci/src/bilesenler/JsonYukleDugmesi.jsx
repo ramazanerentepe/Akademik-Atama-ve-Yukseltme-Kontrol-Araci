@@ -5,9 +5,9 @@ import { useKayit } from '../kayit/KayitSaglayici.jsx';
 
 /**
  * Dosya seçtirip kayıtlı JSON'u yükler. Başarıda `onYuklendi({ uyari })` çağrılır;
- * dosya okunamazsa "Dosya okunamadı" gösterilir.
+ * `etiket` düğme metnini değiştirir. Dosya okunamazsa "Dosya okunamadı" gösterilir.
  */
-export default function JsonYukleDugmesi({ onYuklendi }) {
+export default function JsonYukleDugmesi({ onYuklendi, etiket = 'JSON yükle', variant = 'outlined', size }) {
   const { veri } = useKuralSeti();
   const { jsonYukle } = useKayit();
   const girdi = useRef(null);
@@ -28,8 +28,8 @@ export default function JsonYukleDugmesi({ onYuklendi }) {
 
   return (
     <>
-      <Button variant="outlined" onClick={() => girdi.current?.click()}>
-        JSON yükle
+      <Button variant={variant} size={size} onClick={() => girdi.current?.click()}>
+        {etiket}
       </Button>
       <input
         ref={girdi}

@@ -1,5 +1,6 @@
-import { Container, CssBaseline, ThemeProvider, createTheme } from '@mui/material';
+import { Container } from '@mui/material';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import UygulamaKabugu from './bilesenler/UygulamaKabugu.jsx';
 import KuralSetiYukleniyor from './bilesenler/KuralSetiYukleniyor.jsx';
 import { KayitSaglayici } from './kayit/KayitSaglayici.jsx';
 import Baslangic from './sayfalar/Baslangic.jsx';
@@ -12,47 +13,48 @@ import Ek1Sayfasi from './sayfalar/admin/Ek1Sayfasi.jsx';
 import TavanlarSayfasi from './sayfalar/admin/TavanlarSayfasi.jsx';
 import KosullarSayfasi from './sayfalar/admin/KosullarSayfasi.jsx';
 
-const tema = createTheme({
-  palette: { primary: { main: '#1a4a7a' } },
-  typography: { fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif' },
-});
-
 function KullaniciYollari() {
   return (
-    <KuralSetiYukleniyor>
-      <KayitSaglayici>
-        <Routes>
-          <Route path="/" element={<Baslangic />} />
-          <Route path="/hesapla" element={<HesapSihirbazi />} />
-          {/* Bilinmeyen yollar ana sayfaya yönlenir */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </KayitSaglayici>
-    </KuralSetiYukleniyor>
+    <UygulamaKabugu>
+      <KuralSetiYukleniyor>
+        <KayitSaglayici>
+          <Routes>
+            <Route path="/" element={<Baslangic />} />
+            <Route path="/hesapla" element={<HesapSihirbazi />} />
+            {/* Bilinmeyen yollar ana sayfaya yönlenir */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </KayitSaglayici>
+      </KuralSetiYukleniyor>
+    </UygulamaKabugu>
+  );
+}
+
+/** Yönetim alanı kendi iskeletine kavuşana kadar yalnızca içerik kabı kullanır. */
+function AdminKabi({ children }) {
+  return (
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      {children}
+    </Container>
   );
 }
 
 export default function App() {
   return (
-    <ThemeProvider theme={tema}>
-      <CssBaseline />
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Routes>
-          {/* Yönetim alanı kullanıcının kural seti ve yerel kayıt kurulumundan bağımsızdır */}
-          <Route path="/admin/giris" element={<AdminGiris />} />
-          <Route path="/admin" element={<AdminKorumasi />}>
-            <Route element={<AdminDuzen />}>
-              <Route index element={<Navigate to="puanlar" replace />} />
-              <Route path="puanlar" element={<PuanlarSayfasi />} />
-              <Route path="ek1" element={<Ek1Sayfasi />} />
-              <Route path="tavanlar" element={<TavanlarSayfasi />} />
-              <Route path="kosullar" element={<KosullarSayfasi />} />
-              <Route path="*" element={<Navigate to="/admin/puanlar" replace />} />
-            </Route>
-          </Route>
-          <Route path="*" element={<KullaniciYollari />} />
-        </Routes>
-      </Container>
-    </ThemeProvider>
+    <Routes>
+      {/* Yönetim alanı kullanıcının kural seti ve yerel kayıt kurulumundan bağımsızdır */}
+      <Route path="/admin/giris" element={<AdminKabi><AdminGiris /></AdminKabi>} />
+      <Route path="/admin" element={<AdminKabi><AdminKorumasi /></AdminKabi>}>
+        <Route element={<AdminDuzen />}>
+          <Route index element={<Navigate to="puanlar" replace />} />
+          <Route path="puanlar" element={<PuanlarSayfasi />} />
+          <Route path="ek1" element={<Ek1Sayfasi />} />
+          <Route path="tavanlar" element={<TavanlarSayfasi />} />
+          <Route path="kosullar" element={<KosullarSayfasi />} />
+          <Route path="*" element={<Navigate to="/admin/puanlar" replace />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<KullaniciYollari />} />
+    </Routes>
   );
 }
