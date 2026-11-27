@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import App from '../src/App.jsx';
-import { ilerlemeYuzdesi } from '../src/bilesenler/KosulIlerleme.jsx';
+import { ilerlemeYuzdesi, onayTipiMi } from '../src/bilesenler/KosulIlerleme.jsx';
 import { kuralSeti as kuralSetiJson } from './yardimcilar/kuralSeti.js';
 
 const GELECEK = { v7_startTransition: true, v7_relativeSplatPath: true };
@@ -287,14 +287,50 @@ describe('Silme ve geri al', () => {
 });
 
 describe('Canlı özet', () => {
+  const satirlar = () => within(ozet()).queryAllByTestId('kosul-ilerleme');
+
+  async function dilPuanliKayit() {
+    kayitHazirla();
+    const kayit = JSON.parse(localStorage.getItem(KAYIT_ANAHTARI));
+    kayit.aday.beyanlar = { DERS_VEYA_TEZ: true, DIL_PUANI: 72 };
+    localStorage.setItem(KAYIT_ANAHTARI, JSON.stringify(kayit));
+    ciz();
+    await screen.findByRole('button', { name: 'Doçent' });
+    await userEvent.click(ileri());
+    await userEvent.click(ileri());
+    await screen.findByRole('combobox', { name: /Faaliyet ara/ });
+  }
+
   it('"Sadece eksikler" sağlanan koşulları gizler', async () => {
-    await faaliyetAdiminaGel();
-    const oncesi = within(ozet()).getAllByTestId('kosul-ilerleme').length;
-    expect(oncesi).toBeGreaterThan(1);
+    await dilPuanliKayit();
+    const oncesi = satirlar();
+    const saglanan = oncesi.filter((s) => within(s).queryByLabelText('Sağlandı'));
+    expect(saglanan.length).toBeGreaterThan(0);
+    expect(saglanan.length).toBeLessThan(oncesi.length);
+
     await userEvent.click(within(ozet()).getByRole('checkbox', { name: 'Sadece eksikler' }));
-    const kalan = within(ozet()).queryAllByTestId('kosul-ilerleme');
-    expect(kalan.length).toBeLessThanOrEqual(oncesi);
+    const kalan = satirlar();
+    expect(kalan.length).toBe(oncesi.length - saglanan.length);
     for (const satir of kalan) expect(within(satir).getByLabelText('Sağlanmadı')).toBeInTheDocument();
+  });
+
+  it('onay tipi beyan ✓/✗ çipiyle, sayısal beyan ilerleme çubuğuyla gösterilir', async () => {
+    await dilPuanliKayit();
+    expect(within(ozet()).getAllByTestId('onay-cipi').length).toBeGreaterThan(0);
+    expect(within(ozet()).getAllByRole('progressbar').length).toBeGreaterThan(0);
+    for (const cip of within(ozet()).getAllByTestId('onay-cipi')) {
+      expect(cip.textContent).toMatch(/^[✓✗]/);
+      expect(cip.closest('[data-testid="kosul-ilerleme"]')).not.toContainElement(
+        within(cip.closest('[data-testid="kosul-ilerleme"]')).queryByRole('progressbar'),
+      );
+    }
+  });
+
+  it('form kapanınca odak arama kutusuna döner', async () => {
+    await faaliyetAdiminaGel();
+    await turSec('A', 'A-1a');
+    await userEvent.click(screen.getByRole('button', { name: 'Vazgeç' }));
+    await waitFor(() => expect(arama()).toHaveFocus());
   });
 
   it('mobilde özet "Toplam X · n/m koşul" çubuğu olarak açılır', async () => {
@@ -388,6 +424,16 @@ describe('İlerleme yüzdesi', () => {
     expect(ilerlemeYuzdesi(50, 200)).toBe(25);
     expect(ilerlemeYuzdesi(300, 200)).toBe(100);
     expect(ilerlemeYuzdesi(0, 200)).toBe(0);
-    expect(ilerlemeYuzdesi(0, 0)).toBe(100);
+    expect(ilerlemeYuzdesi(0, 0, true)).toBe(100);
+    expect(ilerlemeYuzdesi(0, 0, false)).toBe(0);
+  });
+
+  it('onay tipi koşulu gerçek sonuçlardan ayırt eder', () => {
+    expect(onayTipiMi({ gerekli: 1, detay: { beyanKodu: 'ARGE_PROJESI', deger: true } })).toBe(true);
+    expect(onayTipiMi({ gerekli: 1, detay: { beyanKodu: 'ARGE_PROJESI' } })).toBe(true);
+    expect(onayTipiMi({ gerekli: 1, altSonuclar: [{}], detay: {} })).toBe(true);
+    expect(onayTipiMi({ gerekli: 65, detay: { beyanKodu: 'DIL_PUANI', deger: 72 } })).toBe(false);
+    expect(onayTipiMi({ gerekli: 1, detay: { beyanKodu: 'POSTDOK_AY', deger: 3 } })).toBe(false);
+    expect(onayTipiMi({ gerekli: 1, detay: {} })).toBe(false);
   });
 });

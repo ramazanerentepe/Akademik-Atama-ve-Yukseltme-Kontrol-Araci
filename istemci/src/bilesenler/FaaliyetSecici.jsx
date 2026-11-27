@@ -28,9 +28,10 @@ function Yildiz() {
  *   turler: { kod: string, ad: string, kategori: string, aktif?: boolean }[],
  *   baslicaEserKodlari?: Set<string>,
  *   onSec: (tur: any) => void,
+ *   girdiRef?: import('react').Ref<HTMLInputElement>,  // arama girdisi; form kapanınca odak buraya döner
  * }} props
  */
-export default function FaaliyetSecici({ kategoriler, turler, baslicaEserKodlari = new Set(), onSec }) {
+export default function FaaliyetSecici({ kategoriler, turler, baslicaEserKodlari = new Set(), onSec, girdiRef }) {
   const [secili, setSecili] = useState(null);
   const aktifler = useMemo(() => turler.filter((t) => t.aktif !== false), [turler]);
   const liste = useMemo(() => aktifler.filter((t) => t.kategori === secili), [aktifler, secili]);
@@ -61,7 +62,7 @@ export default function FaaliyetSecici({ kategoriler, turler, baslicaEserKodlari
           </Box>
         )}
         renderInput={(parametreler) => (
-          <TextField {...parametreler} label="Faaliyet ara (kod ya da ad)" size="small" />
+          <TextField {...parametreler} inputRef={girdiRef} label="Faaliyet ara (kod ya da ad)" size="small" />
         )}
       />
       <Box>

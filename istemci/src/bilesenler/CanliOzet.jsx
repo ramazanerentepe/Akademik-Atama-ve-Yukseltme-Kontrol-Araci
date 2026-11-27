@@ -3,6 +3,7 @@ import {
   Accordion, AccordionDetails, AccordionSummary, FormControlLabel, Paper, Stack, Switch, Typography,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { ALT_CUBUK_YUKSEKLIGI } from './altCubuk.js';
 import KosulIlerleme from './KosulIlerleme.jsx';
 import { sayiMetni } from './SayiMetni.jsx';
 
@@ -47,7 +48,7 @@ export default function CanliOzet({ rapor, kompakt = false }) {
         component="section"
         variant="outlined"
         aria-label="Canlı özet"
-        sx={{ position: 'sticky', bottom: 80, zIndex: 900, overflow: 'hidden' }}
+        sx={{ position: 'sticky', bottom: ALT_CUBUK_YUKSEKLIGI + 8, zIndex: 900, overflow: 'hidden' }}
       >
         <Accordion disableGutters elevation={0} slotProps={{ transition: { unmountOnExit: true } }}>
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
