@@ -83,10 +83,15 @@ describe('Sonuç adımı', () => {
       l.textContent.includes('Tek yazarlı (A-1a)'),
     );
     expect(liste).not.toBeVisible();
+    const kapsayici = liste.closest('.MuiCollapse-root');
+    expect(kapsayici).toHaveClass('MuiCollapse-hidden');
+    expect(getComputedStyle(kapsayici).visibility).toBe('hidden');
     const dugme = screen
       .getAllByRole('button', { name: 'Ayrıntıları göster' })
       .find((d) => d.parentElement.contains(liste));
     await userEvent.click(dugme);
+    expect(kapsayici).not.toHaveClass('MuiCollapse-hidden');
+    expect(dugme).toHaveAttribute('aria-expanded', 'true');
     expect(liste).toBeVisible();
   });
 
@@ -126,7 +131,9 @@ describe('Sonuç adımı', () => {
 
 describe('Süzgeç ve durum', () => {
   const ustKartlar = () =>
-    [...document.querySelectorAll('.kosul-karti')].filter((k) => !k.parentElement.closest('.kosul-karti'));
+    [...document.querySelectorAll('.kosul-karti')].filter(
+      (k) => !k.parentElement.closest('.kosul-karti') && !k.closest('.suzgec-gizli'),
+    );
 
   it('süzgeç doğru sayıda kart gösterir', async () => {
     const { rapor } = ciz(docent, [makale]);
@@ -137,6 +144,11 @@ describe('Süzgeç ve durum', () => {
     expect(ustKartlar()).toHaveLength(toplam);
     await userEvent.click(screen.getByRole('button', { name: 'Eksik olanlar' }));
     expect(ustKartlar()).toHaveLength(toplam - saglanan);
+    // Süzgeçle gizlenenler DOM'da kalır (baskıda yazdir.css görünür kılar) ve ekranda display:none olur.
+    const gizli = document.querySelectorAll('.suzgec-gizli');
+    expect(gizli).toHaveLength(saglanan);
+    expect(getComputedStyle(gizli[0]).display).toBe('none');
+    expect(document.querySelectorAll('.kosul-karti').length).toBeGreaterThanOrEqual(toplam);
     await userEvent.click(screen.getByRole('button', { name: 'Sağlananlar' }));
     expect(ustKartlar()).toHaveLength(saglanan);
     await userEvent.click(screen.getByRole('button', { name: 'Tümü' }));

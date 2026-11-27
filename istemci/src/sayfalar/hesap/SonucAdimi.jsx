@@ -61,9 +61,8 @@ export default function SonucAdimi({ kuralSetiVeri, aday, rapor, hata, faaliyetl
   const tamam = rapor.tumuSaglandi;
   const toplam = rapor.kosulSonuclari.length;
   const yuzde = toplam > 0 ? (saglanan / toplam) * 100 : 100;
-  const gorunen = rapor.kosulSonuclari.filter(
-    (k) => suzgec === 'tumu' || (suzgec === 'eksik' ? !k.saglandi : k.saglandi),
-  );
+  const suzgecUyar = (k) => suzgec === 'tumu' || (suzgec === 'eksik' ? !k.saglandi : k.saglandi);
+  const uyanSayisi = rapor.kosulSonuclari.filter(suzgecUyar).length;
   const dokum = kategoriDokumu(satirlar, kuralSetiVeri?.kategoriler ?? []);
   const durum = tamam ? 'success' : 'warning';
 
@@ -154,15 +153,16 @@ export default function SonucAdimi({ kuralSetiVeri, aday, rapor, hata, faaliyetl
             ))}
           </ToggleButtonGroup>
         </Box>
-        {gorunen.length === 0 && <Alert severity="info">Bu süzgece uyan koşul yok.</Alert>}
-        {gorunen.map((sonuc, sira) => (
-          <KosulKarti
+        {uyanSayisi === 0 && <Alert severity="info">Bu süzgece uyan koşul yok.</Alert>}
+        {/* Tüm kartlar çizilir; süzgece uymayanlar ekranda gizlenir, baskıda yine görünür. */}
+        {rapor.kosulSonuclari.map((sonuc, sira) => (
+          <Box
             key={`${sonuc.maddeNo}-${sira}`}
-            sonuc={sonuc}
-            faaliyetler={satirlar}
-            kuralSetiVeri={kuralSetiVeri}
-            aday={aday}
-          />
+            className={suzgecUyar(sonuc) ? undefined : 'suzgec-gizli'}
+            sx={suzgecUyar(sonuc) ? undefined : { display: 'none' }}
+          >
+            <KosulKarti sonuc={sonuc} faaliyetler={satirlar} kuralSetiVeri={kuralSetiVeri} aday={aday} />
+          </Box>
         ))}
       </Stack>
 

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Alert, Box, Button, Chip, LinearProgress, Paper, Stack, Tooltip, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, Collapse, LinearProgress, Paper, Stack, Tooltip, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { eksikTarihIpucu } from '../hesap/tarihIpuclari.js';
 import { ilerlemeYuzdesi, onayTipiMi } from './KosulIlerleme.jsx';
@@ -141,7 +141,8 @@ export default function KosulKarti({ sonuc, faaliyetler, ic = false, kuralSetiVe
             >
               {acik ? 'Ayrıntıları gizle' : 'Ayrıntıları göster'}
             </Button>
-            <Stack id={detayKimligi} className="kosul-detay" hidden={!acik} spacing={1} sx={{ mt: 0.5 }}>
+            <Collapse in={acik} id={detayKimligi} className="kosul-detay">
+            <Stack spacing={1} sx={{ mt: 0.5 }}>
               {ek.map((satir) => (
                 <Typography key={satir} variant="body2" color="text.secondary">
                   {satir}
@@ -180,6 +181,7 @@ export default function KosulKarti({ sonuc, faaliyetler, ic = false, kuralSetiVe
                 </Box>
               )}
             </Stack>
+            </Collapse>
           </Box>
         )}
       </Stack>

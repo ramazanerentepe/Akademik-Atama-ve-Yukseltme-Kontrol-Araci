@@ -4,9 +4,26 @@
     display: none !important;
   }
 
-  /* Kapalı ayrıntı bölümleri de kâğıda dökülür. */
-  .kosul-detay[hidden] {
-    display: flex !important;
+  /* Kapalı ayrıntı bölümleri ve süzgeçle gizlenen kartlar da kâğıda dökülür. */
+  .MuiCollapse-root,
+  .MuiCollapse-wrapper,
+  .MuiCollapse-wrapperInner,
+  .MuiCollapse-hidden {
+    height: auto !important;
+    min-height: 0 !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  .suzgec-gizli {
+    display: block !important;
+  }
+
+  /* Madde açıklamasının tamamı basılır. */
+  .kosul-karti .MuiTypography-body2[tabindex] {
+    -webkit-line-clamp: unset !important;
+    display: block !important;
+    overflow: visible !important;
   }
 
   @page {

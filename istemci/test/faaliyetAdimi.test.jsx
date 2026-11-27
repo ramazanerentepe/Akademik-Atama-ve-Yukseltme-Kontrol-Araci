@@ -174,7 +174,34 @@ describe('Faaliyet adımı', () => {
 
     const satir = within(tablo()).getByRole('row', { name: /^G-1\s*Atıflar/ });
     expect(within(satir).getByText('130')).toBeInTheDocument();
-    expect(within(satir).getByTestId('tavan-notu')).toHaveTextContent(/geçemez/);
+    const not = within(satir).getByTestId('tavan-notu');
+    expect(not).toHaveTextContent(/^ⓘ Tavan: \S+ → 130$/);
+    expect(not).toHaveAttribute('aria-label', expect.stringMatching(/geçemez/));
+    expect(not).toHaveAttribute('tabindex', '0');
+  });
+
+  it('dar ekranda faaliyetler tablo yerine yığılmış liste olarak görünür', async () => {
+    vi.stubGlobal('matchMedia', (q) => ({
+      matches: q.includes('max-width:599'),
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }));
+    await faaliyetAdiminaGel();
+    await turSec('G', 'G-1');
+    await userEvent.type(screen.getByLabelText(/Başlık/), 'Atıflar');
+    fireEvent.change(screen.getByLabelText(/Miktar \(adet\)/), { target: { value: '60' } });
+    await kaydet();
+
+    expect(screen.queryByRole('table', { name: 'Eklenen faaliyetler' })).not.toBeInTheDocument();
+    const liste = screen.getByRole('region', { name: 'Eklenen faaliyetler' });
+    const oge = within(liste).getByText('Atıflar').closest('li');
+    expect(within(oge).getByText('130')).toBeInTheDocument();
+    expect(within(oge).getByTestId('tavan-notu')).toHaveTextContent(/Tavan: \S+ → 130/);
+    expect(within(oge).getByRole('button', { name: 'Düzenle: Atıflar' })).toBeInTheDocument();
+    expect(within(oge).getByRole('button', { name: 'Sil: Atıflar' })).toBeInTheDocument();
   });
 
   it('canlı özet faaliyet eklenince güncellenir', async () => {
