@@ -11,6 +11,8 @@ import PuanlarSayfasi from './sayfalar/admin/PuanlarSayfasi.jsx';
 import Ek1Sayfasi from './sayfalar/admin/Ek1Sayfasi.jsx';
 import TavanlarSayfasi from './sayfalar/admin/TavanlarSayfasi.jsx';
 import KosullarSayfasi from './sayfalar/admin/KosullarSayfasi.jsx';
+import HesabimSayfasi from './sayfalar/admin/HesabimSayfasi.jsx';
+import AdminlerSayfasi from './sayfalar/admin/AdminlerSayfasi.jsx';
 
 function KullaniciYollari() {
   return (
@@ -41,6 +43,8 @@ export default function App() {
           <Route path="ek1" element={<Ek1Sayfasi />} />
           <Route path="tavanlar" element={<TavanlarSayfasi />} />
           <Route path="kosullar" element={<KosullarSayfasi />} />
+          <Route path="adminler" element={<AdminlerSayfasi />} />
+          <Route path="hesabim" element={<HesabimSayfasi />} />
           <Route path="*" element={<Navigate to="/admin/puanlar" replace />} />
         </Route>
       </Route>

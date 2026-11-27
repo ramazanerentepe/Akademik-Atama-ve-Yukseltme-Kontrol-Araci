@@ -8,6 +8,8 @@ import ScoreOutlinedIcon from '@mui/icons-material/ScoreOutlined';
 import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
 import VerticalAlignTopIcon from '@mui/icons-material/VerticalAlignTop';
 import RuleIcon from '@mui/icons-material/Rule';
+import GroupOutlinedIcon from '@mui/icons-material/GroupOutlined';
+import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { Link as YonlendirmeBagi, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -18,6 +20,8 @@ const MENU = [
   { yol: '/admin/ek1', etiket: 'Ek-1', Ikon: TableChartOutlinedIcon },
   { yol: '/admin/tavanlar', etiket: 'Tavanlar', Ikon: VerticalAlignTopIcon },
   { yol: '/admin/kosullar', etiket: 'Koşullar', Ikon: RuleIcon },
+  { yol: '/admin/adminler', etiket: 'Adminler', Ikon: GroupOutlinedIcon },
+  { yol: '/admin/hesabim', etiket: 'Hesabım', Ikon: ManageAccountsOutlinedIcon },
 ];
 
 const GENISLIK = 240;

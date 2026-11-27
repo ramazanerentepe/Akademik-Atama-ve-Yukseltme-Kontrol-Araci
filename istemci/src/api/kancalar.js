@@ -115,6 +115,16 @@ export function useAdminOturum() {
       oturumSuresiDoldu = false;
       bildir();
     },
+    /**
+     * Oturum sürerken token'ı değiştirir (şifre değişince sunucu eski token'ı geçersiz kılar).
+     * @param {string} yeniToken
+     */
+    tokenGuncelle(yeniToken) {
+      tokenYaz(yeniToken);
+      oturumMesaji = '';
+      oturumSuresiDoldu = false;
+      bildir();
+    },
     cikisYap() {
       oturumuKapat('');
     },
