@@ -63,6 +63,21 @@ Açık duran kullanıcı sekmeleri admin panelindeki değişiklikleri sayfa yeni
 
 > Sonuçlar yalnızca girilen değerlere göre hesaplanır; resmî değerlendirmenin yerini tutmaz.
 
+## Docker ile çalıştırma
+
+MySQL, API ve derlenmiş arayüz tek bir konteynerde çalışır. Yalnızca 8080 portu yayımlanır.
+
+```bash
+docker build -t akademik-puan .
+docker run -d --name akademik-puan -p 8080:8080   -e ADMIN_EPOSTA=admin@ornek.com -e ADMIN_SIFRE=guclu-bir-sifre -e JWT_GIZLI=en-az-32-karakterlik-rastgele-metin   -v akademik-puan-veri:/var/lib/mysql akademik-puan
+```
+
+- Site **http://localhost:8080**, admin paneli **http://localhost:8080/admin** adresindedir.
+- `ADMIN_EPOSTA`, `ADMIN_SIFRE` ve `JWT_GIZLI` zorunludur; eksikse konteyner Türkçe bir hata verip kapanır. İsteğe bağlı: `MYSQL_ROOT_PASSWORD` (verilmezse üretilir ve volume içinde saklanır), `JWT_SURE`.
+- Veriler `/var/lib/mysql` volume'ündedir. İlk açılışta migration ve seed uygulanır; sonraki açılışlarda seed atlanır, admin düzenlemeleri korunur.
+- Seed'i baştan yüklemek için konteyneri durdurup kaldırın ve volume'ü silin: `docker rm -f akademik-puan && docker volume rm akademik-puan-veri`.
+- İlk açılış (MySQL ilklendirmesi) bir dakikayı bulabilir; durumu `docker ps` (healthy) veya `docker logs akademik-puan` ile izleyin.
+
 ## Geliştirme
 
 Gereksinim: Node.js 20.19 veya üzeri.

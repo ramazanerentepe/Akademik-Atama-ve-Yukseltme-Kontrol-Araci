@@ -1,0 +1,13 @@
+*
+!package.json
+!package-lock.json
+!paketler
+!sunucu
+!istemci
+!docker
+**/node_modules
+**/coverage
+**/.env
+**/.env.*
+istemci/dist
+*.log
