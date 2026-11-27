@@ -1,29 +1,19 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Alert, Button } from '@mui/material';
-import { useKuralSeti } from '../api/kancalar.js';
-import { useKayit } from '../kayit/KayitSaglayici.jsx';
+import { useJsonYukle } from '../kayit/useJsonYukle.js';
 
 /**
  * Dosya seçtirip kayıtlı JSON'u yükler. Başarıda `onYuklendi({ uyari })` çağrılır;
  * `etiket` düğme metnini değiştirir. Dosya okunamazsa "Dosya okunamadı" gösterilir.
  */
 export default function JsonYukleDugmesi({ onYuklendi, etiket = 'JSON yükle', variant = 'outlined', size }) {
-  const { veri } = useKuralSeti();
-  const { jsonYukle } = useKayit();
+  const { yukle, hata } = useJsonYukle(onYuklendi);
   const girdi = useRef(null);
-  const [hata, setHata] = useState(false);
 
-  async function dosyaSecildi(olay) {
+  function dosyaSecildi(olay) {
     const dosya = olay.target.files?.[0];
     olay.target.value = '';
-    if (!dosya) return;
-    try {
-      const sonuc = await jsonYukle(dosya, veri?.guncellenmeTarihi ?? null);
-      setHata(false);
-      onYuklendi?.(sonuc);
-    } catch {
-      setHata(true);
-    }
+    if (dosya) yukle(dosya);
   }
 
   return (
@@ -40,9 +30,7 @@ export default function JsonYukleDugmesi({ onYuklendi, etiket = 'JSON yükle', v
         onChange={dosyaSecildi}
       />
       {hata && (
-        <Alert severity="error" sx={{ flexBasis: '100%' }}>
-          Dosya okunamadı
-        </Alert>
+        <Alert severity="error">Dosya okunamadı</Alert>
       )}
     </>
   );

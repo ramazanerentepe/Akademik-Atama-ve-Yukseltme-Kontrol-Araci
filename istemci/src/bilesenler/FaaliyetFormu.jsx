@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Box, Button, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
+import {
+  Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Stack, TextField,
+  Typography, useMediaQuery,
+} from '@mui/material';
 import { alanOku, alanYaz, faaliyetDogrula, formAlanlari } from '../hesap/formAlanlari.js';
 import PuanOnizleme from './PuanOnizleme.jsx';
 
@@ -20,13 +23,15 @@ function bosTaslak(tur, alanlar) {
 }
 
 /**
- * Faaliyet türünün alanlarını `formAlanlari` ile kuran form. `baslangic` verilirse düzenleme kipidir.
+ * Faaliyet türünün alanlarını `formAlanlari` ile kuran form; Dialog içinde açılır (dar ekranda tam ekran).
+ * `baslangic` verilirse düzenleme kipidir. Puan önizlemesi formun altında sabit bir kutuda durur.
  * @param {{
  *   tur: any, kuralSetiVeri: any, kuralSeti: any, aday: any, baslangic?: any,
  *   onKaydet: (faaliyet: any) => void, onVazgec: () => void,
  * }} props
  */
 export default function FaaliyetFormu({ tur, kuralSetiVeri, kuralSeti, aday, baslangic, onKaydet, onVazgec }) {
+  const dar = useMediaQuery('(max-width:599.95px)');
   const alanlar = useMemo(
     () => formAlanlari(tur, kuralSetiVeri, aday.kadro, aday.temelAlan),
     [tur, kuralSetiVeri, aday.kadro, aday.temelAlan],
@@ -48,70 +53,78 @@ export default function FaaliyetFormu({ tur, kuralSetiVeri, kuralSeti, aday, bas
   const hata = (alan) => (denendi ? hatalar[alan.ad] : undefined);
 
   return (
-    <Stack spacing={2}>
-      <Typography variant="h6" component="h2">
+    <Dialog open onClose={onVazgec} fullScreen={dar} fullWidth maxWidth="sm" aria-labelledby="faaliyet-formu-baslik">
+      <DialogTitle id="faaliyet-formu-baslik">
         {baslangic ? 'Faaliyeti düzenle' : 'Faaliyet ekle'}: {tur.kod}
-      </Typography>
-      <Typography variant="body2" color="text.secondary">
-        {tur.ad}
-      </Typography>
-      {alanlar
-        .filter((alan) => !alan.kosul || alan.kosul(taslak))
-        .map((alan) => {
-          const deger = alanOku(taslak, alan.ad);
-          if (alan.tip === 'onay') {
-            return (
-              <FormControlLabel
-                key={alan.ad}
-                label={alan.etiket}
-                control={
-                  <Checkbox checked={deger === true} onChange={(o) => degistir(alan, o.target.checked)} />
-                }
-              />
-            );
-          }
-          const ortak = {
-            label: alan.etiket,
-            required: alan.zorunlu,
-            error: Boolean(hata(alan)),
-            helperText: hata(alan) ?? alan.yardim,
-            value: deger ?? '',
-            onChange: (o) => degistir(alan, o.target.value),
-          };
-          if (alan.tip === 'secim') {
-            return (
-              <TextField key={alan.ad} {...ortak} select slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}>
-                <option value="" />
-                {alan.secenekler.map((s) => (
-                  <option key={s.deger} value={s.deger}>
-                    {s.etiket}
-                  </option>
-                ))}
-              </TextField>
-            );
-          }
-          if (alan.tip === 'sayi') {
-            return (
-              <TextField
-                key={alan.ad}
-                {...ortak}
-                type="number"
-                slotProps={{ htmlInput: { min: alan.min, step: 'any' } }}
-              />
-            );
-          }
-          if (alan.tip === 'tarih') {
-            return <TextField key={alan.ad} {...ortak} type="date" slotProps={{ inputLabel: { shrink: true } }} />;
-          }
-          return <TextField key={alan.ad} {...ortak} />;
-        })}
-      {gecerli && <PuanOnizleme faaliyet={taslak} kuralSeti={kuralSeti} />}
-      <Box sx={{ display: 'flex', gap: 2 }}>
+        <Typography variant="body2" color="text.secondary" component="div">
+          {tur.ad}
+        </Typography>
+      </DialogTitle>
+      <DialogContent dividers>
+        <Stack spacing={2} sx={{ pt: 1 }}>
+          {alanlar
+            .filter((alan) => !alan.kosul || alan.kosul(taslak))
+            .map((alan) => {
+              const deger = alanOku(taslak, alan.ad);
+              if (alan.tip === 'onay') {
+                return (
+                  <FormControlLabel
+                    key={alan.ad}
+                    label={alan.etiket}
+                    control={
+                      <Checkbox checked={deger === true} onChange={(o) => degistir(alan, o.target.checked)} />
+                    }
+                  />
+                );
+              }
+              const ortak = {
+                label: alan.etiket,
+                required: alan.zorunlu,
+                error: Boolean(hata(alan)),
+                helperText: hata(alan) ?? alan.yardim,
+                value: deger ?? '',
+                onChange: (o) => degistir(alan, o.target.value),
+              };
+              if (alan.tip === 'secim') {
+                return (
+                  <TextField key={alan.ad} {...ortak} select slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}>
+                    <option value="" />
+                    {alan.secenekler.map((s) => (
+                      <option key={s.deger} value={s.deger}>
+                        {s.etiket}
+                      </option>
+                    ))}
+                  </TextField>
+                );
+              }
+              if (alan.tip === 'sayi') {
+                return (
+                  <TextField
+                    key={alan.ad}
+                    {...ortak}
+                    type="number"
+                    slotProps={{ htmlInput: { min: alan.min, step: 'any' } }}
+                  />
+                );
+              }
+              if (alan.tip === 'tarih') {
+                return <TextField key={alan.ad} {...ortak} type="date" slotProps={{ inputLabel: { shrink: true } }} />;
+              }
+              return <TextField key={alan.ad} {...ortak} />;
+            })}
+        </Stack>
+      </DialogContent>
+      {gecerli && (
+        <Box sx={{ px: 3, py: 1.5, borderTop: 1, borderColor: 'divider', bgcolor: 'background.default' }}>
+          <PuanOnizleme faaliyet={taslak} kuralSeti={kuralSeti} />
+        </Box>
+      )}
+      <DialogActions sx={{ px: 3, py: 1.5 }}>
+        <Button onClick={onVazgec}>Vazgeç</Button>
         <Button variant="contained" onClick={kaydet}>
           Kaydet
         </Button>
-        <Button onClick={onVazgec}>Vazgeç</Button>
-      </Box>
-    </Stack>
+      </DialogActions>
+    </Dialog>
   );
 }

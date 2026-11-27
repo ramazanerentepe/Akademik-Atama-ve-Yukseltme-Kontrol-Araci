@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import App from '../src/App.jsx';
+import { ilerlemeYuzdesi } from '../src/bilesenler/KosulIlerleme.jsx';
 import { kuralSeti as kuralSetiJson } from './yardimcilar/kuralSeti.js';
 
 const GELECEK = { v7_startTransition: true, v7_relativeSplatPath: true };
@@ -32,22 +33,41 @@ function ciz(giris = '/hesapla') {
 }
 
 const ileri = () => screen.getByRole('button', { name: 'İleri' });
-const arama = () => screen.getByRole('searchbox', { name: /Faaliyet ara/ });
+const arama = () => screen.getByRole('combobox', { name: /Faaliyet ara/ });
 
-/** Doçent + MUH seçip doktora tarihini girerek 3. adıma (Faaliyetler) gelir. */
-async function faaliyetAdiminaGel() {
-  ciz();
-  await userEvent.click(await screen.findByRole('button', { name: 'Doçent' }));
-  await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
-  await userEvent.click(ileri());
-  fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
-  await userEvent.click(ileri());
-  await screen.findByRole('searchbox', { name: /Faaliyet ara/ });
+const KAYIT_ANAHTARI = 'akademik-puan-kayit';
+
+/** Kayıtlı Doçent / MUH / doktora tarihli bir kaydı localStorage'a yazar. */
+function kayitHazirla(faaliyetler = []) {
+  localStorage.setItem(
+    KAYIT_ANAHTARI,
+    JSON.stringify({
+      surum: 1,
+      kuralSetiGuncellenme: kuralSetiJson.guncellenmeTarihi,
+      aday: { kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2015-06-01' },
+      faaliyetler,
+    }),
+  );
 }
 
-async function turSec(kategoriBasligi, kod) {
-  await userEvent.click(screen.getByRole('button', { name: new RegExp(`^${kategoriBasligi}`) }));
-  await userEvent.click(screen.getByRole('button', { name: new RegExp(`^${kod}\\b`) }));
+/** Önceden kayıtlı Doçent / MUH / doktora tarihiyle 3. adıma (Faaliyetler) gelir. */
+async function faaliyetAdiminaGel(faaliyetler = []) {
+  kayitHazirla(faaliyetler);
+  ciz();
+  await screen.findByRole('button', { name: 'Doçent' });
+  await userEvent.click(ileri());
+  await userEvent.click(ileri());
+  await screen.findByRole('combobox', { name: /Faaliyet ara/ });
+}
+
+/** Kategori çipine tıklayıp listeden türü seçer. */
+async function turSec(kategoriKodu, kod) {
+  const tur = new RegExp(`^${kod}\\b`);
+  // Seçili kategori çipine tekrar tıklamak listeyi kapatır; yalnızca liste kapalıyken tıklanır.
+  if (!screen.queryByRole('button', { name: tur })) {
+    await userEvent.click(screen.getByRole('button', { name: new RegExp(`^${kategoriKodu} —`) }));
+  }
+  await userEvent.click(screen.getByRole('button', { name: tur }));
 }
 
 const kaydet = () => userEvent.click(screen.getByRole('button', { name: 'Kaydet' }));
@@ -55,7 +75,7 @@ const tablo = () => screen.getByRole('table', { name: 'Eklenen faaliyetler' });
 const ozet = () => screen.getByRole('region', { name: 'Canlı özet' });
 
 async function makaleEkle(baslik = 'Örnek makale') {
-  await turSec('A —', 'A-1a');
+  await turSec('A', 'A-1a');
   await userEvent.type(screen.getByLabelText(/Başlık/), baslik);
   await userEvent.selectOptions(screen.getByLabelText(/Seçenek/), 'yuzde10');
   await kaydet();
@@ -79,7 +99,7 @@ describe('Tarihsiz faaliyet', () => {
     const satir = within(tablo()).getByRole('row', { name: /Tarihsiz makale/ });
     expect(within(satir).getByText(TARIHSIZ)).toBeInTheDocument();
 
-    await turSec('A —', 'A-1a');
+    await turSec('A', 'A-1a');
     await userEvent.type(screen.getByLabelText(/Başlık/), 'Tarihli makale');
     await userEvent.selectOptions(screen.getByLabelText(/Seçenek/), 'yuzde10');
     fireEvent.change(screen.getByLabelText('Tarih'), { target: { value: '2022-05-01' } });
@@ -90,12 +110,23 @@ describe('Tarihsiz faaliyet', () => {
 
   it('formda tarih alanının altında ipucu görünür', async () => {
     await faaliyetAdiminaGel();
-    await turSec('A —', 'A-1a');
+    await turSec('A', 'A-1a');
     expect(screen.getByText('Tarih girilmezse tarih sınırlı koşullarda sayılmaz')).toBeInTheDocument();
   });
 });
 
 describe('Faaliyet adımı', () => {
+  it('adımları tıklayarak 3. adıma gelinir ve tür seçilince form açılır', async () => {
+    ciz();
+    await userEvent.click(await screen.findByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
+    await userEvent.click(ileri());
+    fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
+    await userEvent.click(ileri());
+    await turSec('A', 'A-1a');
+    expect(screen.getByRole('dialog', { name: /Faaliyet ekle: A-1a/ })).toBeInTheDocument();
+  });
+
   it('A-1a yuzde10 tek yazar eklenince listeye girer ve tavan sonrası puan 90 görünür', async () => {
     await faaliyetAdiminaGel();
     await makaleEkle('Örnek makale');
@@ -107,7 +138,7 @@ describe('Faaliyet adımı', () => {
 
   it('seçeneğe göre puan önizlemesi gösterilir (Q1 = 60)', async () => {
     await faaliyetAdiminaGel();
-    await turSec('A —', 'A-1a');
+    await turSec('A', 'A-1a');
     await userEvent.type(screen.getByLabelText(/Başlık/), 'Q1 makale');
     await userEvent.selectOptions(screen.getByLabelText(/Seçenek/), 'Q1');
     expect(screen.getByTestId('puan-onizleme')).toHaveTextContent('60');
@@ -115,7 +146,7 @@ describe('Faaliyet adımı', () => {
 
   it('yazar sırası yazar sayısından büyükse kaydetmeyi engeller', async () => {
     await faaliyetAdiminaGel();
-    await turSec('A —', 'A-1a');
+    await turSec('A', 'A-1a');
     await userEvent.type(screen.getByLabelText(/Başlık/), 'Hatalı');
     await userEvent.selectOptions(screen.getByLabelText(/Seçenek/), 'yuzde10');
     fireEvent.change(screen.getByLabelText(/Yazar sayısı/), { target: { value: '2' } });
@@ -129,19 +160,19 @@ describe('Faaliyet adımı', () => {
 
   it('zorunlu alan boşsa hata alanın altında görünür', async () => {
     await faaliyetAdiminaGel();
-    await turSec('A —', 'A-1a');
+    await turSec('A', 'A-1a');
     await kaydet();
     expect(screen.getAllByText('Bu alan zorunludur').length).toBeGreaterThan(0);
   });
 
   it('G-1 için 60 atıf girilince tabloda 130 ve tavan notu görünür', async () => {
     await faaliyetAdiminaGel();
-    await turSec('G —', 'G-1');
+    await turSec('G', 'G-1');
     await userEvent.type(screen.getByLabelText(/Başlık/), 'Atıflar');
     fireEvent.change(screen.getByLabelText(/Miktar \(adet\)/), { target: { value: '60' } });
     await kaydet();
 
-    const satir = within(tablo()).getByRole('row', { name: /Atıflar/ });
+    const satir = within(tablo()).getByRole('row', { name: /^G-1\s*Atıflar/ });
     expect(within(satir).getByText('130')).toBeInTheDocument();
     expect(within(satir).getByTestId('tavan-notu')).toHaveTextContent(/geçemez/);
   });
@@ -174,38 +205,112 @@ describe('Faaliyet adımı', () => {
 
   it('vazgeç formu kapatır ve kayıt eklemez', async () => {
     await faaliyetAdiminaGel();
-    await turSec('A —', 'A-1a');
+    await turSec('A', 'A-1a');
     await userEvent.click(screen.getByRole('button', { name: 'Vazgeç' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(arama()).toBeInTheDocument();
     expect(screen.queryByRole('table', { name: 'Eklenen faaliyetler' })).not.toBeInTheDocument();
+    expect(screen.getByText('Henüz faaliyet eklemediniz')).toBeInTheDocument();
   });
 });
 
-describe('Kategori ağacı', () => {
+describe('Faaliyet seçici', () => {
+  const secenek = (kod) => screen.getByRole('option', { name: new RegExp(`^${kod}\\b`) });
+
   it('kod ile arama eşleşen türü gösterir, diğerlerini gizler', async () => {
     await faaliyetAdiminaGel();
     await userEvent.type(arama(), 'G-1');
-    expect(screen.getByRole('button', { name: /^G-1\b/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^A-1a\b/ })).not.toBeInTheDocument();
+    expect(secenek('G-1')).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /^A-1a\b/ })).not.toBeInTheDocument();
+  });
+
+  it('Autocomplete ile tür seçilince form açılır', async () => {
+    await faaliyetAdiminaGel();
+    await userEvent.type(arama(), 'G-1');
+    await userEvent.click(secenek('G-1'));
+    expect(screen.getByRole('dialog', { name: /Faaliyet ekle: G-1/ })).toBeInTheDocument();
   });
 
   it('ad ile arama çalışır; başlıca eser olabilecek türlerde ★ bulunur', async () => {
     await faaliyetAdiminaGel();
     await userEvent.type(arama(), 'atıf');
-    const atif = screen.getByRole('button', { name: /^G-1\b/ });
-    expect(within(atif).queryByLabelText('Başlıca eser olabilir')).not.toBeInTheDocument();
+    expect(within(secenek('G-1')).queryByLabelText('Başlıca eser olabilir')).not.toBeInTheDocument();
 
     await userEvent.clear(arama());
     await userEvent.type(arama(), 'A-1a');
-    const makale = screen.getByRole('button', { name: /^A-1a\b/ });
-    expect(within(makale).getByLabelText('Başlıca eser olabilir')).toBeInTheDocument();
+    expect(within(secenek('A-1a')).getByLabelText('Başlıca eser olabilir')).toBeInTheDocument();
   });
 
   it('★ kadro ve temel alana göre süzülür: Doçent / Mühendislikte A-3a başlıca eser olamaz', async () => {
     await faaliyetAdiminaGel();
     await userEvent.type(arama(), 'A-3a');
-    const tur = screen.getByRole('button', { name: /^A-3a\b/ });
-    expect(within(tur).queryByLabelText('Başlıca eser olabilir')).not.toBeInTheDocument();
+    expect(within(secenek('A-3a')).queryByLabelText('Başlıca eser olabilir')).not.toBeInTheDocument();
+  });
+
+  it('kategori çipi listeyi süzer; ★ listede de görünür', async () => {
+    await faaliyetAdiminaGel();
+    expect(screen.queryByRole('button', { name: /^A-1a\b/ })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /^A —/ }));
+    const makale = screen.getByRole('button', { name: /^A-1a\b/ });
+    expect(within(makale).getByLabelText('Başlıca eser olabilir')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^G-1\b/ })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /^G —/ }));
+    expect(screen.getByRole('button', { name: /^G-1\b/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^A-1a\b/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('Silme ve geri al', () => {
+  it('silinen faaliyet "Geri al" ile aynı kimlik ve sırayla döner', async () => {
+    const bir = { id: 'bir', kod: 'G-1', baslik: 'Birinci', miktar: 3, tarih: '2022-01-01' };
+    const iki = { id: 'iki', kod: 'G-1', baslik: 'İkinci', miktar: 4, tarih: '2022-01-01' };
+    await faaliyetAdiminaGel([bir, iki]);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sil: Birinci' }));
+    expect(screen.queryByText('Birinci')).not.toBeInTheDocument();
+    await userEvent.click(await screen.findByRole('button', { name: 'Geri al' }));
+
+    const satirlar = within(tablo()).getAllByRole('row').map((r) => r.textContent);
+    expect(satirlar.findIndex((m) => m.includes('Birinci'))).toBeLessThan(
+      satirlar.findIndex((m) => m.includes('İkinci')),
+    );
+    expect(JSON.parse(localStorage.getItem(KAYIT_ANAHTARI)).faaliyetler.map((f) => f.id)).toEqual(['bir', 'iki']);
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Geri al' })).not.toBeInTheDocument());
+  });
+
+  it('faaliyetler kategori başlığı ve kategori toplamıyla gruplanır', async () => {
+    await faaliyetAdiminaGel([{ id: 'a', kod: 'G-1', baslik: 'Atıflar', miktar: 3, tarih: '2022-01-01' }]);
+    expect(within(tablo()).getByText(/^G — /)).toBeInTheDocument();
+    expect(within(tablo()).getByText(/Kategori toplamı: \d/)).toBeInTheDocument();
+  });
+});
+
+describe('Canlı özet', () => {
+  it('"Sadece eksikler" sağlanan koşulları gizler', async () => {
+    await faaliyetAdiminaGel();
+    const oncesi = within(ozet()).getAllByTestId('kosul-ilerleme').length;
+    expect(oncesi).toBeGreaterThan(1);
+    await userEvent.click(within(ozet()).getByRole('checkbox', { name: 'Sadece eksikler' }));
+    const kalan = within(ozet()).queryAllByTestId('kosul-ilerleme');
+    expect(kalan.length).toBeLessThanOrEqual(oncesi);
+    for (const satir of kalan) expect(within(satir).getByLabelText('Sağlanmadı')).toBeInTheDocument();
+  });
+
+  it('mobilde özet "Toplam X · n/m koşul" çubuğu olarak açılır', async () => {
+    vi.stubGlobal('matchMedia', (q) => ({
+      matches: q.includes('max-width:899'),
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }));
+    await faaliyetAdiminaGel();
+    const cubuk = screen.getByRole('button', { name: /^Toplam 0 · \d+\/\d+ koşul$/ });
+    expect(screen.queryByTestId('genel-toplam')).not.toBeInTheDocument();
+    await userEvent.click(cubuk);
+    expect(await screen.findByTestId('genel-toplam')).toHaveTextContent('0');
   });
 });
 
@@ -260,7 +365,7 @@ describe('Sihirbaz ek davranışları', () => {
     await userEvent.upload(screen.getByTestId('json-dosyasi'), dosya(eksik));
 
     expect(await screen.findByLabelText(/Doktora tarihi/)).toBeInTheDocument();
-    expect(screen.queryByRole('searchbox', { name: /Faaliyet ara/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: /Faaliyet ara/ })).not.toBeInTheDocument();
   });
 
   it('gezinme durumundaki uyarı bir kez okunur ve temizlenir', async () => {
@@ -270,11 +375,19 @@ describe('Sihirbaz ek davranışları', () => {
     expect(screen.getByText('Sürüm farkı uyarısı')).toBeInTheDocument();
   });
 
-  it('JSON yükleme hatası üst çubuğun altında tam genişlikte görünür', async () => {
+  it('JSON yükleme hatası görünür', async () => {
     ciz();
     await screen.findByRole('button', { name: 'Doçent' });
     await userEvent.upload(screen.getByTestId('json-dosyasi'), dosya('{bozuk'));
-    const uyari = await screen.findByText('Dosya okunamadı');
-    expect(uyari.closest('.MuiAlert-root')).toHaveStyle({ flexBasis: '100%' });
+    expect(await screen.findByText('Dosya okunamadı')).toBeInTheDocument();
+  });
+});
+
+describe('İlerleme yüzdesi', () => {
+  it('mevcut / gerekli oranını 0-100 arasında hesaplar', () => {
+    expect(ilerlemeYuzdesi(50, 200)).toBe(25);
+    expect(ilerlemeYuzdesi(300, 200)).toBe(100);
+    expect(ilerlemeYuzdesi(0, 200)).toBe(0);
+    expect(ilerlemeYuzdesi(0, 0)).toBe(100);
   });
 });

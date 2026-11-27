@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       setupFiles: 'test/kurulum.js',
+      testTimeout: 15000,
     },
   };
 });

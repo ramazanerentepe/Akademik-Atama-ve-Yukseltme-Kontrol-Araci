@@ -8,6 +8,7 @@ import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { useKuralSeti } from '../../api/kancalar.js';
 import { SURUM_UYARISI } from '../../kayit/useYerelKayit.js';
 import { useKayit } from '../../kayit/KayitSaglayici.jsx';
+import { useJsonYukle } from '../../kayit/useJsonYukle.js';
 import { useHesap } from '../../hesap/useHesap.js';
 import FaaliyetAdimi from './FaaliyetAdimi.jsx';
 import HesapMenusu from './HesapMenusu.jsx';
@@ -43,7 +44,7 @@ function ulasilabilirSonAdim(aday) {
 
 export default function HesapSihirbazi() {
   const { veri, kuralSeti } = useKuralSeti();
-  const { durum, gonder, jsonIndir, jsonYukle } = useKayit();
+  const { durum, gonder, jsonIndir } = useKayit();
   const { rapor, hata } = useHesap(kuralSeti, durum);
   const konum = useLocation();
   const gec = useNavigate();
@@ -51,7 +52,7 @@ export default function HesapSihirbazi() {
   const [istenenAdim, setAdim] = useState(0);
   const [temizleniyor, setTemizleniyor] = useState(false);
   const [uyari, setUyari] = useState(konum.state?.uyari ?? null);
-  const [yuklemeHatasi, setYuklemeHatasi] = useState(false);
+  const { yukle, hata: yuklemeHatasi, hatayiKapat } = useJsonYukle((sonuc) => setUyari(sonuc.uyari));
   const { aday } = durum;
   // Kayıt başka bir kural seti sürümüyle düzenlenmişse uyarılır; kapatmak ya da düzenlemek damgayı yeniler.
   const surumEski = Boolean(
@@ -78,16 +79,6 @@ export default function HesapSihirbazi() {
     gonder({ tur: 'SURUM_DAMGALA' });
   }
 
-  async function dosyaYukle(dosya) {
-    try {
-      const sonuc = await jsonYukle(dosya, veri?.guncellenmeTarihi ?? null);
-      setYuklemeHatasi(false);
-      setUyari(sonuc.uyari);
-    } catch {
-      setYuklemeHatasi(true);
-    }
-  }
-
   function temizle() {
     gonder({ tur: 'SIFIRLA' });
     setUyari(null);
@@ -107,12 +98,12 @@ export default function HesapSihirbazi() {
         </Typography>
         <HesapMenusu
           onIndir={() => jsonIndir(veri?.guncellenmeTarihi ?? null)}
-          onYukle={dosyaYukle}
+          onYukle={yukle}
           onTemizle={() => setTemizleniyor(true)}
         />
       </Box>
       {yuklemeHatasi && (
-        <Alert severity="error" sx={{ flexBasis: '100%' }} onClose={() => setYuklemeHatasi(false)}>
+        <Alert severity="error" onClose={hatayiKapat}>
           Dosya okunamadı
         </Alert>
       )}

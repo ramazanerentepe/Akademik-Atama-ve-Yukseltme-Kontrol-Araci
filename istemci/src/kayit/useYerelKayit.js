@@ -71,6 +71,13 @@ function eylemUygula(durum, eylem) {
       };
     case 'FAALIYET_SIL':
       return { ...durum, faaliyetler: durum.faaliyetler.filter((f) => f.id !== eylem.id) };
+    case 'GERI_YUKLE': {
+      // Silinen kaydı özgün kimliği ve sırasıyla geri koyar; kimlik zaten varsa dokunmaz.
+      if (durum.faaliyetler.some((f) => f.id === eylem.faaliyet.id)) return durum;
+      const liste = [...durum.faaliyetler];
+      liste.splice(Math.min(Math.max(eylem.sira ?? liste.length, 0), liste.length), 0, { ...eylem.faaliyet });
+      return { ...durum, faaliyetler: liste };
+    }
     case 'YUKLE':
       return eylem.durum;
     case 'SIFIRLA':
