@@ -2,29 +2,41 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
+import { sifreHatasi } from '../src/servisler/sifreKurali.js';
 
 const BCRYPT_MALIYETI = 10;
 
 /**
- * Verilen e-posta ve parolayla admin hesabını oluşturur ya da günceller (küçük harfli e-postaya göre).
- * Var olan hesabın parolası değişir ve hesap etkinleştirilir; başka hiçbir veriye dokunulmaz.
- * Değer verilmemişse hiçbir şey yapmaz.
+ * ADMIN_EPOSTA / ADMIN_SIFRE ile gelen admin hesabını uygular.
+ * - Hesap yoksa oluşturur ('olusturuldu').
+ * - Hesap varsa dokunmaz ('mevcut'); panelden yapılan şifre değişikliği korunur.
+ * - `sifirla` verilirse var olan hesabın şifresini sıfırlar, etkinleştirir ve oturum sürümünü artırır
+ *   ('sifirlandi'); hesap yoksa yine oluşturur.
+ * - E-posta ya da şifre verilmemişse hiçbir şey yapmaz ('atlandi').
+ * Şifre güvenlik kuralına uymuyorsa hesap yine de yazılır, yalnızca uyarı verilir (konteyner açılışı kırılmaz).
  *
  * @param {any} prisma PrismaClient
- * @param {{ adminEposta?: string, adminSifre?: string }} [admin]
- * @returns {Promise<'olusturuldu'|'guncellendi'|'atlandi'>}
+ * @param {{ adminEposta?: string, adminSifre?: string, sifirla?: boolean }} [admin]
+ * @returns {Promise<'olusturuldu'|'mevcut'|'sifirlandi'|'atlandi'>}
  */
-export async function adminGuncelle(prisma, { adminEposta, adminSifre } = {}) {
+export async function adminGuncelle(prisma, { adminEposta, adminSifre, sifirla = false } = {}) {
   const eposta = adminEposta?.trim().toLowerCase();
   if (!eposta || !adminSifre) return 'atlandi';
-  const sifreHash = await bcrypt.hash(adminSifre, BCRYPT_MALIYETI);
   const mevcut = await prisma.admin.findUnique({ where: { eposta } });
-  await prisma.admin.upsert({
-    where: { eposta },
-    update: { sifreHash, aktif: true },
-    create: { adSoyad: 'Yönetici', eposta, sifreHash },
-  });
-  return mevcut ? 'guncellendi' : 'olusturuldu';
+  if (mevcut && !sifirla) return 'mevcut';
+  if (sifreHatasi(adminSifre, eposta)) {
+    console.warn('ADMIN_SIFRE güvenlik kuralına uymuyor (en az 12 karakter, harf ve rakam); panelden değiştirin');
+  }
+  const sifreHash = await bcrypt.hash(adminSifre, BCRYPT_MALIYETI);
+  if (mevcut) {
+    await prisma.admin.update({
+      where: { eposta },
+      data: { sifreHash, aktif: true, oturumSurumu: { increment: 1 } },
+    });
+    return 'sifirlandi';
+  }
+  await prisma.admin.create({ data: { adSoyad: 'Yönetici', eposta, sifreHash } });
+  return 'olusturuldu';
 }
 
 // Doğrudan çalıştırılırsa (docker/baslat.sh): ortam değişkenlerindeki değerleri uygular.
@@ -35,6 +47,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const sonuc = await adminGuncelle(prisma, {
       adminEposta: process.env.ADMIN_EPOSTA,
       adminSifre: process.env.ADMIN_SIFRE,
+      sifirla: process.env.ADMIN_SIFRE_SIFIRLA === '1',
     });
     console.log(`Admin hesabı: ${sonuc}.`);
   } catch (hata) {
