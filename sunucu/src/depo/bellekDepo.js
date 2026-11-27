@@ -41,7 +41,7 @@ export function bellekDepo(baslangic, { hataVer = false } = {}) {
     async adminBul(/** @type {string} */ eposta) {
       if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
       const admin = (veri.adminler ?? []).find((/** @type {any} */ a) => a.eposta === eposta);
-      return admin ? structuredClone(admin) : null;
+      return admin ? { ...structuredClone(admin), oturumSurumu: admin.oturumSurumu ?? 0 } : null;
     },
 
     async adminIdIleBul(/** @type {number} */ id) {

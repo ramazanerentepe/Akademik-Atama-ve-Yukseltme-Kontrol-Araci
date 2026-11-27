@@ -2,8 +2,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import { HttpHatasi } from '../ara-katman/hata.js';
+import { oturumTokeniUret } from '../servisler/oturumToken.js';
 
 const GIRIS_SEMASI = z.object({
   eposta: z.string().trim().email(),
@@ -28,11 +28,7 @@ export function adminGirisRotasi({ depo, ayarlar }) {
       if (!admin || !admin.aktif || !dogru) {
         throw new HttpHatasi(401, 'E-posta veya şifre hatalı');
       }
-      const token = jwt.sign({ sub: admin.id, eposta: admin.eposta, sv: admin.oturumSurumu ?? 0 }, ayarlar.jwtGizli, {
-        algorithm: 'HS256',
-        expiresIn: ayarlar.jwtSure,
-      });
-      res.json({ token });
+      res.json({ token: oturumTokeniUret(ayarlar, admin) });
     } catch (hata) {
       next(hata);
     }

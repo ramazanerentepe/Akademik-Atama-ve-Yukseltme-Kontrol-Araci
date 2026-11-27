@@ -50,13 +50,13 @@ export function prismaDepo(prisma) {
 
     /**
      * @param {string} eposta küçük harfe çevrilmiş e-posta
-     * @returns {Promise<{ id: number, eposta: string, sifreHash: string, aktif: boolean } | null>}
+     * @returns {Promise<{ id: number, eposta: string, sifreHash: string, aktif: boolean, oturumSurumu: number } | null>}
      */
     async adminBul(eposta) {
       try {
         return await prisma.admin.findUnique({
           where: { eposta },
-          select: { id: true, eposta: true, sifreHash: true, aktif: true },
+          select: { id: true, eposta: true, sifreHash: true, aktif: true, oturumSurumu: true },
         });
       } catch (hata) {
         throw hataCevir(hata);
