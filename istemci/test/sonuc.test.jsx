@@ -188,6 +188,13 @@ describe('Süzgeç ve durum', () => {
     const tablo = screen.getByRole('table', { name: 'Kategori toplamları' });
     expect(within(tablo).getByRole('cell', { name: /^A( —|$)/ })).toBeInTheDocument();
   });
+
+  it('kural setinde olmayan tür "?" kategorisinde toplanır (faaliyet tablosuyla aynı kural)', () => {
+    ciz(docent, [makale, bilinmeyen]);
+    const tablo = screen.getByRole('table', { name: 'Kategori toplamları' });
+    expect(within(tablo).getByRole('cell', { name: /^\? — Kural setinde olmayan türler/ })).toBeInTheDocument();
+    expect(within(tablo).queryByRole('cell', { name: /^Z( —|$)/ })).not.toBeInTheDocument();
+  });
 });
 
 describe('Eksik tarih ipucu', () => {

@@ -11,7 +11,8 @@ import { sayiMetni } from './SayiMetni.jsx';
 
 const TUR_YOK_MESAJI = 'Bu tür artık kural setinde yok; silebilirsiniz';
 const TARIHSIZ_UYARI = 'Tarih girilmedi — tarih sınırlı koşullarda sayılmaz';
-const DIGER = { kod: '?', ad: 'Kural setinde olmayan türler' };
+/** Kural setinde bulunmayan faaliyet türlerinin toplandığı kategori. */
+export const DIGER = { kod: '?', ad: 'Kural setinde olmayan türler' };
 
 const cipSx = { height: 'auto', maxWidth: '100%', '& .MuiChip-label': { whiteSpace: 'normal', py: 0.25 } };
 

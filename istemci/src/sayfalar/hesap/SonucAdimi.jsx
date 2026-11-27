@@ -5,6 +5,7 @@ import {
 } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import { DIGER } from '../../bilesenler/FaaliyetTablosu.jsx';
 import KosulKarti from '../../bilesenler/KosulKarti.jsx';
 import { sayiMetni } from '../../bilesenler/SayiMetni.jsx';
 import YazdirDugmesi from '../../bilesenler/YazdirDugmesi.jsx';
@@ -15,19 +16,20 @@ import '../../yazdir.css';
 export const DEGERLENDIRME_NOTU =
   'Yalnızca girdiğiniz değerlere göre hesaplanır, belge kontrolü yapılmaz. Resmî değerlendirmenin yerini tutmaz.';
 
-/** Faaliyet kodunun kategori öneki (`A-1a` → `A`). */
-const kategoriKodu = (kod) => String(kod ?? '').split('-')[0];
-
 /**
- * Faaliyetleri kategoriye göre gruplar: adet ve puan toplamı.
+ * Faaliyetleri kategoriye göre gruplar: adet ve puan toplamı. Kategori, faaliyet türünün kural setindeki
+ * kategorisidir (faaliyet tablosuyla aynı kural); kural setinde olmayan türler "?" altında toplanır.
  * @param {{ kod: string, puan: number|null }[]} satirlar
  * @param {{ kod: string, ad: string }[]} kategoriler
+ * @param {{ kod: string, kategori: string }[]} turler
  */
-function kategoriDokumu(satirlar, kategoriler) {
+function kategoriDokumu(satirlar, kategoriler, turler) {
+  const kategoriKodu = new Map(turler.map((t) => [t.kod, t.kategori]));
   const gruplar = new Map();
   for (const f of satirlar) {
-    const kod = kategoriKodu(f.kod);
-    const g = gruplar.get(kod) ?? { kod, ad: kategoriler.find((k) => k.kod === kod)?.ad ?? kod, adet: 0, puan: 0 };
+    const kod = kategoriKodu.get(f.kod) ?? DIGER.kod;
+    const ad = kod === DIGER.kod ? DIGER.ad : (kategoriler.find((k) => k.kod === kod)?.ad ?? kod);
+    const g = gruplar.get(kod) ?? { kod, ad, adet: 0, puan: 0 };
     g.adet += 1;
     g.puan += f.puan ?? 0;
     gruplar.set(kod, g);
@@ -63,7 +65,7 @@ export default function SonucAdimi({ kuralSetiVeri, aday, rapor, hata, faaliyetl
   const yuzde = toplam > 0 ? (saglanan / toplam) * 100 : 100;
   const suzgecUyar = (k) => suzgec === 'tumu' || (suzgec === 'eksik' ? !k.saglandi : k.saglandi);
   const uyanSayisi = rapor.kosulSonuclari.filter(suzgecUyar).length;
-  const dokum = kategoriDokumu(satirlar, kuralSetiVeri?.kategoriler ?? []);
+  const dokum = kategoriDokumu(satirlar, kuralSetiVeri?.kategoriler ?? [], kuralSetiVeri?.faaliyetTurleri ?? []);
   const durum = tamam ? 'success' : 'warning';
 
   return (
