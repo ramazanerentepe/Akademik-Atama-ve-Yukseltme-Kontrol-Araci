@@ -65,25 +65,59 @@ Açık duran kullanıcı sekmeleri admin panelindeki değişiklikleri sayfa yeni
 
 ## Docker ile çalıştırma
 
-MySQL, API ve derlenmiş arayüz tek bir konteynerde çalışır. Yalnızca 8080 portu yayımlanır.
+MySQL 8.4, API ve derlenmiş arayüz tek bir konteynerde çalışır. Site yalnızca **HTTPS** üzerinden sunulur (8443); 8080 portu yalnızca HTTPS'e yönlendirir.
 
 ```bash
 docker build -t akademik-puan .
-docker run -d --name akademik-puan -p 8080:8080 \
+docker run -d --name akademik-puan -p 8443:8443 -p 8080:8080 \
   -e ADMIN_EPOSTA=admin@ornek.com \
-  -e ADMIN_SIFRE=guclu-bir-sifre \
-  -e JWT_GIZLI=en-az-32-karakterlik-rastgele-metin \
+  -e ADMIN_SIFRE=guclu-bir-sifre-123 \
+  -e JWT_GIZLI="$(openssl rand -base64 48)" \
   -v akademik-puan-veri:/var/lib/mysql \
   akademik-puan
 ```
 
-- Site **http://localhost:8080**, admin paneli **http://localhost:8080/admin** adresindedir.
-- `ADMIN_EPOSTA`, `ADMIN_SIFRE` ve `JWT_GIZLI` zorunludur; eksikse konteyner Türkçe bir hata verip kapanır. İsteğe bağlı: `MYSQL_ROOT_PASSWORD` (verilmezse üretilir ve volume içinde saklanır), `JWT_SURE`.
+
+- Site **https://localhost:8443**, admin paneli **https://localhost:8443/admin** adresindedir. `http://localhost:8080` adresi aynı yola HTTPS'e 301 ile yönlendirir.
+- `ADMIN_EPOSTA`, `ADMIN_SIFRE` ve `JWT_GIZLI` zorunludur; eksikse konteyner Türkçe bir hata verip kapanır. `JWT_GIZLI` en az 32 karakter olmalıdır (üretim önerisi: `openssl rand -base64 48`). İsteğe bağlı: `MYSQL_ROOT_PASSWORD` (verilmezse üretilir ve volume içinde saklanır), `JWT_SURE`.
 - Veriler `/var/lib/mysql` volume'ündedir. İlk açılışta migration ve seed uygulanır; sonraki açılışlarda seed atlanır, admin düzenlemeleri korunur.
-- Her açılışta `ADMIN_EPOSTA` / `ADMIN_SIFRE` ile admin hesabı oluşturulur ya da güncellenir (e-postaya göre; parola değişir, başka veriye dokunulmaz). Parolayı değiştirmek için konteyneri yeni `ADMIN_SIFRE` ile yeniden oluşturmanız yeterlidir. `ADMIN_EPOSTA` değişirse eski hesap silinmez, yeni hesap eklenir.
+- API ve Prisma betikleri root olarak değil, yetkisiz `sunucu` kullanıcısıyla çalışır; MySQL'e root yerine yalnızca `akademik_puan` veritabanında yetkili `uygulama` kullanıcısıyla (yalnızca 127.0.0.1) bağlanır. Bu kullanıcının parolası ilk açılışta üretilir ve volume içinde saklanır.
 - Seed'i baştan yüklemek için konteyneri durdurup kaldırın ve volume'ü silin: `docker rm -f akademik-puan && docker volume rm akademik-puan-veri`.
 - Konteyneri `docker stop -t 30 akademik-puan` ile durdurun; MySQL'in temiz kapanması için süre tanır.
 - İlk açılış (MySQL ilklendirmesi) yavaş bir diskte birkaç dakika sürebilir (en fazla 5 dakika beklenir); durumu `docker ps` (healthy) veya `docker logs akademik-puan` ile izleyin.
+
+### HTTPS ve sertifika
+
+- **Kendinden imzalı sertifika (varsayılan).** `TLS_SERTIFIKA`/`TLS_ANAHTAR` verilmezse ilk açılışta konteyner kendinden imzalı bir sertifika üretir (825 gün, `localhost`, `127.0.0.1` ve varsa `SUNUCU_ALAN_ADI` için) ve volume içinde saklar; anahtar yalnızca `sunucu` kullanıcısı tarafından okunur. Tarayıcı bu sertifikaya güvenmediği için bir **uyarı** gösterir. Sertifikanın SHA-256 parmak izi her açılışta `docker logs akademik-puan` çıktısında yazılır; uyarıyı geçmeden önce tarayıcıdaki parmak izini bununla karşılaştırın.
+- **Kendi sertifikanızı kullanın.** Sertifika zincirini ve özel anahtarı salt okunur bağlayın; dosyalar konteynerdeki `sunucu` kullanıcısı tarafından okunabilir olmalıdır:
+
+  ```bash
+  docker run -d --name akademik-puan -p 8443:8443 -p 8080:8080 \
+    -v /yol/tls:/tls:ro \
+    -e TLS_SERTIFIKA=/tls/fullchain.pem -e TLS_ANAHTAR=/tls/privkey.pem \
+    -e ADMIN_EPOSTA=... -e ADMIN_SIFRE=... -e JWT_GIZLI=... \
+    -v akademik-puan-veri:/var/lib/mysql akademik-puan
+  ```
+
+  İkisi birlikte verilmelidir. Sertifika yenilendiğinde konteyneri yeniden başlatın.
+- **`SUNUCU_ALAN_ADI`**: sitenin dışarıdan görülen alan adı ya da IP'si (ör. `akademik.ornek.com`). Üretilen sertifikaya eklenir ve HTTP→HTTPS yönlendirmesi Host başlığı yerine bu adı kullanır. Verilmezse yönlendirme gelen Host başlığına göre yapılır (geçerli ana bilgisayar adı değilse 400).
+- **`HTTPS_DIS_PORT`**: dışarıya yayımladığınız HTTPS portu 8443'ten farklıysa (ör. `-p 18443:8443`) yönlendirmenin doğru adrese gitmesi için o portu verin. `443` verilirse adrese port eklenmez.
+- En düşük TLS sürümü 1.2'dir; HTTPS yanıtları HSTS başlığı içerir.
+
+### Ters vekil arkasında çalıştırma
+
+Konteynerin önünde bir ters vekil (nginx, Traefik vb.) varsa ve istemci IP'si `X-Forwarded-For` ile iletiliyorsa **`GUVENILIR_VEKIL`** ayarlanmalıdır; aksi halde giriş deneme sınırları tüm kullanıcılar için vekilin IP'sine göre çalışır. Değer vekil sayısıdır (ör. `-e GUVENILIR_VEKIL=1`) ya da Express'in kabul ettiği bir ağ adıdır (`loopback`, `10.0.0.0/8` vb.). **Vekil yokken asla ayarlamayın**: istemci başlığı sahteleyerek deneme sınırlarını aşabilir.
+
+### Admin hesabı ve şifre
+
+- `ADMIN_EPOSTA`/`ADMIN_SIFRE` ile admin hesabı yalnızca **ilk kurulumda, hesap yoksa** oluşturulur. Sonraki açılışlarda env şifreyi **ezmez**: panelden değiştirilen şifre ve eklenen adminler korunur, eski `ADMIN_SIFRE` geçersiz kalır. Şifre en az 12 karakter olmalı, harf ve rakam içermelidir; kurala uymayan ilk şifre yine yazılır ama uyarı verilir, panelden değiştirin.
+- Şifreyi panelden (Hesabım) değiştirebilir, yeni admin ekleyebilirsiniz. Şifre değişince o adminin eski oturumları düşer.
+- **Unutulan şifre:** konteyneri `-e ADMIN_SIFRE_SIFIRLA=1` ile (yeni `ADMIN_SIFRE` ile birlikte) **bir kez** yeniden oluşturun; hesabın şifresi env'deki değere sıfırlanır ve tüm oturumlar düşer. Giriş yaptıktan sonra konteyneri bu değişken olmadan yeniden oluşturun. **`ADMIN_SIFRE_SIFIRLA=1` kalıcı bırakılırsa her açılışta şifre sıfırlanır ve tüm oturumlar düşer;** yalnızca bir kez kullanılıp kaldırılmalıdır.
+- `ADMIN_EPOSTA` değişirse eski hesap silinmez, yeni hesap eklenir.
+
+### MySQL 8.0'dan 8.4'e yükseltme
+
+İmaj artık MySQL 8.4 tabanlıdır. Daha önce 8.0 imajıyla oluşturulmuş bir volume'ü yeni imajla açarsanız MySQL ilk açılışta veriyi **yerinde yükseltir**; bu işlem geri alınamaz (8.0'a dönülemez). Yükseltmeden önce volume'ün yedeğini alın (ör. `docker run --rm -v akademik-puan-veri:/v -v "$PWD":/yedek alpine tar czf /yedek/veri.tgz -C /v .`, konteyner durdurulmuşken). Mevcut kurulumlarda `uygulama` veritabanı kullanıcısı ve TLS sertifikası ilk açılışta otomatik oluşturulur.
 
 ## Geliştirme
 
