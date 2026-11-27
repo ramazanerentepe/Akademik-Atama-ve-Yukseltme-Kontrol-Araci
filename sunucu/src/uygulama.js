@@ -17,7 +17,7 @@ import { adminYonetimiRotasi } from './rotalar/adminYonetimi.js';
  *   depo: any,
  *   ayarlar: Partial<ReturnType<typeof import('./ayarlar.js').ayarlariOku>> & { jwtGizli: string, jwtSure: string },
  *   statikKlasor?: string | null,
- *   sinirlar?: { giris?: { pencereMs: number, enFazla: number }, yazma?: { pencereMs: number, enFazla: number } }
+ *   sinirlar?: { giris?: { pencereMs: number, enFazla: number }, yazma?: { pencereMs: number, enFazla: number }, sifre?: { pencereMs: number, enFazla: number } }
  * }} bagimliliklar
  * @returns {import('express').Express}
  */
@@ -56,7 +56,11 @@ export function uygulamaOlustur({ depo, ayarlar, statikKlasor = null, sinirlar =
   );
   app.use(express.json({ limit: '100kb' }));
 
-  const { giris = { pencereMs: 15 * 60 * 1000, enFazla: 10 }, yazma = { pencereMs: 60 * 1000, enFazla: 120 } } = sinirlar;
+  const {
+    giris = { pencereMs: 15 * 60 * 1000, enFazla: 10 },
+    yazma = { pencereMs: 60 * 1000, enFazla: 120 },
+    sifre = { pencereMs: 15 * 60 * 1000, enFazla: 5 },
+  } = sinirlar;
   const sinirlayici = (/** @type {{ pencereMs: number, enFazla: number }} */ s, /** @type {string} */ ileti, /** @type {object} */ ek = {}) =>
     rateLimit({
       windowMs: s.pencereMs,
@@ -78,13 +82,19 @@ export function uygulamaOlustur({ depo, ayarlar, statikKlasor = null, sinirlar =
     }),
   );
 
+  // Şifre değiştirme: anahtar admin kimliğidir; kimlik doğrulamasından sonra rota içinde çalışır.
+  const sifreSinirlayici = sinirlayici(sifre, 'Çok fazla deneme. Lütfen 15 dakika sonra tekrar deneyin.', {
+    skipSuccessfulRequests: true,
+    keyGenerator: (/** @type {any} */ req) => `admin:${req.admin.id}`,
+  });
+
   app.get('/api/saglik', (req, res) => {
     res.json({ durum: 'ok' });
   });
 
   app.use('/api', kuralSetiRotasi({ depo }));
   app.use('/api', adminGirisRotasi({ depo, ayarlar }));
-  app.use('/api', adminYonetimiRotasi({ depo, ayarlar }));
+  app.use('/api', adminYonetimiRotasi({ depo, ayarlar, sifreSinirlayici }));
   app.use('/api', adminRotasi({ depo, ayarlar }));
 
   // Diğer rotalar sonraki görevlerde buraya eklenir.

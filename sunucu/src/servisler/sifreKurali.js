@@ -2,9 +2,10 @@
 
 export const SIFRE_EN_AZ = 12;
 export const SIFRE_EN_FAZLA = 200;
+export const SIFRE_EN_FAZLA_BAYT = 72;
 
 /**
- * Admin şifre kuralı: 12–200 karakter, en az bir harf (Unicode, Türkçe dahil) ve bir rakam,
+ * Admin şifre kuralı: 12–200 karakter (en çok 72 UTF-8 bayt; bcrypt fazlasını keser), en az bir harf (Unicode, Türkçe dahil) ve bir rakam,
  * e-posta adresiyle (büyük/küçük harf duyarsız) aynı olmamalı.
  * @param {string} sifre
  * @param {string} [eposta]
@@ -13,6 +14,9 @@ export const SIFRE_EN_FAZLA = 200;
 export function sifreHatasi(sifre, eposta) {
   if (typeof sifre !== 'string' || sifre.length < SIFRE_EN_AZ) return `Şifre en az ${SIFRE_EN_AZ} karakter olmalı`;
   if (sifre.length > SIFRE_EN_FAZLA) return `Şifre en fazla ${SIFRE_EN_FAZLA} karakter olabilir`;
+  if (Buffer.byteLength(sifre, 'utf8') > SIFRE_EN_FAZLA_BAYT) {
+    return `Şifre en fazla ${SIFRE_EN_FAZLA_BAYT} bayt olabilir (Türkçe karakterler 2 bayt sayılır)`;
+  }
   if (!/\p{L}/u.test(sifre) || !/\p{Nd}/u.test(sifre)) return 'Şifre en az bir harf ve bir rakam içermeli';
   if (eposta && sifre.toLowerCase() === eposta.trim().toLowerCase()) return 'Şifre e-posta adresiyle aynı olamaz';
   return null;

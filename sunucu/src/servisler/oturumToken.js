@@ -8,6 +8,7 @@ import jwt from 'jsonwebtoken';
  * @returns {string}
  */
 export function oturumTokeniUret(ayarlar, admin) {
+  if (!Number.isInteger(admin.oturumSurumu)) throw new Error('oturumSurumu eksik');
   return jwt.sign({ sub: admin.id, eposta: admin.eposta, sv: admin.oturumSurumu }, ayarlar.jwtGizli, {
     algorithm: 'HS256',
     expiresIn: ayarlar.jwtSure,

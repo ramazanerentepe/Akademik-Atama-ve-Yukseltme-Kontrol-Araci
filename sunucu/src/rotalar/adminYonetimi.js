@@ -48,10 +48,10 @@ const gunluk = (yapan, islem, hedef) => console.info(`[admin] ${yapan} admin ${i
 
 /**
  * Admin yönetimi uçları; hepsi `adminKimlik` arkasındadır.
- * @param {{ depo: any, ayarlar: { jwtGizli: string, jwtSure: string } }} bagimliliklar
+ * @param {{ depo: any, ayarlar: { jwtGizli: string, jwtSure: string }, sifreSinirlayici?: import('express').RequestHandler }} bagimliliklar
  * @returns {import('express').Router}
  */
-export function adminYonetimiRotasi({ depo, ayarlar }) {
+export function adminYonetimiRotasi({ depo, ayarlar, sifreSinirlayici = (_req, _res, next) => next() }) {
   const router = Router();
   const koruma = adminKimlik(ayarlar, depo);
 
@@ -77,6 +77,7 @@ export function adminYonetimiRotasi({ depo, ayarlar }) {
     const { adSoyad, eposta, sifre } = YENI_ADMIN_SEMASI.parse(req.body);
     const ihlal = sifreHatasi(sifre, eposta);
     if (ihlal) throw new HttpHatasi(400, ihlal);
+    if (await depo.adminBul(eposta)) throw new HttpHatasi(409, 'Bu e-posta ile kayıtlı bir admin zaten var');
     const sifreHash = await bcrypt.hash(sifre, BCRYPT_MALIYETI);
     const admin = await depo.adminOlustur({ adSoyad, eposta, sifreHash });
     gunluk(req.admin.eposta, 'ekledi', eposta);
@@ -95,7 +96,7 @@ export function adminYonetimiRotasi({ depo, ayarlar }) {
     res.json(guvenli(admin));
   }));
 
-  router.post('/admin/sifre', koruma, sar(async (req, res) => {
+  router.post('/admin/sifre', koruma, sifreSinirlayici, sar(async (req, res) => {
     const { mevcutSifre, yeniSifre } = SIFRE_DEGISTIR_SEMASI.parse(req.body);
     const admin = await depo.adminKimlikBilgisi(req.admin.id);
     if (!admin || !(await bcrypt.compare(mevcutSifre, admin.sifreHash))) {

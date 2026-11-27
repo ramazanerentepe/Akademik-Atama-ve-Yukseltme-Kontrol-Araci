@@ -319,3 +319,58 @@ describe('POST /api/admin/sifre', () => {
     expect(veliGiris.status).toBe(200);
   });
 });
+
+describe('deneme sınırları', () => {
+  const kisa = { pencereMs: 60_000, enFazla: 2 };
+
+  test('şifre ucu: hatalı mevcut şifre denemeleri admin başına sınırlanır, 429 döner', async () => {
+    const sinirli = uygulamaOlustur({ depo, ayarlar, sinirlar: { sifre: kisa } });
+    const dene = (/** @type {string} */ yetki, /** @type {string} */ mevcut) =>
+      request(sinirli).post('/api/admin/sifre').set('Authorization', yetki).send({ mevcutSifre: mevcut, yeniSifre: YENI_SIFRE });
+    expect((await dene(ali(), 'yanlis-sifre-1')).status).toBe(400);
+    expect((await dene(ali(), 'yanlis-sifre-2')).status).toBe(400);
+    const res = await dene(ali(), SIFRE);
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual({ hata: 'Çok fazla deneme. Lütfen 15 dakika sonra tekrar deneyin.' });
+    // başka admin etkilenmez
+    expect((await dene(veli(), SIFRE)).status).toBe(200);
+  });
+
+  test('şifre ucu: başarılı istekler sayaca girmez', async () => {
+    const sinirli = uygulamaOlustur({ depo, ayarlar, sinirlar: { sifre: kisa } });
+    let yetki = ali();
+    for (const [mevcut, yeni] of [[SIFRE, 'ikinci-sifre-2027'], ['ikinci-sifre-2027', 'ucuncu-sifre-2028'], ['ucuncu-sifre-2028', 'dorduncu-sifre-2029']]) {
+      const res = await request(sinirli).post('/api/admin/sifre').set('Authorization', yetki).send({ mevcutSifre: mevcut, yeniSifre: yeni });
+      expect(res.status).toBe(200);
+      yetki = `Bearer ${res.body.token}`;
+    }
+  });
+
+  test('şifre ucu: kimliksiz istek sayaca girmeden 401 alır', async () => {
+    const sinirli = uygulamaOlustur({ depo, ayarlar, sinirlar: { sifre: kisa } });
+    for (let i = 0; i < 4; i++) {
+      expect((await request(sinirli).post('/api/admin/sifre').send({})).status).toBe(401);
+    }
+  });
+
+  test('yeni POST ve PATCH yönetim uçları genel yazma sınırına tabidir', async () => {
+    const sinirli = uygulamaOlustur({ depo, ayarlar, sinirlar: { yazma: kisa } });
+    const yeni = { adSoyad: 'Ayşe', eposta: 'ayse@ornek.com', sifre: 'uzun-sifre-2026' };
+    expect((await request(sinirli).post('/api/admin/adminler').set('Authorization', ali()).send(yeni)).status).toBe(201);
+    expect((await request(sinirli).patch('/api/admin/adminler/2').set('Authorization', ali()).send({ aktif: false })).status).toBe(200);
+    const res = await request(sinirli).post('/api/admin/adminler').set('Authorization', ali()).send({ ...yeni, eposta: 'b@ornek.com' });
+    expect(res.status).toBe(429);
+    expect((await request(sinirli).patch('/api/admin/adminler/2').set('Authorization', ali()).send({ aktif: true })).status).toBe(429);
+    expect((await request(sinirli).get('/api/admin/adminler').set('Authorization', ali())).status).toBe(200);
+  });
+});
+
+describe('e-posta ön denetimi', () => {
+  test('var olan e-posta için bcrypt özeti üretilmeden 409 döner', async () => {
+    const hash = vi.spyOn(bcrypt, 'hash');
+    const res = await request(app).post('/api/admin/adminler').set('Authorization', ali())
+      .send({ adSoyad: 'Başka', eposta: 'veli@x.com', sifre: 'uzun-sifre-2026' });
+    expect(res.status).toBe(409);
+    expect(hash).not.toHaveBeenCalled();
+  });
+});
