@@ -3,11 +3,16 @@
 # --- Derleme aşaması ---
 FROM node:20-bookworm-slim AS derleme
 WORKDIR /app
+# Önce yalnızca paket manifestleri: bağımlılık katmanı kaynak değişince yeniden kurulmaz.
+COPY package.json package-lock.json ./
+COPY paketler/hesaplama/package.json paketler/hesaplama/
+COPY sunucu/package.json sunucu/
+COPY istemci/package.json istemci/
+RUN npm ci --ignore-scripts
 COPY . .
-# postinstall prisma generate çalıştırır (binaryTargets: native + rhel-openssl-3.0.x)
-RUN npm ci \
- && npm run build \
- && npx prisma generate --schema sunucu/prisma/schema.prisma
+# prisma generate: binaryTargets native + rhel-openssl-3.0.x (çalışma aşaması Oracle Linux 9)
+RUN npx prisma generate --schema sunucu/prisma/schema.prisma \
+ && npm run build
 
 # --- Çalışma aşaması ---
 FROM mysql:8.0

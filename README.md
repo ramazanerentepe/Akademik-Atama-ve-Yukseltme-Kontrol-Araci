@@ -69,13 +69,19 @@ MySQL, API ve derlenmiş arayüz tek bir konteynerde çalışır. Yalnızca 8080
 
 ```bash
 docker build -t akademik-puan .
-docker run -d --name akademik-puan -p 8080:8080   -e ADMIN_EPOSTA=admin@ornek.com -e ADMIN_SIFRE=guclu-bir-sifre -e JWT_GIZLI=en-az-32-karakterlik-rastgele-metin   -v akademik-puan-veri:/var/lib/mysql akademik-puan
+docker run -d --name akademik-puan -p 8080:8080 \
+  -e ADMIN_EPOSTA=admin@ornek.com \
+  -e ADMIN_SIFRE=guclu-bir-sifre \
+  -e JWT_GIZLI=en-az-32-karakterlik-rastgele-metin \
+  -v akademik-puan-veri:/var/lib/mysql \
+  akademik-puan
 ```
 
 - Site **http://localhost:8080**, admin paneli **http://localhost:8080/admin** adresindedir.
 - `ADMIN_EPOSTA`, `ADMIN_SIFRE` ve `JWT_GIZLI` zorunludur; eksikse konteyner Türkçe bir hata verip kapanır. İsteğe bağlı: `MYSQL_ROOT_PASSWORD` (verilmezse üretilir ve volume içinde saklanır), `JWT_SURE`.
 - Veriler `/var/lib/mysql` volume'ündedir. İlk açılışta migration ve seed uygulanır; sonraki açılışlarda seed atlanır, admin düzenlemeleri korunur.
 - Seed'i baştan yüklemek için konteyneri durdurup kaldırın ve volume'ü silin: `docker rm -f akademik-puan && docker volume rm akademik-puan-veri`.
+- Konteyneri `docker stop -t 30 akademik-puan` ile durdurun; MySQL'in temiz kapanması için süre tanır.
 - İlk açılış (MySQL ilklendirmesi) bir dakikayı bulabilir; durumu `docker ps` (healthy) veya `docker logs akademik-puan` ile izleyin.
 
 ## Geliştirme
