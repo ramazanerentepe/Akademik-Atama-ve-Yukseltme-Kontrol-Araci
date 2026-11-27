@@ -11,6 +11,18 @@ ISCI_PID=""
 
 hata() { echo "HATA: $*" >&2; exit 1; }
 
+# Uygulama süreçleri (Prisma betikleri ve API) root yerine bu sistem kullanıcısıyla çalışır.
+KULLANICI=sunucu
+TLS_DIZINI=$VERI/.tls
+UYGULAMA_SIFRE_DOSYASI=$VERI/.uygulama-sifre
+
+# Node süreçlerini yetkisiz kullanıcıyla ve MySQL kök parolası olmadan çalıştırır.
+# `exec` kullanır: yalnızca arka plan alt kabuğunda (calistir ya da &) çağrılmalı; böylece sinyal doğrudan node sürecine gider.
+# Çağıran ek olarak `-u DEGISKEN` ile başka değişkenleri de temizleyebilir.
+yetkisiz() {
+  HOME=/tmp exec gosu "$KULLANICI" env -u MYSQL_ROOT_PASSWORD "$@"
+}
+
 mysqld_pidleri() {
   local d
   for d in /proc/[0-9]*; do
@@ -108,28 +120,101 @@ done
 touch "$TAMAM"
 echo "MySQL hazır."
 
-SIFRE_KODLU=$(node -p "encodeURIComponent(process.env.MYSQL_ROOT_PASSWORD)")
-export DATABASE_URL="mysql://root:${SIFRE_KODLU}@127.0.0.1:3306/akademik_puan"
+# --- Uygulama veritabanı kullanıcısı: Prisma root yerine bu kullanıcıyla bağlanır ---
+if [ -s "$UYGULAMA_SIFRE_DOSYASI" ] && [[ $(cat "$UYGULAMA_SIFRE_DOSYASI") =~ ^[A-Za-z0-9]{24,}$ ]]; then
+  UYGULAMA_SIFRE=$(cat "$UYGULAMA_SIFRE_DOSYASI")
+else
+  UYGULAMA_SIFRE=$(head -c 512 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 32)
+  [ "${#UYGULAMA_SIFRE}" -eq 32 ] || hata "Uygulama veritabanı parolası üretilemedi."
+  (umask 077; printf '%s' "$UYGULAMA_SIFRE" > "$UYGULAMA_SIFRE_DOSYASI")
+fi
+# Parola komut satırında görünmesin diye SQL stdin'den gider; parola yalnızca harf-rakamdır (tırnak güvenli).
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -uroot <<SQL || hata "Uygulama veritabanı kullanıcısı hazırlanamadı."
+CREATE USER IF NOT EXISTS 'uygulama'@'127.0.0.1' IDENTIFIED BY '${UYGULAMA_SIFRE}';
+ALTER USER 'uygulama'@'127.0.0.1' IDENTIFIED BY '${UYGULAMA_SIFRE}';
+GRANT ALL PRIVILEGES ON akademik_puan.* TO 'uygulama'@'127.0.0.1';
+SQL
+
+SIFRE_KODLU=$(UYGULAMA_SIFRE="$UYGULAMA_SIFRE" node -p "encodeURIComponent(process.env.UYGULAMA_SIFRE)")
+export DATABASE_URL="mysql://uygulama:${SIFRE_KODLU}@127.0.0.1:3306/akademik_puan"
+unset UYGULAMA_SIFRE SIFRE_KODLU
+
+# --- Ortam ve TLS sertifikası ---
+export NODE_ENV=production
+export HTTPS=1
+export HTTPS_PORT=8443
+export HTTP_PORT=8080
+unset SUNUCU_PORT
+
+if [ -n "${TLS_SERTIFIKA:-}" ] || [ -n "${TLS_ANAHTAR:-}" ]; then
+  { [ -n "${TLS_SERTIFIKA:-}" ] && [ -n "${TLS_ANAHTAR:-}" ]; } || hata "TLS_SERTIFIKA ve TLS_ANAHTAR birlikte verilmeli."
+  for d in "$TLS_SERTIFIKA" "$TLS_ANAHTAR"; do
+    [ -f "$d" ] || hata "TLS dosyası bulunamadı: $d (dosyayı -v ile bağlayın)."
+    gosu "$KULLANICI" test -r "$d" || hata "TLS dosyası '$KULLANICI' kullanıcısı tarafından okunamıyor: $d (dosya izinlerini kontrol edin)."
+  done
+  echo "TLS: verilen sertifika kullanılıyor."
+else
+  ALAN="${SUNUCU_ALAN_ADI:-localhost}"
+  SAN="DNS:localhost,IP:127.0.0.1"
+  if [ "$ALAN" != localhost ]; then
+    if [[ $ALAN =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || [[ $ALAN =~ ^[0-9A-Fa-f]*:[0-9A-Fa-f:]+$ ]]; then
+      SAN="$SAN,IP:$ALAN"
+    elif [[ $ALAN =~ ^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$ ]]; then
+      SAN="$SAN,DNS:$ALAN"
+    else
+      hata "SUNUCU_ALAN_ADI geçerli bir alan adı ya da IP değil."
+    fi
+  fi
+  TLS_SERTIFIKA=$TLS_DIZINI/sunucu.crt
+  TLS_ANAHTAR=$TLS_DIZINI/sunucu.key
+  # Dizin gizli (.tls): MySQL veri dizinindeki "tls" klasörünü veritabanı sanmasın.
+  mkdir -p "$TLS_DIZINI"
+  if [ ! -s "$TLS_SERTIFIKA" ] || [ ! -s "$TLS_ANAHTAR" ] || [ "$(cat "$TLS_DIZINI/san" 2>/dev/null)" != "$ALAN|$SAN" ]; then
+    echo "TLS: kendinden imzalı sertifika üretiliyor ($SAN)..."
+    (
+      umask 077
+      openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj "/CN=$ALAN" -addext "subjectAltName=$SAN" \
+        -keyout "$TLS_ANAHTAR" -out "$TLS_SERTIFIKA" 2>/dev/null
+      printf '%s' "$ALAN|$SAN" > "$TLS_DIZINI/san"
+    ) || hata "Sertifika üretilemedi."
+  fi
+  chmod 700 "$TLS_DIZINI"
+  chmod 600 "$TLS_ANAHTAR" "$TLS_DIZINI/san"
+  chmod 644 "$TLS_SERTIFIKA"
+  chown -R "$KULLANICI" "$TLS_DIZINI"
+  export TLS_SERTIFIKA TLS_ANAHTAR
+fi
+echo "TLS sertifika SHA-256 parmak izi: $(openssl x509 -in "$TLS_SERTIFIKA" -noout -fingerprint -sha256 | cut -d= -f2)"
+
 cd /app/sunucu
 
 echo "Migration uygulanıyor..."
-calistir node ../node_modules/prisma/build/index.js migrate deploy || hata "Migration başarısız."
+calistir yetkisiz -u ADMIN_SIFRE -u ADMIN_SIFRE_SIFIRLA node ../node_modules/prisma/build/index.js migrate deploy || hata "Migration başarısız."
 
 SAYI=$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -uroot -N -B akademik_puan -e 'SELECT COUNT(*) FROM faaliyet_turleri') \
   || hata "faaliyet_turleri sayısı okunamadı; seed çalıştırılmadı."
 [[ $SAYI =~ ^[0-9]+$ ]] || hata "faaliyet_turleri sayısı beklenmeyen bir değer: '$SAYI'."
 if [ "$SAYI" -eq 0 ]; then
   echo "İlk kurulum: seed yükleniyor..."
-  calistir node prisma/seed.js || hata "Seed başarısız."
+  calistir yetkisiz node prisma/seed.js || hata "Seed başarısız."
 else
   echo "Seed atlandı: veritabanı dolu ($SAYI faaliyet türü)."
 fi
 
 echo "Admin hesabı uygulanıyor..."
-calistir node prisma/adminGuncelle.js || hata "Admin hesabı uygulanamadı."
+ADMIN_CIKTI=$(mktemp)
+calistir yetkisiz node prisma/adminGuncelle.js > "$ADMIN_CIKTI" || { cat "$ADMIN_CIKTI"; hata "Admin hesabı uygulanamadı."; }
+cat "$ADMIN_CIKTI"
+if grep -q 'mevcut' "$ADMIN_CIKTI"; then
+  echo "Şifreyi unuttuysanız ADMIN_SIFRE_SIFIRLA=1 ile bir kez başlatın."
+fi
+if grep -q 'sifirlandi' "$ADMIN_CIKTI"; then
+  echo "UYARI: Admin şifresi sıfırlandı ve tüm oturumlar düştü. ADMIN_SIFRE_SIFIRLA=1 her açılışta şifreyi sıfırlar; bir sonraki başlatmada kaldırın."
+fi
+rm -f "$ADMIN_CIKTI"
 
 cd /app
-SUNUCU_PORT=8080 STATIK_KLASOR=/app/istemci/dist node sunucu/src/sunucu.js &
+STATIK_KLASOR=/app/istemci/dist yetkisiz -u ADMIN_SIFRE -u ADMIN_SIFRE_SIFIRLA -u ADMIN_EPOSTA node sunucu/src/sunucu.js &
 NODE_PID=$!
 KOD=0
 wait "$NODE_PID" || KOD=$?
