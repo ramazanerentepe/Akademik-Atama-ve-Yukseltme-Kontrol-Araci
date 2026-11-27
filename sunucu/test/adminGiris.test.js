@@ -21,6 +21,7 @@ beforeAll(async () => {
     adminler: [
       { id: 1, adSoyad: 'Aktif Admin', eposta: 'admin@x.com', sifreHash, aktif: true },
       { id: 2, adSoyad: 'Pasif Admin', eposta: 'pasif@x.com', sifreHash, aktif: false },
+      { id: 3, adSoyad: 'Surumlu Admin', eposta: 'surumlu@x.com', sifreHash, aktif: true, oturumSurumu: 4 },
     ],
   });
 });
@@ -35,6 +36,7 @@ describe('POST /api/admin/giris', () => {
     const yuk = /** @type {any} */ (jwt.verify(res.body.token, ayarlar.jwtGizli));
     expect(yuk.sub).toBe(1);
     expect(yuk.eposta).toBe('admin@x.com');
+    expect(yuk.sv).toBe(0);
   });
 
   test('e-posta büyük harfle ve boşluklu da girilebilir', async () => {
@@ -79,7 +81,7 @@ describe('adminKimlik', () => {
   /** @param {typeof ayarlar} a */
   function korumaliUygulama(a = ayarlar) {
     const app = express();
-    app.get('/korumali', adminKimlik(a), (req, res) => {
+    app.get('/korumali', adminKimlik(a, depo), (req, res) => {
       res.json({ admin: /** @type {any} */ (req).admin });
     });
     app.use(hataYakalayici);
@@ -125,5 +127,48 @@ describe('adminKimlik', () => {
     const res = await request(korumaliUygulama()).get('/korumali').set('Authorization', `Bearer ${body.token}`);
     expect(res.status).toBe(401);
     expect(res.body.hata).toBe(OTURUM);
+  });
+
+  /** @param {any} yuk */
+  const imzala = (yuk) => jwt.sign(yuk, ayarlar.jwtGizli, { algorithm: 'HS256' });
+  const getir = (/** @type {string} */ token) =>
+    request(korumaliUygulama()).get('/korumali').set('Authorization', `Bearer ${token}`);
+
+  test('oturum sürümü eşleşen token kabul edilir', async () => {
+    const res = await getir(imzala({ sub: 3, eposta: 'surumlu@x.com', sv: 4 }));
+    expect(res.status).toBe(200);
+    expect(res.body.admin).toEqual({ id: 3, eposta: 'surumlu@x.com' });
+  });
+
+  test('silinmiş admin için 401', async () => {
+    const res = await getir(imzala({ sub: 99, eposta: 'yok@x.com', sv: 0 }));
+    expect(res.status).toBe(401);
+    expect(res.body.hata).toBe(OTURUM);
+  });
+
+  test('pasif admin için 401', async () => {
+    const res = await getir(imzala({ sub: 2, eposta: 'pasif@x.com', sv: 0 }));
+    expect(res.status).toBe(401);
+    expect(res.body.hata).toBe(OTURUM);
+  });
+
+  test('sv uyuşmazlığında 401', async () => {
+    const res = await getir(imzala({ sub: 3, eposta: 'surumlu@x.com', sv: 3 }));
+    expect(res.status).toBe(401);
+    expect(res.body.hata).toBe(OTURUM);
+  });
+
+  test('sv eksik ya da sayı değilse 401', async () => {
+    expect((await getir(imzala({ sub: 1, eposta: 'admin@x.com' }))).status).toBe(401);
+    expect((await getir(imzala({ sub: 1, eposta: 'admin@x.com', sv: '0' }))).status).toBe(401);
+  });
+
+  test('depo hatası 401 değil 500 olur', async () => {
+    const bozuk = { adminIdIleBul: async () => { throw new Error('patladi'); } };
+    const app = express();
+    app.get('/k', adminKimlik(ayarlar, bozuk), (req, res) => res.json({}));
+    app.use(hataYakalayici);
+    const res = await request(app).get('/k').set('Authorization', `Bearer ${imzala({ sub: 1, eposta: 'a@x.com', sv: 0 })}`);
+    expect(res.status).toBe(500);
   });
 });

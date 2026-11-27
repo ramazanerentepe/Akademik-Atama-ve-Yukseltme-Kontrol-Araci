@@ -28,7 +28,7 @@ export function adminGirisRotasi({ depo, ayarlar }) {
       if (!admin || !admin.aktif || !dogru) {
         throw new HttpHatasi(401, 'E-posta veya şifre hatalı');
       }
-      const token = jwt.sign({ sub: admin.id, eposta: admin.eposta }, ayarlar.jwtGizli, {
+      const token = jwt.sign({ sub: admin.id, eposta: admin.eposta, sv: admin.oturumSurumu ?? 0 }, ayarlar.jwtGizli, {
         algorithm: 'HS256',
         expiresIn: ayarlar.jwtSure,
       });

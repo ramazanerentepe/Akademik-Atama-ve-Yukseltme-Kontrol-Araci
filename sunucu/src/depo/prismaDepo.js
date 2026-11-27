@@ -64,6 +64,22 @@ export function prismaDepo(prisma) {
     },
 
     /**
+     * Oturum doğrulaması için: admin silinmiş ya da pasifleşmiş olabilir.
+     * @param {number} id
+     * @returns {Promise<{ id: number, eposta: string, aktif: boolean, oturumSurumu: number } | null>}
+     */
+    async adminIdIleBul(id) {
+      try {
+        return await prisma.admin.findUnique({
+          where: { id },
+          select: { id: true, eposta: true, aktif: true, oturumSurumu: true },
+        });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
      * @param {number} id
      * @param {{ puan?: number, etiket?: string }} degisiklik
      */

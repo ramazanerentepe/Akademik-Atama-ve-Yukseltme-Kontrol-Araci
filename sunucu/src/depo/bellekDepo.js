@@ -44,6 +44,14 @@ export function bellekDepo(baslangic, { hataVer = false } = {}) {
       return admin ? structuredClone(admin) : null;
     },
 
+    async adminIdIleBul(/** @type {number} */ id) {
+      if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
+      const admin = (veri.adminler ?? []).find((/** @type {any} */ a) => a.id === id);
+      return admin
+        ? { id: admin.id, eposta: admin.eposta, aktif: admin.aktif, oturumSurumu: admin.oturumSurumu ?? 0 }
+        : null;
+    },
+
     async puanSecenegiGuncelle(/** @type {number} */ id, /** @type {{ puan?: number, etiket?: string }} */ degisiklik) {
       const secenek = veri.faaliyetTurleri.flatMap((/** @type {any} */ t) => t.secenekler ?? []).find((/** @type {any} */ s) => s.id === id);
       if (!secenek) throw BULUNAMADI();

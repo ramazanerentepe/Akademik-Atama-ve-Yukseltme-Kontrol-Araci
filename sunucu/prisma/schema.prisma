@@ -58,6 +58,8 @@ model Admin {
   eposta          String   @unique @db.VarChar(160)
   sifreHash       String   @map("sifre_hash") @db.Char(60)
   aktif           Boolean  @default(true)
+  /// Parola değişince ya da oturumlar sonlandırılınca artar; eski tokenlar geçersiz olur.
+  oturumSurumu    Int      @default(0) @map("oturum_surumu")
   olusturmaTarihi DateTime @default(now()) @map("olusturma_tarihi")
 
   @@map("adminler")

@@ -12,7 +12,7 @@ import { kuralSetiJsonu } from '../src/servisler/kuralSetiDonusturucu.js';
 import { seedDepo } from './yardimcilar/seedDepo.js';
 
 const ayarlar = { port: 3001, databaseUrl: 'mysql://x', jwtGizli: 'test-gizli', jwtSure: '8h' };
-const token = jwt.sign({ sub: 1, eposta: 'admin@x.com' }, ayarlar.jwtGizli, { algorithm: 'HS256' });
+const token = jwt.sign({ sub: 1, eposta: 'admin@x.com', sv: 0 }, ayarlar.jwtGizli, { algorithm: 'HS256' });
 const YETKI = ['Authorization', `Bearer ${token}`];
 const KORUMA = 'Bu alan panelden değiştirilemez';
 

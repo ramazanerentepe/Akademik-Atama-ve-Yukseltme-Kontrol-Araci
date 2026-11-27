@@ -107,7 +107,7 @@ function satirBul(dizi, id) {
  */
 export function adminRotasi({ depo, ayarlar, dogrula = kuralSetiniDogrula }) {
   const router = Router();
-  router.use('/admin', adminKimlik(ayarlar));
+  router.use('/admin', adminKimlik(ayarlar, depo));
 
   const yonetimJsonu = async () => kuralSetiJsonu(await depo.kuralSetiSatirlari(), { pasifleriDahilEt: true });
 

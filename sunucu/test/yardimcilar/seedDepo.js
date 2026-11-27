@@ -54,6 +54,7 @@ export function seedDepo() {
 
   return bellekDepo({
     kuralSeti: { ...kuralSeti, yururlukTarihi: new Date(kuralSeti.yururlukTarihi), guncellenmeTarihi: SEED_GUNCELLENME },
+    adminler: [{ id: 1, adSoyad: 'Test Admin', eposta: 'admin@x.com', sifreHash: 'x', aktif: true, oturumSurumu: 0 }],
     kategoriler: idAta(kategoriler),
     faaliyetTurleri,
     yazarCarpanlari: idAta(seedOku('ek1.json', [])),
