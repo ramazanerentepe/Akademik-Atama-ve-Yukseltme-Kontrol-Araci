@@ -30,6 +30,6 @@ RUN chmod +x /usr/local/bin/baslat.sh
 ENV NODE_ENV=production
 VOLUME /var/lib/mysql
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=5s --start-period=120s --retries=5 \
+HEALTHCHECK --interval=10s --timeout=5s --start-period=300s --retries=5 \
   CMD node -e "fetch('http://127.0.0.1:8080/api/saglik').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 ENTRYPOINT ["/usr/local/bin/baslat.sh"]

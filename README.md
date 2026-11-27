@@ -51,7 +51,7 @@ Komut MySQL'i başlatır, ardından API'yi (varsayılan `http://localhost:3001`)
 3. **Faaliyetler:** yayın, proje ve diğer faaliyetlerinizi girin. Tarihi olmayan faaliyet tarih sınırlı koşullarda sayılmaz.
 4. **Sonuç:** her koşul için gerekli, mevcut ve eksik puanı görün; raporu yazdırabilirsiniz.
 
-Girdiğiniz veriler yalnızca tarayıcınızda saklanır, sunucuya gönderilmez. **JSON indir** ile kaydedip **JSON yükle** ile geri alabilirsiniz; **Verileri temizle** kayıtlı verileri siler (önce JSON indirin). Kayıt farklı bir kural seti sürümüyle oluşturulmuşsa site bunu uyarıyla bildirir.
+Girdiğiniz veriler yalnızca tarayıcınızda saklanır, sunucuya gönderilmez. Sağ üstteki **Hesap** menüsünden **JSON indir** ile kaydedip **JSON yükle** ile geri alabilirsiniz; **Verileri temizle** kayıtlı verileri siler (önce JSON indirin). Kayıt farklı bir kural seti sürümüyle oluşturulmuşsa site bunu uyarıyla bildirir.
 
 Açık duran kullanıcı sekmeleri admin panelindeki değişiklikleri sayfa yenilenince alır; yenilenmezse sekmeye geri dönüldüğünde, yüklü kural seti 5 dakikadan eskiyse yeniden çekilir.
 
@@ -80,9 +80,10 @@ docker run -d --name akademik-puan -p 8080:8080 \
 - Site **http://localhost:8080**, admin paneli **http://localhost:8080/admin** adresindedir.
 - `ADMIN_EPOSTA`, `ADMIN_SIFRE` ve `JWT_GIZLI` zorunludur; eksikse konteyner Türkçe bir hata verip kapanır. İsteğe bağlı: `MYSQL_ROOT_PASSWORD` (verilmezse üretilir ve volume içinde saklanır), `JWT_SURE`.
 - Veriler `/var/lib/mysql` volume'ündedir. İlk açılışta migration ve seed uygulanır; sonraki açılışlarda seed atlanır, admin düzenlemeleri korunur.
+- Her açılışta `ADMIN_EPOSTA` / `ADMIN_SIFRE` ile admin hesabı oluşturulur ya da güncellenir (e-postaya göre; parola değişir, başka veriye dokunulmaz). Parolayı değiştirmek için konteyneri yeni `ADMIN_SIFRE` ile yeniden oluşturmanız yeterlidir. `ADMIN_EPOSTA` değişirse eski hesap silinmez, yeni hesap eklenir.
 - Seed'i baştan yüklemek için konteyneri durdurup kaldırın ve volume'ü silin: `docker rm -f akademik-puan && docker volume rm akademik-puan-veri`.
 - Konteyneri `docker stop -t 30 akademik-puan` ile durdurun; MySQL'in temiz kapanması için süre tanır.
-- İlk açılış (MySQL ilklendirmesi) bir dakikayı bulabilir; durumu `docker ps` (healthy) veya `docker logs akademik-puan` ile izleyin.
+- İlk açılış (MySQL ilklendirmesi) yavaş bir diskte birkaç dakika sürebilir (en fazla 5 dakika beklenir); durumu `docker ps` (healthy) veya `docker logs akademik-puan` ile izleyin.
 
 ## Geliştirme
 

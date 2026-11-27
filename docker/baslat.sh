@@ -1,5 +1,5 @@
 #!/bin/bash
-# Konteyner başlatıcı: MySQL'i başlatır, migration + (gerekirse) seed uygular, API'yi sunar.
+# Konteyner başlatıcı: MySQL'i başlatır, migration + (gerekirse) seed + admin hesabını uygular, API'yi sunar.
 # Uzun adımlar arka planda çalışıp `wait` ile beklenir; böylece SIGTERM/SIGINT anında işlenir
 # ve EXIT tuzağı MySQL'i her durumda düzgün kapatır.
 set -euo pipefail
@@ -98,13 +98,13 @@ docker-entrypoint.sh mysqld --character-set-server=utf8mb4 --collation-server=ut
 MYSQL_PID=$!
 
 hazir=0
-for _ in $(seq 1 120); do
+for _ in $(seq 1 300); do
   kill -0 "$MYSQL_PID" 2>/dev/null || hata "MySQL beklenmedik şekilde kapandı."
   if MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqladmin -h 127.0.0.1 -uroot ping --silent 2>/dev/null; then hazir=1; break; fi
   sleep 1 &
   wait $! || true
 done
-[ "$hazir" = 1 ] || hata "MySQL 120 saniye içinde hazır olmadı."
+[ "$hazir" = 1 ] || hata "MySQL 300 saniye içinde hazır olmadı."
 touch "$TAMAM"
 echo "MySQL hazır."
 
@@ -124,6 +124,9 @@ if [ "$SAYI" -eq 0 ]; then
 else
   echo "Seed atlandı: veritabanı dolu ($SAYI faaliyet türü)."
 fi
+
+echo "Admin hesabı uygulanıyor..."
+calistir node prisma/adminGuncelle.js || hata "Admin hesabı uygulanamadı."
 
 cd /app
 SUNUCU_PORT=8080 STATIK_KLASOR=/app/istemci/dist node sunucu/src/sunucu.js &
