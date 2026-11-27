@@ -1,6 +1,6 @@
 // @ts-check
 import bcrypt from 'bcryptjs';
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { seedYukle } from '../prisma/seedYukle.js';
 import { seedOku } from './yardimcilar/seedDepo.js';
 
@@ -30,7 +30,20 @@ function sahtePrisma() {
 
 const ADMIN = { adminEposta: '  Admin@Akademik-Puan.TEST ', adminSifre: 'deneme-sifresi' };
 
+afterEach(() => vi.restoreAllMocks());
+
 describe('seedYukle', () => {
+  test('zayıf ADMIN_SIFRE için şifreyi içermeyen uyarı verir; kurallı şifrede uyarı yok', async () => {
+    const uyari = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await seedYukle(sahtePrisma().prisma, { adminEposta: 'a@b.test', adminSifre: 'kisa1' });
+    expect(uyari).toHaveBeenCalledTimes(1);
+    expect(String(uyari.mock.calls[0][0])).toContain('ADMIN_SIFRE güvenlik kuralına uymuyor');
+    expect(JSON.stringify(uyari.mock.calls)).not.toContain('kisa1');
+    uyari.mockClear();
+    await seedYukle(sahtePrisma().prisma, { adminEposta: 'a@b.test', adminSifre: 'guclu-sifre-2026' });
+    expect(uyari).not.toHaveBeenCalled();
+  });
+
   test('her tabloya JSON dosyalarındaki sayıda kayıt yazar', async () => {
     const { prisma, yazilan } = sahtePrisma();
     await seedYukle(prisma, ADMIN);

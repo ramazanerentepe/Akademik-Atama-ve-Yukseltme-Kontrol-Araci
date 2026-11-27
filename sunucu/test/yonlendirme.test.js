@@ -1,7 +1,7 @@
 // @ts-check
 import { describe, expect, test } from 'vitest';
 import request from 'supertest';
-import { yonlendiriciOlustur } from '../src/yonlendirme.js';
+import { disPortCoz, yonlendiriciOlustur } from '../src/yonlendirme.js';
 
 const yonlendirici = (/** @type {any} */ secenek = {}) => yonlendiriciOlustur({ httpsPort: 8443, ...secenek });
 
@@ -85,6 +85,28 @@ describe('http yönlendiricisi', () => {
     expect(() => yonlendirici({ alanAdi: 'ornek.com:80' })).toThrow(/SUNUCU_ALAN_ADI/);
   });
 
+  test('SUNUCU_ALAN_ADI IPv6: parantezli ve parantezsiz biçim aynı Location üretir', async () => {
+    for (const alanAdi of ['2001:db8::1', '[2001:db8::1]']) {
+      const res = await request(yonlendirici({ alanAdi })).get('/a?b=1').set('Host', 'evil.com');
+      expect(res.status).toBe(301);
+      expect(res.headers.location).toBe('https://[2001:db8::1]:8443/a?b=1');
+    }
+    const v443 = await request(yonlendirici({ alanAdi: '::1', httpsPort: 443 })).get('/').set('Host', 'x.com');
+    expect(v443.headers.location).toBe('https://[::1]/');
+  });
+
+  test('geçersiz IPv6 SUNUCU_ALAN_ADI hata verir', () => {
+    for (const alanAdi of ['2001:db8::g', '[2001:db8::1', ':::', '1:2:3:4:5:6:7:8:9', '[::1]:80']) {
+      expect(() => yonlendirici({ alanAdi })).toThrow(/SUNUCU_ALAN_ADI/);
+    }
+  });
+
+  test('301 yanıtı önbelleğe alınmaz', async () => {
+    const res = await request(yonlendirici()).get('/x').set('Host', 'ornek.com');
+    expect(res.status).toBe(301);
+    expect(res.headers['cache-control']).toBe('no-store');
+  });
+
   test('yönlendirme ve hata yanıtlarında temel güvenlik başlıkları vardır', async () => {
     for (const host of ['ornek.com', 'a b']) {
       const res = await request(yonlendirici()).get('/').set('Host', host);
@@ -92,5 +114,24 @@ describe('http yönlendiricisi', () => {
       expect(res.headers['referrer-policy']).toBe('no-referrer');
       expect(res.headers['x-frame-options']).toBe('DENY');
     }
+  });
+});
+
+describe('disPortCoz', () => {
+  test('boşsa varsayılan port kullanılır', () => {
+    expect(disPortCoz(undefined, 8443)).toBe(8443);
+    expect(disPortCoz('', 8443)).toBe(8443);
+    expect(disPortCoz('  ', 8443)).toBe(8443);
+  });
+
+  test('1-65535 arası tamsayı kabul edilir', () => {
+    expect(disPortCoz('443', 8443)).toBe(443);
+    expect(disPortCoz('18443', 8443)).toBe(18443);
+    expect(disPortCoz('65535', 8443)).toBe(65535);
+    expect(disPortCoz('1', 8443)).toBe(1);
+  });
+
+  test.each(['0', '65536', '-1', '80.5', 'abc', '8e3', '0x50', '443 80'])('geçersiz değer (%s) Türkçe hata verir', (deger) => {
+    expect(() => disPortCoz(deger, 8443)).toThrow(/HTTPS_DIS_PORT/);
   });
 });

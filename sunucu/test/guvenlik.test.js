@@ -96,6 +96,18 @@ describe('deneme sınırları', () => {
     expect((await giris(b, 'yanlis')).status).toBe(401);
   });
 
+  test('giriş: aynı IPv6 /56 alt ağındaki adresler tek sayacı paylaşır, başka alt ağ ayrıdır', async () => {
+    const app = uygulamaOlustur({
+      depo,
+      ayarlar: { ...ayarlar, guvenilirVekil: 1 },
+      sinirlar: { giris: { pencereMs: 60000, enFazla: 1 } },
+    });
+    const ip = (/** @type {string} */ adres) => request(app).post('/api/admin/giris').set('X-Forwarded-For', adres).send({ eposta: 'admin@x.com', sifre: 'yanlis' });
+    expect((await ip('2001:db8:aa:bb00::1')).status).toBe(401);
+    expect((await ip('2001:db8:aa:bb12:3456::9')).status).toBe(429);
+    expect((await ip('2001:db8:aa:cc00::1')).status).toBe(401);
+  });
+
   test('admin yazma uçları sınırlanır, okuma ve giriş etkilenmez', async () => {
     const app = uygulamaOlustur({ depo, ayarlar, sinirlar: { yazma: { pencereMs: 60000, enFazla: 1 } } });
     const yaz = () => request(app).patch('/api/admin/puan-secenekleri/1').set('Authorization', YETKI()).send({});

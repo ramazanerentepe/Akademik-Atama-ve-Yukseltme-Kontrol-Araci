@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
+import { sifreHatasi, ZAYIF_ADMIN_SIFRE_UYARISI } from '../src/servisler/sifreKurali.js';
 
 const SEED_KLASORU = resolve(dirname(fileURLToPath(import.meta.url)), 'seed');
 const BCRYPT_MALIYETI = 10;
@@ -57,6 +58,7 @@ export async function seedYukle(prisma, { adminEposta, adminSifre } = {}) {
   if (!eposta || !adminSifre) {
     throw new Error('ADMIN_EPOSTA ve ADMIN_SIFRE tanımlı olmalıdır (.env dosyasına yazın)');
   }
+  if (sifreHatasi(adminSifre, eposta)) console.warn(ZAYIF_ADMIN_SIFRE_UYARISI);
   const sifreHash = await bcrypt.hash(adminSifre, BCRYPT_MALIYETI);
 
   const { kuralSeti, kategoriler } = seedOku('kural-seti.json');

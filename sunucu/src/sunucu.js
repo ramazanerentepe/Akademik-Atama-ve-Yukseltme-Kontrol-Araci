@@ -8,7 +8,7 @@ import { PrismaClient } from '@prisma/client';
 import { prismaDepo } from './depo/prismaDepo.js';
 import { ayarlariOku } from './ayarlar.js';
 import { uygulamaOlustur } from './uygulama.js';
-import { yonlendiriciOlustur } from './yonlendirme.js';
+import { disPortCoz, yonlendiriciOlustur } from './yonlendirme.js';
 
 // .env kök dizindedir (docker-compose ve sonraki Prisma betikleri de aynı dosyayı kullanır);
 // npm workspace içinden çalışırken cwd sunucu/ olduğundan yol açıkça verilir.
@@ -59,7 +59,7 @@ if (ayarlar.https) {
   try {
     yonlendirici = yonlendiriciOlustur({
       httpsPort: ayarlar.httpsPort,
-      disPort: Number(process.env.HTTPS_DIS_PORT) || undefined,
+      disPort: disPortCoz(process.env.HTTPS_DIS_PORT, ayarlar.httpsPort),
       alanAdi: process.env.SUNUCU_ALAN_ADI || null,
     });
   } catch (hata) {

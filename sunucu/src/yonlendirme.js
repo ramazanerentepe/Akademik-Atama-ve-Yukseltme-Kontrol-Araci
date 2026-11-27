@@ -1,4 +1,5 @@
 // @ts-check
+import { isIPv6 } from 'node:net';
 
 const ETIKET = '[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?';
 const ALAN_ADI = new RegExp(`^${ETIKET}(?:\\.${ETIKET})*$`);
@@ -19,7 +20,7 @@ export function anaBilgisayarCoz(deger) {
     const port = deger.slice(kapanis + 1);
     if (port && !(port.startsWith(':') && PORT.test(port.slice(1)) && Number(port.slice(1)) <= 65535)) return null;
     const ad = deger.slice(0, kapanis + 1);
-    return IPV6.test(ad) ? ad : null;
+    return isIPv6(ad.slice(1, -1)) ? ad : null;
   }
   let ad = deger;
   const ayrac = deger.indexOf(':');
@@ -32,6 +33,34 @@ export function anaBilgisayarCoz(deger) {
 }
 
 /**
+ * SUNUCU_ALAN_ADI için ana bilgisayarı çözer: alan adı, IPv4 ya da IPv6 (köşeli parantezli veya parantezsiz).
+ * IPv6 her zaman köşeli parantezli biçimde döner; port içeren değerler geçersizdir.
+ * @param {string} deger
+ * @returns {string | null}
+ */
+function alanAdiCoz(deger) {
+  if (isIPv6(deger)) return `[${deger}]`;
+  if (deger.includes(':') && !deger.startsWith('[')) return null;
+  const ad = anaBilgisayarCoz(deger);
+  return ad && ad === deger ? ad : null;
+}
+
+/**
+ * HTTPS_DIS_PORT değerini doğrular: boşsa varsayılan, aksi halde 1-65535 arası tamsayı.
+ * @param {string | undefined} deger
+ * @param {number} varsayilan
+ * @returns {number}
+ */
+export function disPortCoz(deger, varsayilan) {
+  const metin = (deger ?? '').trim();
+  if (!metin) return varsayilan;
+  if (!/^[0-9]{1,5}$/.test(metin) || Number(metin) < 1 || Number(metin) > 65535) {
+    throw new Error('HTTPS_DIS_PORT 1-65535 arasında bir tamsayı olmalı');
+  }
+  return Number(metin);
+}
+
+/**
  * HTTP isteklerini HTTPS'e yönlendiren (ve yerel sağlık denetimine yanıt veren) istek işleyicisi.
  * Host başlığı doğrulanır; geçersizse 400 döner (açık yönlendirme/başlık enjeksiyonu olmaz).
  * @param {{ httpsPort: number, disPort?: number, alanAdi?: string | null }} secenek
@@ -39,8 +68,8 @@ export function anaBilgisayarCoz(deger) {
  * @returns {(req: any, res: any) => void}
  */
 export function yonlendiriciOlustur({ httpsPort, disPort, alanAdi }) {
-  const sabitAd = alanAdi ? anaBilgisayarCoz(alanAdi) : null;
-  if (alanAdi && (!sabitAd || alanAdi.includes(':') && !alanAdi.startsWith('['))) {
+  const sabitAd = alanAdi ? alanAdiCoz(alanAdi) : null;
+  if (alanAdi && !sabitAd) {
     throw new Error('SUNUCU_ALAN_ADI geçerli bir alan adı ya da IP olmalı (port içermemeli)');
   }
   const port = disPort || httpsPort;
@@ -67,7 +96,11 @@ export function yonlendiriciOlustur({ httpsPort, disPort, alanAdi }) {
       res.end('Geçersiz istek');
       return;
     }
-    res.writeHead(301, { Location: `https://${ad}${portEki}${yol}`, 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(301, {
+      Location: `https://${ad}${portEki}${yol}`,
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+    });
     res.end('Kalıcı olarak taşındı: HTTPS kullanın');
   };
 }

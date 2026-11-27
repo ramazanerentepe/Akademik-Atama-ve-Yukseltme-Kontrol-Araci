@@ -2,7 +2,7 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
-import { sifreHatasi } from '../src/servisler/sifreKurali.js';
+import { sifreHatasi, ZAYIF_ADMIN_SIFRE_UYARISI } from '../src/servisler/sifreKurali.js';
 
 const BCRYPT_MALIYETI = 10;
 
@@ -25,7 +25,7 @@ export async function adminGuncelle(prisma, { adminEposta, adminSifre, sifirla =
   const mevcut = await prisma.admin.findUnique({ where: { eposta } });
   if (mevcut && !sifirla) return 'mevcut';
   if (sifreHatasi(adminSifre, eposta)) {
-    console.warn('ADMIN_SIFRE güvenlik kuralına uymuyor (en az 12 karakter, harf ve rakam); panelden değiştirin');
+    console.warn(ZAYIF_ADMIN_SIFRE_UYARISI);
   }
   const sifreHash = await bcrypt.hash(adminSifre, BCRYPT_MALIYETI);
   if (mevcut) {

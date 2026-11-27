@@ -4,6 +4,10 @@ export const SIFRE_EN_AZ = 12;
 export const SIFRE_EN_FAZLA = 200;
 export const SIFRE_EN_FAZLA_BAYT = 72;
 
+/** İlk kurulumdaki ADMIN_SIFRE kurala uymadığında verilen uyarı (şifreyi içermez). */
+export const ZAYIF_ADMIN_SIFRE_UYARISI =
+  'ADMIN_SIFRE güvenlik kuralına uymuyor (en az 12 karakter, harf ve rakam); panelden değiştirin';
+
 /**
  * Admin şifre kuralı: 12–200 karakter (en çok 72 UTF-8 bayt; bcrypt fazlasını keser), en az bir harf (Unicode, Türkçe dahil) ve bir rakam,
  * e-posta adresiyle (büyük/küçük harf duyarsız) aynı olmamalı.

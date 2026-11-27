@@ -1,14 +1,17 @@
 // @ts-check
 
 /**
- * GUVENILIR_VEKIL: 'true'/'false' boolean, sayı metni Number, diğer değerler (ör. 'loopback') metin kalır.
+ * GUVENILIR_VEKIL: 'false' kapalı, 'true' reddedilir (tüm X-Forwarded-For'a güvenmek olurdu),
+ * sayı metni Number, diğer değerler (ör. 'loopback') metin kalır.
  * @param {string | undefined} vekil
  * @returns {string | number | boolean | null}
  */
 function vekilCoz(vekil) {
   if (!vekil) return null;
   const kucuk = vekil.trim().toLowerCase();
-  if (kucuk === 'true') return true;
+  if (kucuk === 'true') {
+    throw new Error('GUVENILIR_VEKIL=true güvenli değil; vekil sayısını (ör. 1) ya da IP/alt ağı verin');
+  }
   if (kucuk === 'false') return false;
   return /^[0-9]+$/.test(vekil) ? Number(vekil) : vekil;
 }

@@ -252,8 +252,13 @@ describe('ayarlariOku', () => {
       expect(() => ayarlariOku({ ...temel, NODE_ENV: 'PRODUCTION' })).toThrow('JWT_GIZLI üretimde');
     });
 
+    test('GUVENILIR_VEKIL=true güvensiz olduğundan reddedilir', () => {
+      for (const deger of ['true', 'TRUE', ' True ']) {
+        expect(() => ayarlariOku({ ...temel, GUVENILIR_VEKIL: deger })).toThrow(/GUVENILIR_VEKIL=true güvenli değil/);
+      }
+    });
+
     test('GUVENILIR_VEKIL türleri: boolean, sayı ve metin', () => {
-      expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: 'true' }).guvenilirVekil).toBe(true);
       expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: 'false' }).guvenilirVekil).toBe(false);
       expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: '2' }).guvenilirVekil).toBe(2);
       expect(ayarlariOku({ ...temel, GUVENILIR_VEKIL: '10.0.0.0/8' }).guvenilirVekil).toBe('10.0.0.0/8');
