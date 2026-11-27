@@ -7,6 +7,7 @@ import { HttpHatasi, hataYakalayici } from './ara-katman/hata.js';
 import { kuralSetiRotasi } from './rotalar/kuralSeti.js';
 import { adminGirisRotasi } from './rotalar/adminGiris.js';
 import { adminRotasi } from './rotalar/admin.js';
+import { adminYonetimiRotasi } from './rotalar/adminYonetimi.js';
 
 /**
  * Express uygulamasını kurar. listen() çağrılmaz; sunucu.js başlatır.
@@ -83,6 +84,7 @@ export function uygulamaOlustur({ depo, ayarlar, statikKlasor = null, sinirlar =
 
   app.use('/api', kuralSetiRotasi({ depo }));
   app.use('/api', adminGirisRotasi({ depo, ayarlar }));
+  app.use('/api', adminYonetimiRotasi({ depo, ayarlar }));
   app.use('/api', adminRotasi({ depo, ayarlar }));
 
   // Diğer rotalar sonraki görevlerde buraya eklenir.

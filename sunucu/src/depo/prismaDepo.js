@@ -4,6 +4,11 @@ import { HttpHatasi } from '../ara-katman/hata.js';
 
 const BAGLANTI_KODLARI = new Set(['P1001', 'P1002']);
 const KAYIT_YOK_KODU = 'P2025';
+const EPOSTA_VAR = 'Bu e-posta ile kayıtlı bir admin zaten var';
+const SON_ADMIN = 'Son aktif admin pasifleştirilemez';
+const ADMIN_OZET_ALANLARI = { id: true, adSoyad: true, eposta: true, aktif: true, olusturmaTarihi: true };
+
+/** @typedef {{ id: number, adSoyad: string, eposta: string, aktif: boolean, olusturmaTarihi: Date }} AdminOzeti */
 
 /**
  * Prisma bağlantı hatalarını 503'e çevirir, diğerlerini olduğu gibi bırakır.
@@ -74,6 +79,95 @@ export function prismaDepo(prisma) {
           where: { id },
           select: { id: true, eposta: true, aktif: true, oturumSurumu: true },
         });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * Şifre doğrulaması için: özet yalnızca bu metotla okunur.
+     * @param {number} id
+     * @returns {Promise<{ id: number, eposta: string, sifreHash: string, aktif: boolean, oturumSurumu: number } | null>}
+     */
+    async adminKimlikBilgisi(id) {
+      try {
+        return await prisma.admin.findUnique({
+          where: { id },
+          select: { id: true, eposta: true, sifreHash: true, aktif: true, oturumSurumu: true },
+        });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /** @returns {Promise<AdminOzeti[]>} id'ye göre sıralı; özet ve oturum sürümü dönmez */
+    async adminleriListele() {
+      try {
+        return await prisma.admin.findMany({ orderBy: { id: 'asc' }, select: ADMIN_OZET_ALANLARI });
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * @param {{ adSoyad: string, eposta: string, sifreHash: string }} veri
+     * @returns {Promise<AdminOzeti>}
+     * @throws {HttpHatasi} aynı e-posta varsa 409
+     */
+    async adminOlustur({ adSoyad, eposta, sifreHash }) {
+      try {
+        return await prisma.admin.create({ data: { adSoyad, eposta, sifreHash }, select: ADMIN_OZET_ALANLARI });
+      } catch (hata) {
+        if (/** @type {any} */ (hata)?.code === 'P2002') throw new HttpHatasi(409, EPOSTA_VAR);
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * Admini etkinleştirir ya da pasifleştirir. Pasifleştirmede oturum sürümü artar.
+     * Son aktif admin pasifleştirilemez: aktif satırlar `FOR UPDATE` ile kilitlenir, böylece iki
+     * eşzamanlı pasifleştirme sıraya girer ve sayım her zaman güncel kalır.
+     * @param {number} id
+     * @param {boolean} aktif
+     * @returns {Promise<AdminOzeti>}
+     * @throws {HttpHatasi} 404 admin yok; 400 son aktif admin
+     */
+    async adminAktifliginiAyarla(id, aktif) {
+      const is = async (/** @type {any} */ tx) => {
+        const kilitli = /** @type {{ id: number }[]} */ (
+          await tx.$queryRaw`SELECT id FROM adminler WHERE aktif = 1 FOR UPDATE`
+        );
+        const hedef = await tx.admin.findUnique({ where: { id }, select: ADMIN_OZET_ALANLARI });
+        if (!hedef) throw new HttpHatasi(404, 'Admin bulunamadı');
+        if (hedef.aktif === aktif) return hedef;
+        if (!aktif && kilitli.length <= 1) throw new HttpHatasi(400, SON_ADMIN);
+        return tx.admin.update({
+          where: { id },
+          data: aktif ? { aktif: true } : { aktif: false, oturumSurumu: { increment: 1 } },
+          select: ADMIN_OZET_ALANLARI,
+        });
+      };
+      try {
+        return typeof prisma.$transaction === 'function' ? await prisma.$transaction(is) : await is(prisma);
+      } catch (hata) {
+        throw hataCevir(hata);
+      }
+    },
+
+    /**
+     * Şifre özetini yazar ve oturum sürümünü artırır (eski belirteçler düşer).
+     * @param {number} id
+     * @param {string} sifreHash
+     * @returns {Promise<number>} yeni oturum sürümü
+     */
+    async adminSifresiniGuncelle(id, sifreHash) {
+      try {
+        const { oturumSurumu } = await prisma.admin.update({
+          where: { id },
+          data: { sifreHash, oturumSurumu: { increment: 1 } },
+          select: { oturumSurumu: true },
+        });
+        return oturumSurumu;
       } catch (hata) {
         throw hataCevir(hata);
       }

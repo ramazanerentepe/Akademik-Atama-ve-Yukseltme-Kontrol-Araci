@@ -13,6 +13,11 @@ function bul(dizi, id) {
   return satir;
 }
 
+/** @param {any} a */
+function adminOzeti(a) {
+  return { id: a.id, adSoyad: a.adSoyad, eposta: a.eposta, aktif: a.aktif, olusturmaTarihi: a.olusturmaTarihi ?? new Date(0) };
+}
+
 /**
  * Yalnızca tanımlı alanları yazar.
  * @param {any} satir
@@ -50,6 +55,59 @@ export function bellekDepo(baslangic, { hataVer = false } = {}) {
       return admin
         ? { id: admin.id, eposta: admin.eposta, aktif: admin.aktif, oturumSurumu: admin.oturumSurumu ?? 0 }
         : null;
+    },
+
+    async adminKimlikBilgisi(/** @type {number} */ id) {
+      if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
+      const admin = (veri.adminler ?? []).find((/** @type {any} */ a) => a.id === id);
+      return admin ? { ...structuredClone(admin), oturumSurumu: admin.oturumSurumu ?? 0 } : null;
+    },
+
+    async adminleriListele() {
+      if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
+      return [...(veri.adminler ?? [])].sort((a, b) => a.id - b.id).map(adminOzeti);
+    },
+
+    async adminOlustur(/** @type {{ adSoyad: string, eposta: string, sifreHash: string }} */ { adSoyad, eposta, sifreHash }) {
+      if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
+      veri.adminler ??= [];
+      if (veri.adminler.some((/** @type {any} */ a) => a.eposta === eposta)) {
+        throw new HttpHatasi(409, 'Bu e-posta ile kayıtlı bir admin zaten var');
+      }
+      const admin = {
+        id: Math.max(0, ...veri.adminler.map((/** @type {any} */ a) => a.id)) + 1,
+        adSoyad,
+        eposta,
+        sifreHash,
+        aktif: true,
+        oturumSurumu: 0,
+        olusturmaTarihi: new Date(),
+      };
+      veri.adminler.push(admin);
+      return adminOzeti(admin);
+    },
+
+    async adminAktifliginiAyarla(/** @type {number} */ id, /** @type {boolean} */ aktif) {
+      if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
+      const adminler = veri.adminler ?? [];
+      const hedef = adminler.find((/** @type {any} */ a) => a.id === id);
+      if (!hedef) throw new HttpHatasi(404, 'Admin bulunamadı');
+      if (hedef.aktif === aktif) return adminOzeti(hedef);
+      if (!aktif && adminler.filter((/** @type {any} */ a) => a.aktif).length <= 1) {
+        throw new HttpHatasi(400, 'Son aktif admin pasifleştirilemez');
+      }
+      hedef.aktif = aktif;
+      if (!aktif) hedef.oturumSurumu = (hedef.oturumSurumu ?? 0) + 1;
+      return adminOzeti(hedef);
+    },
+
+    async adminSifresiniGuncelle(/** @type {number} */ id, /** @type {string} */ sifreHash) {
+      if (hataVer) throw new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
+      const hedef = (veri.adminler ?? []).find((/** @type {any} */ a) => a.id === id);
+      if (!hedef) throw new HttpHatasi(404, 'Kayıt bulunamadı');
+      hedef.sifreHash = sifreHash;
+      hedef.oturumSurumu = (hedef.oturumSurumu ?? 0) + 1;
+      return hedef.oturumSurumu;
     },
 
     async puanSecenegiGuncelle(/** @type {number} */ id, /** @type {{ puan?: number, etiket?: string }} */ degisiklik) {
