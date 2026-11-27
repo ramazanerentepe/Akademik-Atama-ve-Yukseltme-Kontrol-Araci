@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
@@ -142,6 +142,79 @@ describe('Kayıtlı hesap', () => {
     vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
     uygulamayiCiz();
     expect(await screen.findByRole('button', { name: 'Kaldığın yerden devam et' })).toBeInTheDocument();
+  });
+});
+
+describe('Hesaplamaya başla', () => {
+  const faaliyet = (id, baslik) => ({
+    id, kod: 'A-1a', baslik, secenek: null, tarih: '', yazarSayisi: 1, yazarSirasi: 1, miktar: 1,
+    baslicaEser: false, ozellikler: {},
+  });
+  const KAYIT = {
+    surum: 1,
+    kuralSetiGuncellenme: 'eski-damga',
+    aday: { kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2015-06-01', docentlikTarihi: '', sonAtamaTarihi: '', beyanlar: {} },
+    faaliyetler: [faaliyet('a', 'Makale'), faaliyet('b', 'Makale 2')],
+  };
+  const kayitOku = () => JSON.parse(localStorage.getItem('akademik-puan-kayit'));
+
+  afterEach(() => localStorage.clear());
+
+  it('kayıt yokken pencere açmadan 1. adıma gider', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
+    uygulamayiCiz();
+    await userEvent.click(await screen.findByRole('button', { name: 'Hesaplamaya başla' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Doçent' })).toBeInTheDocument();
+  });
+
+  it('kayıt varken onay penceresi açılır; Vazgeç hiçbir şeyi değiştirmez', async () => {
+    localStorage.setItem('akademik-puan-kayit', JSON.stringify(KAYIT));
+    vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
+    uygulamayiCiz();
+    await userEvent.click(await screen.findByRole('button', { name: 'Hesaplamaya başla' }));
+    const pencere = await screen.findByRole('dialog', { name: 'Yeni hesap başlatılsın mı?' });
+    expect(pencere).toHaveAccessibleDescription(
+      'Yeni hesap başlatılırsa bu tarayıcıdaki önceki hesap (2 faaliyet) silinir. İsterseniz önce JSON olarak indirin.',
+    );
+    await userEvent.click(within(pencere).getByRole('button', { name: 'Vazgeç' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(kayitOku()).toEqual(KAYIT);
+    expect(screen.getByRole('button', { name: 'Kaldığın yerden devam et' })).toBeInTheDocument();
+  });
+
+  it('"Önce JSON indir" indirir ve pencere açık kalır', async () => {
+    localStorage.setItem('akademik-puan-kayit', JSON.stringify(KAYIT));
+    vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
+    const olustur = vi.fn(() => 'blob:sahte');
+    URL.createObjectURL = olustur;
+    URL.revokeObjectURL = vi.fn();
+    const tikla = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    uygulamayiCiz();
+    await userEvent.click(await screen.findByRole('button', { name: 'Hesaplamaya başla' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Önce JSON indir' }));
+    expect(olustur).toHaveBeenCalledTimes(1);
+    expect(tikla).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(kayitOku()).toEqual(KAYIT);
+    tikla.mockRestore();
+  });
+
+  it('"Sil ve yeni başlat" boş durum, güncel damga ve 1. adımla başlatır', async () => {
+    localStorage.setItem('akademik-puan-kayit', JSON.stringify(KAYIT));
+    vi.stubGlobal('fetch', vi.fn(() => yanit(kuralSetiJson)));
+    uygulamayiCiz();
+    await userEvent.click(await screen.findByRole('button', { name: 'Hesaplamaya başla' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Sil ve yeni başlat' }));
+    expect(await screen.findByRole('button', { name: 'Doçent' })).toBeInTheDocument();
+    expect(screen.getByText('Devam etmek için gerekli: Kadro, Temel alan')).toBeInTheDocument();
+    expect(screen.queryByText(/farklı bir kural seti sürümüyle/)).not.toBeInTheDocument();
+    await waitFor(() => {
+      const kayit = kayitOku();
+      expect(kayit.faaliyetler).toEqual([]);
+      expect(kayit.aday.kadro).toBeNull();
+      expect(kayit.kuralSetiGuncellenme).toBe(kuralSetiJson.guncellenmeTarihi);
+    });
   });
 });
 

@@ -464,3 +464,32 @@ describe('İlerleme yüzdesi', () => {
     expect(onayTipiMi({ gerekli: 1, detay: {} })).toBe(false);
   });
 });
+
+describe('Kural setinde olmayan faaliyetler', () => {
+  const faaliyet = (id, kod) => ({
+    id, kod, baslik: `Kayıt ${id}`, secenek: null, tarih: '', yazarSayisi: 1, yazarSirasi: 1, miktar: 1,
+    baslicaEser: false, ozellikler: {},
+  });
+
+  it('uyarı gösterir, "Bunları kaldır" yalnızca geçersizleri siler; boş kod geçersiz sayılmaz', async () => {
+    await faaliyetAdiminaGel([faaliyet('1', 'A-1a'), faaliyet('2', 'ESKI-1'), faaliyet('3', 'ESKI-2'), faaliyet('4', '')]);
+    expect(
+      screen.getByText('Kural setinde artık bulunmayan 2 faaliyet var. Bunlar hesaplamaya katılmaz.'),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Bunları kaldır' }));
+    expect(screen.queryByText(/Kural setinde artık bulunmayan/)).not.toBeInTheDocument();
+    const kayit = JSON.parse(localStorage.getItem(KAYIT_ANAHTARI));
+    expect(kayit.faaliyetler.map((x) => x.id)).toEqual(['1', '4']);
+  });
+
+  it('geçersiz kod yoksa uyarı görünmez', async () => {
+    await faaliyetAdiminaGel([faaliyet('1', 'A-1a')]);
+    expect(screen.queryByText(/Kural setinde artık bulunmayan/)).not.toBeInTheDocument();
+  });
+
+  it('bilinmeyen kod hesabı çökertmez, sayfa görünür kalır', async () => {
+    await faaliyetAdiminaGel([faaliyet('1', 'ESKI-1')]);
+    expect(arama()).toBeInTheDocument();
+    expect(screen.queryByText(/Kural seti geçersiz/)).not.toBeInTheDocument();
+  });
+});

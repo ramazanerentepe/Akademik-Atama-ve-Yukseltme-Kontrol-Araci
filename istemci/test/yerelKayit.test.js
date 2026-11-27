@@ -203,6 +203,21 @@ describe('kural seti sürüm damgası', () => {
     expect(result.current.durum.aday.kadro).toBe('DOCENT');
   });
 
+  it('YENI_HESAP boş durumla başlar ve verilen damgayı alır; damgasız eylemde damga null kalır', () => {
+    const dolu = { ...baslangicDurumu(), kuralSetiGuncellenme: 'eski', aday: { ...baslangicDurumu().aday, kadro: 'DOCENT' } };
+    const yeni = kayitReducer(dolu, { tur: 'YENI_HESAP', damga: 'yeni' });
+    expect(yeni).toEqual({ ...baslangicDurumu(), kuralSetiGuncellenme: 'yeni' });
+    expect(kayitReducer(dolu, { tur: 'YENI_HESAP' })).toEqual(baslangicDurumu());
+  });
+
+  it('GECERSIZLERI_KALDIR kodu geçerli listede olmayanları siler, boş kodlu kayda dokunmaz', () => {
+    const f = (id, kod) => ({ id, kod });
+    const d = { ...baslangicDurumu(), faaliyetler: [f('1', 'A-1a'), f('2', 'ESKI'), f('3', ''), f('4', 'ESKI2')] };
+    const yeni = kayitReducer(d, { tur: 'GECERSIZLERI_KALDIR', gecerliKodlar: ['A-1a'], damga: 'g' });
+    expect(yeni.faaliyetler.map((x) => x.id)).toEqual(['1', '3']);
+    expect(yeni.kuralSetiGuncellenme).toBe('g');
+  });
+
   it('SIFIRLA damgayı da temizler, JSON yükleme dosyadaki damgayı korur', async () => {
     const { result } = renderHook(() => useYerelKayit('yeni'));
     act(() => result.current.gonder({ tur: 'ADAY_GUNCELLE', alanlar: { kadro: 'DOCENT' } }));

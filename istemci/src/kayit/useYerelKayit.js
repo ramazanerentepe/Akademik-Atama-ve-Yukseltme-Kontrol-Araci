@@ -45,7 +45,7 @@ function bosFaaliyet(alanlar) {
 
 /**
  * Eylemde `damga` (güncel kural seti sürümü) varsa kayıt bu sürümle damgalanır; böylece kayıt
- * en son hangi kural setiyle düzenlendiği bilinir. YUKLE ve SIFIRLA kendi damgasını belirler.
+ * en son hangi kural setiyle düzenlendiği bilinir. YUKLE ve SIFIRLA kendi damgasını belirler; YENI_HESAP temiz başlar ama güncel damgayı alır.
  */
 export function kayitReducer(durum, eylem) {
   const yeni = eylemUygula(durum, eylem);
@@ -82,6 +82,14 @@ function eylemUygula(durum, eylem) {
       return eylem.durum;
     case 'SIFIRLA':
       return baslangicDurumu();
+    case 'YENI_HESAP':
+      // Boş durumla başlar; eylemdeki `damga` (güncel kural seti sürümü) kayda yazılır.
+      return baslangicDurumu();
+    case 'GECERSIZLERI_KALDIR': {
+      // Kodu `gecerliKodlar` içinde olmayan faaliyetleri siler; henüz tür seçilmemiş ('') kayda dokunmaz.
+      const gecerli = new Set(eylem.gecerliKodlar);
+      return { ...durum, faaliyetler: durum.faaliyetler.filter((f) => f.kod === '' || gecerli.has(f.kod)) };
+    }
     case 'SURUM_DAMGALA':
       return durum;
     default:

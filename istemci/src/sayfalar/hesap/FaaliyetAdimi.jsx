@@ -23,8 +23,13 @@ export default function FaaliyetAdimi({ kuralSetiVeri, kuralSeti, durum, rapor, 
     [kuralSetiVeri, aday.kadro, aday.temelAlan],
   );
   const bilinenKodlar = useMemo(
-    () => new Set(kuralSetiVeri.faaliyetTurleri.map((t) => t.kod)),
+    () => new Set(kuralSetiVeri.faaliyetTurleri.filter((t) => t.aktif !== false).map((t) => t.kod)),
     [kuralSetiVeri],
+  );
+  // Kodu artık kural setinde olmayan (ya da pasif) kayıtlar; henüz tür seçilmemiş ('') kayıt sayılmaz.
+  const gecersizSayisi = useMemo(
+    () => faaliyetler.filter((f) => f.kod !== '' && !bilinenKodlar.has(f.kod)).length,
+    [faaliyetler, bilinenKodlar],
   );
 
   // Form kapanınca odak arama kutusuna döner (Dialog'un kendi odak geri yüklemesinden sonra).
@@ -68,6 +73,22 @@ export default function FaaliyetAdimi({ kuralSetiVeri, kuralSeti, durum, rapor, 
     <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', md: '8fr 4fr' }, alignItems: 'start', pb: 1 }}>
       <Stack spacing={3} sx={{ minWidth: 0 }}>
         {hata && <Alert severity="error">{hata}</Alert>}
+        {gecersizSayisi > 0 && (
+          <Alert
+            severity="warning"
+            action={
+              <Button
+                color="inherit"
+                size="small"
+                onClick={() => gonder({ tur: 'GECERSIZLERI_KALDIR', gecerliKodlar: [...bilinenKodlar] })}
+              >
+                Bunları kaldır
+              </Button>
+            }
+          >
+            Kural setinde artık bulunmayan {gecersizSayisi} faaliyet var. Bunlar hesaplamaya katılmaz.
+          </Alert>
+        )}
         <FaaliyetSecici
           kategoriler={kuralSetiVeri.kategoriler}
           turler={kuralSetiVeri.faaliyetTurleri}

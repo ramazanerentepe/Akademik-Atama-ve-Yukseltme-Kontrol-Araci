@@ -1,4 +1,8 @@
-import { Alert, Box, Button, Card, CardContent, Paper, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
+import {
+  Alert, Box, Button, Card, CardContent, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
+  Paper, Stack, Typography,
+} from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import EventNoteIcon from '@mui/icons-material/EventNote';
@@ -20,9 +24,17 @@ const ADIMLAR = [
 
 export default function Baslangic() {
   const { veri } = useKuralSeti();
-  const { durum } = useKayit();
+  const { durum, gonder, jsonIndir } = useKayit();
   const gec = useNavigate();
+  const [onay, setOnay] = useState(false);
   const kayitVar = Boolean(durum.aday.kadro) || durum.faaliyetler.length > 0;
+
+  // Sihirbaz her açılışta 1. adımdan başlar; burada yalnızca kayıt boş durum ve güncel damgayla sıfırlanır.
+  function yeniBaslat() {
+    gonder({ tur: 'YENI_HESAP' });
+    setOnay(false);
+    gec('/hesapla', { state: { yeniHesap: true } });
+  }
 
   return (
     <Stack spacing={4}>
@@ -46,7 +58,7 @@ export default function Baslangic() {
                 Kaldığın yerden devam et
               </Button>
             )}
-            <Button variant={kayitVar ? 'outlined' : 'contained'} onClick={() => gec('/hesapla')}>
+            <Button variant={kayitVar ? 'outlined' : 'contained'} onClick={() => (kayitVar ? setOnay(true) : yeniBaslat())}>
               Hesaplamaya başla
             </Button>
             <JsonYukleDugmesi
@@ -56,6 +68,28 @@ export default function Baslangic() {
           </Stack>
         </Stack>
       </Paper>
+
+      <Dialog
+        open={onay}
+        onClose={() => setOnay(false)}
+        aria-labelledby="yeni-hesap-baslik"
+        aria-describedby="yeni-hesap-metin"
+      >
+        <DialogTitle id="yeni-hesap-baslik">Yeni hesap başlatılsın mı?</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="yeni-hesap-metin">
+            Yeni hesap başlatılırsa bu tarayıcıdaki önceki hesap ({durum.faaliyetler.length} faaliyet) silinir.
+            İsterseniz önce JSON olarak indirin.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => jsonIndir(veri?.guncellenmeTarihi ?? null)}>Önce JSON indir</Button>
+          <Button onClick={() => setOnay(false)}>Vazgeç</Button>
+          <Button color="error" variant="contained" onClick={yeniBaslat}>
+            Sil ve yeni başlat
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       <Box component="section" aria-labelledby="nasil-calisir">
         <Typography id="nasil-calisir" variant="h5" component="h2" sx={{ mb: 2 }}>
