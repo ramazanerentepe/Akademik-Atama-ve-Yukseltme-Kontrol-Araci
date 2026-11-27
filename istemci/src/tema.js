@@ -29,9 +29,18 @@ const tema = createTheme({
       defaultProps: { variant: 'outlined' },
       styleOverrides: { root: { borderColor: '#e3e8f0', borderRadius: 12 } },
     },
+    MuiAppBar: {
+      styleOverrides: {
+        root: { '& a:focus-visible': { outline: '3px solid #ffffff', outlineOffset: 2 } },
+      },
+    },
     MuiButtonBase: {
       styleOverrides: {
-        root: { '&.Mui-focusVisible': { outline: '3px solid #0e7c86', outlineOffset: 2 } },
+        root: {
+          '&.Mui-focusVisible': { outline: '3px solid #0e7c86', outlineOffset: 2 },
+          // Lacivert üst çubukta teal halka yetersiz kontrast verir; beyaz halka kullanılır.
+          '.MuiAppBar-root &.Mui-focusVisible': { outlineColor: '#ffffff' },
+        },
       },
     },
   },

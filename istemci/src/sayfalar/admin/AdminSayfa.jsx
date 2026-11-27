@@ -28,7 +28,7 @@ export default function AdminSayfa({ baslik, aciklama, sorgu, children }) {
           color="info"
           variant="outlined"
           size="small"
-          sx={{ mt: 1.5 }}
+          sx={{ mt: 1.5, height: 'auto', maxWidth: '100%', '& .MuiChip-label': { whiteSpace: 'normal' } }}
         />
       </Box>
       {sorgu.yukleniyor && <CircularProgress aria-label="Yükleniyor" />}
