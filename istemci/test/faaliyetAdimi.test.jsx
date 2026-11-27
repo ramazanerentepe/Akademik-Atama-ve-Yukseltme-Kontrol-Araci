@@ -37,8 +37,8 @@ const arama = () => screen.getByRole('searchbox', { name: /Faaliyet ara/ });
 /** Doçent + MUH seçip doktora tarihini girerek 3. adıma (Faaliyetler) gelir. */
 async function faaliyetAdiminaGel() {
   ciz();
-  await userEvent.click(await screen.findByRole('radio', { name: 'Doçent' }));
-  await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Doçent' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
   await userEvent.click(ileri());
   fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
   await userEvent.click(ileri());
@@ -226,7 +226,7 @@ describe('Kural setinde olmayan türdeki faaliyet', () => {
       }),
     );
     ciz();
-    await screen.findByRole('radio', { name: 'Doçent' });
+    await screen.findByRole('button', { name: 'Doçent' });
     await userEvent.click(ileri());
     await userEvent.click(ileri());
     await screen.findByRole('table', { name: 'Eklenen faaliyetler' });
@@ -272,7 +272,7 @@ describe('Sihirbaz ek davranışları', () => {
 
   it('JSON yükleme hatası üst çubuğun altında tam genişlikte görünür', async () => {
     ciz();
-    await screen.findByRole('radio', { name: 'Doçent' });
+    await screen.findByRole('button', { name: 'Doçent' });
     await userEvent.upload(screen.getByTestId('json-dosyasi'), dosya('{bozuk'));
     const uyari = await screen.findByText('Dosya okunamadı');
     expect(uyari.closest('.MuiAlert-root')).toHaveStyle({ flexBasis: '100%' });

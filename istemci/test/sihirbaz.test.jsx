@@ -30,6 +30,11 @@ function ciz(yol = '/hesapla') {
 
 const ileri = () => screen.getByRole('button', { name: 'İleri' });
 
+async function hesapMenusunuAc() {
+  await userEvent.click(screen.getByRole('button', { name: 'Hesap' }));
+  await screen.findByRole('menu');
+}
+
 async function sihirbaziAc(yol) {
   ciz(yol);
   await screen.findByText('Kadro ve alan', { selector: '.MuiStepLabel-label' });
@@ -51,26 +56,111 @@ describe('Hesap sihirbazı', () => {
       expect(screen.getByText(ad, { selector: '.MuiStepLabel-label' })).toBeInTheDocument();
     }
     expect(screen.getAllByText(/Veriler yalnızca bu tarayıcıda/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'JSON indir' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'JSON yükle' })).toBeInTheDocument();
+    await hesapMenusunuAc();
+    expect(screen.getByRole('menuitem', { name: 'JSON indir' })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'JSON yükle' })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'Verileri temizle' })).toBeInTheDocument();
+  });
+
+  it('JSON indir menü öğesi kural seti tarihini iletir ve menüyü kapatır', async () => {
+    const indir = vi.fn(() => 'blob:x');
+    URL.createObjectURL = indir;
+    URL.revokeObjectURL = vi.fn();
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    await sihirbaziAc();
+    await hesapMenusunuAc();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'JSON indir' }));
+    expect(indir).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
   });
 
   it('kadro ve alan seçilmeden "İleri" pasiftir', async () => {
     await sihirbaziAc();
     expect(ileri()).toBeDisabled();
-    await userEvent.click(screen.getByRole('radio', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
     expect(ileri()).toBeDisabled();
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     expect(ileri()).toBeEnabled();
+  });
+
+  it('kart seçimi aria-pressed ile yansır; seçim değişince eskisi bırakılır', async () => {
+    await sihirbaziAc();
+    const docent = screen.getByRole('button', { name: 'Doçent' });
+    const profesor = screen.getByRole('button', { name: 'Profesör' });
+    expect(docent).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(docent);
+    expect(docent).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(profesor);
+    expect(docent).toHaveAttribute('aria-pressed', 'false');
+    expect(profesor).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Madde 11 / 12 koşulları')).toBeInTheDocument();
+  });
+
+  it('İleri pasifken nedeni eksik alanları adlandırır', async () => {
+    await sihirbaziAc();
+    expect(screen.getByText('Devam etmek için gerekli: Kadro, Temel alan')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    expect(screen.getByText('Devam etmek için gerekli: Temel alan')).toBeInTheDocument();
+    expect(ileri()).toHaveAccessibleDescription('Devam etmek için gerekli: Temel alan');
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
+    expect(screen.queryByText(/Devam etmek için gerekli/)).not.toBeInTheDocument();
+    await userEvent.click(ileri());
+    expect(screen.getByText('Devam etmek için gerekli: Doktora tarihi')).toBeInTheDocument();
+  });
+
+  it('profesörde eksik tarihlerin hepsi nedende yazar', async () => {
+    await sihirbaziAc();
+    await userEvent.click(screen.getByRole('button', { name: 'Profesör' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
+    await userEvent.click(ileri());
+    expect(screen.getByText('Devam etmek için gerekli: Doktora tarihi, Doçentlik tarihi')).toBeInTheDocument();
+  });
+
+  it('beyanda kısa etiket ve birim görünür, tam koşul metni ipucundadır; onaylar anahtardır', async () => {
+    await sihirbaziAc();
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
+    await userEvent.click(ileri());
+
+    const alan = screen.getByLabelText('Yabancı dil puanı');
+    expect(alan.closest('.MuiInputBase-root')).toHaveTextContent('puan');
+    expect(screen.queryByText(/Merkezi yabancı dil sınavından/)).not.toBeInTheDocument();
+    const ipucu = within(alan.closest('.MuiInputBase-root')).getByRole('button', { name: 'Açıklama' });
+    await userEvent.hover(ipucu);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/Merkezi yabancı dil sınavından/);
+
+    const anahtar = screen.getByRole('switch', { name: /Ar-Ge projesi/ });
+    expect(anahtar).not.toBeChecked();
+    await userEvent.click(anahtar);
+    expect(anahtar).toBeChecked();
+  });
+
+  it('ipucu düğmesi klavyeyle odaklanınca tam metni gösterir', async () => {
+    await sihirbaziAc();
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
+    await userEvent.click(ileri());
+    const grup = screen.getByRole('group', { name: 'Ar-Ge projesi' });
+    within(grup).getByRole('button', { name: 'Açıklama' }).focus();
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(/TÜBİTAK/);
+  });
+
+  it('tamamlanan adıma tıklayınca geri dönülür', async () => {
+    await sihirbaziAc();
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
+    await userEvent.click(ileri());
+    await userEvent.click(screen.getByRole('button', { name: 'Kadro ve alan' }));
+    expect(screen.getByRole('button', { name: 'Doçent' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('doçent + MUH seçilince 2. adımda DIL_PUANI alanı görünür; doktora tarihi olmadan ilerlenmez', async () => {
     await sihirbaziAc();
-    await userEvent.click(screen.getByRole('radio', { name: 'Doçent' }));
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
 
-    expect(screen.getByLabelText(/Merkezi yabancı dil sınavından/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Yabancı dil puanı')).toBeInTheDocument();
     expect(screen.queryByLabelText(/Doçentlik tarihi/)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/Son atama tarihi/)).not.toBeInTheDocument();
     expect(ileri()).toBeDisabled();
@@ -80,56 +170,56 @@ describe('Hesap sihirbazı', () => {
 
   it('PROFESOR seçilince doçentlik tarihi alanı görünür', async () => {
     await sihirbaziAc();
-    await userEvent.click(screen.getByRole('radio', { name: 'Profesör' }));
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Profesör' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
     expect(screen.getByLabelText(/Doçentlik tarihi/)).toBeInTheDocument();
   });
 
   it('DR_OGR_YENIDEN için son atama tarihi, yardım metni ve ATAMA_YIL alanı görünür', async () => {
     await sihirbaziAc();
-    await userEvent.click(screen.getByRole('radio', { name: 'Dr. Öğretim Üyesi (yeniden atama)' }));
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Dr. Öğretim Üyesi (yeniden atama)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
     expect(screen.getByLabelText(/Son atama tarihi/)).toBeInTheDocument();
     expect(screen.getByText('Madde 8 yalnız bu tarihten sonraki faaliyetleri sayar')).toBeInTheDocument();
-    expect(screen.getByLabelText('Son atamadan bu yana yıl')).toBeInTheDocument();
+    expect(screen.getByLabelText('Son atamadan bu yana süre')).toBeInTheDocument();
   });
 
   it('girilen değerler sayfa yeniden açılınca korunur', async () => {
     const ilk = ciz();
-    await screen.findByRole('radio', { name: 'Doçent' });
-    await userEvent.click(screen.getByRole('radio', { name: 'Doçent' }));
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await screen.findByRole('button', { name: 'Doçent' });
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
     fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
-    fireEvent.change(screen.getByLabelText(/Merkezi yabancı dil sınavından/), { target: { value: '72' } });
+    fireEvent.change(screen.getByLabelText('Yabancı dil puanı'), { target: { value: '72' } });
     ilk.unmount();
 
     ciz();
-    expect(await screen.findByRole('radio', { name: 'Doçent' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Mühendislik' })).toBeChecked();
+    expect(await screen.findByRole('button', { name: 'Doçent' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Mühendislik' })).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(ileri());
     expect(screen.getByLabelText(/Doktora tarihi/)).toHaveValue('2015-06-01');
-    expect(screen.getByLabelText(/Merkezi yabancı dil sınavından/)).toHaveValue(72);
+    expect(screen.getByLabelText('Yabancı dil puanı')).toHaveValue(72);
   });
 
   it('Geri düğmesi önceki adıma döner', async () => {
     await sihirbaziAc();
     expect(screen.getByRole('button', { name: 'Geri' })).toBeDisabled();
-    await userEvent.click(screen.getByRole('radio', { name: 'Doçent' }));
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
     await userEvent.click(screen.getByRole('button', { name: 'Geri' }));
-    expect(screen.getByRole('radio', { name: 'Doçent' })).toBeChecked();
+    expect(screen.getByRole('button', { name: 'Doçent' })).toHaveAttribute('aria-pressed', 'true');
   });
 });
 
 describe('Zorunlu tarihler', () => {
   async function tarihAdimina(kadroAdi) {
     await sihirbaziAc();
-    await userEvent.click(screen.getByRole('radio', { name: kadroAdi }));
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(screen.getByRole('button', { name: kadroAdi }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
     fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
   }
@@ -175,7 +265,7 @@ describe('Kural seti sürüm uyarısı', () => {
 
     ilk.unmount();
     ciz();
-    await screen.findByRole('radio', { name: 'Doçent' });
+    await screen.findByRole('button', { name: 'Doçent' });
     expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
   });
 
@@ -183,7 +273,7 @@ describe('Kural seti sürüm uyarısı', () => {
     depola('2020-01-01T00:00:00.000Z');
     ciz();
     expect(await screen.findByText(UYARI)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('radio', { name: 'Mimarlık, Sosyal, Beşeri, İdari ve Sağlık Bilimleri' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mimarlık, Sosyal, Beşeri, İdari ve Sağlık Bilimleri' }));
     expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
     await waitFor(() => expect(damga()).toBe(kuralSetiJson.guncellenmeTarihi));
   });
@@ -191,18 +281,18 @@ describe('Kural seti sürüm uyarısı', () => {
   it('damga güncel sürümle aynıysa ya da hiç yoksa uyarmaz', async () => {
     depola(kuralSetiJson.guncellenmeTarihi);
     const ilk = ciz();
-    await screen.findByRole('radio', { name: 'Doçent' });
+    await screen.findByRole('button', { name: 'Doçent' });
     expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
     ilk.unmount();
     depola(null);
     ciz();
-    await screen.findByRole('radio', { name: 'Doçent' });
+    await screen.findByRole('button', { name: 'Doçent' });
     expect(screen.queryByText(UYARI)).not.toBeInTheDocument();
   });
 
   it('JSON yüklemeden gelen uyarı tek bir uyarı olarak görünür', async () => {
     ciz();
-    await screen.findByRole('radio', { name: 'Doçent' });
+    await screen.findByRole('button', { name: 'Doçent' });
     const dosya = new File(
       [JSON.stringify({ surum: 1, kuralSetiGuncellenme: '2020-01-01T00:00:00.000Z', aday: { kadro: 'DOCENT' }, faaliyetler: [] })],
       'k.json',
@@ -216,23 +306,25 @@ describe('Kural seti sürüm uyarısı', () => {
 describe('Verileri temizle', () => {
   it('onay sorar; onaylanınca veriler silinir ve 1. adıma dönülür', async () => {
     await sihirbaziAc();
-    await userEvent.click(screen.getByRole('radio', { name: 'Doçent' }));
-    await userEvent.click(screen.getByRole('radio', { name: 'Mühendislik' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doçent' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mühendislik' }));
     await userEvent.click(ileri());
     fireEvent.change(screen.getByLabelText(/Doktora tarihi/), { target: { value: '2015-06-01' } });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Verileri temizle' }));
+    await hesapMenusunuAc();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Verileri temizle' }));
     const kutu = await screen.findByRole('dialog');
     expect(kutu).toHaveTextContent('JSON indirmediyseniz girdiğiniz veriler silinir.');
     await userEvent.click(within(kutu).getByRole('button', { name: 'Vazgeç' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(screen.getByLabelText(/Doktora tarihi/)).toHaveValue('2015-06-01');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Verileri temizle' }));
+    await hesapMenusunuAc();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Verileri temizle' }));
     await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Temizle' }));
 
-    expect(await screen.findByRole('radio', { name: 'Doçent' })).not.toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Mühendislik' })).not.toBeChecked();
+    expect(await screen.findByRole('button', { name: 'Doçent' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Mühendislik' })).toHaveAttribute('aria-pressed', 'false');
     expect(ileri()).toBeDisabled();
     await waitFor(() => expect(JSON.parse(localStorage.getItem('akademik-puan-kayit')).aday.kadro).toBeNull());
   });
@@ -253,7 +345,7 @@ describe('JSON yükle', () => {
     await screen.findByRole('button', { name: 'Hesaplamaya başla' });
     await userEvent.upload(screen.getByTestId('json-dosyasi'), dosya(kayit('2020-01-01T00:00:00.000Z')));
 
-    expect(await screen.findByRole('radio', { name: 'Doçent' })).toBeChecked();
+    expect(await screen.findByRole('button', { name: 'Doçent' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText(/farklı bir kural seti sürümüyle oluşturulmuş/)).toBeInTheDocument();
   });
 
@@ -262,7 +354,7 @@ describe('JSON yükle', () => {
     await screen.findByRole('button', { name: 'Hesaplamaya başla' });
     await userEvent.upload(screen.getByTestId('json-dosyasi'), dosya(kayit(kuralSetiJson.guncellenmeTarihi)));
 
-    expect(await screen.findByRole('radio', { name: 'Doçent' })).toBeChecked();
+    expect(await screen.findByRole('button', { name: 'Doçent' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText(/farklı bir kural seti sürümüyle/)).not.toBeInTheDocument();
   });
 

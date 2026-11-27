@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { beyanAlanlari } from '../src/hesap/beyanAlanlari.js';
-import { etiket } from '../src/hesap/etiketler.js';
+import { beyanBilgisi, etiket } from '../src/hesap/etiketler.js';
 import { alanYaz, baslicaEserKodlari, faaliyetDogrula, formAlanlari } from '../src/hesap/formAlanlari.js';
 import { kuralSeti, turBul } from './yardimcilar/kuralSeti.js';
 
@@ -203,7 +203,44 @@ describe('beyanAlanlari', () => {
 
   it('DR_OGR_YENIDEN için ATAMA_YIL sayı alanı vardır', () => {
     const b = beyanAlanlari(kuralSeti, 'DR_OGR_YENIDEN', 'MUH');
-    expect(b).toContainEqual({ kod: 'ATAMA_YIL', etiket: 'Son atamadan bu yana yıl', tip: 'sayi' });
+    expect(b).toContainEqual(
+      expect.objectContaining({ kod: 'ATAMA_YIL', etiket: 'Son atamadan bu yana süre', birim: 'yıl', tip: 'sayi' }),
+    );
+    expect(b.find((x) => x.kod === 'ATAMA_YIL').aciklama).toMatch(/Madde 8/);
+  });
+
+  it('kısa etiket, birim ve tam açıklama: seed içindeki her beyan kodu sözlüktedir', () => {
+    const kodlar = new Set();
+    for (const k of ['DR_OGR_UYESI', 'DR_OGR_YENIDEN', 'DOCENT', 'PROFESOR']) {
+      for (const a of ['MUH', 'MIM_SOS_SAG']) {
+        for (const alan of beyanAlanlari(kuralSeti, k, a)) {
+          kodlar.add(alan.kod);
+          expect(beyanBilgisi(alan.kod), alan.kod).toBeDefined();
+          expect(alan.etiket.length, alan.kod).toBeLessThan(alan.aciklama.length);
+        }
+      }
+    }
+    expect([...kodlar].sort()).toEqual(
+      [
+        'SANAYI_ISBIRLIGI', 'POSTDOK_AY', 'ARGE_PROJESI', 'ATAMA_YIL', 'TEZDEN_IKI_FAALIYET', 'DIL_PUANI',
+        'YABANCI_DIL_BOLUM', 'DERS_VEYA_TEZ', 'LISANSUSTU_TEZ_YONETIMI', 'TIK_UYELIGI_PROGRAMSIZ',
+        'TEZ_SAVUNMASI_PROGRAMSIZ', 'DOCENTLIK_SONRASI_CALISMA_YIL', 'LISANSUSTU_PROGRAMI_VAR',
+      ].sort(),
+    );
+  });
+
+  it('sayı alanlarının birimi vardır; sözlükte olmayan kod için açıklama etiket olur', () => {
+    const birim = (kod) => beyanBilgisi(kod).birim;
+    expect(birim('POSTDOK_AY')).toBe('ay');
+    expect(birim('ATAMA_YIL')).toBe('yıl');
+    expect(birim('DOCENTLIK_SONRASI_CALISMA_YIL')).toBe('yıl');
+    expect(birim('DIL_PUANI')).toBe('puan');
+    const ozel = beyanAlanlari(
+      { kosullar: [{ kadro: 'DOCENT', tip: 'BEYAN', aciklama: 'Yeni koşul', parametreler: { beyanKodu: 'YENI', beklenen: { esit: true } } }] },
+      'DOCENT',
+      'MUH',
+    );
+    expect(ozel).toEqual([{ kod: 'YENI', etiket: 'Yeni koşul', aciklama: 'Yeni koşul', tip: 'onay' }]);
   });
 
   it('beyanı olmayan kadro için boş liste döner', () => {

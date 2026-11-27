@@ -1,22 +1,34 @@
 // @ts-check
 
+import { beyanBilgisi } from './etiketler.js';
+
 /**
  * Seçilen kadro ve alan için kullanıcıdan alınacak beyan alanlarını kural setinden çıkarır.
  * BEYAN koşulları (BIRINDEN_BIRI altındakiler dahil) ve `esikCarpaniBeyan` anahtarları taranır.
  * `temelAlan` boş olan koşul her alan için geçerlidir. Kodlar ilk görülen etiketle benzersizleştirilir.
  *
+ * `etiket` kısa etikettir (sözlükte yoksa koşul açıklaması), `aciklama` tam koşul metnidir; `birim` ve `yardim` sözlükten gelir.
  * Tür `beklenen`'den çıkar: `min` varsa sayı, `esit` varsa onay; `alternatif.beyanKodu` ayrıca onay alanıdır.
  * @param {{ kosullar: any[] }} kuralSetiVeri
  * @param {string} kadro
  * @param {string} temelAlan
- * @returns {{ kod: string, etiket: string, tip: 'sayi'|'onay' }[]}
+ * @returns {{ kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay', birim?: string, yardim?: string }[]}
  */
 export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
-  /** @type {Map<string, { kod: string, etiket: string, tip: 'sayi'|'onay' }>} */
+  /** @type {Map<string, { kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay', birim?: string, yardim?: string }>} */
   const alanlar = new Map();
-  /** @param {string} kod @param {string} etiket @param {'sayi'|'onay'} tip */
-  const ekle = (kod, etiket, tip) => {
-    if (!alanlar.has(kod)) alanlar.set(kod, { kod, etiket, tip });
+  /** @param {string} kod @param {string} aciklama @param {'sayi'|'onay'} tip */
+  const ekle = (kod, aciklama, tip) => {
+    if (alanlar.has(kod)) return;
+    const bilgi = beyanBilgisi(kod);
+    alanlar.set(kod, {
+      kod,
+      etiket: bilgi?.etiket ?? aciklama,
+      aciklama,
+      tip,
+      ...(bilgi?.birim ? { birim: bilgi.birim } : {}),
+      ...(bilgi?.yardim ? { yardim: bilgi.yardim } : {}),
+    });
   };
 
   for (const k of kuralSetiVeri.kosullar) {
@@ -36,7 +48,7 @@ export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
       }
     }
     if (p.esikCarpaniBeyan) {
-      ekle(p.esikCarpaniBeyan, 'Son atamadan bu yana yıl', 'sayi');
+      ekle(p.esikCarpaniBeyan, 'Son atamadan bu yana geçen yıl sayısı (Madde 8: her yıllık atama süresi için en az 25 puan aranır)', 'sayi');
     }
   }
   return [...alanlar.values()];
