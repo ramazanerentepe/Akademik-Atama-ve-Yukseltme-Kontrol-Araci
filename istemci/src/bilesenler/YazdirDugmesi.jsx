@@ -4,7 +4,7 @@ import { Button } from '@mui/material';
 export default function YazdirDugmesi() {
   return (
     <Button variant="contained" className="yazdirma-gizle" onClick={() => window.print()}>
-      Yazdır
+      Yazdır / PDF
     </Button>
   );
 }

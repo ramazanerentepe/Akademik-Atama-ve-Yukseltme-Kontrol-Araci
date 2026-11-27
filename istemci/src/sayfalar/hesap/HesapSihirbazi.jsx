@@ -10,6 +10,7 @@ import { SURUM_UYARISI } from '../../kayit/useYerelKayit.js';
 import { useKayit } from '../../kayit/KayitSaglayici.jsx';
 import { useJsonYukle } from '../../kayit/useJsonYukle.js';
 import { useHesap } from '../../hesap/useHesap.js';
+import { ALT_CUBUK_YUKSEKLIGI } from '../../bilesenler/altCubuk.js';
 import FaaliyetAdimi from './FaaliyetAdimi.jsx';
 import HesapMenusu from './HesapMenusu.jsx';
 import KadroAlanAdimi from './KadroAlanAdimi.jsx';
@@ -163,6 +164,7 @@ export default function HesapSihirbazi() {
             hata={hata}
             faaliyetler={durum.faaliyetler}
             jsonIndir={jsonIndir}
+            onFaaliyetlereDon={() => setAdim(2)}
           />
         )}
       </Paper>
@@ -174,6 +176,7 @@ export default function HesapSihirbazi() {
           bottom: 0,
           zIndex: 1000,
           px: { xs: 2, sm: 3 },
+          minHeight: ALT_CUBUK_YUKSEKLIGI,
           py: 1.5,
           display: 'flex',
           alignItems: 'center',

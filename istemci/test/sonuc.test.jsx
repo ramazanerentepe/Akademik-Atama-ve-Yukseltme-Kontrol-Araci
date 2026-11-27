@@ -47,7 +47,7 @@ describe('Sonuç adımı', () => {
     expect(within(kart).getByText(kosul.mesaj)).toBeInTheDocument();
     expect(within(kart).getByText(/^Eksik: /)).toBeInTheDocument();
     const bant = screen.getByTestId('ozet-bandi');
-    expect(bant).toHaveTextContent('EKSİK KOŞUL VAR');
+    expect(bant).toHaveTextContent('Eksik koşul var');
     expect(bant).toHaveTextContent(/\d+ \/ \d+ koşul sağlandı/);
     expect(bant).toHaveTextContent('KTÜN');
     expect(bant).toHaveTextContent('Kural seti güncellenme: 25.11.2026');
@@ -77,14 +77,17 @@ describe('Sonuç adımı', () => {
     expect(screen.getAllByText('Son atama yılı beyanı girilmemiş').length).toBeGreaterThan(0);
   });
 
-  it('sayılan faaliyetler açılır listede, varsayılan gizli', async () => {
+  it('sayılan faaliyetler ayrıntılar bölümünde, varsayılan gizli', async () => {
     ciz(docent, [{ ...makale, id: 'b', baslik: 'Tek yazarlı', yazarSayisi: 1, yazarSirasi: 1 }]);
-    const dugme = screen.getAllByRole('button', { name: /Sayılan faaliyetleri göster/ })[0];
-    const liste = dugme.parentElement.querySelector('.sayilan-liste');
+    const liste = [...document.querySelectorAll('.sayilan-liste')].find((l) =>
+      l.textContent.includes('Tek yazarlı (A-1a)'),
+    );
     expect(liste).not.toBeVisible();
+    const dugme = screen
+      .getAllByRole('button', { name: 'Ayrıntıları göster' })
+      .find((d) => d.parentElement.contains(liste));
     await userEvent.click(dugme);
     expect(liste).toBeVisible();
-    expect(liste).toHaveTextContent('Tek yazarlı (A-1a)');
   });
 
   it('tanımsız kodlu (eski kayıttan gelen) faaliyet uyarılar bölümünde listelenir', () => {
@@ -110,7 +113,7 @@ describe('Sonuç adımı', () => {
   it('yazdır düğmesi window.print çağırır', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     ciz(docent, []);
-    await userEvent.click(screen.getByRole('button', { name: 'Yazdır' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Yazdır/ }));
     expect(print).toHaveBeenCalledTimes(1);
   });
 
@@ -118,6 +121,60 @@ describe('Sonuç adımı', () => {
     const { jsonIndir } = ciz(docent, []);
     await userEvent.click(screen.getByRole('button', { name: 'JSON indir' }));
     expect(jsonIndir).toHaveBeenCalledWith('2026-11-25T14:32:00.000Z');
+  });
+});
+
+describe('Süzgeç ve durum', () => {
+  const ustKartlar = () =>
+    [...document.querySelectorAll('.kosul-karti')].filter((k) => !k.parentElement.closest('.kosul-karti'));
+
+  it('süzgeç doğru sayıda kart gösterir', async () => {
+    const { rapor } = ciz(docent, [makale]);
+    const toplam = rapor.kosulSonuclari.length;
+    const saglanan = rapor.kosulSonuclari.filter((k) => k.saglandi).length;
+    expect(saglanan).toBeGreaterThan(0);
+    expect(saglanan).toBeLessThan(toplam);
+    expect(ustKartlar()).toHaveLength(toplam);
+    await userEvent.click(screen.getByRole('button', { name: 'Eksik olanlar' }));
+    expect(ustKartlar()).toHaveLength(toplam - saglanan);
+    await userEvent.click(screen.getByRole('button', { name: 'Sağlananlar' }));
+    expect(ustKartlar()).toHaveLength(saglanan);
+    await userEvent.click(screen.getByRole('button', { name: 'Tümü' }));
+    expect(ustKartlar()).toHaveLength(toplam);
+  });
+
+  it('rozet ve dairesel ilerleme durumu yansıtır', () => {
+    const { rapor } = ciz(docent, [makale]);
+    const saglanan = rapor.kosulSonuclari.filter((k) => k.saglandi).length;
+    expect(screen.getByText('Eksik koşul var')).toBeInTheDocument();
+    expect(
+      screen.getByRole('progressbar', {
+        name: `${rapor.kosulSonuclari.length} koşuldan ${saglanan} tanesi sağlandı`,
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('Faaliyetlere dön düğmesi geri çağrıyı tetikler', async () => {
+    const don = vi.fn();
+    render(
+      <SonucAdimi
+        kuralSetiVeri={veri}
+        aday={docent}
+        rapor={hesapla(docent, [])}
+        hata={null}
+        faaliyetler={[]}
+        jsonIndir={vi.fn()}
+        onFaaliyetlereDon={don}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Faaliyetlere dön' }));
+    expect(don).toHaveBeenCalledTimes(1);
+  });
+
+  it('faaliyet dökümü kategori toplamlarını gösterir', () => {
+    ciz(docent, [makale]);
+    const tablo = screen.getByRole('table', { name: 'Kategori toplamları' });
+    expect(within(tablo).getByRole('cell', { name: /^A( —|$)/ })).toBeInTheDocument();
   });
 });
 

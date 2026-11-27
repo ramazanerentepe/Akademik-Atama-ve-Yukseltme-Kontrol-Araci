@@ -4,9 +4,14 @@
     display: none !important;
   }
 
-  /* Kapalı "sayılan faaliyetler" listeleri de kâğıda dökülür. */
-  .sayilan-liste[hidden] {
-    display: block !important;
+  /* Kapalı ayrıntı bölümleri de kâğıda dökülür. */
+  .kosul-detay[hidden] {
+    display: flex !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
   }
 
   body {
