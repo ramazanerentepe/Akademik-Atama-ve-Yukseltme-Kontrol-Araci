@@ -1,7 +1,7 @@
 # Tek konteyner: MySQL 8.4 + API + derlenmiş arayüz.
 
 # --- Derleme aşaması ---
-FROM node:20.20.2-bookworm-slim AS derleme
+FROM node:24.22.3-bookworm-slim AS derleme
 WORKDIR /app
 # Önce yalnızca paket manifestleri: bağımlılık katmanı kaynak değişince yeniden kurulmaz.
 COPY package.json package-lock.json ./
@@ -10,13 +10,16 @@ COPY sunucu/package.json sunucu/
 COPY istemci/package.json istemci/
 RUN npm ci --ignore-scripts
 COPY . .
+# Prisma CLI motorları (schema-engine) yalnızca derleme platformu için iner; çalışma aşaması Oracle Linux 9
+# (rhel-openssl-3.0.x) olduğundan o hedef de imaja konur. Böylece konteyner açılışta internete çıkmaz.
+ENV PRISMA_CLI_BINARY_TARGETS=debian-openssl-3.0.x,rhel-openssl-3.0.x
 # prisma generate: binaryTargets native + rhel-openssl-3.0.x (çalışma aşaması Oracle Linux 9, mysql:8.4)
 RUN npx prisma generate --schema sunucu/prisma/schema.prisma \
  && npm run build
 
 # --- Çalışma aşaması ---
 FROM mysql:8.4.13
-COPY --from=node:20.20.2-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24.22.3-bookworm-slim /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 # Prisma CLI çalışma zamanında `migrate deploy` için gerektiğinden node_modules tam korunur.
 COPY --from=derleme /app/package.json /app/package-lock.json ./
@@ -26,10 +29,10 @@ COPY --from=derleme /app/sunucu ./sunucu
 COPY --from=derleme /app/istemci/dist ./istemci/dist
 COPY docker/baslat.sh /usr/local/bin/baslat.sh
 # API, Prisma betikleri ve TLS dosyaları için yetkisiz sistem kullanıcısı (MySQL kullanıcısından ayrı).
-# Prisma CLI `migrate deploy` sırasında motor dizininin yazılabilir olduğunu denetler; yalnızca o dizin devredilir.
+# UID/GID sabittir (10001): kendi TLS anahtarınızı bağlarken host'ta aynı sahiplik verilebilsin.
 RUN chmod +x /usr/local/bin/baslat.sh \
- && useradd --system --no-create-home --shell /sbin/nologin sunucu \
- && chown -R sunucu /app/node_modules/@prisma/engines
+ && groupadd --gid 10001 sunucu \
+ && useradd --no-create-home --shell /sbin/nologin --uid 10001 --gid 10001 sunucu
 
 ENV NODE_ENV=production
 VOLUME /var/lib/mysql

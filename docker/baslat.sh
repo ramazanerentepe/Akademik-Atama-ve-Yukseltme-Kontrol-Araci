@@ -23,6 +23,14 @@ yetkisiz() {
   HOME=/tmp exec gosu "$KULLANICI" env -u MYSQL_ROOT_PASSWORD "$@"
 }
 
+# Root'un yazacağı/chmod edeceği yollar sembolik bağ olamaz (volume'e yazabilen biri root'u başka dosyaya yönlendirmesin).
+sembolik_degil() {
+  local yol
+  for yol in "$@"; do
+    [ ! -L "$yol" ] || hata "$yol sembolik bağ olamaz"
+  done
+}
+
 mysqld_pidleri() {
   local d
   for d in /proc/[0-9]*; do
@@ -89,6 +97,7 @@ if [ -d "$VERI/mysql" ] && [ -f "$BASLADI" ] && [ ! -f "$TAMAM" ]; then
   find "$VERI" -mindepth 1 -maxdepth 1 ! -name .kok-sifre ! -name .kurulum-basladi -exec rm -rf {} +
 fi
 
+sembolik_degil "$KOK_SIFRE_DOSYASI" "$UYGULAMA_SIFRE_DOSYASI"
 if [ -z "${MYSQL_ROOT_PASSWORD:-}" ]; then
   if [ -s "$KOK_SIFRE_DOSYASI" ]; then
     MYSQL_ROOT_PASSWORD=$(cat "$KOK_SIFRE_DOSYASI")
@@ -152,12 +161,20 @@ if [ -n "${TLS_SERTIFIKA:-}" ] || [ -n "${TLS_ANAHTAR:-}" ]; then
     [ -f "$d" ] || hata "TLS dosyası bulunamadı: $d (dosyayı -v ile bağlayın)."
     gosu "$KULLANICI" test -r "$d" || hata "TLS dosyası '$KULLANICI' kullanıcısı tarafından okunamıyor: $d (dosya izinlerini kontrol edin)."
   done
+  # Verilen sertifikaya dokunulmaz; yalnızca süresi dolduysa ya da dolmak üzereyse uyarılır.
+  if ! openssl x509 -checkend 0 -noout -in "$TLS_SERTIFIKA" >/dev/null 2>&1; then
+    echo "UYARI: TLS_SERTIFIKA süresi dolmuş (ya da okunamıyor); sertifikayı yenileyip konteyneri yeniden başlatın." >&2
+  elif ! openssl x509 -checkend 2592000 -noout -in "$TLS_SERTIFIKA" >/dev/null 2>&1; then
+    echo "UYARI: TLS_SERTIFIKA 30 günden kısa sürede dolacak; yenileyip konteyneri yeniden başlatın." >&2
+  fi
   echo "TLS: verilen sertifika kullanılıyor."
 else
   ALAN="${SUNUCU_ALAN_ADI:-localhost}"
+  # IPv6 hem [2001:db8::1] hem 2001:db8::1 biçiminde verilebilir; sertifikada parantezsiz yazılır.
+  [[ $ALAN =~ ^\[(.+)\]$ ]] && ALAN=${BASH_REMATCH[1]}
   SAN="DNS:localhost,IP:127.0.0.1"
   if [ "$ALAN" != localhost ]; then
-    if [[ $ALAN =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || [[ $ALAN =~ ^[0-9A-Fa-f]*:[0-9A-Fa-f:]+$ ]]; then
+    if [[ $ALAN =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || node -e "process.exit(require('node:net').isIPv6(process.argv[1]) ? 0 : 1)" "$ALAN"; then
       SAN="$SAN,IP:$ALAN"
     elif [[ $ALAN =~ ^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$ ]]; then
       SAN="$SAN,DNS:$ALAN"
@@ -168,8 +185,12 @@ else
   TLS_SERTIFIKA=$TLS_DIZINI/sunucu.crt
   TLS_ANAHTAR=$TLS_DIZINI/sunucu.key
   # Dizin gizli (.tls): MySQL veri dizinindeki "tls" klasörünü veritabanı sanmasın.
+  sembolik_degil "$TLS_DIZINI"
   mkdir -p "$TLS_DIZINI"
-  if [ ! -s "$TLS_SERTIFIKA" ] || [ ! -s "$TLS_ANAHTAR" ] || [ "$(cat "$TLS_DIZINI/san" 2>/dev/null)" != "$ALAN|$SAN" ]; then
+  sembolik_degil "$TLS_SERTIFIKA" "$TLS_ANAHTAR" "$TLS_DIZINI/san"
+  # Alan/SAN değiştiyse ya da sertifikanın bitimine 30 günden az kaldıysa (yeni parmak izi ile) yeniden üretilir.
+  if [ ! -s "$TLS_SERTIFIKA" ] || [ ! -s "$TLS_ANAHTAR" ] || [ "$(cat "$TLS_DIZINI/san" 2>/dev/null)" != "$ALAN|$SAN" ] \
+    || ! openssl x509 -checkend 2592000 -noout -in "$TLS_SERTIFIKA" >/dev/null 2>&1; then
     echo "TLS: kendinden imzalı sertifika üretiliyor ($SAN)..."
     (
       umask 077
@@ -181,7 +202,7 @@ else
   chmod 700 "$TLS_DIZINI"
   chmod 600 "$TLS_ANAHTAR" "$TLS_DIZINI/san"
   chmod 644 "$TLS_SERTIFIKA"
-  chown -R "$KULLANICI" "$TLS_DIZINI"
+  chown -hR "$KULLANICI" "$TLS_DIZINI"
   export TLS_SERTIFIKA TLS_ANAHTAR
 fi
 echo "TLS sertifika SHA-256 parmak izi: $(openssl x509 -in "$TLS_SERTIFIKA" -noout -fingerprint -sha256 | cut -d= -f2)"
@@ -191,12 +212,14 @@ cd /app/sunucu
 echo "Migration uygulanıyor..."
 calistir yetkisiz -u ADMIN_SIFRE -u ADMIN_SIFRE_SIFIRLA node ../node_modules/prisma/build/index.js migrate deploy || hata "Migration başarısız."
 
+SEED_CALISTI=0
 SAYI=$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -uroot -N -B akademik_puan -e 'SELECT COUNT(*) FROM faaliyet_turleri') \
   || hata "faaliyet_turleri sayısı okunamadı; seed çalıştırılmadı."
 [[ $SAYI =~ ^[0-9]+$ ]] || hata "faaliyet_turleri sayısı beklenmeyen bir değer: '$SAYI'."
 if [ "$SAYI" -eq 0 ]; then
   echo "İlk kurulum: seed yükleniyor..."
   calistir yetkisiz node prisma/seed.js || hata "Seed başarısız."
+  SEED_CALISTI=1
 else
   echo "Seed atlandı: veritabanı dolu ($SAYI faaliyet türü)."
 fi
@@ -205,11 +228,12 @@ echo "Admin hesabı uygulanıyor..."
 ADMIN_CIKTI=$(mktemp)
 calistir yetkisiz node prisma/adminGuncelle.js > "$ADMIN_CIKTI" || { cat "$ADMIN_CIKTI"; hata "Admin hesabı uygulanamadı."; }
 cat "$ADMIN_CIKTI"
-if grep -q 'mevcut' "$ADMIN_CIKTI"; then
-  echo "Şifreyi unuttuysanız ADMIN_SIFRE_SIFIRLA=1 ile bir kez başlatın."
+# İlk kurulumda (seed bu açılışta çalıştıysa) ipucu gereksizdir.
+if [ "$SEED_CALISTI" = 0 ] && grep -q 'mevcut' "$ADMIN_CIKTI"; then
+  echo "Şifreyi unuttuysanız ADMIN_SIFRE_SIFIRLA=1 ile (yeni ADMIN_SIFRE ile birlikte) bir kez başlatın; yalnızca o adminin şifresi sıfırlanır."
 fi
 if grep -q 'sifirlandi' "$ADMIN_CIKTI"; then
-  echo "UYARI: Admin şifresi sıfırlandı ve tüm oturumlar düştü. ADMIN_SIFRE_SIFIRLA=1 her açılışta şifreyi sıfırlar; bir sonraki başlatmada kaldırın."
+  echo "UYARI: Admin şifresi sıfırlandı; yalnızca o adminin oturumları düştü (hesap pasifse yeniden etkinleştirildi). ADMIN_SIFRE_SIFIRLA=1 her açılışta şifreyi sıfırlar; bir sonraki başlatmada kaldırın."
 fi
 rm -f "$ADMIN_CIKTI"
 
