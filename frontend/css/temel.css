@@ -144,7 +144,8 @@
 
   /* Düzen */
   --kapsayici-genislik: 1200px;
-  --alt-cubuk-yukseklik: 72px;
+  --alt-cubuk-taban: 72px; /* alt çubuğun en az yüksekliği */
+  --alt-cubuk-yukseklik: 72px; /* gerçek yükseklik; sihirbaz betiği ölçüp günceller */
   --odak: 3px solid var(--camgobegi);
 }
 

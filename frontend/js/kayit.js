@@ -119,8 +119,45 @@ function nesneMi(x) {
   return x !== null && typeof x === 'object' && !Array.isArray(x);
 }
 
+/** @param {unknown} x @param {string} varsayilan */
+function metinVeya(x, varsayilan) {
+  return typeof x === 'string' ? x : varsayilan;
+}
+
+/** @param {unknown} x @returns {string|null} */
+function metinVeyaNull(x) {
+  return typeof x === 'string' ? x : null;
+}
+
+/** @param {unknown} x @param {number} varsayilan */
+function sayiVeya(x, varsayilan) {
+  return typeof x === 'number' && Number.isFinite(x) ? x : varsayilan;
+}
+
 /**
- * Ayrıştırılmış JSON'u doğrular ve eksik isteğe bağlı alanları varsayılanla doldurur. Geçersizse null döner.
+ * Faaliyet alanlarının tiplerini normalleştirir; bozuk değer varsayılana düşer, kayıt reddedilmez.
+ * @param {Object<string, any>} f
+ */
+function faaliyetNormalle(f) {
+  return {
+    ...f,
+    id: f.id,
+    kod: f.kod,
+    baslik: metinVeya(f.baslik, ''),
+    secenek: metinVeyaNull(f.secenek),
+    tarih: metinVeya(f.tarih, ''),
+    yazarSayisi: sayiVeya(f.yazarSayisi, 1),
+    yazarSirasi: sayiVeya(f.yazarSirasi, 1),
+    miktar: sayiVeya(f.miktar, 1),
+    baslicaEser: f.baslicaEser === true,
+    ozellikler: nesneMi(f.ozellikler) ? { ...f.ozellikler } : {},
+  };
+}
+
+/**
+ * Ayrıştırılmış JSON'u doğrular, alan tiplerini normalleştirir ve eksik isteğe bağlı alanları varsayılanla
+ * doldurur. Yapısı tanınmıyorsa (sürüm, aday, faaliyet listesi, faaliyet kimliği ve kodu) null döner;
+ * bozuk tekil alan değerleri varsayılana düşer.
  * @param {unknown} ham
  * @returns {any|null}
  */
@@ -131,16 +168,20 @@ export function durumDogrula(ham) {
   for (const f of ham.faaliyetler) {
     if (!nesneMi(f) || typeof f.id !== 'string' || typeof f.kod !== 'string') return null;
   }
-  const varsayilan = baslangicDurumu();
+  const a = ham.aday;
   return {
     surum: 1,
-    kuralSetiGuncellenme: typeof ham.kuralSetiGuncellenme === 'string' ? ham.kuralSetiGuncellenme : null,
+    kuralSetiGuncellenme: metinVeyaNull(ham.kuralSetiGuncellenme),
     aday: {
-      ...varsayilan.aday,
-      ...ham.aday,
-      beyanlar: nesneMi(ham.aday.beyanlar) ? ham.aday.beyanlar : {},
+      ...a,
+      kadro: metinVeyaNull(a.kadro),
+      temelAlan: metinVeyaNull(a.temelAlan),
+      doktoraTarihi: metinVeya(a.doktoraTarihi, ''),
+      docentlikTarihi: metinVeya(a.docentlikTarihi, ''),
+      sonAtamaTarihi: metinVeya(a.sonAtamaTarihi, ''),
+      beyanlar: nesneMi(a.beyanlar) ? { ...a.beyanlar } : {},
     },
-    faaliyetler: ham.faaliyetler.map((f) => ({ ...f })),
+    faaliyetler: ham.faaliyetler.map(faaliyetNormalle),
   };
 }
 
@@ -186,12 +227,39 @@ export function kayitDeposuOlustur(guncelSurumAl = () => null) {
       kayitYaz(durum);
       dinleyiciler.forEach((d) => d(durum, eylem));
     },
+    /**
+     * localStorage'ı yeniden okur (bfcache dönüşü, başka sekmede değişiklik). Kayıt değiştiyse durum yenilenir
+     * ve aboneler `TAZELE` eylemiyle uyarılır; değişmediyse hiçbir şey olmaz.
+     * @returns {boolean} durum değiştiyse true
+     */
+    tazele() {
+      const taze = kayitOku();
+      if (JSON.stringify(taze) === JSON.stringify(durum)) return false;
+      durum = taze;
+      dinleyiciler.forEach((d) => d(durum, { tur: 'TAZELE' }));
+      return true;
+    },
     /** @param {(durum: any, eylem: any) => void} dinleyici @returns {() => void} */
     abone(dinleyici) {
       dinleyiciler.add(dinleyici);
       return () => dinleyiciler.delete(dinleyici);
     },
   };
+}
+
+/**
+ * Depoyu sayfa dışı değişikliklerle eşler: bfcache'ten dönüşte (`pageshow`, `persisted`) ve başka sekmede
+ * kayıt değişince (`storage`) localStorage yeniden okunur; aboneler (sayfa çizimi) `TAZELE` ile uyarılır.
+ * @param {{ tazele: () => boolean }} kayit
+ */
+export function kayitSenkronla(kayit) {
+  window.addEventListener('pageshow', (/** @type {PageTransitionEvent} */ olay) => {
+    if (olay.persisted) kayit.tazele();
+  });
+  window.addEventListener('storage', (olay) => {
+    // `key` null: başka sekmede localStorage tümden temizlendi.
+    if (olay.key === ANAHTAR || olay.key === null) kayit.tazele();
+  });
 }
 
 /**

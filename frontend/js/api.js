@@ -87,6 +87,7 @@ export function kuralSetiDeposuOlustur({
   let durum = { veri: null, kuralSeti: null, yukleniyor: true, hata: null };
   let sonMetin = '';
   let sonYukleme = 0;
+  let ilkHataYenilendi = false;
   /** @type {Promise<void> | null} */
   let surenIstek = null;
   /** @type {Set<(d: KuralSetiDurumu) => void>} */
@@ -147,9 +148,17 @@ export function kuralSetiDeposuOlustur({
       }
       return surenIstek;
     },
-    /** Veri tazelik süresinden eskiyse yeniden yükler. */
+    /**
+     * Veri tazelik süresinden eskiyse yeniden yükler. İlk yükleme hata verdiyse (veri hiç gelmediyse)
+     * sekme görünür olunca ya da odak gelince bir kez daha denenir.
+     */
     tazeleGerekirse() {
-      if (surenIstek || !durum.veri) return surenIstek ?? Promise.resolve();
+      if (surenIstek) return surenIstek;
+      if (!durum.veri) {
+        if (!durum.hata || ilkHataYenilendi) return Promise.resolve();
+        ilkHataYenilendi = true;
+        return depo.yukle();
+      }
       if (simdi() - sonYukleme >= tazelikSuresi) return depo.yukle();
       return Promise.resolve();
     },

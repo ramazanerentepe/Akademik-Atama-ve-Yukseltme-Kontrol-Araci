@@ -1,5 +1,6 @@
 // @ts-check
 import { kuralSetiDeposuOlustur } from '../api.js';
+import { altCubukYuksekliginiIzle } from '../bilesenler/altCubuk.js';
 import { adimGostergesiBagla } from '../bilesenler/adimGostergesi.js';
 import { kabuguBagla } from '../bilesenler/kabuk.js';
 import { menuBagla } from '../bilesenler/menu.js';
@@ -7,7 +8,7 @@ import { pencereAc, pencereKapat } from '../bilesenler/pencere.js';
 import { uyariKutusu } from '../bilesenler/uyari.js';
 import { raporHesapla } from '../hesap/hesap.js';
 import { jsonIndir, jsonYukle, UYARI_ANAHTARI } from '../jsonDosya.js';
-import { kayitDeposuOlustur, SURUM_UYARISI } from '../kayit.js';
+import { kayitDeposuOlustur, kayitSenkronla, SURUM_UYARISI } from '../kayit.js';
 import { oturumDeposu } from '../yardimcilar.js';
 import { faaliyetlerAdimi } from './hesap/faaliyetler.js';
 import { kadroAlanAdimi } from './hesap/kadroAlan.js';
@@ -44,7 +45,7 @@ export function ulasilabilirSonAdim(aday) {
 }
 
 /** Kaydı tümden değiştiren eylemler: açık adım görünümü yeniden kurulur. */
-const KAYIT_DEGISTIREN = new Set(['YUKLE', 'SIFIRLA', 'YENI_HESAP']);
+const KAYIT_DEGISTIREN = new Set(['YUKLE', 'SIFIRLA', 'YENI_HESAP', 'TAZELE']);
 
 /**
  * Dört adımlı hesap sihirbazı. Sihirbaz her açılışta 1. adımdan başlar; bir değişiklik gereksinimi bozarsa
@@ -125,7 +126,37 @@ export function baslat({ depoSecenekleri } = {}) {
     };
   }
 
+  /**
+   * Çizim hatasını yakalar: bozuk bir kayıt sayfayı her açılışta patlatmasın diye kullanıcıya sıfırlama sunulur.
+   */
   function ciz() {
+    try {
+      cizIc();
+    } catch {
+      gorunum?.yokEt?.();
+      gorunum = null;
+      gorunumAdimi = -1;
+      adimAlani.replaceChildren(
+        uyariKutusu({
+          tur: 'hata',
+          icerik: 'Kayıt okunamadı, sıfırlamak ister misiniz?',
+          eylem: {
+            etiket: 'Kaydı sıfırla',
+            calistir: () => {
+              uyari = null;
+              istenenAdim = 0;
+              kayit.gonder({ tur: 'SIFIRLA' });
+              ciz();
+            },
+          },
+        }),
+      );
+      geri.disabled = true;
+      ileri.disabled = true;
+    }
+  }
+
+  function cizIc() {
     if (!hazir) return;
     const { veri } = kuralSetiDeposu.durum;
     const { durum } = kayit;
@@ -235,6 +266,8 @@ export function baslat({ depoSecenekleri } = {}) {
     if (KAYIT_DEGISTIREN.has(eylem.tur)) yenidenKur = true;
     ciz();
   });
+  kayitSenkronla(kayit);
+  altCubukYuksekliginiIzle(document.querySelector('.alt-cubuk'));
 
   kabuguBagla(kuralSetiDeposu, () => {
     // Kural seti ilk kez geldiğinde ya da arka planda değiştiğinde görünüm yeni veriyle kurulur.

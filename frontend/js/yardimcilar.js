@@ -49,6 +49,7 @@ export function sayiMetni(deger) {
  * - `sinif`: className, `metin`: textContent, `veri`: dataset alanları,
  * - `value` / `checked`: özellik olarak atanır,
  * - `onClick`, `onInput` …: olay dinleyicisi (adın küçük harfli hâli),
+ * - küçük harfli `onxxx` anahtarı hata fırlatır (satır içi olay özniteliği CSP'ye aykırıdır),
  * - diğerleri öznitelik olur; `true` boş öznitelik, `false` / `null` / `undefined` atlanır.
  * Satır içi stil desteklenmez (CSP): görünüm sınıflarla, görünürlük `hidden` ile verilir.
  * @param {string} etiket
@@ -61,6 +62,7 @@ export function el(etiket, ozellikler = null, ...cocuklar) {
   for (const [ad, deger] of Object.entries(ozellikler ?? {})) {
     if (deger === undefined || deger === null || deger === false) continue;
     if (ad === 'style') throw new Error('Satır içi stil kullanılmaz; sınıf kullanın.');
+    if (/^on[a-z]+$/.test(ad)) throw new Error(`Olay özniteliği (${ad}) yazılamaz; onClick biçiminde dinleyici verin.`);
     if (ad === 'sinif') oge.className = String(deger);
     else if (ad === 'metin') oge.textContent = String(deger);
     else if (ad === 'veri') Object.assign(oge.dataset, deger);

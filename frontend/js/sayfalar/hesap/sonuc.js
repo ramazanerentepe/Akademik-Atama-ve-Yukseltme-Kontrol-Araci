@@ -226,6 +226,28 @@ export function sonucAdimi(baglam) {
     );
   }
 
-  kur(baglam);
-  return { kok, guncelle: kur };
+  /** @type {{ veri: any, aday: any, faaliyetler: any, hata: string|null, rapor: any, raporMetni: string|null } | null} */
+  let son = null;
+
+  /**
+   * Yalnızca veri, rapor ya da faaliyetler gerçekten değiştiyse yeniden kurar; böylece açılan ayrıntılar, odak
+   * ve kaydırma korunur (ör. sürüm uyarısı kapatılınca kayıt damgası değişir ama rapor aynı kalır).
+   * @param {typeof baglam} b
+   */
+  function guncelle(b) {
+    const raporMetni = b.rapor ? JSON.stringify(b.rapor) : null;
+    const ayni =
+      son !== null &&
+      son.veri === b.veri &&
+      son.aday === b.durum.aday &&
+      son.faaliyetler === b.durum.faaliyetler &&
+      son.hata === b.hata &&
+      (son.rapor === b.rapor || son.raporMetni === raporMetni);
+    if (ayni) return;
+    son = { veri: b.veri, aday: b.durum.aday, faaliyetler: b.durum.faaliyetler, hata: b.hata, rapor: b.rapor, raporMetni };
+    kur(b);
+  }
+
+  guncelle(baglam);
+  return { kok, guncelle };
 }

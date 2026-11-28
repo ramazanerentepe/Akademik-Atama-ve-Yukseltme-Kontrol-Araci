@@ -317,7 +317,7 @@
   display: flex;
   align-items: center;
   gap: var(--a-4);
-  min-height: var(--alt-cubuk-yukseklik);
+  min-height: var(--alt-cubuk-taban);
   padding: var(--a-3) var(--a-4);
   background: var(--yuzey);
   border: 1px solid var(--cizgi);

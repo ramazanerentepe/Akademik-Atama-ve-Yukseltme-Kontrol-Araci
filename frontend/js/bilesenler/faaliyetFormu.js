@@ -54,6 +54,8 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
     form.append(ogeler2.kok);
   }
 
+  /** @type {string|null} */
+  let sonOnizlemeMetni = null;
   const onizlemeKabi = el('div', { sinif: 'pencere__ek', 'aria-live': 'polite' });
   const kaydetDugmesi = el('button', { type: 'submit', sinif: 'dugme dugme--ana', metin: 'Kaydet' });
   const pencere = /** @type {HTMLDialogElement} */ (
@@ -110,7 +112,17 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
       else girdi.removeAttribute('aria-invalid');
     }
     onizlemeKabi.hidden = !gecerli;
-    onizlemeKabi.replaceChildren(...(gecerli ? [puanOnizleme(taslak, kuralSeti)] : []));
+    // Canlı bölge her tuşta yeniden yazılırsa ekran okuyucu tekrar tekrar okur; metin aynıysa dokunulmaz.
+    if (!gecerli) {
+      if (onizlemeKabi.firstChild) onizlemeKabi.replaceChildren();
+      sonOnizlemeMetni = null;
+    } else {
+      const onizleme = puanOnizleme(taslak, kuralSeti);
+      if (sonOnizlemeMetni !== onizleme.textContent || !onizlemeKabi.firstChild) {
+        sonOnizlemeMetni = onizleme.textContent;
+        onizlemeKabi.replaceChildren(onizleme);
+      }
+    }
     return gecerli;
   }
 

@@ -36,13 +36,15 @@ export function faaliyetlerAdimi(ilkBaglam) {
   const gecersizAlani = el('div');
   const seciciAlani = el('div');
   const tabloAlani = el('div');
+  // Silme sonrası odağın düşeceği başlık (programatik odak; sekme sırasına girmez).
+  const tabloBasligi = el('h2', { id: 'eklenenler-baslik', sinif: 'baslik-3', tabindex: '-1', metin: 'Eklenen faaliyetler' });
   const sol = el(
     'div',
     { sinif: 'yigin yigin--genis faaliyet-duzeni__ana' },
     hataAlani,
     gecersizAlani,
     seciciAlani,
-    el('section', { sinif: 'yigin yigin--dar', 'aria-labelledby': 'eklenenler-baslik' }, el('h2', { id: 'eklenenler-baslik', sinif: 'baslik-3', metin: 'Eklenen faaliyetler' }), tabloAlani),
+    el('section', { sinif: 'yigin yigin--dar', 'aria-labelledby': 'eklenenler-baslik' }, tabloBasligi, tabloAlani),
   );
   const kok = el('div', { sinif: 'faaliyet-duzeni' }, sol);
   /** @type {ReturnType<typeof canliOzetOlustur>} */
@@ -93,9 +95,19 @@ export function faaliyetlerAdimi(ilkBaglam) {
   function sil(faaliyet) {
     const sira = b.durum.faaliyetler.findIndex((/** @type {any} */ f) => f.id === faaliyet.id);
     b.gonder({ tur: 'FAALIYET_SIL', id: faaliyet.id });
+    // Silinen satırın düğmesi DOM'dan gitti; odak gövdeye düşmesin.
+    tabloBasligi.focus({ preventScroll: true });
     bildirimKapat = bildirimGoster({
       metin: 'Faaliyet silindi',
-      eylem: { etiket: 'Geri al', calistir: () => b.gonder({ tur: 'GERI_YUKLE', faaliyet, sira }) },
+      eylem: {
+        etiket: 'Geri al',
+        calistir: () => {
+          b.gonder({ tur: 'GERI_YUKLE', faaliyet, sira });
+          // Geri gelen satırın Düzenle düğmesine odaklanılır.
+          const satir = [...tabloAlani.querySelectorAll('[role="row"]')].find((/** @type {any} */ r) => r.dataset.id === faaliyet.id);
+          /** @type {HTMLElement|null|undefined} */ ((satir?.querySelector('button[aria-label^="Düzenle"]:not([disabled])') ?? satir?.querySelector('button:not([disabled])')))?.focus();
+        },
+      },
       onKapandi: () => {
         bildirimKapat = null;
       },

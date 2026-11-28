@@ -4,7 +4,7 @@ import { kabuguBagla } from '../bilesenler/kabuk.js';
 import { pencereAc, pencereKapat } from '../bilesenler/pencere.js';
 import { uyariKutusu } from '../bilesenler/uyari.js';
 import { jsonIndir, jsonYukle, UYARI_ANAHTARI } from '../jsonDosya.js';
-import { kayitDeposuOlustur, kayitVarMi } from '../kayit.js';
+import { kayitDeposuOlustur, kayitSenkronla, kayitVarMi } from '../kayit.js';
 import { oturumDeposu, tarihYaz } from '../yardimcilar.js';
 
 export const SIHIRBAZ_ADRESI = '/hesapla.html';
@@ -43,6 +43,8 @@ export function baslat({ depoSecenekleri, git = (adres) => window.location.assig
   }
 
   basla.addEventListener('click', () => {
+    // Karar öncesi kayıt localStorage'dan taze okunur: bfcache ya da başka sekme eski durumu göstermiş olabilir.
+    kayit.tazele();
     if (!kayitVarMi(kayit.durum)) {
       yeniBaslat();
       return;
@@ -77,6 +79,7 @@ export function baslat({ depoSecenekleri, git = (adres) => window.location.assig
   });
 
   kayit.abone(dugmeleriGuncelle);
+  kayitSenkronla(kayit);
   dugmeleriGuncelle();
 
   kabuguBagla(kuralSetiDeposu, (veri) => {
