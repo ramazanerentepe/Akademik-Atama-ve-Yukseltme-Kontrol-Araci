@@ -1,0 +1,7 @@
+# Kök dizin build context'inde yalnızca imaja girenler alınır.
+*
+!uygulama/package.json
+!uygulama/package-lock.json
+!uygulama/src
+!frontend/js/hesaplama
+**/node_modules
