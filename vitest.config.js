@@ -12,6 +12,13 @@ export default defineConfig({
       },
       {
         test: {
+          name: 'ornekler',
+          environment: 'jsdom',
+          include: ['test/ornekler.test.js'],
+        },
+      },
+      {
+        test: {
           name: 'frontend',
           environment: 'jsdom',
           include: ['test/frontend/**/*.test.js'],
