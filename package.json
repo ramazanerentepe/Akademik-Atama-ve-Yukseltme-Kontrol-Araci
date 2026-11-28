@@ -4,26 +4,16 @@
   "private": true,
   "description": "Akademik atama ve yükseltme ön kontrol aracı: puan hesaplar, eksik koşulları gösterir.",
   "type": "module",
-  "workspaces": [
-    "paketler/*",
-    "sunucu",
-    "istemci"
-  ],
   "scripts": {
-    "db:baslat": "docker compose up -d --wait mysql",
-    "sunucu": "npm run dev -w @akademik-puan/sunucu",
-    "istemci": "npm run dev -w @akademik-puan/istemci",
-    "dev": "npm run db:baslat && concurrently -k -n sunucu,istemci -c blue,green \"npm run sunucu\" \"npm run istemci\"",
-    "build": "npm run build -w @akademik-puan/istemci",
-    "test": "vitest run && npm run test --workspaces --if-present",
+    "test": "vitest run && npm --prefix uygulama test",
     "test:kok": "vitest run",
+    "uygulama:kur": "npm --prefix uygulama ci",
     "ornek": "node test/hesaplama/ornek.js"
   },
   "engines": {
     "node": ">=20.19"
   },
   "devDependencies": {
-    "concurrently": "9.1.0",
     "jsdom": "25.0.1",
     "vitest": "3.2.4"
   }
