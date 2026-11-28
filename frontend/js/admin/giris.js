@@ -76,6 +76,8 @@ export function baslat({ git = (adres) => window.location.replace(adres) } = {})
       dugme.disabled = false;
     }
   });
+  // Düğme HTML'de devre dışı gelir; dinleyici bağlanmadan form gönderilip şifre adrese yazılmasın.
+  dugme.disabled = false;
   return { donus };
 }
 

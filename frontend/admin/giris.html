@@ -15,7 +15,7 @@
 </head>
 <body>
   <main class="admin-giris" id="ana-icerik">
-    <form class="kart admin-giris__kart yigin" id="giris-formu" aria-labelledby="giris-baslik">
+    <form class="kart admin-giris__kart yigin" id="giris-formu" method="post" aria-labelledby="giris-baslik">
       <p class="admin-giris__marka">Akademik Puan Hesaplayıcı</p>
       <h1 class="baslik-2 admin-giris__baslik" id="giris-baslik">Yönetim girişi</h1>
       <div id="giris-iletisi" hidden></div>
@@ -31,7 +31,7 @@
           <input class="alan__girdi" id="sifre" name="sifre" type="password" autocomplete="current-password" required>
         </div>
       </div>
-      <button type="submit" class="dugme dugme--ana" id="giris-dugmesi">Giriş yap</button>
+      <button type="submit" class="dugme dugme--ana" id="giris-dugmesi" disabled>Giriş yap</button>
       <a class="kucuk admin-giris__geri" href="/">Siteye dön</a>
     </form>
   </main>

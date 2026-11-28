@@ -42,7 +42,7 @@ export function baslat(secenekler = {}) {
   const form = /** @type {HTMLFormElement} */ (
     el(
       'form',
-      { sinif: 'kart yigin', novalidate: true, 'aria-labelledby': 'sifre-baslik' },
+      { sinif: 'kart yigin', method: 'post', novalidate: true, 'aria-labelledby': 'sifre-baslik' },
       kullaniciAdi,
       el('h2', { sinif: 'baslik-3', id: 'sifre-baslik', metin: 'Şifre değiştir' }),
       sunucuHatasiAlani,

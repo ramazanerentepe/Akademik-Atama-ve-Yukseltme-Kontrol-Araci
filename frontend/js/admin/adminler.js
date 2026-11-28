@@ -59,6 +59,7 @@ function ekleme(ekle) {
       'form',
       {
         sinif: 'admin-pencere-formu',
+        method: 'post',
         novalidate: true,
         onInput: () => {
           if (denendi) goster();

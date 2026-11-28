@@ -27,6 +27,17 @@ async function girisDoldur(eposta, sifre) {
 }
 
 describe('Admin girişi', () => {
+  it('form POST yöntemlidir ve düğme dinleyici bağlanana kadar devre dışıdır (JS yüklenmeden şifre adrese düşmez)', () => {
+    window.history.replaceState(null, '', '/admin/giris.html');
+    sayfaYukle('admin/giris');
+    const form = document.getElementById('giris-formu');
+    expect(form.getAttribute('method')).toBe('post');
+    expect(form.hasAttribute('action')).toBe(false);
+    expect(dugme('Giriş yap').disabled).toBe(true);
+    girisBaslat({ git: vi.fn() });
+    expect(dugme('Giriş yap').disabled).toBe(false);
+  });
+
   it('doğru girişte token saklanır ve /admin/ açılır; token sayfada görünmez', async () => {
     const fetchSahte = vi.fn(() => yanit({ token: 'gizli-token' }));
     vi.stubGlobal('fetch', fetchSahte);
