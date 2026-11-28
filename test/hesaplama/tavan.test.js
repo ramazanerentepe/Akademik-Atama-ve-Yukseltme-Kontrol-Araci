@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'vitest';
-import { Aday } from '../src/modeller/Aday.js';
-import { Faaliyet } from '../src/modeller/Faaliyet.js';
-import { Filtre } from '../src/modeller/Filtre.js';
-import { PuanliFaaliyet } from '../src/modeller/PuanliFaaliyet.js';
-import { KategoriTavani } from '../src/tavan/KategoriTavani.js';
-import { OransalTavan } from '../src/tavan/OransalTavan.js';
-import { DonemselAdetTavani } from '../src/tavan/DonemselAdetTavani.js';
-import { ToplamAdetTavani } from '../src/tavan/ToplamAdetTavani.js';
-import { GrupAdetTavani } from '../src/tavan/GrupAdetTavani.js';
-import { Tavan } from '../src/tavan/Tavan.js';
-import { tavanOlustur } from '../src/fabrikalar/tavanFabrikasi.js';
+import { Aday } from '../../frontend/js/hesaplama/modeller/Aday.js';
+import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
+import { Filtre } from '../../frontend/js/hesaplama/modeller/Filtre.js';
+import { PuanliFaaliyet } from '../../frontend/js/hesaplama/modeller/PuanliFaaliyet.js';
+import { KategoriTavani } from '../../frontend/js/hesaplama/tavan/KategoriTavani.js';
+import { OransalTavan } from '../../frontend/js/hesaplama/tavan/OransalTavan.js';
+import { DonemselAdetTavani } from '../../frontend/js/hesaplama/tavan/DonemselAdetTavani.js';
+import { ToplamAdetTavani } from '../../frontend/js/hesaplama/tavan/ToplamAdetTavani.js';
+import { GrupAdetTavani } from '../../frontend/js/hesaplama/tavan/GrupAdetTavani.js';
+import { Tavan } from '../../frontend/js/hesaplama/tavan/Tavan.js';
+import { tavanOlustur } from '../../frontend/js/hesaplama/fabrikalar/tavanFabrikasi.js';
 
 const aday = Aday.olustur({
   kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2018-06-01', docentlikTarihi: null,

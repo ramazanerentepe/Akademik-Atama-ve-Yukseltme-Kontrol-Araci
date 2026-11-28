@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { yuvarla, sayiYaz, ikiHane } from '../src/sayi.js';
+import { yuvarla, sayiYaz, ikiHane } from '../../frontend/js/hesaplama/sayi.js';
 
 test('yuvarla iki haneye yuvarlar', () => {
   expect(yuvarla(0.1 + 0.2)).toBe(0.3);

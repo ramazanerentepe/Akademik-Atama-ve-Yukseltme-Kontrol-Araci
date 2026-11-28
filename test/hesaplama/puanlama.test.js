@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'vitest';
-import { Faaliyet } from '../src/modeller/Faaliyet.js';
-import { PuanlamaYontemi } from '../src/puanlama/PuanlamaYontemi.js';
-import { YazarCarpanliPuanlama } from '../src/puanlama/YazarCarpanliPuanlama.js';
-import { YazarSayisinaBolunenPuanlama } from '../src/puanlama/YazarSayisinaBolunenPuanlama.js';
-import { MiktarliPuanlama } from '../src/puanlama/MiktarliPuanlama.js';
-import { RolePuanlama } from '../src/puanlama/RolePuanlama.js';
-import { DurumCarpanliPuanlama } from '../src/puanlama/DurumCarpanliPuanlama.js';
-import { EkipPuanlama } from '../src/puanlama/EkipPuanlama.js';
-import { SecenekliPuanlama } from '../src/puanlama/SecenekliPuanlama.js';
-import { yontemOlustur } from '../src/fabrikalar/yontemFabrikasi.js';
-import { FaaliyetHatasi } from '../src/hatalar.js';
+import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
+import { PuanlamaYontemi } from '../../frontend/js/hesaplama/puanlama/PuanlamaYontemi.js';
+import { YazarCarpanliPuanlama } from '../../frontend/js/hesaplama/puanlama/YazarCarpanliPuanlama.js';
+import { YazarSayisinaBolunenPuanlama } from '../../frontend/js/hesaplama/puanlama/YazarSayisinaBolunenPuanlama.js';
+import { MiktarliPuanlama } from '../../frontend/js/hesaplama/puanlama/MiktarliPuanlama.js';
+import { RolePuanlama } from '../../frontend/js/hesaplama/puanlama/RolePuanlama.js';
+import { DurumCarpanliPuanlama } from '../../frontend/js/hesaplama/puanlama/DurumCarpanliPuanlama.js';
+import { EkipPuanlama } from '../../frontend/js/hesaplama/puanlama/EkipPuanlama.js';
+import { SecenekliPuanlama } from '../../frontend/js/hesaplama/puanlama/SecenekliPuanlama.js';
+import { yontemOlustur } from '../../frontend/js/hesaplama/fabrikalar/yontemFabrikasi.js';
+import { FaaliyetHatasi } from '../../frontend/js/hesaplama/hatalar.js';
 
 /**
  * Sahte kural seti: faaliyet türü puanları ve Ek-1 çarpanları.

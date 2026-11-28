@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
-import { Faaliyet } from '../src/modeller/Faaliyet.js';
-import { FaaliyetTuru } from '../src/modeller/FaaliyetTuru.js';
-import { KuralSeti } from '../src/modeller/KuralSeti.js';
-import { OransalTavan } from '../src/tavan/OransalTavan.js';
-import { FaaliyetHatasi } from '../src/hatalar.js';
+import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
+import { FaaliyetTuru } from '../../frontend/js/hesaplama/modeller/FaaliyetTuru.js';
+import { KuralSeti } from '../../frontend/js/hesaplama/modeller/KuralSeti.js';
+import { OransalTavan } from '../../frontend/js/hesaplama/tavan/OransalTavan.js';
+import { FaaliyetHatasi } from '../../frontend/js/hesaplama/hatalar.js';
 import { ornekKuralSetiJson } from './yardimcilar/ornekKuralSeti.js';
 
 const ks = KuralSeti.jsondanOlustur(ornekKuralSetiJson());

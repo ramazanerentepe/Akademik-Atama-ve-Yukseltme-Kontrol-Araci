@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest';
-import { HesaplamaMotoru, KuralSeti } from '../src/index.js';
-import { kosulOlustur } from '../src/fabrikalar/kosulFabrikasi.js';
-import { BaslicaEserTanimi } from '../src/kosul/BaslicaEserTanimi.js';
-import { BirindenBiriKosulu } from '../src/kosul/BirindenBiriKosulu.js';
+import { HesaplamaMotoru, KuralSeti } from '../../frontend/js/hesaplama/index.js';
+import { kosulOlustur } from '../../frontend/js/hesaplama/fabrikalar/kosulFabrikasi.js';
+import { BaslicaEserTanimi } from '../../frontend/js/hesaplama/kosul/BaslicaEserTanimi.js';
+import { BirindenBiriKosulu } from '../../frontend/js/hesaplama/kosul/BirindenBiriKosulu.js';
 import { ornekKuralSetiJson } from './yardimcilar/ornekKuralSeti.js';
 
 function kuralSetiKur() {

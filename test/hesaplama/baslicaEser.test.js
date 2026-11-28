@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { Aday } from '../src/modeller/Aday.js';
-import { Faaliyet } from '../src/modeller/Faaliyet.js';
-import { PuanliFaaliyet } from '../src/modeller/PuanliFaaliyet.js';
-import { Filtre } from '../src/modeller/Filtre.js';
-import { Havuz } from '../src/modeller/Havuz.js';
-import { BaslicaEserTanimi } from '../src/kosul/BaslicaEserTanimi.js';
-import { BaslicaEserKosulu } from '../src/kosul/BaslicaEserKosulu.js';
+import { Aday } from '../../frontend/js/hesaplama/modeller/Aday.js';
+import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
+import { PuanliFaaliyet } from '../../frontend/js/hesaplama/modeller/PuanliFaaliyet.js';
+import { Filtre } from '../../frontend/js/hesaplama/modeller/Filtre.js';
+import { Havuz } from '../../frontend/js/hesaplama/modeller/Havuz.js';
+import { BaslicaEserTanimi } from '../../frontend/js/hesaplama/kosul/BaslicaEserTanimi.js';
+import { BaslicaEserKosulu } from '../../frontend/js/hesaplama/kosul/BaslicaEserKosulu.js';
 
 function pf(id, kod, puan, ek = {}) {
   return new PuanliFaaliyet(

@@ -1,9 +1,9 @@
 import { test, expect } from 'vitest';
-import { Faaliyet } from '../src/modeller/Faaliyet.js';
-import { Aday } from '../src/modeller/Aday.js';
-import { PuanliFaaliyet } from '../src/modeller/PuanliFaaliyet.js';
-import { Rapor } from '../src/modeller/Rapor.js';
-import { FaaliyetHatasi } from '../src/hatalar.js';
+import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
+import { Aday } from '../../frontend/js/hesaplama/modeller/Aday.js';
+import { PuanliFaaliyet } from '../../frontend/js/hesaplama/modeller/PuanliFaaliyet.js';
+import { Rapor } from '../../frontend/js/hesaplama/modeller/Rapor.js';
+import { FaaliyetHatasi } from '../../frontend/js/hesaplama/hatalar.js';
 
 test('Faaliyet varsayılanları ve kategori', () => {
   const f = Faaliyet.olustur({ id: 'f1', kod: 'A-1a', tarih: '2024-03-14' });

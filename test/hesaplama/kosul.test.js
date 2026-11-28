@@ -1,16 +1,16 @@
 import { describe, expect, test } from 'vitest';
-import { Aday } from '../src/modeller/Aday.js';
-import { Faaliyet } from '../src/modeller/Faaliyet.js';
-import { PuanliFaaliyet } from '../src/modeller/PuanliFaaliyet.js';
-import { Filtre } from '../src/modeller/Filtre.js';
-import { Havuz } from '../src/modeller/Havuz.js';
-import { KosulSonucu } from '../src/modeller/KosulSonucu.js';
-import { Kosul } from '../src/kosul/Kosul.js';
-import { MinPuanKosulu } from '../src/kosul/MinPuanKosulu.js';
-import { MinAdetKosulu } from '../src/kosul/MinAdetKosulu.js';
-import { IkameliPuanKosulu } from '../src/kosul/IkameliPuanKosulu.js';
-import { BeyanKosulu } from '../src/kosul/BeyanKosulu.js';
-import { BirindenBiriKosulu } from '../src/kosul/BirindenBiriKosulu.js';
+import { Aday } from '../../frontend/js/hesaplama/modeller/Aday.js';
+import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
+import { PuanliFaaliyet } from '../../frontend/js/hesaplama/modeller/PuanliFaaliyet.js';
+import { Filtre } from '../../frontend/js/hesaplama/modeller/Filtre.js';
+import { Havuz } from '../../frontend/js/hesaplama/modeller/Havuz.js';
+import { KosulSonucu } from '../../frontend/js/hesaplama/modeller/KosulSonucu.js';
+import { Kosul } from '../../frontend/js/hesaplama/kosul/Kosul.js';
+import { MinPuanKosulu } from '../../frontend/js/hesaplama/kosul/MinPuanKosulu.js';
+import { MinAdetKosulu } from '../../frontend/js/hesaplama/kosul/MinAdetKosulu.js';
+import { IkameliPuanKosulu } from '../../frontend/js/hesaplama/kosul/IkameliPuanKosulu.js';
+import { BeyanKosulu } from '../../frontend/js/hesaplama/kosul/BeyanKosulu.js';
+import { BirindenBiriKosulu } from '../../frontend/js/hesaplama/kosul/BirindenBiriKosulu.js';
 
 function pf(id, kod, puan) {
   return new PuanliFaaliyet(Faaliyet.olustur({ id, kod }), puan);

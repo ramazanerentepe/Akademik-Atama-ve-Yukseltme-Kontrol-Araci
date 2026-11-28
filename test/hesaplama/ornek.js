@@ -1,10 +1,10 @@
 // Örnek: Mühendislik temel alanında doçentlik başvurusu (Madde 7 ve 11).
-// Çalıştır: npm run ornek -w @akademik-puan/hesaplama
+// Çalıştır: npm run ornek
 //
 // Ek-1 çarpanları yönetmeliğin Tablo 3'üdür; faaliyet puanları örnek değerdir.
 // Koşul kayıtları tasarım belgesi 3.7'deki tablonun karşılığıdır.
 
-import { HesaplamaMotoru, KuralSeti } from '../src/index.js';
+import { HesaplamaMotoru, KuralSeti } from '../../frontend/js/hesaplama/index.js';
 
 const MESAJ = 'Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}.';
 
