@@ -1,6 +1,7 @@
 // @ts-check
 import { ZodError } from 'zod';
 import { HttpHatasi } from '../utils/HttpHatasi.js';
+import '../utils/zodTurkce.js'; // Zod doğrulama mesajlarını Türkçeleştirir (yan etkili içe aktarma)
 
 /**
  * Express hata yakalayıcı: bilinen hataları çevirir, beklenmeyenlerde iç ayrıntıyı sızdırmaz.

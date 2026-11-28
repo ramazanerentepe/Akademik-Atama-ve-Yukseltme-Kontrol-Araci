@@ -44,6 +44,13 @@ describe('adminRepository', () => {
     expect(admin).toEqual({ id: 1, eposta: 'a@x.com', sifreHash: 'h', aktif: true, oturumSurumu: 5 });
   });
 
+  test('kimlikBilgisi ad soyadı da getirir (GET /api/admin/ben adSoyad döner)', async () => {
+    const db = sahteBaglanti([[{ id: 1, adSoyad: 'Ali Admin', eposta: 'a@x.com', sifreHash: 'h', aktif: 1, oturumSurumu: 0 }]]);
+    const admin = await adminRepository(db).kimlikBilgisi(1);
+    expect(db.cagrilar[0].sql).toContain('ad_soyad AS adSoyad');
+    expect(admin?.adSoyad).toBe('Ali Admin');
+  });
+
   test('idIleBul özet taşımaz', async () => {
     const db = sahteBaglanti([[]]);
     expect(await adminRepository(db).idIleBul(9)).toBeNull();

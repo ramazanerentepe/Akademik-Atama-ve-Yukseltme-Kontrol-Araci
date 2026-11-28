@@ -5,7 +5,7 @@ import { islem, sorgula } from './islem.js';
 const EPOSTA_VAR = 'Bu e-posta ile kayıtlı bir admin zaten var';
 const SON_ADMIN = 'Son aktif admin pasifleştirilemez';
 const OZET_SUTUNLARI = 'id, ad_soyad AS adSoyad, eposta, aktif, olusturma_tarihi AS olusturmaTarihi';
-const KIMLIK_SUTUNLARI = 'id, eposta, sifre_hash AS sifreHash, aktif, oturum_surumu AS oturumSurumu';
+const KIMLIK_SUTUNLARI = 'id, ad_soyad AS adSoyad, eposta, sifre_hash AS sifreHash, aktif, oturum_surumu AS oturumSurumu';
 
 /** @typedef {{ id: number, adSoyad: string, eposta: string, aktif: boolean, olusturmaTarihi: Date }} AdminOzeti */
 
@@ -29,7 +29,7 @@ export function adminRepository(db) {
   return {
     /**
      * @param {string} eposta küçük harfe çevrilmiş e-posta
-     * @returns {Promise<{ id: number, eposta: string, sifreHash: string, aktif: boolean, oturumSurumu: number } | null>}
+     * @returns {Promise<{ id: number, adSoyad: string, eposta: string, sifreHash: string, aktif: boolean, oturumSurumu: number } | null>}
      */
     async epostaIleBul(eposta) {
       const [satir] = await sorgula(db, `SELECT ${KIMLIK_SUTUNLARI} FROM adminler WHERE eposta = ?`, [eposta]);
