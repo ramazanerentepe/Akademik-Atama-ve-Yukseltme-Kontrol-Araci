@@ -1,0 +1,81 @@
+/*
+ * Baskı: yalnızca rapor görünür; gezinti, menüler ve düğmeler gizlenir. Kapalı ayrıntı bölümleri ve
+ * süzgeçle gizlenen koşul kartları da kâğıda dökülür, kırpılan açıklamalar tam basılır.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #fff !important;
+    font-size: 11pt;
+  }
+
+  .yazdirma-gizle,
+  .ust-cubuk,
+  .alt-bilgi,
+  .alt-cubuk,
+  .menu,
+  .bildirim-alani,
+  dialog {
+    display: none !important;
+  }
+
+  .kapsayici {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .icerik {
+    padding: 0 !important;
+  }
+
+  .kart,
+  .secim-karti {
+    box-shadow: none !important;
+  }
+
+  .sihirbaz__adim {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Süzgeçle gizlenen kartlar ve kapalı ayrıntılar */
+  .suzgec-gizli {
+    display: block !important;
+  }
+
+  .kosul-detay[hidden] {
+    display: flex !important;
+  }
+
+  .kirpik {
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .kosul-karti,
+  .ozet-bandi,
+  .tablo tr {
+    break-inside: avoid;
+  }
+
+  .tablo-kap {
+    overflow: visible !important;
+  }
+
+  .canli-ozet--yan,
+  .canli-ozet--kompakt {
+    position: static !important;
+    max-height: none !important;
+  }
+}

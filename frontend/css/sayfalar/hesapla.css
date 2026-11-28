@@ -1,0 +1,296 @@
+/* Hesap sihirbazı */
+
+.sihirbaz__gizlilik {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a-2);
+}
+
+.sihirbaz__adim:focus {
+  outline: none;
+}
+
+.sihirbaz__adim:focus-visible {
+  outline: var(--odak);
+}
+
+/* Faaliyet adımı: geniş ekranda içerik (8) + yapışkan canlı özet (4) */
+.faaliyet-duzeni {
+  display: grid;
+  gap: var(--a-5);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .faaliyet-duzeni {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+}
+
+.canli-ozet--yan {
+  position: sticky;
+  top: var(--a-4);
+  max-height: calc(100vh - 2 * var(--a-4));
+  overflow-y: auto;
+}
+
+.canli-ozet--kompakt {
+  position: sticky;
+  bottom: calc(var(--alt-cubuk-yukseklik) + 8px);
+  z-index: 900;
+  box-shadow: var(--golge-2);
+  border-radius: var(--kose);
+}
+
+.canli-ozet__kaydir {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.genel-toplam {
+  color: var(--lacivert);
+  font-size: 3rem;
+  font-weight: var(--kalinlik-yari);
+  line-height: 1.1;
+}
+
+/* Koşul satırı (canlı özet) ve koşul kartı (sonuç) */
+.kosul-ilerleme {
+  display: grid;
+  gap: var(--a-1);
+}
+
+.kosul-basligi {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a-2);
+}
+
+.kosul-basligi > .cip {
+  flex-shrink: 0;
+}
+
+.kosul-basligi__metin {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--boyut-ufak);
+}
+
+.durum-isareti {
+  flex-shrink: 0;
+  font-weight: var(--kalinlik-kalin);
+}
+
+.durum-isareti--basari {
+  color: var(--basari-koyu);
+}
+
+.durum-isareti--uyari {
+  color: var(--uyari-koyu);
+}
+
+.kosul-cubugu {
+  display: grid;
+  gap: 2px;
+}
+
+.onay-cipi {
+  justify-self: start;
+  align-self: flex-start;
+}
+
+.kosul-karti {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-3);
+  padding: var(--a-4);
+  border: 1px solid var(--cizgi);
+  border-left: 6px solid var(--uyari);
+  border-radius: var(--kose);
+  background: var(--yuzey);
+}
+
+.kosul-karti--basari {
+  border-left-color: var(--basari);
+}
+
+.kosul-karti--ic {
+  background: var(--yuzey-gri);
+}
+
+.kosul-detay__dugme {
+  align-self: flex-start;
+}
+
+.kosul-detay__ok {
+  transition: transform var(--gecis);
+}
+
+.kosul-detay__dugme[aria-expanded='true'] .kosul-detay__ok {
+  transform: rotate(180deg);
+}
+
+.kosul-detay {
+  margin-top: var(--a-1);
+}
+
+.kosul-alt {
+  padding-left: var(--a-4);
+}
+
+.sayilan-liste {
+  margin: 0;
+  padding-left: var(--a-5);
+}
+
+.suzgec-gizli {
+  display: none;
+}
+
+/* Sonuç özet bandı */
+.ozet-bandi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-5);
+  border-width: 2px;
+  border-color: var(--uyari);
+}
+
+.ozet-bandi--basari {
+  border-color: var(--basari);
+}
+
+.ozet-bandi .halka {
+  align-self: center;
+}
+
+.ozet-bandi__orta {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--a-1);
+}
+
+.ozet-bandi__toplam {
+  font-size: 2.125rem;
+  font-weight: var(--kalinlik-yari);
+  line-height: 1.2;
+}
+
+@media (min-width: 600px) {
+  .ozet-bandi {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .ozet-bandi .halka {
+    align-self: auto;
+  }
+
+  .ozet-bandi__sag {
+    text-align: right;
+  }
+}
+
+/* Faaliyet seçici */
+.kategori-cipleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-2);
+}
+
+.tur-listesi {
+  margin: var(--a-1) 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-kucuk);
+  overflow: hidden;
+}
+
+.tur-listesi--bos {
+  padding: var(--a-4);
+}
+
+.tur-listesi li + li {
+  border-top: 1px solid var(--cizgi);
+}
+
+.tur-listesi__oge {
+  display: flex;
+  align-items: center;
+  gap: var(--a-2);
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: var(--yuzey);
+  text-align: left;
+}
+
+.tur-listesi__oge:hover {
+  background: var(--yuzey-gri);
+}
+
+.tur-listesi__oge:focus-visible {
+  outline-offset: -3px;
+}
+
+.yildiz {
+  flex-shrink: 0;
+}
+
+/* Faaliyet tablosu */
+.cipler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-1);
+  margin-top: var(--a-1);
+}
+
+.faaliyet-tablosu td.sag .cipler {
+  justify-content: flex-end;
+}
+
+.grup-toplami {
+  margin-left: var(--a-2);
+  font-weight: var(--kalinlik-normal);
+}
+
+.faaliyet-tablosu__kod {
+  white-space: nowrap;
+}
+
+@media (max-width: 599.98px) {
+  .faaliyet-tablosu td.sag .cipler {
+    justify-content: flex-start;
+  }
+
+  .faaliyet-tablosu__kod {
+    color: var(--metin-soluk);
+    font-size: 0.75rem;
+  }
+
+  .faaliyet-tablosu .tablo__islemler {
+    display: flex;
+    gap: var(--a-1);
+    margin-top: var(--a-1);
+  }
+}
+
+/* Beyan anahtarı satırı */
+.beyan-onay__satir {
+  display: flex;
+  align-items: center;
+  gap: var(--a-2);
+}
+
+.beyan-onay__etiket {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.puan-onizleme {
+  margin: 0;
+}

@@ -1,0 +1,242 @@
+/*
+ * Temel katman: yazı tipi, tasarım değişkenleri ve sıfırlama.
+ * Renk, aralık ve köşe değerleri eski arayüzün temasından (lacivert / camgöbeği, 12px köşe) alınmıştır.
+ * Kullanıcı sayfaları ve yönetim sayfaları bu dosyayı ortak kullanır.
+ */
+
+/* Inter (SIL Open Font License 1.1, bkz. /fonts/LICENSE-Inter.txt): latin ve latin-ext, 400/500/600/700 */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/inter-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/inter-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../fonts/inter-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../fonts/inter-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../fonts/inter-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../fonts/inter-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../fonts/inter-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../fonts/inter-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Ana renkler */
+  --lacivert: #1f3a68;
+  --lacivert-koyu: #162a4c;
+  --lacivert-acik: #e8edf5;
+  --camgobegi: #0e7c86;
+  --camgobegi-koyu: #0a5f67;
+  --camgobegi-acik: #e3f3f4;
+
+  /* Yüzeyler */
+  --zemin: #f5f7fb;
+  --yuzey: #ffffff;
+  --yuzey-gri: #f0f3f8;
+  --cizgi: #e3e8f0;
+  --cizgi-koyu: #c4ccd8;
+
+  /* Metin */
+  --metin: rgba(0, 0, 0, 0.87);
+  --metin-soluk: rgba(0, 0, 0, 0.62);
+  --metin-pasif: rgba(0, 0, 0, 0.38);
+
+  /* Durum renkleri: "ana" çizgi ve çubuk, "koyu" metin, "zemin" kutu arka planı */
+  --basari: #2e7d32;
+  --basari-koyu: #1b5e20;
+  --basari-zemin: #edf7ed;
+  --basari-metin: #1e4620;
+  --uyari: #ed6c02;
+  --uyari-koyu: #b45309;
+  --uyari-zemin: #fff4e5;
+  --uyari-metin: #663c00;
+  --hata: #d32f2f;
+  --hata-koyu: #b71c1c;
+  --hata-zemin: #fdeded;
+  --hata-metin: #5f2120;
+  --bilgi: #0288d1;
+  --bilgi-koyu: #01579b;
+  --bilgi-zemin: #e5f6fd;
+  --bilgi-metin: #014361;
+
+  /* Yazı */
+  --yazi: 'Inter', 'Helvetica', 'Arial', sans-serif;
+  --boyut-kucuk: 0.8125rem;
+  --boyut-ufak: 0.875rem;
+  --boyut: 1rem;
+  --boyut-orta: 1.125rem;
+  --boyut-buyuk: 1.25rem;
+  --boyut-baslik: 1.5rem;
+  --boyut-dev: 2.5rem;
+  --kalinlik-normal: 400;
+  --kalinlik-orta: 500;
+  --kalinlik-yari: 600;
+  --kalinlik-kalin: 700;
+
+  /* Aralık (8px tabanlı ölçek) ve köşe */
+  --a-1: 0.25rem;
+  --a-2: 0.5rem;
+  --a-3: 0.75rem;
+  --a-4: 1rem;
+  --a-5: 1.5rem;
+  --a-6: 2rem;
+  --a-7: 2.5rem;
+  --a-8: 3rem;
+  --kose: 12px;
+  --kose-kucuk: 8px;
+  --kose-tam: 999px;
+
+  /* Gölge ve geçiş */
+  --golge-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --golge-2: 0 4px 12px rgba(16, 24, 40, 0.1), 0 2px 4px rgba(16, 24, 40, 0.06);
+  --golge-3: 0 12px 32px rgba(16, 24, 40, 0.18), 0 4px 8px rgba(16, 24, 40, 0.08);
+  --gecis: 0.18s ease;
+
+  /* Düzen */
+  --kapsayici-genislik: 1200px;
+  --alt-cubuk-yukseklik: 72px;
+  --odak: 3px solid var(--camgobegi);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--yazi);
+  font-size: var(--boyut);
+  line-height: 1.5;
+  color: var(--metin);
+  background: var(--zemin);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.25;
+  font-weight: var(--kalinlik-yari);
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+}
+
+a {
+  color: var(--lacivert);
+}
+
+a:hover {
+  color: var(--lacivert-koyu);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--odak);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

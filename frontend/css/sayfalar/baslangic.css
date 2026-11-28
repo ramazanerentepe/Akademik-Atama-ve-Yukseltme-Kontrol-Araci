@@ -1,0 +1,45 @@
+/* Başlangıç sayfası */
+
+.tanitim {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(14, 124, 134, 0.08), transparent 45%),
+    var(--yuzey);
+}
+
+.tanitim .giris-metni {
+  max-width: 60ch;
+}
+
+.tanitim__eylemler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-3);
+  margin-top: var(--a-2);
+}
+
+@media (max-width: 599.98px) {
+  .tanitim__eylemler {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.bolum-basligi {
+  margin-bottom: var(--a-4);
+}
+
+.adim-kartlari {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.adim-karti {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-2);
+}
+
+.adim-karti__ikon {
+  color: var(--camgobegi);
+}
