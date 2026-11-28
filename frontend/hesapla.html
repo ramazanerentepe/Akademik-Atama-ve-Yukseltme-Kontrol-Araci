@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3a68">
+  <title>Hesapla · Akademik Puan Hesaplayıcı</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/temel.css">
+  <link rel="stylesheet" href="/css/duzen.css">
+  <link rel="stylesheet" href="/css/bilesenler.css">
+  <link rel="stylesheet" href="/css/sayfalar/hesapla.css">
+  <link rel="stylesheet" href="/css/yazdir.css">
+  <script type="module" src="/js/sayfalar/hesapla.js"></script>
+</head>
+<body>
+  <div class="sayfa">
+    <header class="ust-cubuk yazdirma-gizle">
+      <div class="kapsayici ust-cubuk__ic">
+        <div class="ust-cubuk__marka">
+          <span class="ust-cubuk__simge"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#okul"></use></svg></span>
+          <span class="ust-cubuk__metin">
+            <a class="ust-cubuk__ad" href="/">Akademik Puan Hesaplayıcı</a>
+            <span class="ust-cubuk__alt" id="kural-seti-adi" hidden></span>
+          </span>
+        </div>
+        <nav class="ust-cubuk__gezinti" aria-label="Site">
+          <a class="ust-cubuk__bag" href="/admin/">Yönetim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="icerik kapsayici" id="ana-icerik">
+      <div class="yukleniyor" id="yukleniyor" role="status">
+        <span class="yukleniyor__simge" aria-hidden="true"></span>
+        <span class="gorunmez">Yükleniyor</span>
+      </div>
+
+      <div class="uyari-kutusu uyari-kutusu--hata" id="kural-seti-hatasi" role="alert" hidden>
+        <svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#hata"></use></svg>
+        <div class="uyari-kutusu__metin">Kural seti yüklenemedi, sunucunun çalıştığından emin olun.</div>
+        <div class="uyari-kutusu__eylem">
+          <button type="button" class="dugme dugme--kucuk dugme--renk-miras" id="tekrar-dene">Tekrar dene</button>
+        </div>
+      </div>
+
+      <div class="yigin yigin--genis sihirbaz" id="sayfa-icerigi" hidden>
+        <h1 class="gorunmez">Hesap sihirbazı</h1>
+        <div class="sira sira--uclar yazdirma-gizle">
+          <p class="sihirbaz__gizlilik soluk">
+            <svg class="ikon ikon--kucuk" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#kilit"></use></svg>
+            Veriler yalnızca bu tarayıcıda
+          </p>
+          <div class="menu-kap">
+            <button type="button" class="dugme dugme--cerceveli" id="hesap-menusu-dugmesi" aria-haspopup="menu" aria-controls="hesap-menusu">
+              <svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#hesap"></use></svg>
+              Hesap
+            </button>
+            <ul class="menu" id="hesap-menusu" role="menu" aria-labelledby="hesap-menusu-dugmesi" hidden>
+              <li role="none">
+                <button type="button" class="menu__oge" role="menuitem" tabindex="-1" data-eylem="indir">
+                  <svg class="ikon ikon--kucuk" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#indir"></use></svg>
+                  JSON indir
+                </button>
+              </li>
+              <li role="none">
+                <button type="button" class="menu__oge" role="menuitem" tabindex="-1" data-eylem="yukle">
+                  <svg class="ikon ikon--kucuk" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#yukle"></use></svg>
+                  JSON yükle
+                </button>
+              </li>
+              <li role="none">
+                <button type="button" class="menu__oge menu__oge--tehlike" role="menuitem" tabindex="-1" data-eylem="temizle">
+                  <svg class="ikon ikon--kucuk" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#sil"></use></svg>
+                  Verileri temizle
+                </button>
+              </li>
+            </ul>
+            <input type="file" id="json-dosyasi" accept="application/json,.json" hidden>
+          </div>
+        </div>
+
+        <div id="yukleme-hatasi" hidden></div>
+        <div id="surum-uyarisi" hidden></div>
+
+        <nav class="kart kart--sikisik yazdirma-gizle" aria-label="Adımlar">
+          <ol class="adimlar" id="adim-gostergesi"></ol>
+        </nav>
+
+        <section class="kart sihirbaz__adim" id="adim-icerigi" tabindex="-1" aria-label="Adım içeriği"></section>
+
+        <div class="alt-cubuk yazdirma-gizle">
+          <button type="button" class="dugme" id="geri">Geri</button>
+          <p class="alt-cubuk__neden" id="ileri-nedeni"></p>
+          <button type="button" class="dugme dugme--ana" id="ileri">İleri</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="alt-bilgi yazdirma-gizle">
+      <div class="kapsayici">
+        <p>Bu hesaplama resmî bir değerlendirme değildir; yalnızca bilgilendirme amaçlıdır.</p>
+        <p>Veriler yalnızca bu tarayıcıda tutulur.</p>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="pencere" id="temizle-penceresi" aria-labelledby="temizle-baslik" aria-describedby="temizle-metin">
+    <h2 class="pencere__baslik" id="temizle-baslik">Verileri temizle</h2>
+    <div class="pencere__govde">
+      <p class="pencere__metin" id="temizle-metin">JSON indirmediyseniz girdiğiniz veriler silinir.</p>
+    </div>
+    <div class="pencere__eylemler">
+      <button type="button" class="dugme" id="temizle-vazgec" data-ilk-odak>Vazgeç</button>
+      <button type="button" class="dugme dugme--tehlike" id="temizle-onay">Temizle</button>
+    </div>
+  </dialog>
+
+  <div class="bildirim-alani yazdirma-gizle" id="bildirimler" role="status" aria-live="polite"></div>
+</body>
+</html>
