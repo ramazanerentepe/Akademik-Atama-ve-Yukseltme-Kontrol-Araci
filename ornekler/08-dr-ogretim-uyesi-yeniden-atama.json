@@ -1,0 +1,102 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-11-28T11:03:52.243Z",
+  "aday": {
+    "kadro": "DR_OGR_YENIDEN",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2015-03-01",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "2022-09-01",
+    "beyanlar": {
+      "ATAMA_YIL": 4
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1b",
+      "baslik": "Sonrası: Rüzgâr enerjisi sistemlerinde arıza kestirimi",
+      "secenek": "standart",
+      "tarih": "2023-03-14",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-2a",
+      "baslik": "Sonrası: Dişli kutusu titreşim analizi",
+      "secenek": "standart",
+      "tarih": "2023-11-02",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-3a",
+      "baslik": "Sonrası: Güneş paneli temizleme robotu",
+      "secenek": "standart",
+      "tarih": "2024-08-19",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "D-1",
+      "baslik": "Sonrası: Ulusal hakemli dergide makale",
+      "secenek": "standart",
+      "tarih": "2025-01-27",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "B-1",
+      "baslik": "Sonrası: Uluslararası kongre bildirisi",
+      "secenek": "tamMetin",
+      "tarih": "2024-05-23",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICWE-2024"
+      }
+    },
+    {
+      "id": "ornek-006",
+      "kod": "G-1",
+      "baslik": "Sonrası: SCI atıfları (en çok 5 puan sayılır)",
+      "secenek": "standart",
+      "tarih": "2026-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 4,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "A-1b",
+      "baslik": "Önceki dönem: son atamadan önceki makale (sayılmaz)",
+      "secenek": "standart",
+      "tarih": "2021-06-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

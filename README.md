@@ -78,6 +78,10 @@ tarayıcı --HTTPS--> apache --statik--> frontend/
 - **mysql** kural setini ve admin hesaplarını tutar. Yalnızca `127.0.0.1` üzerinden dışarı açılır.
 - Kullanıcının girdiği faaliyetler hiçbir serviste saklanmaz.
 
+## Test verileri
+
+[ornekler/](ornekler/) klasöründe kurgusal örnek hesap dosyaları vardır: ana sayfada **Kayıtlı hesabı yükle (JSON)** ile bir dosya seçince hesap hazır gelir (hangi dosya neyi gösterir: [ornekler/README.md](ornekler/README.md)). Yönetici varsayılan girişi `.env.example` değerleridir: `yonetici@ornek.com` / `Akademik2027Yonetici` (kendi `.env` dosyanızı değiştirdiyseniz onu kullanın).
+
 ## Testler
 
 Gerekenler: Node.js 20.19 veya üzeri (uygulama testleri için Node 24).

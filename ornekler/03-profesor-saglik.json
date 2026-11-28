@@ -1,0 +1,366 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-11-28T11:03:52.243Z",
+  "aday": {
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "doktoraTarihi": "2008-06-20",
+    "docentlikTarihi": "2015-03-12",
+    "sonAtamaTarihi": "2015-09-01",
+    "beyanlar": {
+      "ARGE_PROJESI": true,
+      "LISANSUSTU_PROGRAMI_VAR": true,
+      "LISANSUSTU_TEZ_YONETIMI": true,
+      "DIL_PUANI": 82,
+      "DOCENTLIK_SONRASI_CALISMA_YIL": 9
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Kronik hastalarda hemşirelik bakımının sonuçları (tek yazarlı)",
+      "secenek": "Q1",
+      "tarih": "2012-05-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "Halk sağlığı müdahalelerinin maliyet etkinliği (tek yazarlı)",
+      "secenek": "yuzde10",
+      "tarih": "2017-04-03",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1b",
+      "baslik": "Okul çağı çocuklarında beslenme alışkanlıkları (tek yazarlı)",
+      "secenek": "standart",
+      "tarih": "2019-08-21",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-1a",
+      "baslik": "Kentsel toplu konutlarda sosyal etkileşim",
+      "secenek": "Q1",
+      "tarih": "2016-03-15",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-1b",
+      "baslik": "Sağlık okuryazarlığı ölçeğinin geçerlik çalışması",
+      "secenek": "standart",
+      "tarih": "2018-10-02",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-3a",
+      "baslik": "Tele-sağlık hizmetlerinde hasta memnuniyeti",
+      "secenek": "standart",
+      "tarih": "2020-06-11",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "A-3b",
+      "baslik": "Yaşlı bakım hizmetlerinde mekânsal yeterlilik",
+      "secenek": "standart",
+      "tarih": "2021-02-25",
+      "yazarSayisi": 3,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "A-2a",
+      "baslik": "Afet sonrası ruh sağlığı hizmetleri",
+      "secenek": "standart",
+      "tarih": "2022-09-14",
+      "yazarSayisi": 2,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-009",
+      "kod": "A-1c",
+      "baslik": "Sosyal politikalarda dijital dönüşüm",
+      "secenek": "Q1",
+      "tarih": "2023-05-19",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "C-1",
+      "baslik": "Toplum Sağlığı Hemşireliği (kitap)",
+      "secenek": "bkciScopus",
+      "tarih": "2022-03-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "C-1",
+      "baslik": "Sağlık Yönetiminde Güncel Yaklaşımlar (kitap)",
+      "secenek": "ecmPqecJstorDoab",
+      "tarih": "2019-12-01",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-012",
+      "kod": "B-1",
+      "baslik": "Uluslararası kongre tam metin bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2018-04-17",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "IHC-2018"
+      }
+    },
+    {
+      "id": "ornek-013",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale 1",
+      "secenek": "standart",
+      "tarih": "2016-11-09",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-014",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale 2",
+      "secenek": "standart",
+      "tarih": "2020-01-22",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-015",
+      "kod": "F-1",
+      "baslik": "Sağlık Hukuku El Kitabı (ulusal kitap)",
+      "secenek": "standart",
+      "tarih": "2021-10-04",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-016",
+      "kod": "G-2",
+      "baslik": "ESCI/SCOPUS/TR Dizin atıfları",
+      "secenek": "standart",
+      "tarih": "2026-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 25,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "G-1",
+      "baslik": "SCI/SSCI atıfları",
+      "secenek": "standart",
+      "tarih": "2026-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 8,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-018",
+      "kod": "K-3",
+      "baslik": "Toplum temelli sağlık tarama projesi (TÜBİTAK)",
+      "secenek": null,
+      "tarih": "2018-09-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-019",
+      "kod": "K-4",
+      "baslik": "Belediye ortaklı sosyal hizmet araştırması",
+      "secenek": null,
+      "tarih": "2020-03-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-020",
+      "kod": "K-1",
+      "baslik": "Ufuk Avrupa halk sağlığı konsorsiyumu",
+      "secenek": null,
+      "tarih": "2023-01-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "arastirmaci"
+      }
+    },
+    {
+      "id": "ornek-021",
+      "kod": "M-1",
+      "baslik": "Ulusal mimari proje yarışması derecesi",
+      "secenek": "ulusal",
+      "tarih": "2019-06-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "ekip": true
+      }
+    },
+    {
+      "id": "ornek-022",
+      "kod": "I-2",
+      "baslik": "Doktora tezi danışmanlığı 1 (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2019-07-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-023",
+      "kod": "I-2",
+      "baslik": "Doktora tezi danışmanlığı 2 (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2022-07-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-024",
+      "kod": "I-1",
+      "baslik": "Yüksek lisans tezi danışmanlığı 1 (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2017-09-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-025",
+      "kod": "I-1",
+      "baslik": "Yüksek lisans tezi danışmanlığı 2 (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2021-09-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-026",
+      "kod": "H-2",
+      "baslik": "Doktora tez savunma jüri üyeliği",
+      "secenek": "doktora",
+      "tarih": "2024-06-18",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-027",
+      "kod": "S-4",
+      "baslik": "Anabilim dalı başkanlığı",
+      "secenek": "standart",
+      "tarih": "2024-09-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 4,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-028",
+      "kod": "O-6.3",
+      "baslik": "Dergi editörlüğü",
+      "secenek": "editor",
+      "tarih": "2024-09-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 4,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

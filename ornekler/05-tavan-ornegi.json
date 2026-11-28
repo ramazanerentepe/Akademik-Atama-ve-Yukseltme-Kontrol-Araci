@@ -1,0 +1,301 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-11-28T11:03:52.243Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "doktoraTarihi": "2014-09-30",
+    "docentlikTarihi": "2020-06-25",
+    "sonAtamaTarihi": "2020-10-01",
+    "beyanlar": {
+      "DERS_VEYA_TEZ": true,
+      "DIL_PUANI": 70
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 1 yazarlı makale, 1. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 2 yazarlı makale, 1. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 2 yazarlı makale, 2. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 2,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 3 yazarlı makale, 1. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 3 yazarlı makale, 3. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 3,
+      "yazarSirasi": 3,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 5 yazarlı makale, 1. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 5,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 5 yazarlı makale, 5. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 5,
+      "yazarSirasi": 5,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 12 yazarlı makale, 1. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 12,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-009",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 12 yazarlı makale, 7. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 12,
+      "yazarSirasi": 7,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "A-1a",
+      "baslik": "Ek-1 örneği: 100 yazarlı makale, 1. isim",
+      "secenek": "Q1",
+      "tarih": "2023-05-15",
+      "yazarSayisi": 100,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "C-1",
+      "baslik": "Tavan örneği: yeni baskı kitap (3 yazarlı, 2. isim)",
+      "secenek": "bkciScopus",
+      "tarih": "2023-09-01",
+      "yazarSayisi": 3,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "yeniBaski": true
+      }
+    },
+    {
+      "id": "ornek-012",
+      "kod": "G-1",
+      "baslik": "Tavan örneği: SCI/SSCI atıfları (G tavanı)",
+      "secenek": "standart",
+      "tarih": "2026-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 60,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "B-1",
+      "baslik": "Tavan örneği: aynı toplantıda 1. bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2024-06-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICSS-2024"
+      }
+    },
+    {
+      "id": "ornek-014",
+      "kod": "B-1",
+      "baslik": "Tavan örneği: aynı toplantıda 2. bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2024-06-10",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICSS-2024"
+      }
+    },
+    {
+      "id": "ornek-015",
+      "kod": "B-1",
+      "baslik": "Tavan örneği: aynı toplantıda 3. bildiri (puanlanmaz)",
+      "secenek": "tamMetin",
+      "tarih": "2024-06-10",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICSS-2024"
+      }
+    },
+    {
+      "id": "ornek-016",
+      "kod": "N-3",
+      "baslik": "Tavan örneği: yılda en çok 4 sanayi işbirliği projesi (1. proje)",
+      "secenek": "standart",
+      "tarih": "2025-02-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "N-3",
+      "baslik": "Tavan örneği: yılda en çok 4 sanayi işbirliği projesi (2. proje)",
+      "secenek": "standart",
+      "tarih": "2025-03-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-018",
+      "kod": "N-3",
+      "baslik": "Tavan örneği: yılda en çok 4 sanayi işbirliği projesi (3. proje)",
+      "secenek": "standart",
+      "tarih": "2025-04-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-019",
+      "kod": "N-3",
+      "baslik": "Tavan örneği: yılda en çok 4 sanayi işbirliği projesi (4. proje)",
+      "secenek": "standart",
+      "tarih": "2025-05-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-020",
+      "kod": "N-3",
+      "baslik": "Tavan örneği: yılda en çok 4 sanayi işbirliği projesi (5. proje)",
+      "secenek": "standart",
+      "tarih": "2025-06-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-021",
+      "kod": "O-1.1",
+      "baslik": "Tavan örneği: Q dizinli dergilerde hakemlik (yıllık üst sınır)",
+      "secenek": "standart",
+      "tarih": "2025-03-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 14,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-022",
+      "kod": "O-4",
+      "baslik": "Tavan örneği: uluslararası standart çalışması",
+      "secenek": "standart",
+      "tarih": "2024-03-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 3,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-023",
+      "kod": "O-10",
+      "baslik": "Tavan örneği: ulusal standart çalışması",
+      "secenek": "standart",
+      "tarih": "2024-04-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 3,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

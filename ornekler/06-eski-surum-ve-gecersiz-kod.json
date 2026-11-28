@@ -1,0 +1,53 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-10-01T09:00:00.000Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2016-06-15",
+    "docentlikTarihi": "2022-05-20",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "DERS_VEYA_TEZ": true,
+      "DIL_PUANI": 70
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1b",
+      "baslik": "Hafif yapı elemanlarında topoloji eniyilemesi",
+      "secenek": "standart",
+      "tarih": "2019-11-05",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale",
+      "secenek": "standart",
+      "tarih": "2019-02-15",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-9z",
+      "baslik": "Kaldırılmış bir faaliyet türü (kural setinde artık yok)",
+      "secenek": null,
+      "tarih": "2020-01-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

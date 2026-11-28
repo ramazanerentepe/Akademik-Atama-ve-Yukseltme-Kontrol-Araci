@@ -1,0 +1,158 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-11-28T11:03:52.243Z",
+  "aday": {
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2020-06-10",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "2023-02-01",
+    "beyanlar": {
+      "ARGE_PROJESI": true,
+      "TEZDEN_IKI_FAALIYET": true,
+      "DIL_PUANI": 62
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Akıllı şebekelerde dağıtık enerji yönetimi (tek yazarlı)",
+      "secenek": "Q1",
+      "tarih": "2022-05-18",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1b",
+      "baslik": "Batarya sağlık durumunun kestirimi",
+      "secenek": "standart",
+      "tarih": "2021-09-09",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-3a",
+      "baslik": "Elektrikli araçlarda şarj planlaması",
+      "secenek": "standart",
+      "tarih": "2023-04-20",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale 1",
+      "secenek": "standart",
+      "tarih": "2021-02-11",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale 2",
+      "secenek": "standart",
+      "tarih": "2022-10-27",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "B-1",
+      "baslik": "Uluslararası kongre tam metin bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2021-06-14",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICPE-2021"
+      }
+    },
+    {
+      "id": "ornek-007",
+      "kod": "E-1",
+      "baslik": "Ulusal sempozyum tam metin bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2022-11-04",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "UEMK-2022"
+      }
+    },
+    {
+      "id": "ornek-008",
+      "kod": "G-1",
+      "baslik": "SCI dizinli dergilerden alınan atıflar",
+      "secenek": "standart",
+      "tarih": "2026-01-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 14,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-009",
+      "kod": "K-3",
+      "baslik": "Mikro şebeke denetleyici tasarımı (TÜBİTAK 3501, araştırmacı)",
+      "secenek": null,
+      "tarih": "2022-03-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "arastirmaci"
+      }
+    },
+    {
+      "id": "ornek-010",
+      "kod": "L-2",
+      "baslik": "Enerji ölçüm cihazı (ulusal faydalı model)",
+      "secenek": "faydaliModel",
+      "tarih": "2024-05-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "durum": "onay"
+      }
+    },
+    {
+      "id": "ornek-011",
+      "kod": "I-1",
+      "baslik": "Yüksek lisans tezi danışmanlığı (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2025-06-20",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

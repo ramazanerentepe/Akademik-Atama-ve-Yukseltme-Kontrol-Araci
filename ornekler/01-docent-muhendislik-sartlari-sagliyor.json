@@ -1,0 +1,356 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-11-28T11:03:52.243Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2016-06-15",
+    "docentlikTarihi": "2022-05-20",
+    "sonAtamaTarihi": "2022-09-01",
+    "beyanlar": {
+      "ARGE_PROJESI": true,
+      "DERS_VEYA_TEZ": true,
+      "DIL_PUANI": 78
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Kompozit levhalarda yorulma ömrünün veri güdümlü kestirimi",
+      "secenek": "yuzde10",
+      "tarih": "2021-03-10",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {
+        "kProjesinden": true
+      }
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "Esnek sensör dizilerinde sinyal gürültüsünün bastırılması",
+      "secenek": "Q1",
+      "tarih": "2023-07-02",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1b",
+      "baslik": "Hafif yapı elemanlarında topoloji eniyilemesi",
+      "secenek": "standart",
+      "tarih": "2019-11-05",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-2a",
+      "baslik": "Isı eşanjörlerinde akış dağılımının sayısal incelenmesi",
+      "secenek": "standart",
+      "tarih": "2018-05-12",
+      "yazarSayisi": 4,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-3a",
+      "baslik": "Kablosuz algılayıcı ağlarda enerji verimli yönlendirme",
+      "secenek": "standart",
+      "tarih": "2020-09-18",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-1c",
+      "baslik": "Mikro ölçekli akışkan sistemlerinde kararlılık analizi",
+      "secenek": "Q1",
+      "tarih": "2025-04-14",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "A-1d",
+      "baslik": "Yenilenebilir enerji sistemlerinde yük tahmini",
+      "secenek": "Q1",
+      "tarih": "2024-10-01",
+      "yazarSayisi": 2,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "A-1b",
+      "baslik": "Termal yönetim sistemlerinde faz değiştiren malzeme kullanımı",
+      "secenek": "standart",
+      "tarih": "2025-08-22",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-009",
+      "kod": "A-1c",
+      "baslik": "Rüzgâr türbini kanatlarında aeroelastik davranış",
+      "secenek": "Q2",
+      "tarih": "2022-03-03",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "A-3a",
+      "baslik": "Gömülü sistemlerde düşük güçlü görüntü işleme",
+      "secenek": "standart",
+      "tarih": "2021-12-12",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "A-3b",
+      "baslik": "Yapı sağlığı izlemede titreşim tabanlı hasar tespiti",
+      "secenek": "standart",
+      "tarih": "2022-12-09",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-012",
+      "kod": "C-1",
+      "baslik": "Sayısal Yöntemlerle Mühendislik Problemleri (kitap)",
+      "secenek": "bkciScopus",
+      "tarih": "2024-02-20",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "B-1",
+      "baslik": "Uluslararası kongre tam metin bildiri 1",
+      "secenek": "tamMetin",
+      "tarih": "2022-06-14",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICEM-2022"
+      }
+    },
+    {
+      "id": "ornek-014",
+      "kod": "B-1",
+      "baslik": "Uluslararası kongre davetli konuşma",
+      "secenek": "davetli",
+      "tarih": "2023-06-20",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICMS-2023"
+      }
+    },
+    {
+      "id": "ornek-015",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale 1",
+      "secenek": "standart",
+      "tarih": "2019-02-15",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-016",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale 2",
+      "secenek": "standart",
+      "tarih": "2021-09-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "E-1",
+      "baslik": "Ulusal sempozyum tam metin bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2020-10-22",
+      "yazarSayisi": 3,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "USMS-2020"
+      }
+    },
+    {
+      "id": "ornek-018",
+      "kod": "F-1",
+      "baslik": "Mühendislik Matematiği Notları (ulusal kitap)",
+      "secenek": "standart",
+      "tarih": "2023-01-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-019",
+      "kod": "G-1",
+      "baslik": "SCI dizinli dergilerden alınan atıflar",
+      "secenek": "standart",
+      "tarih": "2026-01-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 12,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-020",
+      "kod": "K-3",
+      "baslik": "Yapay zekâ destekli yapı izleme sistemi (TÜBİTAK 1001)",
+      "secenek": null,
+      "tarih": "2022-08-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-021",
+      "kod": "K-1",
+      "baslik": "Ufuk Avrupa kapsamında enerji depolama konsorsiyumu",
+      "secenek": null,
+      "tarih": "2024-09-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "arastirmaci"
+      }
+    },
+    {
+      "id": "ornek-022",
+      "kod": "L-2",
+      "baslik": "Isı yalıtımlı kompozit panel (ulusal patent)",
+      "secenek": "patent",
+      "tarih": "2023-11-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "durum": "tescil"
+      }
+    },
+    {
+      "id": "ornek-023",
+      "kod": "H-2",
+      "baslik": "Doktora tez savunma jüri üyeliği",
+      "secenek": "doktora",
+      "tarih": "2024-06-18",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-024",
+      "kod": "I-2",
+      "baslik": "Doktora tezi danışmanlığı (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2025-07-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-025",
+      "kod": "I-1",
+      "baslik": "Yüksek lisans tezi danışmanlığı (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2023-09-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-026",
+      "kod": "O-1.1",
+      "baslik": "Q dizinli dergilerde hakemlik",
+      "secenek": "standart",
+      "tarih": "2024-03-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 6,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-027",
+      "kod": "O-6.2",
+      "baslik": "Dergi editör kurulu üyeliği",
+      "secenek": "editorKuruluUyesi",
+      "tarih": "2025-01-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 3,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

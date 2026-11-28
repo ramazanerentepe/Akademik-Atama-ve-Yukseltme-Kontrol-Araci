@@ -1,0 +1,195 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-11-28T11:03:52.243Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2016-06-15",
+    "docentlikTarihi": "2022-05-20",
+    "sonAtamaTarihi": "2022-09-01",
+    "beyanlar": {
+      "ARGE_PROJESI": false,
+      "POSTDOK_AY": 3,
+      "DERS_VEYA_TEZ": true,
+      "DIL_PUANI": 55
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Kompozit levhalarda yorulma ömrünün veri güdümlü kestirimi",
+      "secenek": "yuzde10",
+      "tarih": "2021-03-10",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {
+        "kProjesinden": true
+      }
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1b",
+      "baslik": "Hafif yapı elemanlarında topoloji eniyilemesi",
+      "secenek": "standart",
+      "tarih": "2019-11-05",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-3a",
+      "baslik": "Kablosuz algılayıcı ağlarda enerji verimli yönlendirme",
+      "secenek": "standart",
+      "tarih": "2020-09-18",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-3b",
+      "baslik": "Yapı sağlığı izlemede titreşim tabanlı hasar tespiti",
+      "secenek": "standart",
+      "tarih": "2022-12-09",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "B-1",
+      "baslik": "Uluslararası kongre tam metin bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2022-06-14",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "ICEM-2022"
+      }
+    },
+    {
+      "id": "ornek-006",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale",
+      "secenek": "standart",
+      "tarih": "2019-02-15",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "D-1",
+      "baslik": "Ulusal hakemli dergide özgün makale 2",
+      "secenek": "standart",
+      "tarih": "2021-09-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "F-1",
+      "baslik": "Mühendislik Matematiği Notları (ulusal kitap)",
+      "secenek": "standart",
+      "tarih": "2023-01-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-009",
+      "kod": "K-3",
+      "baslik": "Gömülü sistemlerde enerji yönetimi (TÜBİTAK 1001, araştırmacı)",
+      "secenek": null,
+      "tarih": "2022-08-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "arastirmaci"
+      }
+    },
+    {
+      "id": "ornek-010",
+      "kod": "E-1",
+      "baslik": "Ulusal sempozyum tam metin bildiri",
+      "secenek": "tamMetin",
+      "tarih": "2020-10-22",
+      "yazarSayisi": 3,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "USMS-2020"
+      }
+    },
+    {
+      "id": "ornek-011",
+      "kod": "G-1",
+      "baslik": "SCI dizinli dergilerden alınan atıflar",
+      "secenek": "standart",
+      "tarih": "2026-01-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 5,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-012",
+      "kod": "H-2",
+      "baslik": "Yüksek lisans tez savunma jüri üyeliği",
+      "secenek": "yuksekLisans",
+      "tarih": "2024-06-18",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "I-1",
+      "baslik": "Yüksek lisans tezi danışmanlığı (tamamlanan)",
+      "secenek": "turkce",
+      "tarih": "2023-09-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-014",
+      "kod": "O-1.1",
+      "baslik": "Q dizinli dergilerde hakemlik",
+      "secenek": "standart",
+      "tarih": "2024-03-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 4,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}
