@@ -1,7 +1,7 @@
 // @ts-check
 import { ipucuDugmesi } from '../../bilesenler/ipucu.js';
 import { beyanAlanlari } from '../../hesap/beyanAlanlari.js';
-import { el, kimlikUret } from '../../yardimcilar.js';
+import { el, kimlikUret, yerlestir } from '../../yardimcilar.js';
 
 /**
  * @param {{ etiketMetni: string, deger: string, zorunlu?: boolean, yardim?: string, onDegis: (deger: string) => void }} p
@@ -128,7 +128,8 @@ export function tarihBeyanAdimi(baglam) {
       );
     }
     const alanlar = beyanAlanlari(veri, aday.kadro, aday.temelAlan);
-    kok.replaceChildren(
+    yerlestir(
+      kok,
       el(
         'section',
         { 'aria-labelledby': 'tarihler-baslik', sinif: 'yigin' },

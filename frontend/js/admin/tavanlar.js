@@ -1,6 +1,6 @@
 // @ts-check
 import { etiket } from '../hesap/etiketler.js';
-import { el } from '../yardimcilar.js';
+import { el, yerlestir } from '../yardimcilar.js';
 import { cerceveyiBagla } from './cerceve.js';
 import { adminDuzeniBaslat } from './duzen.js';
 import { sayisalDuzenleyiciOlustur } from './sayisalDuzenleyici.js';
@@ -62,7 +62,8 @@ export function baslat(secenekler = {}) {
     }
     kartlar.forEach((k) => k.duzenleyici.yokEt());
     kartlar = new Map(tavanlar.map((/** @type {any} */ t) => [t.id, kartOlustur(t)]));
-    icerik.replaceChildren(
+    yerlestir(
+      icerik,
       ...[...kartlar.values()].map((k) => /** @type {any} */ (k).oge),
       tavanlar.length === 0 ? el('p', { sinif: 'soluk', metin: 'Tavan yok.' }) : null,
     );

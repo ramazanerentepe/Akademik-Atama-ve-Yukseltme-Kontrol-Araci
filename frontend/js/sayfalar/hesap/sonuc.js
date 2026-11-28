@@ -3,7 +3,7 @@ import { DIGER } from '../../bilesenler/faaliyetTablosu.js';
 import { kosulKarti } from '../../bilesenler/kosulKarti.js';
 import { uyariKutusu } from '../../bilesenler/uyari.js';
 import { etiket } from '../../hesap/etiketler.js';
-import { bugunMetni, el, ikon, sayiMetni, tarihYaz } from '../../yardimcilar.js';
+import { bugunMetni, el, ikon, sayiMetni, tarihYaz, yerlestir } from '../../yardimcilar.js';
 
 export const DEGERLENDIRME_NOTU =
   'Yalnızca girdiğiniz değerlere göre hesaplanır, belge kontrolü yapılmaz. Resmî değerlendirmenin yerini tutmaz.';
@@ -177,7 +177,8 @@ export function sonucAdimi(baglam) {
     );
     suzgecUygula();
 
-    kok.replaceChildren(
+    yerlestir(
+      kok,
       ozetBandi,
       eylemler,
       kosullar,

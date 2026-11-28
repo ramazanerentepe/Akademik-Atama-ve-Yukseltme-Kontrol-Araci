@@ -31,6 +31,15 @@ const ustKartlar = () => [...document.querySelectorAll('.kosul-karti')].filter((
 const tabloBul = (ad) => document.querySelector(`table[aria-label="${ad}"]`);
 
 describe('Sonuç adımı', () => {
+  it('uyarı, döküm ya da faaliyet olmayan raporda sayfaya "false"/"null" metni yazılmaz', () => {
+    ciz(docent, []);
+    ciz(docent, [makale]);
+    const metinler = [];
+    const gezgin = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (gezgin.nextNode()) metinler.push(gezgin.currentNode.textContent.trim());
+    expect(metinler.filter((m) => ['false', 'null', 'undefined', 'NaN'].includes(m))).toEqual([]);
+  });
+
   it('sağlanmayan koşulda mesaj ve eksik görünür, özet bandı eksik koşulu söyler', () => {
     const { rapor } = ciz(docent, [makale]);
     const kosul = rapor.kosulSonuclari.find((k) => k.maddeNo === '11g');

@@ -1,6 +1,6 @@
 // @ts-check
 import { uyariKutusu } from '../bilesenler/uyari.js';
-import { el, kimlikUret } from '../yardimcilar.js';
+import { el, kimlikUret, yerlestir } from '../yardimcilar.js';
 import { hataMetni, sayiCoz, sayiYaz } from './yardimcilar.js';
 
 /** Yalnızca tam sayı olabilen yaprak anahtarları (sunucudakiyle aynı). */
@@ -142,7 +142,8 @@ export function sayisalDuzenleyiciOlustur({ deger, onKaydet, etiketOnEki = '', k
         el('div', { sinif: 'alan__kutu' }, girdiOgesi),
       );
     });
-    govde.replaceChildren(
+    yerlestir(
+      govde,
       alanOgeleri.length > 0 ? el('div', { sinif: 'parametre-duzenleyici__alanlar' }, alanOgeleri) : null,
       ...yapraklar.salt.map((y) => el('p', { sinif: 'kucuk soluk', metin: `${anahtarOf(y.yol)}: ${y.metin}` })),
       alanOgeleri.length > 0 ? el('div', null, kaydetDugmesi) : null,

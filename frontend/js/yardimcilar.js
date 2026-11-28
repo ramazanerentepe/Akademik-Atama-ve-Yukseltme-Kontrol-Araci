@@ -76,6 +76,18 @@ export function el(etiket, ozellikler = null, ...cocuklar) {
 }
 
 /**
+ * Öğenin içeriğini verilen çocuklarla değiştirir. Yerleşik replaceChildren'dan farkı: false, null ve undefined
+ * atlanır (yerleşik yöntem bunları "false"/"null" metni olarak yazar), diziler düzleştirilir.
+ * `kosul && el(...)` ya da `kosul ? el(...) : null` biçimindeki çocuklar için bunu kullanın.
+ * @param {Element} oge
+ * @param {...any} cocuklar
+ */
+export function yerlestir(oge, ...cocuklar) {
+  oge.replaceChildren();
+  cocuklarEkle(oge, cocuklar);
+}
+
+/**
  * @param {Element} oge
  * @param {any[]} cocuklar
  */
