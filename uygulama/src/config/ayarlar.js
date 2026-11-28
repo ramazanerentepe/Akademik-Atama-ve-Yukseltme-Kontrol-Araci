@@ -62,3 +62,15 @@ export function ayarlariOku(env = process.env) {
     },
   };
 }
+
+/**
+ * Admin şifresini açılıştan sonra bellekte tutmamak için ortamdan ve ayarlar nesnesinden siler
+ * (ADMIN_EPOSTA kalabilir). Şifre yalnızca admin başlatma adımında gerekir.
+ * @param {ReturnType<typeof ayarlariOku>} ayarlar
+ * @param {Record<string, string | undefined>} [env]
+ */
+export function adminSifresiniSil(ayarlar, env = process.env) {
+  delete env.ADMIN_SIFRE;
+  delete env.ADMIN_SIFRE_SIFIRLA;
+  ayarlar.admin.sifre = undefined;
+}

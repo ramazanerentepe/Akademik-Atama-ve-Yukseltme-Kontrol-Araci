@@ -1,5 +1,5 @@
 // @ts-check
-import { ayarlariOku } from './config/ayarlar.js';
+import { adminSifresiniSil, ayarlariOku } from './config/ayarlar.js';
 import { havuzOlustur, veritabaniHazirBekle } from './config/db.js';
 import { depolariOlustur } from './repositories/index.js';
 import { adminBaslat } from './services/adminBaslatmaService.js';
@@ -47,6 +47,8 @@ try {
   console.log('Veritabanı bağlantısı kuruldu');
   const sonuc = await adminBaslat(depolar, ayarlar.admin);
   console.log(`Admin hesabı: ${sonuc}.`);
+  // Şifre artık gerekmez; ortamda ve bellekteki ayarlarda kalmasın.
+  adminSifresiniSil(ayarlar);
 } catch (hata) {
   cik(`Açılış başarısız (${hata instanceof Error ? hata.message : hata})`);
 }
