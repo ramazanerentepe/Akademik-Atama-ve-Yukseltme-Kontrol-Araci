@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3a68">
+  <meta name="robots" content="noindex">
+  <title>Hesabım · Yönetim · Akademik Puan Hesaplayıcı</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/temel.css">
+  <link rel="stylesheet" href="/css/duzen.css">
+  <link rel="stylesheet" href="/css/bilesenler.css">
+  <link rel="stylesheet" href="/css/sayfalar/admin.css">
+  <script type="module" src="/js/admin/hesabim.js"></script>
+</head>
+<body>
+  <div class="sayfa">
+    <header class="ust-cubuk admin-ust">
+      <div class="ust-cubuk__ic admin-ust__ic">
+        <button type="button" class="dugme dugme--ikon dugme--renk-miras admin-menu-dugmesi" id="menu-dugmesi" aria-label="Menüyü aç" aria-expanded="false" aria-controls="yonetim-menusu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#menu"></use></svg></button>
+        <div class="ust-cubuk__marka">
+          <span class="ust-cubuk__simge"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#okul"></use></svg></span>
+          <span class="ust-cubuk__metin">
+            <span class="ust-cubuk__ad">Yönetim</span>
+            <span class="ust-cubuk__alt">Akademik Puan Hesaplayıcı</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-govde">
+      <nav class="admin-yan" id="yonetim-menusu" aria-label="Yönetim menüsü">
+        <ul class="admin-menu">
+          <li><a class="admin-menu__oge" href="/admin/"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#puan"></use></svg><span>Puanlar</span></a></li>
+          <li><a class="admin-menu__oge" href="/admin/ek1.html"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#tablo"></use></svg><span>Ek-1</span></a></li>
+          <li><a class="admin-menu__oge" href="/admin/tavanlar.html"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#yukari-git"></use></svg><span>Tavanlar</span></a></li>
+          <li><a class="admin-menu__oge" href="/admin/kosullar.html"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#kural"></use></svg><span>Koşullar</span></a></li>
+          <li><a class="admin-menu__oge" href="/admin/adminler.html"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#grup"></use></svg><span>Adminler</span></a></li>
+          <li><a class="admin-menu__oge" href="/admin/hesabim.html" aria-current="page"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#hesap-yonet"></use></svg><span>Hesabım</span></a></li>
+        </ul>
+        <ul class="admin-menu admin-menu--alt">
+          <li><a class="admin-menu__oge" href="/"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#ev"></use></svg><span>Siteye dön</span></a></li>
+          <li><button type="button" class="admin-menu__oge" id="cikis"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#cikis"></use></svg><span>Çıkış</span></button></li>
+        </ul>
+      </nav>
+
+      <main class="admin-icerik yigin" id="ana-icerik">
+        <header class="admin-baslik">
+          <h1 class="baslik-1">Hesabım</h1>
+        </header>
+        <div class="yigin admin-dar">
+          <div id="sayfa-hatasi" hidden></div>
+          <div class="admin-ben" id="ben-bilgisi" hidden>
+            <p class="kalin" id="ben-ad"></p>
+            <p class="kucuk soluk" id="ben-eposta"></p>
+          </div>
+          <div id="sifre-formu-yeri"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
