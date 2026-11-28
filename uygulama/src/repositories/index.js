@@ -12,6 +12,10 @@ export function depolariOlustur(havuz) {
   return {
     kuralSeti: kuralSetiRepository(havuz),
     admin: adminRepository(havuz),
+    /** Hazırlık denetimi için: veritabanı sorgu kabul ediyor mu? */
+    async ping() {
+      await havuz.query('SELECT 1');
+    },
     /**
      * @template T
      * @param {(depolar: { kuralSeti: ReturnType<typeof kuralSetiRepository>, admin: ReturnType<typeof adminRepository> }) => Promise<T>} fn

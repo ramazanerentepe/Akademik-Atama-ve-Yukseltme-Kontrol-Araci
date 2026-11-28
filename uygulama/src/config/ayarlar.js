@@ -25,6 +25,7 @@ function vekilCoz(vekil) {
  *   port: number, jwtGizli: string, jwtSure: string, nodeEnv: string,
  *   guvenilirVekil: string | number | boolean | null,
  *   db: { host: string, port: number, adi: string, kullanici: string, sifre: string },
+ *   redis: { host: string, port: number, sifre: string | undefined },
  *   admin: { eposta: string | undefined, sifre: string | undefined, sifirla: boolean }
  * }}
  */
@@ -55,6 +56,11 @@ export function ayarlariOku(env = process.env) {
       kullanici: env.DB_KULLANICI,
       sifre: env.DB_SIFRE,
     },
+    redis: {
+      host: env.REDIS_HOST || '127.0.0.1',
+      port: Number(env.REDIS_PORT) || 6379,
+      sifre: env.REDIS_SIFRE || undefined,
+    },
     admin: {
       eposta: env.ADMIN_EPOSTA,
       sifre: env.ADMIN_SIFRE,
@@ -73,4 +79,15 @@ export function adminSifresiniSil(ayarlar, env = process.env) {
   delete env.ADMIN_SIFRE;
   delete env.ADMIN_SIFRE_SIFIRLA;
   ayarlar.admin.sifre = undefined;
+}
+
+/**
+ * Redis şifresi istemci oluşturulduktan sonra (istemci yeniden bağlanmak için kendi kopyasını tutar)
+ * ortamdan ve ayarlar nesnesinden silinir.
+ * @param {ReturnType<typeof ayarlariOku>} ayarlar
+ * @param {Record<string, string | undefined>} [env]
+ */
+export function redisSifresiniSil(ayarlar, env = process.env) {
+  delete env.REDIS_SIFRE;
+  ayarlar.redis.sifre = undefined;
 }

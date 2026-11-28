@@ -1,14 +1,20 @@
 // @ts-check
 // Gerçek MySQL'e karşı repository ve uygulama testi. DB_TEST_HOST (ve DB_TEST_KULLANICI,
 // DB_TEST_SIFRE; isteğe bağlı DB_TEST_PORT, DB_TEST_ADI) tanımlı değilse atlanır.
+// Gerçek Redis testi: REDIS_TEST_HOST (isteğe bağlı REDIS_TEST_PORT, REDIS_TEST_SIFRE) yoksa atlanır;
+// yalnızca kural-seti:v1, admin:* ve sinir:* anahtarlarına dokunur (FLUSHDB yapmaz).
 // Veritabanı db/init dosyalarıyla kurulmuş olmalıdır; admin satırlarını testler kendisi siler.
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import request from 'supertest';
+import jwt from 'jsonwebtoken';
 import { havuzOlustur } from '../src/config/db.js';
 import { depolariOlustur } from '../src/repositories/index.js';
 import { uygulamaOlustur } from '../src/app.js';
 import { adminBaslat } from '../src/services/adminBaslatmaService.js';
 import { kuralSetiJsonu } from '../src/services/kuralSetiDonusturucu.js';
+import { redisHazirBekle, redisIstemcisiOlustur, redisKapat } from '../src/config/redis.js';
+import { seedDepolar } from './yardimcilar/seedDepolar.js';
+import bcrypt from 'bcryptjs';
 
 const env = process.env;
 const calistir = Boolean(env.DB_TEST_HOST && env.DB_TEST_KULLANICI && env.DB_TEST_SIFRE);
@@ -157,5 +163,70 @@ const ayarlar = { jwtGizli: 'entegrasyon-gizli', jwtSure: '8h' };
       expect(ok.status).toBe(200);
       expect(ok.body.yazarCarpanlari.map((/** @type {any} */ { id, ...k }) => k)).toEqual(ayni);
     });
+  });
+});
+
+const redisCalistir = Boolean(env.REDIS_TEST_HOST);
+
+(redisCalistir ? describe : describe.skip)('gerçek Redis entegrasyonu', () => {
+  /** @type {ReturnType<typeof redisIstemcisiOlustur>} */ let redis;
+  /** @type {any} */ let depo;
+  const redisAyar = { jwtGizli: 'redis-entegrasyon', jwtSure: '8h' };
+  const KISA = { pencereMs: 60_000, enFazla: 2 };
+
+  async function temizle() {
+    const anahtarlar = [];
+    for (const desen of ['kural-seti:v1', 'admin:*', 'sinir:*']) {
+      for await (const k of redis.scanIterator({ MATCH: desen, COUNT: 100 })) anahtarlar.push(...[k].flat());
+    }
+    if (anahtarlar.length) await redis.del(anahtarlar);
+  }
+
+  beforeAll(async () => {
+    redis = redisIstemcisiOlustur({
+      host: /** @type {string} */ (env.REDIS_TEST_HOST),
+      port: Number(env.REDIS_TEST_PORT) || 6379,
+      sifre: env.REDIS_TEST_SIFRE || undefined,
+    });
+    await redisHazirBekle(redis, { log: () => {} });
+    await temizle();
+    depo = seedDepolar({
+      adminler: [{ id: 1, adSoyad: 'A', eposta: 'ali@x.com', sifreHash: await bcrypt.hash('ilk-sifre-2026', 4), aktif: true, oturumSurumu: 0 }],
+    });
+  });
+
+  afterAll(async () => {
+    await temizle();
+    await redisKapat(redis);
+  });
+
+  test('kural seti önbelleği: MISS, HIT, TTL, yazma sonrası silme', async () => {
+    const app = uygulamaOlustur({ depolar: depo, ayarlar: redisAyar, redis });
+    expect((await request(app).get('/api/kural-seti')).headers['x-onbellek']).toBe('MISS');
+    expect((await request(app).get('/api/kural-seti')).headers['x-onbellek']).toBe('HIT');
+    const ttl = await redis.ttl('kural-seti:v1');
+    expect(ttl).toBeGreaterThan(590);
+    expect(ttl).toBeLessThanOrEqual(600);
+    const yetki = `Bearer ${jwt.sign({ sub: 1, eposta: 'ali@x.com', sv: 0 }, redisAyar.jwtGizli, { algorithm: 'HS256' })}`;
+    const ks = (await request(app).get('/api/admin/kural-seti').set('Authorization', yetki)).body;
+    const secenek = ks.faaliyetTurleri.flatMap((/** @type {any} */ t) => t.secenekler)[0];
+    const res = await request(app).patch(`/api/admin/puan-secenekleri/${secenek.id}`).set('Authorization', yetki).send({ puan: secenek.puan + 1 });
+    expect(res.status).toBe(200);
+    expect(await redis.exists('kural-seti:v1')).toBe(0);
+    expect((await request(app).get('/api/kural-seti')).headers['x-onbellek']).toBe('MISS');
+    expect(await redis.exists('admin:1')).toBe(1);
+  });
+
+  test('giriş sayacı Redis Lua betikleriyle sayılır, yeniden oluşturmada korunur, pencere süresi PX ile tutulur', async () => {
+    const giris = (/** @type {any} */ app) => request(app).post('/api/admin/giris').send({ eposta: 'ali@x.com', sifre: 'yanlis' });
+    const bir = uygulamaOlustur({ depolar: depo, ayarlar: redisAyar, redis, sinirlar: { giris: KISA } });
+    expect((await giris(bir)).status).toBe(401);
+    expect((await giris(bir)).status).toBe(401);
+    const yeniden = uygulamaOlustur({ depolar: depo, ayarlar: redisAyar, redis, sinirlar: { giris: KISA } });
+    expect((await giris(yeniden)).status).toBe(429);
+    const anahtarlar = [];
+    for await (const k of redis.scanIterator({ MATCH: 'sinir:giris:*' })) anahtarlar.push(...[k].flat());
+    expect(anahtarlar).toHaveLength(1);
+    expect(await redis.pTTL(anahtarlar[0])).toBeGreaterThan(0);
   });
 });

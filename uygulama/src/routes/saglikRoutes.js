@@ -1,11 +1,16 @@
 // @ts-check
 import { Router } from 'express';
 import { saglikController } from '../controllers/saglikController.js';
+import { asenkron } from '../utils/asenkron.js';
 
-/** @returns {import('express').Router} */
-export function saglikRoutes() {
+/**
+ * @param {Parameters<typeof saglikController>[0]} [bagimliliklar]
+ * @returns {import('express').Router}
+ */
+export function saglikRoutes(bagimliliklar) {
   const router = Router();
-  const denetleyici = saglikController();
+  const denetleyici = saglikController(bagimliliklar);
   router.get('/saglik', denetleyici.durum);
+  router.get('/saglik/hazir', asenkron(denetleyici.hazir));
   return router;
 }

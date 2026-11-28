@@ -45,9 +45,16 @@ function satirBul(dizi, id) {
 
 /**
  * Kural seti okuma ve katsayı düzenleme iş kuralları.
- * @param {{ depolar: any, dogrula?: (json: Object<string, any>) => void }} bagimliliklar
+ * `onbellek` verilirse herkese açık kural seti Redis'ten sunulur; Redis hatası yalnızca loglanır
+ * ve veritabanına düşülür. Admin görünümü (`yonetimJsonu`) önbelleği hiç kullanmaz.
+ * @param {{
+ *   depolar: any,
+ *   dogrula?: (json: Object<string, any>) => void,
+ *   onbellek?: ReturnType<typeof import('../repositories/kuralSetiOnbellegiRepository.js').kuralSetiOnbellegiRepository>,
+ *   log?: (m: string) => void
+ * }} bagimliliklar
  */
-export function kuralSetiService({ depolar, dogrula = kuralSetiniDogrula }) {
+export function kuralSetiService({ depolar, dogrula = kuralSetiniDogrula, onbellek, log = console.error }) {
   const yonetimJsonu = async () => kuralSetiJsonu(await depolar.kuralSeti.satirlari(), { pasifleriDahilEt: true });
 
   /**
@@ -62,14 +69,53 @@ export function kuralSetiService({ depolar, dogrula = kuralSetiniDogrula }) {
       await d.kuralSeti.dokun();
       dogrula(kuralSetiJsonu(await d.kuralSeti.satirlari(), { pasifleriDahilEt: true }));
     });
+    // Önbellek yalnızca commit'ten sonra silinir; önce silinseydi eşzamanlı bir okuma eski veriyi geri yazabilirdi.
+    await onbellegiSil();
     return yonetimJsonu();
   }
 
+  async function onbellegiSil() {
+    if (!onbellek) return;
+    try {
+      await onbellek.sil();
+    } catch (hata) {
+      log(`[onbellek] kural seti silinemedi (en çok TTL kadar eski kalabilir): ${/** @type {any} */ (hata)?.message ?? hata}`);
+    }
+  }
+
+  const veritabanindanKur = async () => kuralSetiJsonu(await depolar.kuralSeti.satirlari());
+
+  /**
+   * Herkese açık kural seti ve nereden geldiği: HIT (Redis), MISS (veritabanından kurulup yazıldı),
+   * KAPALI (önbellek yok ya da Redis hatası; veritabanından).
+   * @returns {Promise<{ json: Object<string, any>, onbellek: 'HIT' | 'MISS' | 'KAPALI' }>}
+   */
+  async function herkeseAcikOnbellekli() {
+    if (!onbellek) return { json: await veritabanindanKur(), onbellek: 'KAPALI' };
+    try {
+      const bulunan = await onbellek.oku();
+      if (bulunan) return { json: bulunan, onbellek: 'HIT' };
+    } catch (hata) {
+      log(`[onbellek] kural seti okunamadı, veritabanına düşülüyor: ${/** @type {any} */ (hata)?.message ?? hata}`);
+      return { json: await veritabanindanKur(), onbellek: 'KAPALI' };
+    }
+    const json = await veritabanindanKur();
+    try {
+      await onbellek.yaz(json);
+    } catch (hata) {
+      log(`[onbellek] kural seti yazılamadı: ${/** @type {any} */ (hata)?.message ?? hata}`);
+      return { json, onbellek: 'KAPALI' };
+    }
+    return { json, onbellek: 'MISS' };
+  }
+
   return {
-    /** Herkese açık kural seti (pasif faaliyet türleri hariç). */
+    /** Herkese açık kural seti (pasif faaliyet türleri hariç); önbellek varsa ondan sunulur. */
     async herkeseAcik() {
-      return kuralSetiJsonu(await depolar.kuralSeti.satirlari());
+      return (await herkeseAcikOnbellekli()).json;
     },
+
+    herkeseAcikOnbellekli,
 
     /** Admin görünümü (pasifler dahil). */
     yonetimJsonu,

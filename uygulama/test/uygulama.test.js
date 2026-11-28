@@ -114,6 +114,7 @@ describe('ayarlariOku', () => {
       nodeEnv: 'development',
       guvenilirVekil: null,
       db: { host: '127.0.0.1', port: 3306, adi: 'akademik_puan', kullanici: 'u', sifre: 'p' },
+      redis: { host: '127.0.0.1', port: 6379, sifre: undefined },
       admin: { eposta: undefined, sifre: undefined, sifirla: false },
     });
   });

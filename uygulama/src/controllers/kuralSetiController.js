@@ -5,7 +5,10 @@ import { asenkron } from '../utils/asenkron.js';
 export function kuralSetiController({ kuralSetiService }) {
   return {
     oku: asenkron(async (req, res) => {
-      res.json(await kuralSetiService.herkeseAcik());
+      const { json, onbellek } = await kuralSetiService.herkeseAcikOnbellekli();
+      // Yalnızca bilgi: yanıtın Redis'ten mi veritabanından mı geldiğini gösterir.
+      res.set('X-Onbellek', onbellek);
+      res.json(json);
     }),
   };
 }

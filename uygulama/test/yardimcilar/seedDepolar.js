@@ -27,9 +27,11 @@ export function seedOku(ad, varsayilan) {
 /**
  * Tüm seed JSON'larını okuyup id atayarak `bellekDepolar` kurar. Henüz olmayan
  * dosyalar boş dizi sayılır. Satır biçimi `kuralSetiSatirlari()` çıktısıdır.
+ * `ek` verilirse üst düzey alanları ezer (ör. `{ adminler: [...] }`).
+ * @param {Object<string, any>} [ek]
  * @returns {ReturnType<typeof bellekDepolar>}
  */
-export function seedDepolar() {
+export function seedDepolar(ek = {}) {
   const { kuralSeti, kategoriler } = seedOku('kural-seti.json');
   const kuralSetiId = kuralSeti.id;
   /** @param {any[]} dizi */
@@ -61,5 +63,6 @@ export function seedDepolar() {
     tavanlar: idAta(seedOku('tavanlar.json', [])),
     kosullar: idAta(seedOku('kosullar.json', [])),
     baslicaEserKurallari: idAta(seedOku('baslica-eser.json', [])),
+    ...ek,
   });
 }
