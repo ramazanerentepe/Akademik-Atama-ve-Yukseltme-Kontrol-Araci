@@ -1,0 +1,29 @@
+{
+  "name": "akademik-puan-uygulama",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Express REST API: kural setlerini sunar ve admin panelini besler. Hesaplama yapmaz; veritabanı mysql2 ile ham SQL.",
+  "type": "module",
+  "main": "src/server.js",
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "express": "4.21.2",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.0.0",
+    "jsonwebtoken": "9.0.2",
+    "mysql2": "3.24.6",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "supertest": "7.0.0",
+    "vitest": "3.2.4"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

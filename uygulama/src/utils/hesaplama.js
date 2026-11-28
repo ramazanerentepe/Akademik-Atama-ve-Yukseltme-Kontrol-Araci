@@ -1,0 +1,4 @@
+// @ts-check
+// Hesaplama motoru tarayıcıyla paylaşılır: frontend/js/hesaplama. Göreli yol hem depoda
+// (uygulama/src/utils → frontend) hem imajda (/app/uygulama/src/utils → /app/frontend) aynı çözülür.
+export { HesaplamaMotoru, KuralSeti } from '../../../frontend/js/hesaplama/index.js';
