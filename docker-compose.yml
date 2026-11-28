@@ -1,5 +1,6 @@
-# Akademik puan hesaplayıcı: mysql + uygulama (Node API) + apache (statik site, /api vekili, HTTPS).
+# Akademik puan hesaplayıcı: mysql + redis + uygulama (Node API) + apache (statik site, /api vekili, HTTPS).
 # Çalıştırma:  cp .env.example .env  (varsayılanlar yerel kullanım için hazırdır)  ->  docker compose up -d --build
+# Servisler:   mysql (veritabanı), redis (önbellek + sayaç deposu), uygulama (Node API), apache (site + HTTPS)
 # Durum:       docker compose ps
 # Sıfırlama:   docker compose down -v   (veritabanı silinir, db/init yeniden yüklenir)
 # Adres:       https://localhost:8443  (kendinden imzalı sertifika; tarayıcı uyarısı beklenir)
@@ -36,6 +37,43 @@ services:
       retries: 30
       start_period: 60s
 
+  redis:
+    image: redis:7.4.10-alpine
+    restart: unless-stopped
+    # Önbellek (kural seti, admin oturum doğrulaması) ve deneme sınırı sayaçları. AOF açık: yeniden
+    # başlatmada sayaçlar korunur. Şifre komut satırına YAZILMAZ (ps/docker top çıktısında görünmesin):
+    # yapılandırma stdin'den okunur (heredoc); exec ile redis-server PID 1 olur, SIGTERM'i doğrudan alır.
+    # Şifre çift tırnak ya da ters eğik çizgi içermemeli (conf değerinde tırnaklıdır).
+    # Bellek sınırı yalnızca TTL'li anahtarları (tümü öyle) en eski kullanılandan atar.
+    user: redis
+    command:
+      - sh
+      - -c
+      - |
+        exec redis-server - <<CONF
+        requirepass "$$REDIS_SIFRE"
+        appendonly yes
+        maxmemory 64mb
+        maxmemory-policy volatile-lru
+        CONF
+    environment:
+      TZ: Europe/Istanbul
+      REDIS_SIFRE: ${REDIS_SIFRE:?REDIS_SIFRE .env içinde tanımlı olmalı}
+    volumes:
+      - redis-veri:/data
+    # Port host'a yayımlanmaz; yalnızca compose iç ağından (uygulama) erişilir.
+    # Kendi bilgisayarınızdan incelemek için: docker compose exec redis redis-cli  (KURULUM.md)
+    # ya da yalnızca bu bilgisayara açmak için aşağıdaki satırı açın:
+    # ports:
+    #   - "127.0.0.1:6379:6379"
+    healthcheck:
+      # REDISCLI_AUTH ile şifre komut satırında görünmez.
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_SIFRE\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
   uygulama:
     build:
       context: .
@@ -56,10 +94,15 @@ services:
       JWT_SURE: ${JWT_SURE:-8h}
       # Önünde tek bir vekil (apache) var: deneme sınırları gerçek istemci IP'sine göre çalışır.
       GUVENILIR_VEKIL: "1"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_SIFRE: ${REDIS_SIFRE:?REDIS_SIFRE .env içinde tanımlı olmalı}
     # Port yayımlanmaz: yalnızca compose iç ağından (apache) erişilir.
     # Sağlık denetimi uygulama/Dockerfile içindeki HEALTHCHECK ile yapılır.
     depends_on:
       mysql:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
   apache:
@@ -101,4 +144,6 @@ services:
 volumes:
   # Yeni ad: eski geliştirme volume'ü (mysql_veri) ile çakışmaz.
   mysql-veri:
+  # Redis AOF dosyası: sayaçlar ve önbellek yeniden başlatmada korunur (docker compose down -v siler).
+  redis-veri:
   apache-tls:
