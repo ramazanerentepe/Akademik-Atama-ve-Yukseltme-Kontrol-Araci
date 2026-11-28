@@ -1,9 +1,9 @@
 # Akademik puan hesaplayıcı: mysql + uygulama (Node API) + apache (statik site, /api vekili, HTTPS).
-# Çalıştırma:  cp .env.example .env  (değerleri doldurun)  ->  docker compose up -d --build
+# Çalıştırma:  cp .env.example .env  (varsayılanlar yerel kullanım için hazırdır)  ->  docker compose up -d --build
 # Durum:       docker compose ps
 # Sıfırlama:   docker compose down -v   (veritabanı silinir, db/init yeniden yüklenir)
 # Adres:       https://localhost:8443  (kendinden imzalı sertifika; tarayıcı uyarısı beklenir)
-name: akademik-puan
+name: akademik-atama-ve-yukseltme-kontrol-araci
 
 services:
   mysql:

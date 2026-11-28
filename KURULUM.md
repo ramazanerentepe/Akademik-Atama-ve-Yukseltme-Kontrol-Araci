@@ -12,7 +12,7 @@ Bu belge, uygulamanın Docker ile kurulumunu, ayarlarını ve günlük işletimi
 
 ```bash
 cp .env.example .env
-# .env dosyasını açıp boş değerleri doldurun
+# Varsayılan değerler yerel kullanım için hazırdır; sunucuya kurmadan önce şifreleri ve JWT_GIZLI değerini değiştirin
 docker compose up -d --build
 docker compose ps
 ```

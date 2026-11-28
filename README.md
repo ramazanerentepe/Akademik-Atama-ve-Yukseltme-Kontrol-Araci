@@ -20,7 +20,7 @@ Gerekenler: Docker Desktop (Windows/macOS) ya da Docker Engine + Compose v2 (Lin
 
 ```bash
 cp .env.example .env
-# .env içindeki boş değerleri doldurun (ayrıntı: KURULUM.md)
+# Varsayılan değerler yerel kullanım için hazırdır; sunucuya kurmadan önce şifreleri değiştirin (ayrıntı: KURULUM.md)
 docker compose up -d --build
 docker compose ps
 ```
