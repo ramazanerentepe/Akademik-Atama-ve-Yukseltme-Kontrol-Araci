@@ -4,7 +4,7 @@ Bu belge, uygulamanın Docker ile kurulumunu, ayarlarını ve günlük işletimi
 
 ## Gereksinimler
 
-- Docker Desktop (Windows/macOS) ya da Docker Engine + Compose v2 (Linux). `docker compose version` komutu çalışmalı.
+- Docker Desktop (Windows/macOS) ya da Docker Engine + Compose v2.17 veya üstü (Linux). `docker compose version` komutu çalışmalı.
 - Boş olması gereken portlar: `8443` (HTTPS), `8080` (HTTP), `3307` (MySQL, yalnızca yerel). Değiştirmek için aşağıdaki tabloya bakın.
 - Docker dışında geliştirme için ayrıca Node.js 24.
 
@@ -23,13 +23,13 @@ docker compose ps
 
 | Değişken | Zorunlu | Açıklama |
 |---|---|---|
-| `MYSQL_ROOT_PASSWORD` | evet | MySQL kök parolası. Üretim: `openssl rand -base64 24` |
-| `DB_SIFRE` | evet | `uygulama` veritabanı kullanıcısının parolası. Üretim: `openssl rand -base64 24` |
+| `MYSQL_ROOT_PASSWORD` | evet | MySQL kök parolası. Üretim: `openssl rand -base64 24`. Yalnızca ilk açılışta MySQL'e işlenir (tablonun altındaki nota bakın) |
+| `DB_SIFRE` | evet | `uygulama` veritabanı kullanıcısının parolası. Üretim: `openssl rand -base64 24`. Yalnızca ilk açılışta MySQL'e işlenir (tablonun altındaki nota bakın) |
 | `JWT_GIZLI` | evet | Admin oturum belirteçlerinin imza anahtarı; en az 32 karakter. Üretim: `openssl rand -base64 48` |
 | `ADMIN_EPOSTA` | evet | İlk açılışta oluşturulan yöneticinin e-postası |
 | `ADMIN_SIFRE` | evet | İlk yönetici şifresi: 12-200 karakter (en çok 72 bayt), harf ve rakam içermeli, e-postayla aynı olamaz |
 | `ADMIN_SIFRE_SIFIRLA` | hayır | `1` verilirse yönetici şifresi `ADMIN_SIFRE` değerine sıfırlanır (bir kez kullanın) |
-| `JWT_SURE` | hayır | Belirteç süresi, varsayılan `8h` (compose bu değişkeni uygulamaya aktarmaz; geliştirmede Docker dışında kullanılır) |
+| `JWT_SURE` | hayır | Belirteç süresi (ör. `8h`, `30m`), varsayılan `8h`; compose uygulamaya aktarır. Değiştirince `docker compose up -d uygulama` yeterlidir |
 | `HTTPS_PORT` | hayır | Bilgisayarda yayımlanan HTTPS portu, varsayılan `8443` |
 | `HTTP_PORT` | hayır | Bilgisayarda yayımlanan HTTP portu, varsayılan `8080` |
 | `HTTPS_DIS_PORT` | hayır | Tarayıcının gördüğü HTTPS portu (HTTP'den yönlendirmede kullanılır); boşsa `HTTPS_PORT`. `443` ise adrese eklenmez |
@@ -38,6 +38,17 @@ docker compose ps
 | `MYSQL_YEREL_PORT` | hayır | MySQL'in `127.0.0.1` üzerinde yayımlandığı port, varsayılan `3307` |
 
 Zorunlu değişkenlerden biri eksikse `docker compose` açıklayıcı bir hata verir ve servisler başlamaz.
+
+**`DB_SIFRE` ve `MYSQL_ROOT_PASSWORD` yalnızca ilk açılışta** (MySQL veri dizini boşken) veritabanına işlenir. Veritabanı oluştuktan sonra bu değerleri `.env` içinde değiştirmek MySQL'deki parolayı değiştirmez; uygulama yeni değerle bağlanamaz ve açılmaz. Değiştirmek için iki yol vardır:
+
+- Veriyi koruyarak: önce MySQL'de parolayı değiştirin, sonra `.env`'i güncelleyip uygulamayı yeniden oluşturun.
+  ```bash
+  docker compose exec mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "ALTER USER uygulama IDENTIFIED BY \"YENI_SIFRE\";"'
+  # .env içinde DB_SIFRE=YENI_SIFRE yapın, sonra:
+  docker compose up -d --force-recreate uygulama
+  ```
+  Kök parola için aynı biçimde `ALTER USER root@localhost IDENTIFIED BY \"...\"` (ve `root@\"%\"`) kullanın; sonra `.env`'i güncelleyin. Yeni parolada `$`, `"` ve `\` karakterlerinden kaçının.
+- Veriyi silerek: `docker compose down -v` ardından `docker compose up -d --build`. **Tüm veri (panelde yapılan katsayı değişiklikleri ve admin hesapları dahil) silinir.**
 
 ### İlk açılış ve sağlık durumu
 
@@ -104,7 +115,7 @@ Başka bir ters vekil (nginx, Traefik, bulut yük dengeleyici vb.) kullanıyorsa
   docker compose up -d --force-recreate uygulama
   ```
   Bu bayrak açık kaldığı sürece her açılışta şifre sıfırlanır; uygulama bunu günlüğe uyarı olarak yazar.
-- Şifre kuralı: 12-200 karakter, harf ve rakam içermeli, e-postayla aynı olamaz.
+- Şifre kuralı: 12-200 karakter ve en fazla 72 bayt (Türkçe karakterler 2 bayt sayılır), harf ve rakam içermeli, e-postayla aynı olamaz.
 - Girişte 15 dakikada en fazla 10 başarısız deneme yapılabilir; aşılırsa `429` döner.
 
 ## Veritabanı
@@ -141,7 +152,7 @@ Başka bir ters vekil (nginx, Traefik, bulut yük dengeleyici vb.) kullanıyorsa
   npm run dev
   ```
   `npm run dev` kök `.env` dosyasını okur ve dosya değişince yeniden başlar. Uygulama 8000 portunda dinler; apache'ye bağlı değildir, doğrudan `http://localhost:8000/api/saglik` ile denenebilir.
-- **Testler:** `npm install && npm --prefix uygulama ci && npm test`.
+- **Testler:** `npm ci && npm --prefix uygulama ci && npm test`.
 
 ## Güncelleme ve eski kurulumdan geçiş
 
@@ -154,24 +165,63 @@ docker compose up -d --build
 
 Veriler `mysql-veri` volume'ünde kalır; `db/init` yeniden çalışmaz.
 
-### Eski tek konteyner (`akademik-puan` imajı) ya da eski geliştirme compose'u
+### Eski kurulumlardan veri taşıma
 
-Önceki sürümler tek konteynerde (MySQL + API + arayüz) ya da yalnızca MySQL çalıştıran bir geliştirme compose'uyla (`akademik-puan-mysql` konteyneri, `mysql_veri` volume'ü) çalışıyordu. Yeni yapı bunlardan **veri taşımaz**; yeni volume'ler (`mysql-veri`, `apache-tls`) sıfırdan oluşur ve eski veriler kullanılmaz.
+Önceki sürümler iki biçimde çalışıyordu: (a) yalnızca MySQL çalıştıran eski geliştirme compose'u, (b) tek konteynerde MySQL + API + arayüz. Yeni yapı bunlardan **veri taşımaz**; yeni volume'ler (`mysql-veri`, `apache-tls`) sıfırdan oluşur ve eski veriler kullanılmaz.
 
 - Panelde katsayı değiştirmediyseniz yapılacak bir şey yok; yeni kurulum yönetmeliğin ilk değerlerini yükler.
-- Panelde katsayı değişikliği yaptıysanız, **eski veritabanı hâlâ duruyorken** ilgili tabloların verisini dışa aktarabilirsiniz. Admin tablosu (`adminler`) aktarılmaz; yeni yönetici `.env` ile oluşur.
-  ```bash
-  docker exec akademik-puan-mysql sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --no-create-info --skip-triggers akademik_puan kural_setleri kategoriler faaliyet_turleri puan_secenekleri yazar_carpanlari tavanlar kosullar baslica_eser_kurallari' > eski-kurallar.sql
-  ```
-  Eski şema bu sürümle birebir aynı olmayabilir. Yüklemeden önce `eski-kurallar.sql` içindeki sütunları `db/init/01_sema.sql` ile karşılaştırın; yeni veritabanındaki kural tabloları dolu olduğundan önce boşaltılmaları gerekir. Emin değilseniz değişiklikleri panelden elle girmek daha güvenlidir.
-- Eski konteyner ve volume'ler artık kullanılmaz. **Silmek sizin kararınızdır; hiçbir şey otomatik silinmez.** Eski veriye ihtiyacınız kalmadığından emin olduğunuzda elle kaldırabilirsiniz:
-  ```bash
-  docker stop akademik-puan-mysql
-  docker rm akademik-puan-mysql
-  docker volume ls          # eski volume adını görün
-  docker volume rm <volume-adi>
-  ```
-  Volume'ü silmek geri alınamaz.
+- Panelde katsayı değişikliği yaptıysanız, **eski veritabanı hâlâ duruyorken** kural tablolarını dışa aktarıp yenisine yükleyebilirsiniz. Eski ve yeni şemalar birebir aynıdır (iki tarafta `SHOW CREATE TABLE` çıktısıyla doğrulandı); bu yüzden `--no-create-info` ile yalnızca veri aktarılır.
+- **`adminler` tablosunu aktarmamanızı öneririz.** Yeni yönetici `.env` ile oluşur; eski şifre özetlerini ve oturum sürümlerini taşımak gereksizdir.
+- Aktarılacak tablolar: `kural_setleri kategoriler faaliyet_turleri puan_secenekleri yazar_carpanlari tavanlar kosullar baslica_eser_kurallari`.
+
+#### (a) Eski geliştirme compose'u (`akademik-puan-mysql` konteyneri, `iskur_mysql_veri` volume'ü)
+
+Kök parola, eski `.env` içindeki `MYSQL_ROOT_PASSWORD` değeridir ve konteynerde aynı adlı ortam değişkeni olarak durur; parola komut satırına yazılmaz:
+
+```bash
+docker exec akademik-puan-mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --no-create-info --skip-triggers akademik_puan kural_setleri kategoriler faaliyet_turleri puan_secenekleri yazar_carpanlari tavanlar kosullar baslica_eser_kurallari' > katsayilar.sql
+```
+
+#### (b) Eski tek konteyner (`akademik-puan` imajı, `akademik-puan-veri` volume'ü)
+
+Kök parola `.env` ile verilmediyse konteynerin `/var/lib/mysql/.kok-sifre` dosyasındadır; aşağıdaki biçim parolayı ekrana basmadan kullanır:
+
+```bash
+docker exec akademik-puan sh -c 'MYSQL_PWD="$(cat /var/lib/mysql/.kok-sifre)" mysqldump -uroot -h127.0.0.1 --no-create-info --skip-triggers akademik_puan kural_setleri kategoriler faaliyet_turleri puan_secenekleri yazar_carpanlari tavanlar kosullar baslica_eser_kurallari' > katsayilar.sql
+```
+
+Kök parolayı `.env` ile vermişseniz `MYSQL_PWD="$(cat ...)"` yerine `MYSQL_PWD="$MYSQL_ROOT_PASSWORD"` kullanın.
+
+#### Yeni veritabanına yükleme
+
+Yeni veritabanındaki kural tabloları ilk açılışta yönetmeliğin değerleriyle dolu gelir; önce boşaltılmazsa birincil anahtar çakışması olur. Önce yedek alın, sonra yabancı anahtar denetimi kapalıyken tabloları boşaltıp yükleyin:
+
+```bash
+docker compose exec mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --single-transaction akademik_puan' > yedek.sql
+{
+  echo 'SET FOREIGN_KEY_CHECKS=0;'
+  for t in baslica_eser_kurallari kosullar tavanlar yazar_carpanlari puan_secenekleri faaliyet_turleri kategoriler kural_setleri; do
+    echo "DELETE FROM $t;"
+  done
+  cat katsayilar.sql
+  echo 'SET FOREIGN_KEY_CHECKS=1;'
+} | docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot akademik_puan'
+```
+
+Uygulamayı yeniden başlatmaya gerek yoktur; kural seti her istekte veritabanından okunur.
+
+#### Eski konteyner ve volume'leri silme
+
+Eski konteyner ve volume'ler artık kullanılmaz. **Silmek sizin kararınızdır; hiçbir şey otomatik silinmez.** Eski veriye ihtiyacınız kalmadığından emin olduğunuzda elle kaldırabilirsiniz:
+
+```bash
+docker stop akademik-puan-mysql akademik-puan   # hangisi varsa
+docker rm akademik-puan-mysql akademik-puan
+docker volume ls          # eski volume adlarını görün (iskur_mysql_veri, akademik-puan-veri)
+docker volume rm <volume-adi>
+```
+
+Volume'ü silmek geri alınamaz.
 
 ## Sorun giderme
 
@@ -186,6 +236,6 @@ Veriler `mysql-veri` volume'ünde kalır; `db/init` yeniden çalışmaz.
 - **`port is already allocated`:** Aynı portu başka bir program kullanıyor. Programı kapatın ya da `.env` içinde `HTTPS_PORT`, `HTTP_PORT` ya da `MYSQL_YEREL_PORT` değerini değiştirin (HTTPS portunu değiştirdiyseniz adres de değişir: `https://localhost:<port>`).
 - **Tarayıcı sertifika uyarısı veriyor:** Kendinden imzalı sertifikada beklenen durumdur. Parmak izini `docker compose logs apache` çıktısıyla karşılaştırıp devam edebilir ya da kendi sertifikanızı kullanabilirsiniz.
 - **Apache başlamıyor, günlükte `HATA:` satırı var:** `SUNUCU_ALAN_ADI`, `HTTPS_DIS_PORT` ya da TLS değişkenlerinden biri geçersizdir; hata iletisi hangisi olduğunu söyler.
-- **Site 503 bakım sayfası gösteriyor:** uygulama servisi çalışmıyor ya da henüz hazır değil; `docker compose logs uygulama` ile bakın.
+- **Sayfada "Hizmete ulaşılamıyor" görünüyor ya da `/api` 5xx veriyor:** HTML sayfaları statiktir, uygulama kapalıyken de açılır; uygulama servisi çalışmıyor ya da henüz hazır değilse veri yüklenemez. `docker compose ps` ve `docker compose logs uygulama` ile bakın. (`/hata/503.html` yalnızca yedek bakım sayfasıdır.)
 - **`bash\r: No such file or directory`:** Windows'ta Git satır sonlarını CRLF'ye çevirmiş. Depodaki `.gitattributes` bunu önler; dosyayı LF olarak kaydedip yeniden derleyin.
 - **Admin girişinde "Çok fazla deneme":** 15 dakika bekleyin.

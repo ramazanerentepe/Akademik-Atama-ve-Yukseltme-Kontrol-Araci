@@ -27,6 +27,17 @@ docker compose ps
 
 İlk açılış birkaç dakika sürebilir (imajlar derlenir, MySQL kurulur, kural seti yüklenir). Üç servis de `healthy` olunca site hazırdır.
 
+## Site nasıl kullanılır
+
+1. **Kadro ve alan:** kadronuzu (doktor öğretim üyesi, doçent, profesör) ve temel alanınızı seçin.
+2. **Tarih ve beyanlar:** başvuru tarihini ve istenen beyanları girin.
+3. **Faaliyetler:** yayın, proje ve diğer faaliyetlerinizi ekleyin.
+4. **Sonuç:** her koşul için gerekli, mevcut ve eksik puanı görün.
+
+- Girdiğiniz veriler yalnızca tarayıcınızda kalır, sunucuya gönderilmez. **JSON indir** ile kaydedip **JSON yükle** ile geri alabilirsiniz.
+- **Verileri temizle** tarayıcıdaki kaydı siler.
+- **Hesaplamaya başla** yeni bir hesap açar; tarayıcıda eski bir kayıt varsa silmeden önce onay ister.
+
 ## Adresler
 
 | Ne | Adres |
@@ -72,7 +83,7 @@ tarayıcı --HTTPS--> apache --statik--> frontend/
 Gerekenler: Node.js 20.19 veya üzeri (uygulama testleri için Node 24).
 
 ```bash
-npm install && npm --prefix uygulama ci && npm test
+npm ci && npm --prefix uygulama ci && npm test
 ```
 
 `npm test` önce kök testlerini (hesaplama motoru ve arayüz, vitest), ardından `uygulama` testlerini çalıştırır. Yalnızca kök testleri için `npm run test:kok`.
