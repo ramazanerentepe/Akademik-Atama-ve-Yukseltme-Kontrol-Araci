@@ -1,13 +1,19 @@
+# Beyaz liste: imajlara yalnızca gerekenler girer (build context kök dizindir).
 *
-!package.json
-!package-lock.json
-!paketler
-!sunucu
-!istemci
-!docker
+
+# uygulama imajı
+!uygulama/package.json
+!uygulama/package-lock.json
+!uygulama/src
+
+# uygulama imajı (hesaplama motoru) ve apache imajı (statik site)
+!frontend
+
+# apache imajı
+!apache/akademik-puan.conf
+!apache/baslat.sh
+
 **/node_modules
-**/coverage
 **/.env
 **/.env.*
-istemci/dist
-*.log
+**/*.log

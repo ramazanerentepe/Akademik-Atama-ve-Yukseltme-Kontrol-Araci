@@ -1,24 +1,101 @@
+# Akademik puan hesaplayıcı: mysql + uygulama (Node API) + apache (statik site, /api vekili, HTTPS).
+# Çalıştırma:  cp .env.example .env  (değerleri doldurun)  ->  docker compose up -d --build
+# Durum:       docker compose ps
+# Sıfırlama:   docker compose down -v   (veritabanı silinir, db/init yeniden yüklenir)
+# Adres:       https://localhost:8443  (kendinden imzalı sertifika; tarayıcı uyarısı beklenir)
+name: akademik-puan
+
 services:
   mysql:
     image: mysql:8.4.13
-    container_name: akademik-puan-mysql
     restart: unless-stopped
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_turkish_ci
+      # Uygulama tarihleri UTC yazar/okur; DEFAULT CURRENT_TIMESTAMP da UTC olmalı.
+      - --default-time-zone=+00:00
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Europe/Istanbul
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD .env içinde tanımlı olmalı}
       MYSQL_DATABASE: akademik_puan
+      MYSQL_USER: uygulama
+      MYSQL_PASSWORD: ${DB_SIFRE:?DB_SIFRE .env içinde tanımlı olmalı}
+    volumes:
+      # Şema ve kural seti yalnızca veri dizini boşken (ilk açılışta) yüklenir.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - mysql-veri:/var/lib/mysql
+    ports:
+      # Yalnızca bu bilgisayardaki araçlar için (DBeaver, Workbench); ağa açılmaz.
+      - "127.0.0.1:${MYSQL_YEREL_PORT:-3307}:3306"
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
-      interval: 3s
+      # 127.0.0.1 bilerek kullanılır: ilk kurulum sırasında sunucu yalnızca soketten dinler,
+      # TCP yanıt vermeye başladığında kurulum bitmiştir. Parola gerektirmeyen biçimdir.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
       timeout: 5s
       retries: 30
-      start_period: 20s
+      start_period: 60s
+
+  uygulama:
+    build:
+      context: .
+      dockerfile: uygulama/Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Istanbul
+      NODE_ENV: production
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_ADI: akademik_puan
+      DB_KULLANICI: uygulama
+      DB_SIFRE: ${DB_SIFRE:?DB_SIFRE .env içinde tanımlı olmalı}
+      JWT_GIZLI: ${JWT_GIZLI:?JWT_GIZLI .env içinde tanımlı olmalı (en az 32 karakter)}
+      ADMIN_EPOSTA: ${ADMIN_EPOSTA:?ADMIN_EPOSTA .env içinde tanımlı olmalı}
+      ADMIN_SIFRE: ${ADMIN_SIFRE:?ADMIN_SIFRE .env içinde tanımlı olmalı}
+      ADMIN_SIFRE_SIFIRLA: ${ADMIN_SIFRE_SIFIRLA:-}
+      # Önünde tek bir vekil (apache) var: deneme sınırları gerçek istemci IP'sine göre çalışır.
+      GUVENILIR_VEKIL: "1"
+    # Port yayımlanmaz: yalnızca compose iç ağından (apache) erişilir.
+    # Sağlık denetimi uygulama/Dockerfile içindeki HEALTHCHECK ile yapılır.
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  apache:
+    build:
+      context: .
+      dockerfile: apache/Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Istanbul
+      SUNUCU_ALAN_ADI: ${SUNUCU_ALAN_ADI:-}
+      # Tarayıcının gördüğü HTTPS portu (yönlendirmede kullanılır); varsayılan yayımlanan porttur.
+      HTTPS_DIS_PORT: ${HTTPS_DIS_PORT:-${HTTPS_PORT:-8443}}
+      # İsteğe bağlı: kendi sertifikanız (ikisi birlikte; dosyaları aşağıya bağlayın).
+      TLS_SERTIFIKA: ${TLS_SERTIFIKA:-}
+      TLS_ANAHTAR: ${TLS_ANAHTAR:-}
     ports:
-      - "127.0.0.1:3306:3306"
+      - "${HTTPS_PORT:-8443}:443"
+      - "${HTTP_PORT:-8080}:80"
     volumes:
-      - mysql_veri:/var/lib/mysql
+      # Geliştirmede düzenleme anında yansır. İmajda da frontend kopyası vardır;
+      # üretimde bu satırı kaldırıp imajdaki kopyayı kullanabilirsiniz.
+      - ./frontend:/usr/local/apache2/htdocs:ro
+      # Kendinden imzalı sertifika burada saklanır (yeniden başlatmada parmak izi değişmez).
+      - apache-tls:/usr/local/apache2/tls
+      # Kendi sertifikanız için (.env içinde TLS_SERTIFIKA/TLS_ANAHTAR yollarını verin):
+      # - ./sertifika:/sertifika:ro
+    depends_on:
+      uygulama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/saglik.txt"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
 
 volumes:
-  mysql_veri:
+  # Yeni ad: eski geliştirme volume'ü (mysql_veri) ile çakışmaz.
+  mysql-veri:
+  apache-tls:
