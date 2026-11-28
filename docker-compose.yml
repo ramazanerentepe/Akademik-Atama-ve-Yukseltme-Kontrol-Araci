@@ -53,6 +53,7 @@ services:
       ADMIN_EPOSTA: ${ADMIN_EPOSTA:?ADMIN_EPOSTA .env içinde tanımlı olmalı}
       ADMIN_SIFRE: ${ADMIN_SIFRE:?ADMIN_SIFRE .env içinde tanımlı olmalı}
       ADMIN_SIFRE_SIFIRLA: ${ADMIN_SIFRE_SIFIRLA:-}
+      JWT_SURE: ${JWT_SURE:-8h}
       # Önünde tek bir vekil (apache) var: deneme sınırları gerçek istemci IP'sine göre çalışır.
       GUVENILIR_VEKIL: "1"
     # Port yayımlanmaz: yalnızca compose iç ağından (apache) erişilir.
@@ -87,7 +88,9 @@ services:
       # - ./sertifika:/sertifika:ro
     depends_on:
       uygulama:
+        # Uygulama yeniden oluşturulursa apache de yeniden başlar (vekil yeni IP'yi çözsün).
         condition: service_healthy
+        restart: true
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/saglik.txt"]
       interval: 10s
