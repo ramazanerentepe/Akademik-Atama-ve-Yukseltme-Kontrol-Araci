@@ -1,0 +1,371 @@
+/*
+ * Yönetim paneli: lacivert üst çubuk, geniş ekranda kalıcı yan menü, dar ekranda açılır menü;
+ * giriş kartı ve katsayı düzenleyicilerinin sayfaya özgü görünümü.
+ */
+
+/* ---------- Üst çubuk ---------- */
+
+.admin-ust__ic {
+  padding-inline: var(--a-4);
+  flex-wrap: nowrap;
+}
+
+.admin-menu-dugmesi {
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.admin-menu-dugmesi:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Gövde ve yan menü ---------- */
+
+.admin-govde {
+  flex: 1 0 auto;
+  display: flex;
+  min-width: 0;
+}
+
+.admin-yan {
+  flex-shrink: 0;
+  width: 240px;
+  border-right: 1px solid var(--cizgi);
+  background: var(--yuzey);
+}
+
+.admin-menu {
+  list-style: none;
+  margin: 0;
+  padding: var(--a-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-menu--alt {
+  border-top: 1px solid var(--cizgi);
+}
+
+.admin-menu__oge {
+  display: flex;
+  align-items: center;
+  gap: var(--a-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--a-2) var(--a-3);
+  border: 0;
+  border-radius: var(--kose-kucuk);
+  background: none;
+  color: var(--metin);
+  font-size: var(--boyut-ufak);
+  font-weight: var(--kalinlik-orta);
+  text-align: left;
+  text-decoration: none;
+}
+
+.admin-menu__oge:hover {
+  background: var(--yuzey-gri);
+  color: var(--metin);
+}
+
+.admin-menu__oge .ikon {
+  color: var(--metin-soluk);
+}
+
+.admin-menu__oge[aria-current='page'] {
+  background: var(--lacivert-acik);
+  color: var(--lacivert);
+  font-weight: var(--kalinlik-kalin);
+}
+
+.admin-menu__oge[aria-current='page'] .ikon {
+  color: var(--lacivert);
+}
+
+.admin-icerik {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--a-4);
+}
+
+@media (min-width: 900px) {
+  .admin-menu-dugmesi {
+    display: none;
+  }
+
+  .admin-icerik {
+    padding: var(--a-6);
+  }
+
+  .admin-yan {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    min-height: calc(100vh - 64px);
+  }
+}
+
+/* Dar ekranda menü üst çubuğun altında açılır */
+@media (max-width: 899.98px) {
+  .admin-govde {
+    flex-direction: column;
+  }
+
+  .admin-yan {
+    display: none;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--cizgi);
+    box-shadow: var(--golge-2);
+  }
+
+  .admin-govde--menu-acik .admin-yan {
+    display: block;
+  }
+}
+
+/* ---------- Sayfa başlığı ve ortak öğeler ---------- */
+
+.admin-baslik__cip {
+  margin-top: var(--a-1);
+}
+
+.admin-bilgi-cipi {
+  border-color: var(--bilgi);
+  color: var(--bilgi-koyu);
+}
+
+.admin-dar {
+  max-width: 480px;
+}
+
+.admin-degisiklik-listesi {
+  padding-left: var(--a-5);
+  color: var(--metin);
+  font-size: var(--boyut-ufak);
+}
+
+.admin-bolum-basligi {
+  margin-bottom: var(--a-2);
+}
+
+/* Uzun tablolarda başlık yapışkan kalır */
+.admin-tablo-kap {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-kucuk);
+  background: var(--yuzey);
+}
+
+.admin-tablo-kap .tablo thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--yuzey);
+  font-weight: var(--kalinlik-kalin);
+}
+
+.admin-tablo-kap .tablo tbody tr:nth-of-type(even) td {
+  background: var(--zemin);
+}
+
+.tablo td.admin-orta {
+  vertical-align: middle;
+}
+
+.admin-pasif {
+  opacity: 0.6;
+}
+
+.admin-sayi-girdisi {
+  width: 110px;
+  max-width: 100%;
+}
+
+.admin-sayi-girdisi--genis {
+  width: 130px;
+}
+
+.admin-sayi-girdisi .alan__girdi {
+  min-height: 36px;
+  padding-block: 0.25rem;
+}
+
+.admin-sayi-girdisi.alan__kutu {
+  min-height: 38px;
+}
+
+.alan__girdi[readonly] {
+  color: var(--metin-soluk);
+}
+
+.admin-durum {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-2);
+}
+
+.admin-arama {
+  max-width: 360px;
+}
+
+.admin-secimler {
+  display: grid;
+  gap: var(--a-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+  .admin-secimler {
+    grid-template-columns: repeat(2, minmax(0, 280px));
+  }
+}
+
+/* ---------- Sayısal parametre düzenleyici ---------- */
+
+.parametre-duzenleyici__alanlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-3) var(--a-4);
+}
+
+.parametre-duzenleyici__alan {
+  width: 160px;
+  max-width: 100%;
+}
+
+.parametre-duzenleyici__alan .alan__kutu {
+  min-height: 38px;
+}
+
+.parametre-duzenleyici__alan .alan__girdi {
+  min-height: 36px;
+  padding-block: 0.25rem;
+}
+
+.parametre-duzenleyici .alan__etiket {
+  overflow-wrap: anywhere;
+  font-weight: var(--kalinlik-orta);
+}
+
+.admin-parametre-satiri td {
+  padding-block: var(--a-3);
+  background: var(--yuzey-gri);
+}
+
+/* ---------- Koşullar ---------- */
+
+.kosul-karti[data-derinlik='1'] {
+  margin-left: var(--a-6);
+}
+
+.kosul-karti[data-derinlik='2'] {
+  margin-left: calc(var(--a-6) * 2);
+}
+
+.kosul-karti[data-derinlik='3'] {
+  margin-left: calc(var(--a-6) * 3);
+}
+
+@media (max-width: 599.98px) {
+  .kosul-karti[data-derinlik='1'] {
+    margin-left: var(--a-3);
+  }
+
+  .kosul-karti[data-derinlik='2'] {
+    margin-left: var(--a-5);
+  }
+
+  .kosul-karti[data-derinlik='3'] {
+    margin-left: var(--a-6);
+  }
+}
+
+.kosul-sablonu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--a-2) var(--a-3);
+}
+
+.kosul-sablonu .alan {
+  flex: 1 1 280px;
+}
+
+.kosul-sablonu textarea.alan__girdi {
+  min-height: 64px;
+  resize: vertical;
+}
+
+/* ---------- Dar ekranda tablolar ---------- */
+
+@media (max-width: 599.98px) {
+  .admin-tablo-kap {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .admin-tablo-kap .tablo thead th {
+    position: static;
+  }
+
+  .admin-tablo-kap .tablo tbody tr:nth-of-type(even) td {
+    background: none;
+  }
+
+  .tablo--yigin .admin-bos-hucre {
+    display: none;
+  }
+
+  .tablo--yigin td.admin-orta {
+    padding-block: var(--a-1);
+  }
+
+  .admin-parametre-satiri td {
+    padding: var(--a-3);
+    border-radius: var(--kose-kucuk);
+  }
+}
+
+/* ---------- Giriş ---------- */
+
+.admin-giris {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--a-4);
+}
+
+.admin-giris__kart {
+  width: 100%;
+  max-width: 420px;
+}
+
+.admin-giris__marka {
+  color: var(--lacivert);
+  font-weight: var(--kalinlik-kalin);
+  text-align: center;
+}
+
+.admin-giris__baslik {
+  text-align: center;
+}
+
+.admin-giris__geri {
+  align-self: center;
+}
+
+/* Kapalı anahtar soluk görünür (kendi hesabı, son aktif admin, işlem sürerken). */
+.admin-icerik .anahtar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-kod {
+  white-space: nowrap;
+}

@@ -10,21 +10,22 @@ const kapanislar = new WeakMap();
 
 /**
  * @param {HTMLDialogElement} pencere
- * @param {{ onKapat?: () => void, odakGeri?: boolean }} [secenekler]
+ * @param {{ onKapat?: () => void, odakGeri?: boolean, kapanabilir?: () => boolean }} [secenekler]
  *   `onKapat` her kapanışta (düğme, Esc, arka plan) bir kez çağrılır; `odakGeri: false` odağı geri vermez.
+ *   `kapanabilir` false dönerse Esc ve arka plana tıklama pencereyi kapatmaz (düğmeler yine kapatabilir).
  */
-export function pencereAc(pencere, { onKapat, odakGeri = true } = {}) {
+export function pencereAc(pencere, { onKapat, odakGeri = true, kapanabilir = () => true } = {}) {
   if (kapanislar.has(pencere)) return;
   const onceki = /** @type {HTMLElement|null} */ (document.activeElement);
 
   /** @param {Event} olay */
   const iptal = (olay) => {
     olay.preventDefault();
-    pencereKapat(pencere);
+    if (kapanabilir()) pencereKapat(pencere);
   };
   /** @param {MouseEvent} olay */
   const arkaPlan = (olay) => {
-    if (olay.target !== pencere) return;
+    if (olay.target !== pencere || !kapanabilir()) return;
     const kutu = pencere.getBoundingClientRect();
     const disarida =
       olay.clientX < kutu.left || olay.clientX > kutu.right || olay.clientY < kutu.top || olay.clientY > kutu.bottom;

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3a68">
+  <meta name="robots" content="noindex">
+  <title>Yönetim girişi · Akademik Puan Hesaplayıcı</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/temel.css">
+  <link rel="stylesheet" href="/css/duzen.css">
+  <link rel="stylesheet" href="/css/bilesenler.css">
+  <link rel="stylesheet" href="/css/sayfalar/admin.css">
+  <script type="module" src="/js/admin/giris.js"></script>
+</head>
+<body>
+  <main class="admin-giris" id="ana-icerik">
+    <form class="kart admin-giris__kart yigin" id="giris-formu" aria-labelledby="giris-baslik">
+      <p class="admin-giris__marka">Akademik Puan Hesaplayıcı</p>
+      <h1 class="baslik-2 admin-giris__baslik" id="giris-baslik">Yönetim girişi</h1>
+      <div id="giris-iletisi" hidden></div>
+      <div class="alan">
+        <label class="alan__etiket" for="eposta">E-posta <span class="alan__zorunlu" aria-hidden="true">*</span></label>
+        <div class="alan__kutu">
+          <input class="alan__girdi" id="eposta" name="eposta" type="email" autocomplete="username" required>
+        </div>
+      </div>
+      <div class="alan">
+        <label class="alan__etiket" for="sifre">Şifre <span class="alan__zorunlu" aria-hidden="true">*</span></label>
+        <div class="alan__kutu">
+          <input class="alan__girdi" id="sifre" name="sifre" type="password" autocomplete="current-password" required>
+        </div>
+      </div>
+      <button type="submit" class="dugme dugme--ana" id="giris-dugmesi">Giriş yap</button>
+      <a class="kucuk admin-giris__geri" href="/">Siteye dön</a>
+    </form>
+  </main>
+</body>
+</html>
