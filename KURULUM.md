@@ -36,6 +36,7 @@ docker compose ps
 | `SUNUCU_ALAN_ADI` | hayır | Sitenin dışarıdan görünen adı: alan adı, IPv4 ya da IPv6 (port içermez). Verilirse yönlendirmede sabit kullanılır ve kendinden imzalı sertifikaya eklenir |
 | `TLS_SERTIFIKA`, `TLS_ANAHTAR` | hayır | Kendi sertifikanız (ikisi birlikte verilmeli) |
 | `MYSQL_YEREL_PORT` | hayır | MySQL'in `127.0.0.1` üzerinde yayımlandığı port, varsayılan `3307` |
+| `REDIS_SIFRE` | evet | Redis parolası (uygulama bununla bağlanır). Üretim: `openssl rand -hex 24`. `"` ve `` içermemeli. Değiştirince `docker compose up -d --force-recreate redis uygulama` |
 
 Zorunlu değişkenlerden biri eksikse `docker compose` açıklayıcı bir hata verir ve servisler başlamaz.
 
@@ -57,10 +58,11 @@ Zorunlu değişkenlerden biri eksikse `docker compose` açıklayıcı bir hata v
 | Servis | Beklenen |
 |---|---|
 | `mysql` | `Up (healthy)` |
+| `redis` | `Up (healthy)` |
 | `uygulama` | `Up (healthy)` |
 | `apache` | `Up (healthy)` |
 
-Servisler `depends_on: service_healthy` ile sırayla başlar: önce mysql, sonra uygulama, en son apache. Site: <https://localhost:8443>.
+Servisler `depends_on: service_healthy` ile sırayla başlar: önce mysql ve redis, sonra uygulama, en son apache. Site: <https://localhost:8443>.
 
 ## HTTPS ve sertifika
 
@@ -116,7 +118,44 @@ Başka bir ters vekil (nginx, Traefik, bulut yük dengeleyici vb.) kullanıyorsa
   ```
   Bu bayrak açık kaldığı sürece her açılışta şifre sıfırlanır; uygulama bunu günlüğe uyarı olarak yazar.
 - Şifre kuralı: 12-200 karakter ve en fazla 72 bayt (Türkçe karakterler 2 bayt sayılır), harf ve rakam içermeli, e-postayla aynı olamaz.
-- Girişte 15 dakikada en fazla 10 başarısız deneme yapılabilir; aşılırsa `429` döner.
+- Girişte 15 dakikada en fazla 10 başarısız deneme yapılabilir; aşılırsa `429` döner. Sayaçlar Redis'tedir; uygulama yeniden başlasa da sıfırlanmaz.
+
+## Redis
+
+Redis (`redis:7.4.10-alpine`) üç iş yapar. Hiçbiri kalıcı veri değildir; silinirse yalnızca önbellek soğur ve sayaçlar sıfırlanır.
+
+| Anahtar | Ne için | Ömrü |
+|---|---|---|
+| `kural-seti:v1` | `GET /api/kural-seti` yanıtı (JSON). Yanıtta `X-Onbellek: HIT` (Redis'ten), `MISS` (veritabanından kurulup yazıldı) ya da `KAPALI` (Redis kullanılamadı) başlığı görünür | 10 dk; her admin yazmasından (puan, faaliyet, Ek-1, tavan, koşul) sonra silinir |
+| `admin:<id>` | Admin oturum doğrulaması (aktif mi, oturum sürümü, e-posta). Her yönetim isteğinde veritabanına gitmemek için | 60 sn; şifre değişimi, pasifleştirme/etkinleştirme ve `ADMIN_SIFRE_SIFIRLA` sonrası silinir, eski belirteçler hemen düşer |
+| `sinir:giris:*`, `sinir:yazma:*`, `sinir:sifre:*` | Deneme sınırı sayaçları (giriş, admin yazma, şifre değiştirme) | Sınır penceresi (1-15 dk) |
+
+Admin kural seti ucu (`/api/admin/kural-seti`) önbelleği hiç kullanmaz; panel her zaman veritabanındaki güncel değeri görür.
+
+- **Şifre:** `REDIS_SIFRE` zorunludur; Redis şifresiz bağlantıyı reddeder. Şifre komut satırına yazılmaz (`ps` ya da `docker top` çıktısında görünmez); konteyner açılışta yapılandırmayı standart girdiden okur. Port host'a yayımlanmaz, yalnızca compose iç ağından erişilir. Kendi bilgisayarınızdan bağlanmak isterseniz `docker-compose.yml` içindeki yorum satırındaki `127.0.0.1:6379` bağlamasını açın.
+- **Kalıcılık:** AOF açıktır (`redis-veri` volume'ü); Redis yeniden başlayınca sayaçlar ve önbellek korunur. Bellek sınırı 64 MB'tır (`volatile-lru`).
+- **Açılış:** Uygulama, Redis'e 60 saniyeye kadar bağlanmayı bekler; bağlanamazsa hata verip çıkar (compose yeniden başlatır).
+- **Kesinti davranışı** (Redis durduğunda ya da erişilemediğinde; uygulama bağlantıyı kendiliğinden yeniler):
+  - Herkese açık site ve `GET /api/kural-seti` çalışmaya devam eder (veritabanından, `X-Onbellek: KAPALI`).
+  - Admin oturum doğrulaması veritabanına düşer; yönetim uçlarının okumaları çalışır.
+  - **Giriş, şifre değiştirme ve admin yazma uçları `503 { "hata": "Hizmet geçici olarak kullanılamıyor" }` verir.** Sayaç tutulamazken isteği geçirmek, saldırganın Redis'i düşürerek deneme sınırını aşmasına izin verirdi; bu yüzden bu uçlar kapalı kalır (fail-closed).
+  - Kesinti sırasında yapılan bir şifre değişimi ya da kural seti yazması, Redis dönünce eski anahtarı silemeyebilir; eski değer en çok TTL kadar (admin 60 sn, kural seti 10 dk) kalır. Gerekirse aşağıdaki sıfırlamayı kullanın.
+  - `GET /api/saglik` (kapsayıcı sağlık denetimi) Redis'e bakmaz, kesintide uygulama `healthy` kalır. Bağımlılık durumunu `GET /api/saglik/hazir` gösterir: veritabanı yanıt vermezse `503`; Redis kesikse `200` ve `"redis": "hata"`.
+
+İnceleme ve sıfırlama:
+
+```bash
+# Redis konsolu (şifre komut satırına yazılmaz; konteynerin kendi ortam değişkeni kullanılır)
+docker compose exec redis sh -c 'REDISCLI_AUTH="$REDIS_SIFRE" redis-cli'
+# tek komutla anahtarları listeleme:
+docker compose exec redis sh -c 'REDISCLI_AUTH="$REDIS_SIFRE" redis-cli --no-auth-warning KEYS "*"'
+# yalnızca kural seti önbelleğini sil (ör. veritabanını doğrudan değiştirdiyseniz):
+docker compose exec redis sh -c 'REDISCLI_AUTH="$REDIS_SIFRE" redis-cli --no-auth-warning DEL kural-seti:v1'
+# TÜM Redis verisini sil (önbellek soğur, deneme sayaçları ve admin doğrulama önbelleği sıfırlanır):
+docker compose exec redis sh -c 'REDISCLI_AUTH="$REDIS_SIFRE" redis-cli --no-auth-warning FLUSHALL'
+```
+
+**Dikkat:** `FLUSHALL` tüm giriş/şifre deneme sayaçlarını da sıfırlar; saldırı altındaysanız sınırlar baştan başlar. Veritabanındaki verilere dokunmaz.
 
 ## Veritabanı
 
@@ -167,7 +206,7 @@ Veriler `mysql-veri` volume'ünde kalır; `db/init` yeniden çalışmaz.
 
 ### Eski kurulumlardan veri taşıma
 
-Önceki sürümler iki biçimde çalışıyordu: (a) yalnızca MySQL çalıştıran eski geliştirme compose'u, (b) tek konteynerde MySQL + API + arayüz. Yeni yapı bunlardan **veri taşımaz**; yeni volume'ler (`mysql-veri`, `apache-tls`) sıfırdan oluşur ve eski veriler kullanılmaz.
+Önceki sürümler iki biçimde çalışıyordu: (a) yalnızca MySQL çalıştıran eski geliştirme compose'u, (b) tek konteynerde MySQL + API + arayüz. Yeni yapı bunlardan **veri taşımaz**; yeni volume'ler (`mysql-veri`, `redis-veri`, `apache-tls`) sıfırdan oluşur ve eski veriler kullanılmaz.
 
 - Panelde katsayı değiştirmediyseniz yapılacak bir şey yok; yeni kurulum yönetmeliğin ilk değerlerini yükler.
 - Panelde katsayı değişikliği yaptıysanız, **eski veritabanı hâlâ duruyorken** kural tablolarını dışa aktarıp yenisine yükleyebilirsiniz. Eski ve yeni şemalar birebir aynıdır (iki tarafta `SHOW CREATE TABLE` çıktısıyla doğrulandı); bu yüzden `--no-create-info` ile yalnızca veri aktarılır.
@@ -229,6 +268,7 @@ Volume'ü silmek geri alınamaz.
   ```bash
   docker compose ps
   docker compose logs mysql
+  docker compose logs redis
   docker compose logs uygulama
   docker compose logs apache
   ```
@@ -238,4 +278,5 @@ Volume'ü silmek geri alınamaz.
 - **Apache başlamıyor, günlükte `HATA:` satırı var:** `SUNUCU_ALAN_ADI`, `HTTPS_DIS_PORT` ya da TLS değişkenlerinden biri geçersizdir; hata iletisi hangisi olduğunu söyler.
 - **Sayfada "Hizmete ulaşılamıyor" görünüyor ya da `/api` 5xx veriyor:** HTML sayfaları statiktir, uygulama kapalıyken de açılır; uygulama servisi çalışmıyor ya da henüz hazır değilse veri yüklenemez. `docker compose ps` ve `docker compose logs uygulama` ile bakın. (`/hata/503.html` yalnızca yedek bakım sayfasıdır.)
 - **`bash\r: No such file or directory`:** Windows'ta Git satır sonlarını CRLF'ye çevirmiş. Depodaki `.gitattributes` bunu önler; dosyayı LF olarak kaydedip yeniden derleyin.
-- **Admin girişinde "Çok fazla deneme":** 15 dakika bekleyin.
+- **Admin girişinde "Çok fazla deneme":** 15 dakika bekleyin. Acil durumda sayacı silmek için Redis bölümündeki sıfırlamaya bakın.
+- **`503 Hizmet geçici olarak kullanılamıyor` (giriş ya da yazma):** Redis erişilemiyor. `docker compose ps` ve `docker compose logs redis uygulama` ile bakın; Redis dönünce kendiliğinden düzelir.

@@ -25,7 +25,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-İlk açılış birkaç dakika sürebilir (imajlar derlenir, MySQL kurulur, kural seti yüklenir). Üç servis de `healthy` olunca site hazırdır.
+İlk açılış birkaç dakika sürebilir (imajlar derlenir, MySQL kurulur, kural seti yüklenir). Dört servis de `healthy` olunca site hazırdır.
 
 ## Site nasıl kullanılır
 
@@ -52,14 +52,14 @@ Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Kendi sertifik
 ## Klasör yapısı
 
 ```
-docker-compose.yml     üç servis: mysql, uygulama, apache
+docker-compose.yml     dört servis: mysql, redis, uygulama, apache
 .env.example           ortam değişkenleri şablonu (.env olarak kopyalanır)
 apache/                Apache imajı, yapılandırma (HTTPS, başlıklar, /api vekili) ve baslat.sh
 db/init/               01_sema.sql (şema), 02_kural_seti.sql (yönetmelik değerleri); yalnızca ilk açılışta yüklenir
 frontend/              Apache'nin sunduğu statik site (düz HTML, CSS, ES modülleri; derleme yok)
   js/hesaplama/        puanlama, tavan ve koşul motoru (saf JavaScript)
   admin/               admin paneli sayfaları
-uygulama/              Node.js (Express + mysql2) API: kural seti ve admin uçları
+uygulama/              Node.js (Express + mysql2 + redis) API: kural seti ve admin uçları
   src/                 routes, controllers, services, repositories, middleware
   test/                API testleri
 test/                  kök testleri (vitest): hesaplama/ ve frontend/ (jsdom)
@@ -70,12 +70,15 @@ test/                  kök testleri (vitest): hesaplama/ ve frontend/ (jsdom)
 ```
 tarayıcı --HTTPS--> apache --statik--> frontend/
                       |
-                      +-- /api/* --> uygulama (Node, iç ağ) --> mysql
+                      +-- /api/* --> uygulama (Node, iç ağ) --> mysql   (kalıcı veri)
+                                          |
+                                          +-----------------> redis   (önbellek + sayaçlar)
 ```
 
 - **apache** TLS'i sonlandırır, güvenlik başlıklarını (CSP, HSTS vb.) ekler, statik siteyi sunar ve `/api/` isteklerini uygulamaya iletir. Dışarıya açılan tek web servisidir.
 - **uygulama** port yayımlamaz; yalnızca compose iç ağından erişilir. Yetkisiz kullanıcıyla çalışır.
 - **mysql** kural setini ve admin hesaplarını tutar. Yalnızca `127.0.0.1` üzerinden dışarı açılır.
+- **redis** yalnızca önbellek ve sayaç deposudur (kural seti önbelleği, deneme sınırı sayaçları, admin oturum doğrulama önbelleği); kalıcı veri tutmaz, şifrelidir ve host'a port yayımlamaz. Kesintide site çalışmaya devam eder (ayrıntı: [KURULUM.md](KURULUM.md#redis)).
 - Kullanıcının girdiği faaliyetler hiçbir serviste saklanmaz.
 
 ## Test verileri
