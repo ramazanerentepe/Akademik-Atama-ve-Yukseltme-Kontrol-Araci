@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { URL as NodeURL, fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { baslat as girisBaslat, donusAdresi } from '../../frontend/js/admin/giris.js';
 import { baslat as tavanlarBaslat } from '../../frontend/js/admin/tavanlar.js';
@@ -187,6 +189,32 @@ describe('Koruma ve yönetim düzeni', () => {
     const { git } = await adminSayfasiAc('tavanlar', tavanlarBaslat);
     expect(git).toHaveBeenCalledWith('/admin/giris.html?sonra=%2Fadmin%2Ftavanlar.html');
     expect(fetchSahte).not.toHaveBeenCalled();
+  });
+
+  it('token yokken sayfa görünür yapılmaz; token varken data-oturum işareti eklenir', async () => {
+    vi.stubGlobal('fetch', vi.fn());
+    await adminSayfasiAc('tavanlar', tavanlarBaslat);
+    expect(document.documentElement.hasAttribute('data-oturum')).toBe(false);
+
+    sessionStorage.setItem(ANAHTAR, 'tok');
+    kuralSetiSunucusu();
+    await adminSayfasiAc('tavanlar', tavanlarBaslat);
+    expect(document.documentElement.hasAttribute('data-oturum')).toBe(true);
+
+    dugme('Çıkış').click();
+    expect(document.documentElement.hasAttribute('data-oturum')).toBe(false);
+  });
+
+  it('korumalı sayfalar oturum doğrulanana kadar gövdeyi gizler (içerik bir an görünmez)', () => {
+    const kok = fileURLToPath(new NodeURL('../../', import.meta.url));
+    const css = readFileSync(`${kok}frontend/css/sayfalar/admin.css`, 'utf8');
+    expect(css).toMatch(/html\[data-korumali\]:not\(\[data-oturum\]\)\s+body\s*\{\s*visibility:\s*hidden/);
+    for (const ad of ['index', 'ek1', 'tavanlar', 'kosullar', 'adminler', 'hesabim']) {
+      const html = readFileSync(`${kok}frontend/admin/${ad}.html`, 'utf8');
+      expect(html, ad).toMatch(/<html lang="tr" data-korumali>/);
+      expect(html, ad).toMatch(/sayfalar\/admin\.css/);
+    }
+    expect(readFileSync(`${kok}frontend/admin/giris.html`, 'utf8')).not.toMatch(/data-korumali/);
   });
 
   it('menüde bölümler, Siteye dön ve Çıkış bulunur; etkin sayfa aria-current taşır', async () => {

@@ -12,6 +12,7 @@ export function adminOrtaminiSifirla() {
   duzenleriKapat();
   dinlemeleriBirak();
   adminOturumunuSifirla();
+  document.documentElement.removeAttribute('data-oturum');
   window.history.replaceState(null, '', '/');
 }
 

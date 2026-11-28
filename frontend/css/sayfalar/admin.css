@@ -1,3 +1,9 @@
+/* Korumalı yönetim sayfaları oturum doğrulanana kadar çizilmez: token yokken giriş sayfasına
+   yönlendirilirken içerik bir an bile görünmesin. duzen.js oturum varsa <html>'e data-oturum ekler. */
+html[data-korumali]:not([data-oturum]) body {
+  visibility: hidden;
+}
+
 /*
  * Yönetim paneli: lacivert üst çubuk, geniş ekranda kalıcı yan menü, dar ekranda açılır menü;
  * giriş kartı ve katsayı düzenleyicilerinin sayfaya özgü görünümü.

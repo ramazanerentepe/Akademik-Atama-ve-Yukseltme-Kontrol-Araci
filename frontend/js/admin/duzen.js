@@ -76,6 +76,8 @@ export function adminDuzeniBaslat({ git = varsayilanGit } = {}) {
     git(girisAdresi({ sonra: buSayfa() }));
     return null;
   }
+  // Oturum var: korumalı sayfa artık çizilebilir (CSS, bu işaret gelene kadar gövdeyi gizler).
+  document.documentElement.setAttribute('data-oturum', '');
 
   const kaydedilmemis = kaydedilmemisDeposuOlustur();
   const denetim = new AbortController();
@@ -86,6 +88,7 @@ export function adminDuzeniBaslat({ git = varsayilanGit } = {}) {
 
   /** Önceki adminin verisi sayfada (ve geri tuşu önbelleğinde) kalmasın. */
   function icerigiTemizle() {
+    document.documentElement.removeAttribute('data-oturum');
     icerik?.replaceChildren();
   }
 
