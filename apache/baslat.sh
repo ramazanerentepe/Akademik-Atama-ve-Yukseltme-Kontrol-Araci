@@ -47,6 +47,10 @@ HTTPS_DIS_PORT=${HTTPS_DIS_PORT:-443}
 case $HTTPS_DIS_PORT in
   ''|*[!0-9]*) hata "HTTPS_DIS_PORT 1-65535 arasında bir tamsayı olmalı." ;;
 esac
+# Baştaki sıfır sekizlik yorumlanabilir (0443, 08443); açıkça reddedilir.
+case $HTTPS_DIS_PORT in
+  0*) hata "HTTPS_DIS_PORT baştaki sıfırla başlayamaz (örn. 443, 8443)." ;;
+esac
 [ "${#HTTPS_DIS_PORT}" -le 5 ] && [ "$HTTPS_DIS_PORT" -ge 1 ] && [ "$HTTPS_DIS_PORT" -le 65535 ] \
   || hata "HTTPS_DIS_PORT 1-65535 arasında bir tamsayı olmalı."
 HTTPS_DIS_PORT=$((HTTPS_DIS_PORT + 0))
