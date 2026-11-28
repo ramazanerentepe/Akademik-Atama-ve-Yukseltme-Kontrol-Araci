@@ -8,7 +8,7 @@ import mysql from 'mysql2/promise';
  * @returns {import('mysql2/promise').Pool}
  */
 export function havuzOlustur(db) {
-  return mysql.createPool({
+  const havuz = mysql.createPool({
     host: db.host,
     port: db.port,
     user: db.kullanici,
@@ -19,6 +19,20 @@ export function havuzOlustur(db) {
     decimalNumbers: true,
     waitForConnections: true,
     connectionLimit: 10,
+  });
+  utcOturumu(havuz);
+  return havuz;
+}
+
+/**
+ * Havuzun açtığı her bağlantının oturum saat dilimini UTC yapar (NOW() ve TIMESTAMP dönüşümleri
+ * sunucu ayarından bağımsız olsun). Olay bağlantı kullanıcıya verilmeden önce tetiklenir ve
+ * sorgular bağlantıda sıraya girdiği için SET her zaman ilk çalışır.
+ * @param {{ pool: { on: (olay: string, fn: (baglanti: any) => void) => any } }} havuz mysql2/promise havuzu (alttaki havuz kullanılır)
+ */
+export function utcOturumu(havuz) {
+  havuz.pool.on('connection', (baglanti) => {
+    baglanti.query("SET time_zone = '+00:00'");
   });
 }
 

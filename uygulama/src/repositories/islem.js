@@ -10,7 +10,14 @@ const BAGLANTI_KODLARI = new Set([
   'EHOSTUNREACH',
   'PROTOCOL_CONNECTION_LOST',
   'ER_SERVER_SHUTDOWN',
+  'ER_CON_COUNT_ERROR',
 ]);
+
+const YARIS_KODLARI = new Set(['ER_LOCK_DEADLOCK', 'ER_LOCK_WAIT_TIMEOUT']);
+const MESGUL_MESAJI = 'Veritabanı meşgul, lütfen tekrar deneyin';
+
+/** mysql2 kapanmış havuz için kodsuz hata verir. */
+const havuzKapali = (/** @type {any} */ hata) => hata instanceof Error && hata.message === 'Pool is closed.';
 
 /**
  * Bağlantı hatalarını 503'e çevirir, diğerlerini olduğu gibi bırakır.
@@ -19,7 +26,8 @@ const BAGLANTI_KODLARI = new Set([
  */
 export function hataCevir(hata) {
   if (hata instanceof HttpHatasi) return hata;
-  if (BAGLANTI_KODLARI.has(hata?.code)) return new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
+  if (YARIS_KODLARI.has(hata?.code)) return new HttpHatasi(503, MESGUL_MESAJI);
+  if (BAGLANTI_KODLARI.has(hata?.code) || havuzKapali(hata)) return new HttpHatasi(503, 'Veritabanına ulaşılamıyor');
   return hata;
 }
 
@@ -41,6 +49,8 @@ export async function sorgula(db, sql, parametreler = []) {
 
 /**
  * `fn`'i tek transaction içinde çalıştırır: hata olursa geri alır, yoksa onaylar.
+ * Kilitlenme (deadlock) ya da kilit bekleme zaman aşımı olursa işlem bir kez daha denenir;
+ * ikinci deneme de başarısız olursa 503 döner. `fn` bu yüzden iki kez çalışabilir.
  * `db` zaten bir işlem bağlantısıysa (getConnection yok) yeni transaction açmaz, iç içe çağrı güvenlidir.
  * @template T
  * @param {any} db havuz ya da bağlantı
@@ -49,13 +59,27 @@ export async function sorgula(db, sql, parametreler = []) {
  */
 export async function islem(db, fn) {
   if (typeof db.getConnection !== 'function') return fn(db);
-  /** @type {any} */
-  let baglanti;
   try {
-    baglanti = await db.getConnection();
+    return await tekIslem(db, fn);
+  } catch (hata) {
+    if (!YARIS_KODLARI.has(/** @type {any} */ (hata)?.code)) throw hataCevir(hata);
+  }
+  try {
+    return await tekIslem(db, fn);
   } catch (hata) {
     throw hataCevir(hata);
   }
+}
+
+/**
+ * @template T
+ * @param {any} db
+ * @param {(baglanti: any) => Promise<T>} fn
+ * @returns {Promise<T>}
+ */
+async function tekIslem(db, fn) {
+  const baglanti = await db.getConnection();
+  let temiz = true;
   try {
     await baglanti.beginTransaction();
     const sonuc = await fn(baglanti);
@@ -65,10 +89,12 @@ export async function islem(db, fn) {
     try {
       await baglanti.rollback();
     } catch {
-      // Bağlantı kopmuş olabilir; asıl hata önemlidir.
+      // Geri alma başarısızsa bağlantının durumu belirsizdir; havuza geri verilmez.
+      temiz = false;
     }
-    throw hataCevir(hata);
+    throw hata;
   } finally {
-    baglanti.release();
+    if (temiz) baglanti.release();
+    else baglanti.destroy();
   }
 }

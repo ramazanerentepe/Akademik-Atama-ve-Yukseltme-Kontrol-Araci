@@ -4,6 +4,7 @@ import { havuzOlustur, veritabaniHazirBekle } from './config/db.js';
 import { depolariOlustur } from './repositories/index.js';
 import { adminBaslat } from './services/adminBaslatmaService.js';
 import { uygulamaOlustur } from './app.js';
+import { olumculHataIsleyicileriKur } from './utils/olumcul.js';
 
 /**
  * @param {string} mesaj
@@ -25,6 +26,22 @@ try {
 const havuz = havuzOlustur(ayarlar.db);
 const depolar = depolariOlustur(havuz);
 
+/** @type {import('node:http').Server | undefined} */
+let sunucu;
+// Beklenmeyen hata: logla, sunucu ve havuzu en çok 5 sn içinde kapat, 1 koduyla çık.
+olumculHataIsleyicileriKur({
+  kapat: async () => {
+    if (sunucu) {
+      const s = sunucu;
+      await new Promise((coz) => {
+        s.close(coz);
+        s.closeAllConnections();
+      });
+    }
+    await havuz.end();
+  },
+});
+
 try {
   await veritabaniHazirBekle(havuz);
   console.log('Veritabanı bağlantısı kuruldu');
@@ -35,7 +52,7 @@ try {
 }
 
 const app = uygulamaOlustur({ depolar, ayarlar });
-const sunucu = app.listen(ayarlar.port, () => {
+sunucu = app.listen(ayarlar.port, () => {
   console.log(`Uygulama ${ayarlar.port} portunda çalışıyor`);
 });
 
@@ -49,8 +66,8 @@ async function kapat(sinyal) {
   const zamanAsimi = setTimeout(() => process.exit(0), 5000);
   zamanAsimi.unref();
   await new Promise((coz) => {
-    sunucu.close(coz);
-    sunucu.closeIdleConnections();
+    /** @type {import('node:http').Server} */ (sunucu).close(coz);
+    /** @type {import('node:http').Server} */ (sunucu).closeIdleConnections();
   });
   try {
     await havuz.end();

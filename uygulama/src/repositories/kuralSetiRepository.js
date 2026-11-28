@@ -11,10 +11,10 @@ const json = (/** @type {any} */ d) => (d === undefined ? undefined : JSON.strin
  */
 export function kuralSetiRepository(db) {
   /** @returns {Promise<any>} */
-  async function ilkKuralSeti() {
+  async function ilkKuralSeti(kilitle = false) {
     const [ks] = await sorgula(
       db,
-      'SELECT id, ad, versiyon, yururluk_tarihi AS yururlukTarihi, guncelleme_tarihi AS guncellenmeTarihi FROM kural_setleri ORDER BY id ASC LIMIT 1',
+      `SELECT id, ad, versiyon, yururluk_tarihi AS yururlukTarihi, guncelleme_tarihi AS guncellenmeTarihi FROM kural_setleri ORDER BY id ASC LIMIT 1${kilitle ? ' FOR UPDATE' : ''}`,
     );
     if (!ks) throw new HttpHatasi(404, 'Kural seti bulunamadı');
     return ks;
@@ -42,9 +42,14 @@ export function kuralSetiRepository(db) {
   }
 
   return {
-    /** İlk kural setini ve bağlı tüm satırları döndürür (servislerin kullandığı satır biçimi). */
-    async satirlari() {
-      const kuralSeti = await ilkKuralSeti();
+    /**
+     * İlk kural setini ve bağlı tüm satırları döndürür (servislerin kullandığı satır biçimi).
+     * `kilitle` true ise kural seti satırı `SELECT ... FOR UPDATE` ile kilitlenir; transaction içinde
+     * okuma-değiştirme-yazma yapan yazarlar sıraya girer. Kilit transaction sonuna kadar sürer.
+     * @param {{ kilitle?: boolean }} [secenekler]
+     */
+    async satirlari({ kilitle = false } = {}) {
+      const kuralSeti = await ilkKuralSeti(kilitle);
       const k = [kuralSeti.id];
       const [kategoriler, turler, secenekler, yazarCarpanlari, tavanlar, kosullar, baslicaEserKurallari] = await Promise.all([
         sorgula(db, 'SELECT id, kural_seti_id AS kuralSetiId, kod, ad, sira FROM kategoriler WHERE kural_seti_id = ?', k),

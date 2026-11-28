@@ -1,5 +1,7 @@
 // @ts-check
 
+const EPOSTA_BICIMI = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 /**
  * GUVENILIR_VEKIL: 'false' kapalı, 'true' reddedilir (tüm X-Forwarded-For'a güvenmek olurdu),
  * sayı metni Number, diğer değerler (ör. 'loopback') metin kalır.
@@ -36,6 +38,10 @@ export function ayarlariOku(env = process.env) {
   }
   if (!env.DB_KULLANICI) throw new Error('DB_KULLANICI tanımlı değil');
   if (!env.DB_SIFRE) throw new Error('DB_SIFRE tanımlı değil');
+  const adminEposta = env.ADMIN_EPOSTA?.trim();
+  if (adminEposta && !EPOSTA_BICIMI.test(adminEposta)) {
+    throw new Error('ADMIN_EPOSTA geçerli bir e-posta adresi değil (örn. yonetici@ornek.com)');
+  }
   return {
     port: Number(env.UYGULAMA_PORT) || Number(env.PORT) || 8000,
     jwtGizli: env.JWT_GIZLI,

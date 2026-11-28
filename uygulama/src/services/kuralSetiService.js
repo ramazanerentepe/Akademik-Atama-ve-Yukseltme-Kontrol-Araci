@@ -51,12 +51,14 @@ export function kuralSetiService({ depolar, dogrula = kuralSetiniDogrula }) {
   const yonetimJsonu = async () => kuralSetiJsonu(await depolar.kuralSeti.satirlari(), { pasifleriDahilEt: true });
 
   /**
-   * Yazmayı tek işlemde yapar: değişiklik → dokunma → doğrulama; hata olursa geri alınır.
+   * Yazmayı tek işlemde yapar: kilitle+oku → değişiklik → dokunma → doğrulama; hata olursa geri alınır.
+   * Kural seti satırı işlemin başında FOR UPDATE ile kilitlenir; eşzamanlı iki yazar sıraya girer,
+   * böylece birleştirilen JSON parametreleri (okuma-değiştirme-yazma) birbirini ezmez.
    * @param {(d: any, satirlar: any) => Promise<void>} degistir
    */
   async function yaz(degistir) {
     await depolar.islem(async (/** @type {any} */ d) => {
-      await degistir(d.kuralSeti, await d.kuralSeti.satirlari());
+      await degistir(d.kuralSeti, await d.kuralSeti.satirlari({ kilitle: true }));
       await d.kuralSeti.dokun();
       dogrula(kuralSetiJsonu(await d.kuralSeti.satirlari(), { pasifleriDahilEt: true }));
     });

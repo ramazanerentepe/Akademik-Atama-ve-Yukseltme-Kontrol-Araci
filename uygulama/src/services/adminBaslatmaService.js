@@ -3,6 +3,8 @@ import bcrypt from 'bcryptjs';
 import { sifreHatasi, ZAYIF_ADMIN_SIFRE_UYARISI } from './sifreKurali.js';
 
 const BCRYPT_MALIYETI = 10;
+export const SIFIRLAMA_UYARISI =
+  'UYARI: Admin şifresi sıfırlandı; ADMIN_SIFRE_SIFIRLA değişkenini kaldırıp yeniden başlatın (aksi halde her açılışta sıfırlanır).';
 
 /**
  * ADMIN_EPOSTA / ADMIN_SIFRE ile gelen admin hesabını uygular.
@@ -28,6 +30,7 @@ export async function adminBaslat(depolar, { eposta: ham, sifre, sifirla = false
   const sifreHash = await bcrypt.hash(sifre, BCRYPT_MALIYETI);
   if (mevcut) {
     await depolar.admin.sifirla(mevcut.id, sifreHash);
+    console.warn(SIFIRLAMA_UYARISI);
     return 'sifirlandi';
   }
   await depolar.admin.olustur({ adSoyad: 'Yönetici', eposta, sifreHash });
