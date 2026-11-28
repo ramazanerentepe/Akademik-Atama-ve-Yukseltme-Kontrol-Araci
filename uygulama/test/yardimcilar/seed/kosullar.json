@@ -1,0 +1,1684 @@
+[
+  {
+    "id": 1,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": null,
+    "ustKosulId": null,
+    "maddeNo": "7",
+    "sira": 0,
+    "tip": "BIRINDEN_BIRI",
+    "aciklama": "Bu atama / yükseltme döneminde, önceki bir dönemde kullanılmamış şu faaliyetlerden en az biri: 7.1 sanayi işbirliği yayını, 7.2 en az altı ay post-doktora, 7.3 Ar-Ge projesi",
+    "parametreler": {},
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için seçeneklerden en az biri sağlanmalıdır."
+  },
+  {
+    "id": 2,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": null,
+    "ustKosulId": 1,
+    "maddeNo": "7.1",
+    "sira": 1,
+    "tip": "BEYAN",
+    "aciklama": "Sanayi, üniversite dışı kamu kurumu ya da meslek odası işbirliğiyle, yazarlarından en az biri o kuruluşta çalışan A-1a, A-1b, A-2a, A-2b, A-3a ya da A-3b yayını",
+    "parametreler": {
+      "beyanKodu": "SANAYI_ISBIRLIGI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 3,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": null,
+    "ustKosulId": 1,
+    "maddeNo": "7.2",
+    "sira": 2,
+    "tip": "BEYAN",
+    "aciklama": "Yurt dışında ya da yurt içindeki araştırma / teknik üniversitelerden birinde yapılan post-doktora süresi, ay olarak: en az 6",
+    "parametreler": {
+      "beyanKodu": "POSTDOK_AY",
+      "beklenen": {
+        "min": 6
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli süre {gerekli} ay, beyan ettiğiniz süre {mevcut} ay."
+  },
+  {
+    "id": 4,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": null,
+    "ustKosulId": 1,
+    "maddeNo": "7.3",
+    "sira": 3,
+    "tip": "BEYAN",
+    "aciklama": "TÜBİTAK / TÜSEB / AB / TUB kaynaklı Ar-Ge ya da BAP Öncelikli Alan projesinde yürütücü / araştırmacı olarak yürütülen ya da tamamlanan en az bir proje",
+    "parametreler": {
+      "beyanKodu": "ARGE_PROJESI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 5,
+    "kadro": "DOCENT",
+    "temelAlan": null,
+    "ustKosulId": null,
+    "maddeNo": "7",
+    "sira": 0,
+    "tip": "BIRINDEN_BIRI",
+    "aciklama": "Bu atama / yükseltme döneminde, önceki bir dönemde kullanılmamış şu faaliyetlerden en az biri: 7.1 sanayi işbirliği yayını, 7.2 en az altı ay post-doktora, 7.3 Ar-Ge projesi",
+    "parametreler": {},
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için seçeneklerden en az biri sağlanmalıdır."
+  },
+  {
+    "id": 6,
+    "kadro": "DOCENT",
+    "temelAlan": null,
+    "ustKosulId": 5,
+    "maddeNo": "7.1",
+    "sira": 1,
+    "tip": "BEYAN",
+    "aciklama": "Sanayi, üniversite dışı kamu kurumu ya da meslek odası işbirliğiyle, yazarlarından en az biri o kuruluşta çalışan A-1a, A-1b, A-2a, A-2b, A-3a ya da A-3b yayını",
+    "parametreler": {
+      "beyanKodu": "SANAYI_ISBIRLIGI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 7,
+    "kadro": "DOCENT",
+    "temelAlan": null,
+    "ustKosulId": 5,
+    "maddeNo": "7.2",
+    "sira": 2,
+    "tip": "BEYAN",
+    "aciklama": "Yurt dışında ya da yurt içindeki araştırma / teknik üniversitelerden birinde yapılan post-doktora süresi, ay olarak: en az 6",
+    "parametreler": {
+      "beyanKodu": "POSTDOK_AY",
+      "beklenen": {
+        "min": 6
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli süre {gerekli} ay, beyan ettiğiniz süre {mevcut} ay."
+  },
+  {
+    "id": 8,
+    "kadro": "DOCENT",
+    "temelAlan": null,
+    "ustKosulId": 5,
+    "maddeNo": "7.3",
+    "sira": 3,
+    "tip": "BEYAN",
+    "aciklama": "TÜBİTAK / TÜSEB / AB / TUB kaynaklı Ar-Ge ya da BAP Öncelikli Alan projesinde yürütücü / araştırmacı olarak yürütülen ya da tamamlanan en az bir proje",
+    "parametreler": {
+      "beyanKodu": "ARGE_PROJESI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 9,
+    "kadro": "PROFESOR",
+    "temelAlan": null,
+    "ustKosulId": null,
+    "maddeNo": "7",
+    "sira": 0,
+    "tip": "BIRINDEN_BIRI",
+    "aciklama": "Bu atama / yükseltme döneminde, önceki bir dönemde kullanılmamış şu faaliyetlerden en az biri: 7.1 sanayi işbirliği yayını, 7.2 en az altı ay post-doktora, 7.3 Ar-Ge projesi",
+    "parametreler": {},
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için seçeneklerden en az biri sağlanmalıdır."
+  },
+  {
+    "id": 10,
+    "kadro": "PROFESOR",
+    "temelAlan": null,
+    "ustKosulId": 9,
+    "maddeNo": "7.1",
+    "sira": 1,
+    "tip": "BEYAN",
+    "aciklama": "Sanayi, üniversite dışı kamu kurumu ya da meslek odası işbirliğiyle, yazarlarından en az biri o kuruluşta çalışan A-1a, A-1b, A-2a, A-2b, A-3a ya da A-3b yayını",
+    "parametreler": {
+      "beyanKodu": "SANAYI_ISBIRLIGI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 11,
+    "kadro": "PROFESOR",
+    "temelAlan": null,
+    "ustKosulId": 9,
+    "maddeNo": "7.2",
+    "sira": 2,
+    "tip": "BEYAN",
+    "aciklama": "Yurt dışında ya da yurt içindeki araştırma / teknik üniversitelerden birinde yapılan post-doktora süresi, ay olarak: en az 6",
+    "parametreler": {
+      "beyanKodu": "POSTDOK_AY",
+      "beklenen": {
+        "min": 6
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli süre {gerekli} ay, beyan ettiğiniz süre {mevcut} ay."
+  },
+  {
+    "id": 12,
+    "kadro": "PROFESOR",
+    "temelAlan": null,
+    "ustKosulId": 9,
+    "maddeNo": "7.3",
+    "sira": 3,
+    "tip": "BEYAN",
+    "aciklama": "TÜBİTAK / TÜSEB / AB / TUB kaynaklı Ar-Ge ya da BAP Öncelikli Alan projesinde yürütücü / araştırmacı olarak yürütülen ya da tamamlanan en az bir proje",
+    "parametreler": {
+      "beyanKodu": "ARGE_PROJESI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 13,
+    "kadro": "DR_OGR_YENIDEN",
+    "temelAlan": null,
+    "ustKosulId": null,
+    "maddeNo": "8",
+    "sira": 1,
+    "tip": "MIN_PUAN",
+    "aciklama": "Son atama tarihinden sonra yapılan A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, A-4a, B-1, B-2, C-1, C-2, D-1, E-1, F-1, H-1, G-1, G-2 faaliyetlerinden her bir yıllık atama süresi için en az 25 puan (H-1 en fazla 5, G-1 ve G-2 en fazla 5 puan)",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "A-3a",
+        "A-3b",
+        "A-4a",
+        "B-1",
+        "B-2",
+        "C-1",
+        "C-2",
+        "D-1",
+        "E-1",
+        "F-1",
+        "H-1",
+        "G-1",
+        "G-2"
+      ],
+      "esik": 25,
+      "esikCarpaniBeyan": "ATAMA_YIL",
+      "tarihSiniri": "sonAtama"
+    },
+    "tuketir": false,
+    "referansToplam": true,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 14,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9a",
+    "sira": 1,
+    "tip": "BASLICA_ESER",
+    "aciklama": "Başlıca eser niteliğindeki şartlardan en az birini sağlamak",
+    "parametreler": {
+      "adet": 1
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 15,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9b",
+    "sira": 2,
+    "tip": "MIN_PUAN",
+    "aciklama": "A-1a, A-1b, A-2a, A-2b, A-3a türü yayınlardan toplam en az 60 puan",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "A-3a"
+      ],
+      "esik": 60,
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 16,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9c",
+    "sira": 3,
+    "tip": "MIN_ADET",
+    "aciklama": "En az biri D-1 olmak üzere D-1 / D-3 türü en az iki araştırma makalesi",
+    "parametreler": {
+      "kodlar": [
+        "D-1",
+        "D-3"
+      ],
+      "adet": 2,
+      "altSart": {
+        "kodlar": [
+          "D-1"
+        ],
+        "adet": 1
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 17,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9c",
+    "sira": 4,
+    "tip": "MIN_ADET",
+    "aciklama": "B-1 / E-1 türü en az iki bildiri",
+    "parametreler": {
+      "kodlar": [
+        "B-1",
+        "E-1"
+      ],
+      "adet": 2
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 18,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9d",
+    "sira": 5,
+    "tip": "MIN_ADET",
+    "aciklama": "A türü, B-1, B-3, D-1 ya da K kapsamında en az iki faaliyet (tezden üretildikleri ayrıca beyan edilir)",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "K"
+      ],
+      "kodlar": [
+        "B-1",
+        "B-3",
+        "D-1"
+      ],
+      "adet": 2
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 19,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9d",
+    "sira": 6,
+    "tip": "BEYAN",
+    "aciklama": "A türü, B-1, B-3, D-1 ya da K kapsamındaki faaliyetlerden en az ikisi yüksek lisans ve / veya doktora tezinden, en az biri doktora tezinden üretildi",
+    "parametreler": {
+      "beyanKodu": "TEZDEN_IKI_FAALIYET",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 20,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9e",
+    "sira": 7,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "K, L ve M faaliyetlerinden en az 15 puan; eksik kısım 9a ve 9b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a yayınlarından tamamlanabilir",
+    "parametreler": {
+      "kategoriler": [
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 15,
+      "ikame": {
+        "kodlar": [
+          "A-1a",
+          "A-1b",
+          "A-2a",
+          "A-2b",
+          "A-3a"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 21,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9f",
+    "sira": 8,
+    "tip": "MIN_PUAN",
+    "aciklama": "(A–G arası) + (K+L+M) faaliyetlerinden en az 150 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 150
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 22,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9g",
+    "sira": 9,
+    "tip": "MIN_PUAN",
+    "aciklama": "Başvurulan bilim alanındaki tüm faaliyetlerden toplam en az 250 puan",
+    "parametreler": {
+      "esik": 250
+    },
+    "tuketir": false,
+    "referansToplam": true,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 23,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "9h",
+    "sira": 10,
+    "tip": "BEYAN",
+    "aciklama": "Merkezi yabancı dil sınavından ya da YÖK’çe eşdeğerliği kabul edilen sınavdan alınan, başvuru tarihinde geçerli puan: en az 65, tamamen yabancı dille eğitim yapılan bölümde en az 85 (Madde 2.6)",
+    "parametreler": {
+      "beyanKodu": "DIL_PUANI",
+      "beklenen": {
+        "min": 65,
+        "alternatif": {
+          "beyanKodu": "YABANCI_DIL_BOLUM",
+          "esit": true,
+          "min": 85
+        }
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 24,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10a",
+    "sira": 1,
+    "tip": "BASLICA_ESER",
+    "aciklama": "Başlıca eser niteliğindeki şartlardan en az birini sağlamak",
+    "parametreler": {
+      "adet": 1
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 25,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10b",
+    "sira": 2,
+    "tip": "MIN_PUAN",
+    "aciklama": "A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1, C-2, D-1 türü yayınlardan toplam en az 60 puan",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "A-3a",
+        "A-3b",
+        "C-1",
+        "C-2",
+        "D-1"
+      ],
+      "esik": 60,
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 26,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10c",
+    "sira": 3,
+    "tip": "MIN_ADET",
+    "aciklama": "B-1, B-3, D-1 ya da E-1 türü en az dört faaliyet",
+    "parametreler": {
+      "kodlar": [
+        "B-1",
+        "B-3",
+        "D-1",
+        "E-1"
+      ],
+      "adet": 4
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 27,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10d",
+    "sira": 4,
+    "tip": "MIN_ADET",
+    "aciklama": "A türü, B-1, B-3, C-1, C-2, D-1 ya da K kapsamında en az iki faaliyet (tezden üretildikleri ayrıca beyan edilir)",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "K"
+      ],
+      "kodlar": [
+        "B-1",
+        "B-3",
+        "C-1",
+        "C-2",
+        "D-1"
+      ],
+      "adet": 2
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 28,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10d",
+    "sira": 5,
+    "tip": "BEYAN",
+    "aciklama": "A türü, B-1, B-3, C-1, C-2, D-1 ya da K kapsamındaki faaliyetlerden en az ikisi yüksek lisans ve / veya doktora tezinden, en az biri doktora tezinden üretildi",
+    "parametreler": {
+      "beyanKodu": "TEZDEN_IKI_FAALIYET",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 29,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10e",
+    "sira": 6,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "K, L ve M faaliyetlerinden en az 15 puan; eksik kısım 10a ve 10b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, A-4a, B-1, B-3, C-1, C-2 faaliyetlerinden tamamlanabilir",
+    "parametreler": {
+      "kategoriler": [
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 15,
+      "ikame": {
+        "kodlar": [
+          "A-1a",
+          "A-1b",
+          "A-2a",
+          "A-2b",
+          "A-3a",
+          "A-3b",
+          "A-4a",
+          "B-1",
+          "B-3",
+          "C-1",
+          "C-2"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 30,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10f",
+    "sira": 7,
+    "tip": "MIN_PUAN",
+    "aciklama": "(A–G arası) + (K+L+M) faaliyetlerinden en az 150 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 150
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 31,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10g",
+    "sira": 8,
+    "tip": "MIN_PUAN",
+    "aciklama": "Başvurulan bilim alanındaki tüm faaliyetlerden toplam en az 250 puan",
+    "parametreler": {
+      "esik": 250
+    },
+    "tuketir": false,
+    "referansToplam": true,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 32,
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "10h",
+    "sira": 9,
+    "tip": "BEYAN",
+    "aciklama": "Merkezi yabancı dil sınavından ya da YÖK’çe eşdeğerliği kabul edilen sınavdan alınan, başvuru tarihinde geçerli puan: en az 65, tamamen yabancı dille eğitim yapılan bölümde en az 85 (Madde 2.6)",
+    "parametreler": {
+      "beyanKodu": "DIL_PUANI",
+      "beklenen": {
+        "min": 65,
+        "alternatif": {
+          "beyanKodu": "YABANCI_DIL_BOLUM",
+          "esit": true,
+          "min": 85
+        }
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 33,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11a",
+    "sira": 1,
+    "tip": "BASLICA_ESER",
+    "aciklama": "Doktora sonrası, kendi lisansüstü çalışmalarından üretilmemiş, başlıca eser niteliğinde en az iki faaliyet",
+    "parametreler": {
+      "adet": 2,
+      "tarihSiniri": "doktora",
+      "kendiTezindenHaric": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 34,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11b",
+    "sira": 2,
+    "tip": "MIN_ADET",
+    "aciklama": "Doktora sonrası, 11a’da sayılmamış, kendi lisansüstü tezinden üretilmemiş A-1a, A-1b, A-2a, A-2b ya da C-1 türü en az bir faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "C-1"
+      ],
+      "adet": 1,
+      "tarihSiniri": "doktora",
+      "kendiTezindenHaric": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 35,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11c",
+    "sira": 3,
+    "tip": "MIN_PUAN",
+    "aciklama": "Doktora sonrası, 11a ve 11b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, C-1 türü faaliyetlerden en az 100 puan (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "A-3a",
+        "C-1"
+      ],
+      "esik": 100,
+      "tarihSiniri": "doktora"
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 36,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11d",
+    "sira": 4,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "B, C, D, E, F kategorilerinden en az 35’i doktora sonrası olmak üzere toplam 70 puan; eksik kısım 11a–11c’de sayılmamış A kategorisi faaliyetlerinden tamamlanabilir",
+    "parametreler": {
+      "kategoriler": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "esik": 70,
+      "altEsik": {
+        "esik": 35,
+        "tarihSiniri": "doktora"
+      },
+      "ikame": {
+        "kategoriler": [
+          "A"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 37,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11e",
+    "sira": 5,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "Doktora sonrası K, L ve M faaliyetlerinden en az 30 puan; eksik kısım 11a–11d’de sayılmamış A-1a, A-1b, A-2a, A-2b yayınlarından tamamlanabilir",
+    "parametreler": {
+      "kategoriler": [
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 30,
+      "tarihSiniri": "doktora",
+      "ikame": {
+        "kodlar": [
+          "A-1a",
+          "A-1b",
+          "A-2a",
+          "A-2b"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 38,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11f",
+    "sira": 6,
+    "tip": "BEYAN",
+    "aciklama": "Başvurulan alanda ön lisans, lisans ya da lisansüstü ders veriyor olmak veya asıl tez danışmanı olarak yüksek lisans ya da doktora tezi yönetmiş / yönetiyor olmak (ikinci, yardımcı, eş danışmanlık sayılmaz)",
+    "parametreler": {
+      "beyanKodu": "DERS_VEYA_TEZ",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 39,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11g",
+    "sira": 7,
+    "tip": "MIN_PUAN",
+    "aciklama": "(A–G arası) + (K+L+M) faaliyetlerinden en az 400 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 400
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 40,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11h",
+    "sira": 8,
+    "tip": "MIN_PUAN",
+    "aciklama": "Başvurulan bilim alanındaki tüm faaliyetlerden toplam en az 650 puan",
+    "parametreler": {
+      "esik": 650
+    },
+    "tuketir": false,
+    "referansToplam": true,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 41,
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "11i",
+    "sira": 9,
+    "tip": "BEYAN",
+    "aciklama": "Merkezi yabancı dil sınavından ya da YÖK’çe eşdeğerliği kabul edilen sınavdan alınan, başvuru tarihinde geçerli puan: en az 65, tamamen yabancı dille eğitim yapılan bölümde en az 85 (Madde 2.6)",
+    "parametreler": {
+      "beyanKodu": "DIL_PUANI",
+      "beklenen": {
+        "min": 65,
+        "alternatif": {
+          "beyanKodu": "YABANCI_DIL_BOLUM",
+          "esit": true,
+          "min": 85
+        }
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 42,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12a",
+    "sira": 1,
+    "tip": "BASLICA_ESER",
+    "aciklama": "Doktora sonrası, kendi lisansüstü çalışmalarından üretilmemiş, başlıca eser niteliğinde en az iki faaliyet (M-1 ya da M-3’ten yalnız biri sayılır)",
+    "parametreler": {
+      "adet": 2,
+      "tarihSiniri": "doktora",
+      "kendiTezindenHaric": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 43,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12b",
+    "sira": 2,
+    "tip": "MIN_ADET",
+    "aciklama": "Doktora sonrası, 12a’da sayılmamış, kendi lisansüstü tezinden üretilmemiş A-1a, A-1b, A-2a, A-2b, A-3a, A-3b ya da C-1 türü en az bir faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "A-3a",
+        "A-3b",
+        "C-1"
+      ],
+      "adet": 1,
+      "tarihSiniri": "doktora",
+      "kendiTezindenHaric": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 44,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12c",
+    "sira": 3,
+    "tip": "MIN_PUAN",
+    "aciklama": "Doktora sonrası, 12a ve 12b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1, D-1 türü faaliyetlerden en az 100 puan (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "A-3a",
+        "A-3b",
+        "C-1",
+        "D-1"
+      ],
+      "esik": 100,
+      "tarihSiniri": "doktora"
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 45,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12d",
+    "sira": 4,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "B, C, D, E, F kategorilerinden en az 35’i doktora sonrası olmak üzere toplam 70 puan; eksik kısım 12a–12c’de sayılmamış A kategorisi faaliyetlerinden tamamlanabilir (metindeki “yoksa”, 11d gibi kısmi ikame sayıldı)",
+    "parametreler": {
+      "kategoriler": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "esik": 70,
+      "altEsik": {
+        "esik": 35,
+        "tarihSiniri": "doktora"
+      },
+      "ikame": {
+        "kategoriler": [
+          "A"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 46,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12e",
+    "sira": 5,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "Doktora sonrası K, L ve M faaliyetlerinden en az 30 puan; eksik kısım 12a–12d’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b yayınlarından tamamlanabilir",
+    "parametreler": {
+      "kategoriler": [
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 30,
+      "tarihSiniri": "doktora",
+      "ikame": {
+        "kodlar": [
+          "A-1a",
+          "A-1b",
+          "A-2a",
+          "A-2b",
+          "A-3a",
+          "A-3b"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 47,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12f",
+    "sira": 6,
+    "tip": "BEYAN",
+    "aciklama": "Başvurulan alanda ön lisans, lisans ya da lisansüstü ders veriyor olmak veya asıl tez danışmanı olarak yüksek lisans ya da doktora tezi yönetmiş / yönetiyor olmak (ikinci, yardımcı, eş danışmanlık sayılmaz)",
+    "parametreler": {
+      "beyanKodu": "DERS_VEYA_TEZ",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 48,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12g",
+    "sira": 7,
+    "tip": "MIN_PUAN",
+    "aciklama": "(A–G arası) + (K+L+M) faaliyetlerinden en az 400 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 400
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 49,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12h",
+    "sira": 8,
+    "tip": "MIN_PUAN",
+    "aciklama": "Başvurulan bilim alanındaki tüm faaliyetlerden toplam en az 650 puan",
+    "parametreler": {
+      "esik": 650
+    },
+    "tuketir": false,
+    "referansToplam": true,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 50,
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "12i",
+    "sira": 9,
+    "tip": "BEYAN",
+    "aciklama": "Merkezi yabancı dil sınavından ya da YÖK’çe eşdeğerliği kabul edilen sınavdan alınan, başvuru tarihinde geçerli puan: en az 65, tamamen yabancı dille eğitim yapılan bölümde en az 85 (Madde 2.6)",
+    "parametreler": {
+      "beyanKodu": "DIL_PUANI",
+      "beklenen": {
+        "min": 65,
+        "alternatif": {
+          "beyanKodu": "YABANCI_DIL_BOLUM",
+          "esit": true,
+          "min": 85
+        }
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 51,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13a",
+    "sira": 1,
+    "tip": "BASLICA_ESER",
+    "aciklama": "Biri doçentlik sonrası olmak üzere başlıca eser niteliğinde en az üç faaliyet",
+    "parametreler": {
+      "adet": 3,
+      "enAzBiriSonra": "docentlik"
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 52,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13b",
+    "sira": 2,
+    "tip": "MIN_ADET",
+    "aciklama": "Doçentlik sonrası, 13a’da sayılmamış A-1a, A-1b, A-2a, A-2b ya da C-1 türü en az iki faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "C-1"
+      ],
+      "adet": 2,
+      "tarihSiniri": "docentlik"
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 53,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13c",
+    "sira": 3,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 13a ve 13b’de sayılmamış A-1a, A-1b, A-2a, A-2b yayınlarından tamamlanabilir",
+    "parametreler": {
+      "kategoriler": [
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 50,
+      "tarihSiniri": "docentlik",
+      "ikame": {
+        "kodlar": [
+          "A-1a",
+          "A-1b",
+          "A-2a",
+          "A-2b"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 54,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13d",
+    "sira": 4,
+    "tip": "MIN_PUAN",
+    "aciklama": "Doçentlik sonrası (A–G arası) + (K+L+M) faaliyetlerinden en az 250 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 250,
+      "tarihSiniri": "docentlik"
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 55,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13d",
+    "sira": 5,
+    "tip": "MIN_PUAN",
+    "aciklama": "(A–G arası) + (K+L+M) faaliyetlerinden toplam en az 650 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 650
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 56,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13e",
+    "sira": 6,
+    "tip": "MIN_PUAN",
+    "aciklama": "Başvurulan bilim alanındaki tüm faaliyetlerden toplam en az 850 puan",
+    "parametreler": {
+      "esik": 850
+    },
+    "tuketir": false,
+    "referansToplam": true,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 57,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13f",
+    "sira": 7,
+    "tip": "BIRINDEN_BIRI",
+    "aciklama": "Lisansüstü tez yönetimi; lisansüstü programı bulunmayan bölüm / programda bunun yerine TİK üyeliği ya da tez savunmasına katılım",
+    "parametreler": {},
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için seçeneklerden en az biri sağlanmalıdır."
+  },
+  {
+    "id": 58,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": 57,
+    "maddeNo": "13f.1",
+    "sira": 1,
+    "tip": "BEYAN",
+    "aciklama": "Başvurulan alanda, biri tamamlanmış olmak üzere en az iki lisansüstü tez çalışmasını yönetmiş ya da yönetiyor olmak",
+    "parametreler": {
+      "beyanKodu": "LISANSUSTU_TEZ_YONETIMI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 59,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": 57,
+    "maddeNo": "13f.2",
+    "sira": 2,
+    "tip": "BEYAN",
+    "aciklama": "Lisansüstü programı bulunmayan bölüm / programda: en az iki farklı lisansüstü tez çalışmasında TİK (Tez İzleme Komitesi) üyesi olmak",
+    "parametreler": {
+      "beyanKodu": "TIK_UYELIGI_PROGRAMSIZ",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 60,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": 57,
+    "maddeNo": "13f.3",
+    "sira": 3,
+    "tip": "BEYAN",
+    "aciklama": "Lisansüstü programı bulunmayan bölüm / programda: en az iki farklı tez savunmasına katılmış olmak",
+    "parametreler": {
+      "beyanKodu": "TEZ_SAVUNMASI_PROGRAMSIZ",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 61,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13g",
+    "sira": 8,
+    "tip": "BEYAN",
+    "aciklama": "Merkezi yabancı dil sınavından ya da YÖK’çe eşdeğerliği kabul edilen sınavdan alınan, başvuru tarihinde geçerli puan: en az 65, tamamen yabancı dille eğitim yapılan bölümde en az 85 (Madde 2.6)",
+    "parametreler": {
+      "beyanKodu": "DIL_PUANI",
+      "beklenen": {
+        "min": 65,
+        "alternatif": {
+          "beyanKodu": "YABANCI_DIL_BOLUM",
+          "esit": true,
+          "min": 85
+        }
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 62,
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "ustKosulId": null,
+    "maddeNo": "13h",
+    "sira": 9,
+    "tip": "BEYAN",
+    "aciklama": "Doçentlik unvanını aldıktan sonra açık bulunan profesörlük kadrosunun bilim alanında çalışılan süre, yıl olarak: en az 5 (Madde 2.7)",
+    "parametreler": {
+      "beyanKodu": "DOCENTLIK_SONRASI_CALISMA_YIL",
+      "beklenen": {
+        "min": 5
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli süre {gerekli} yıl, beyan ettiğiniz süre {mevcut} yıl."
+  },
+  {
+    "id": 63,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14a",
+    "sira": 1,
+    "tip": "BASLICA_ESER",
+    "aciklama": "Biri doçentlik sonrası olmak üzere başlıca eser niteliğinde en az üç faaliyet (M-1 ya da M-3’ten yalnız biri sayılır)",
+    "parametreler": {
+      "adet": 3,
+      "enAzBiriSonra": "docentlik"
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 64,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14b",
+    "sira": 2,
+    "tip": "MIN_ADET",
+    "aciklama": "Doçentlik sonrası, 14a’da sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b ya da C-1 türü en az iki faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "parametreler": {
+      "kodlar": [
+        "A-1a",
+        "A-1b",
+        "A-2a",
+        "A-2b",
+        "A-3a",
+        "A-3b",
+        "C-1"
+      ],
+      "adet": 2,
+      "tarihSiniri": "docentlik"
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli faaliyet sayısı {gerekli}, mevcut faaliyet sayınız {mevcut}."
+  },
+  {
+    "id": 65,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14c",
+    "sira": 3,
+    "tip": "IKAMELI_PUAN",
+    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 14a ve 14b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1 faaliyetlerinden tamamlanabilir",
+    "parametreler": {
+      "kategoriler": [
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 50,
+      "tarihSiniri": "docentlik",
+      "ikame": {
+        "kodlar": [
+          "A-1a",
+          "A-1b",
+          "A-2a",
+          "A-2b",
+          "A-3a",
+          "A-3b",
+          "C-1"
+        ]
+      },
+      "kullanilanlarDahil": true
+    },
+    "tuketir": true,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 66,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14d",
+    "sira": 4,
+    "tip": "MIN_PUAN",
+    "aciklama": "Doçentlik sonrası (A–G arası) + (K+L+M) faaliyetlerinden en az 250 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 250,
+      "tarihSiniri": "docentlik"
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 67,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14d",
+    "sira": 5,
+    "tip": "MIN_PUAN",
+    "aciklama": "(A–G arası) + (K+L+M) faaliyetlerinden toplam en az 650 puan",
+    "parametreler": {
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "L",
+        "M"
+      ],
+      "esik": 650
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 68,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14e",
+    "sira": 6,
+    "tip": "MIN_PUAN",
+    "aciklama": "Başvurulan bilim alanındaki tüm faaliyetlerden toplam en az 850 puan",
+    "parametreler": {
+      "esik": 850
+    },
+    "tuketir": false,
+    "referansToplam": true,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 69,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14e",
+    "sira": 7,
+    "tip": "BIRINDEN_BIRI",
+    "aciklama": "Lisansüstü programı bulunmayan bölüm / programda TİK üyeliği ya da tez savunmasına katılım (14e metnindeki ek şart)",
+    "parametreler": {},
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için seçeneklerden en az biri sağlanmalıdır."
+  },
+  {
+    "id": 70,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": 69,
+    "maddeNo": "14e.1",
+    "sira": 1,
+    "tip": "BEYAN",
+    "aciklama": "Bölümde / programda lisansüstü program bulunuyor (bulunmuyorsa TİK üyeliği ya da tez savunması şartı aranır)",
+    "parametreler": {
+      "beyanKodu": "LISANSUSTU_PROGRAMI_VAR",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 71,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": 69,
+    "maddeNo": "14e.2",
+    "sira": 2,
+    "tip": "BEYAN",
+    "aciklama": "Lisansüstü programı bulunmayan bölüm / programda: en az iki farklı lisansüstü tez çalışmasında TİK (Tez İzleme Komitesi) üyesi olmak",
+    "parametreler": {
+      "beyanKodu": "TIK_UYELIGI_PROGRAMSIZ",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 72,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": 69,
+    "maddeNo": "14e.3",
+    "sira": 3,
+    "tip": "BEYAN",
+    "aciklama": "Lisansüstü programı bulunmayan bölüm / programda: en az iki farklı tez savunmasına katılmış olmak",
+    "parametreler": {
+      "beyanKodu": "TEZ_SAVUNMASI_PROGRAMSIZ",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 73,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14f",
+    "sira": 8,
+    "tip": "BEYAN",
+    "aciklama": "Başvurulan alanda, biri tamamlanmış olmak üzere en az iki lisansüstü tez çalışmasını yönetmiş ya da yönetiyor olmak",
+    "parametreler": {
+      "beyanKodu": "LISANSUSTU_TEZ_YONETIMI",
+      "beklenen": {
+        "esit": true
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli beyan yapılmamış."
+  },
+  {
+    "id": 74,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14g",
+    "sira": 9,
+    "tip": "BEYAN",
+    "aciklama": "Merkezi yabancı dil sınavından ya da YÖK’çe eşdeğerliği kabul edilen sınavdan alınan, başvuru tarihinde geçerli puan: en az 65, tamamen yabancı dille eğitim yapılan bölümde en az 85 (Madde 2.6)",
+    "parametreler": {
+      "beyanKodu": "DIL_PUANI",
+      "beklenen": {
+        "min": 65,
+        "alternatif": {
+          "beyanKodu": "YABANCI_DIL_BOLUM",
+          "esit": true,
+          "min": 85
+        }
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli puan {gerekli}, mevcut puanınız {mevcut}."
+  },
+  {
+    "id": 75,
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "ustKosulId": null,
+    "maddeNo": "14h",
+    "sira": 10,
+    "tip": "BEYAN",
+    "aciklama": "Doçentlik unvanını aldıktan sonra açık bulunan profesörlük kadrosunun bilim alanında çalışılan süre, yıl olarak: en az 5 (Madde 2.7)",
+    "parametreler": {
+      "beyanKodu": "DOCENTLIK_SONRASI_CALISMA_YIL",
+      "beklenen": {
+        "min": 5
+      }
+    },
+    "tuketir": false,
+    "referansToplam": false,
+    "mesajSablonu": "Bu koşul için gerekli süre {gerekli} yıl, beyan ettiğiniz süre {mevcut} yıl."
+  }
+]

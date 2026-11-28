@@ -1,0 +1,231 @@
+[
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 1,
+    "faaliyetKodlari": [
+      "A-1a",
+      "A-1b",
+      "A-2a",
+      "A-2b"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar",
+        "danismaniIle",
+        "kProjesinden"
+      ]
+    },
+    "aciklama": "1) A-1a / A-1b / A-2a / A-2b türü özgün araştırma makalesi: tek yazarlı, kendi lisansüstü çalışmasından yalnız danışmanı ile ya da bursiyer / araştırmacı / yürütücü olduğu K-1…K-4 projesinden"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-1"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar"
+      ]
+    },
+    "aciklama": "2) C-2 kapsamında kitapta bölüm yazarlığı: tek yazarlı (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 3,
+    "faaliyetKodlari": [
+      "A-3a"
+    ],
+    "gerekliAdet": 3,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar",
+        "danismaniIle"
+      ]
+    },
+    "aciklama": "3) A-3a türü 3 adet özgün araştırma makalesi: tek yazarlı ya da kendi lisansüstü çalışmasından yalnız danışmanı ile"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 1,
+    "faaliyetKodlari": [
+      "A-1a",
+      "A-1b",
+      "A-2a",
+      "A-2b"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar",
+        "danismaniIle",
+        "kProjesinden"
+      ]
+    },
+    "aciklama": "1) A-1a / A-1b / A-2a / A-2b türü özgün araştırma makalesi: tek yazarlı, danışmanlığını yaptığı öğrenci(ler) ile ya da yürütücüsü olduğu K-1…K-4 projesinden"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-1"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C); C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 1,
+    "faaliyetKodlari": [
+      "A-1a",
+      "A-1b",
+      "A-2a",
+      "A-2b",
+      "A-3a"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar",
+        "danismaniIle",
+        "kProjesinden"
+      ]
+    },
+    "aciklama": "1) A-1a / A-1b / A-2a / A-2b / A-3a türü özgün araştırma makalesi: tek yazarlı, kendi lisansüstü çalışmasından yalnız danışmanı ile ya da bursiyer / araştırmacı / yürütücü olduğu K-1…K-4 projesinden"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-1"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar"
+      ]
+    },
+    "aciklama": "2) C-2 kapsamında kitapta bölüm yazarlığı: tek yazarlı (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 3,
+    "faaliyetKodlari": [
+      "A-3b",
+      "D-1"
+    ],
+    "gerekliAdet": 3,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar",
+        "danismaniIle"
+      ]
+    },
+    "aciklama": "3) A-3b / D-1 türü 3 adet özgün araştırma makalesi: tek yazarlı ya da kendi lisansüstü çalışmasından yalnız danışmanı ile"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 5,
+    "faaliyetKodlari": [
+      "M-1",
+      "M-3"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {},
+    "aciklama": "5) M-1 ve M-3 kapsamında 1., 2., 3.’lük dereceleri ya da mansiyonlar"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 1,
+    "faaliyetKodlari": [
+      "A-1a",
+      "A-1b",
+      "A-2a",
+      "A-2b",
+      "A-3a"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar",
+        "danismaniIle",
+        "kProjesinden"
+      ]
+    },
+    "aciklama": "1) A-1a / A-1b / A-2a / A-2b / A-3a türü özgün araştırma makalesi: tek yazarlı, danışmanlığını yaptığı öğrenci(ler) ile ya da yürütücüsü olduğu K-1…K-4 projesinden"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-1"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "enFazla3Yazar"
+      ]
+    },
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C); C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 5,
+    "faaliyetKodlari": [
+      "M-1",
+      "M-3"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {},
+    "aciklama": "5) M-1 ve M-3 kapsamında 1., 2., 3.’lük dereceleri ya da mansiyonlar (Madde 12a ve 14a’da yalnız biri sayılır)"
+  }
+]

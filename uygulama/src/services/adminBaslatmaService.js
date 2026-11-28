@@ -1,0 +1,35 @@
+// @ts-check
+import bcrypt from 'bcryptjs';
+import { sifreHatasi, ZAYIF_ADMIN_SIFRE_UYARISI } from './sifreKurali.js';
+
+const BCRYPT_MALIYETI = 10;
+
+/**
+ * ADMIN_EPOSTA / ADMIN_SIFRE ile gelen admin hesabını uygular.
+ * - Hesap yoksa oluşturur ('olusturuldu').
+ * - Hesap varsa dokunmaz ('mevcut'); panelden yapılan şifre değişikliği korunur.
+ * - `sifirla` verilirse var olan hesabın şifresini sıfırlar, etkinleştirir ve oturum sürümünü artırır
+ *   ('sifirlandi'); hesap yoksa yine oluşturur.
+ * - E-posta ya da şifre verilmemişse hiçbir şey yapmaz ('atlandi').
+ * Şifre güvenlik kuralına uymuyorsa hesap yine de yazılır, yalnızca uyarı verilir (konteyner açılışı kırılmaz).
+ *
+ * @param {{ admin: any }} depolar
+ * @param {{ eposta?: string, sifre?: string, sifirla?: boolean }} [istek]
+ * @returns {Promise<'olusturuldu'|'mevcut'|'sifirlandi'|'atlandi'>}
+ */
+export async function adminBaslat(depolar, { eposta: ham, sifre, sifirla = false } = {}) {
+  const eposta = ham?.trim().toLowerCase();
+  if (!eposta || !sifre) return 'atlandi';
+  const mevcut = await depolar.admin.epostaIleBul(eposta);
+  if (mevcut && !sifirla) return 'mevcut';
+  if (sifreHatasi(sifre, eposta)) {
+    console.warn(ZAYIF_ADMIN_SIFRE_UYARISI);
+  }
+  const sifreHash = await bcrypt.hash(sifre, BCRYPT_MALIYETI);
+  if (mevcut) {
+    await depolar.admin.sifirla(mevcut.id, sifreHash);
+    return 'sifirlandi';
+  }
+  await depolar.admin.olustur({ adSoyad: 'Yönetici', eposta, sifreHash });
+  return 'olusturuldu';
+}
