@@ -5,6 +5,8 @@ import { Filtre } from '../modeller/Filtre.js';
 /**
  * Kullanıcının başlıca eser olarak işaretlediği eserleri `BaslicaEserTanimi`na göre kontrol eder.
  * Araç kendiliğinden başlıca eser seçmez; uymayan işaretli eserler için ret nedenleri üretilir.
+ * Koşul tek bir seçenekten sağlanır: sağlayan ilk seçenek, yoksa eksiği en küçük seçenek raporlanır.
+ * Seçeneğin gereken sayısı `max(gerekliAdet ?? adet, adet)`'tir.
  */
 export class BaslicaEserKosulu extends Kosul {
   /**
@@ -39,9 +41,13 @@ export class BaslicaEserKosulu extends Kosul {
       else uymayanlar.push({ id: pf.id, nedenler });
     }
 
-    const secimler = this.tanim.secenekler.map((secenek) => {
+    // Her seçenek yalnız kendi tür ve şartlarını sağlayan eserleri sayar. Seçeneğin gerekliAdet'i, o
+    // seçenekteki eserlerin başlıca eser niteliği kazanması için gereken en az sayıdır (ör. "3 adet A-3b /
+    // D-1", "çok isimli patentlerden en az iki tane"); koşulun adedinden az olamaz (profesörlükte 3 başlıca
+    // eser için iki patent yetmez).
+    const secimler = this.tanim.secenekler.map((secenek, i) => {
       const sirali = uygunlar
-        .filter((pf) => secenek.kodlar.includes(pf.kod))
+        .filter((pf) => this.tanim.secenekNedenleri(pf, i).length === 0)
         .sort((a, b) => b.puan - a.puan);
       let tekGorulduMu = false;
       const sayilan = sirali.filter((pf) => {
@@ -50,14 +56,17 @@ export class BaslicaEserKosulu extends Kosul {
         tekGorulduMu = true;
         return true;
       });
-      return { sayilan, gerekli: secenek.gerekliAdet ?? this.adet };
+      return { sayilan, gerekli: Math.max(secenek.gerekliAdet ?? this.adet, this.adet) };
     });
 
     let secili = -1;
     for (let i = 0; i < secimler.length; i++) {
       const { sayilan, gerekli } = secimler[i];
       if (sayilan.length >= gerekli) { secili = i; break; }
-      if (secili === -1 || gerekli - sayilan.length < secimler[secili].gerekli - secimler[secili].sayilan.length) {
+      // Sağlanan yoksa eksiği en küçük seçenek; eşitlikte daha çok eser sayılan (ilerlemesi görünen) seçenek.
+      const eksik = gerekli - sayilan.length;
+      const seciliEksik = secili === -1 ? Infinity : secimler[secili].gerekli - secimler[secili].sayilan.length;
+      if (eksik < seciliEksik || (eksik === seciliEksik && sayilan.length > secimler[secili].sayilan.length)) {
         secili = i;
       }
     }

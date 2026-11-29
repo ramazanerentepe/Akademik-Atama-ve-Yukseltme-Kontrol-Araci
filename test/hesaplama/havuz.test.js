@@ -100,3 +100,33 @@ describe('Havuz', () => {
     expect(h.toplam(new Filtre({ kategoriler: ['B'] }), aday)).toBe(20);
   });
 });
+
+describe('Filtre: ozellikSuzgeci (beyan edilen seçenek / özelliğe göre süzme)', () => {
+  // Madde 11b vb. "C-2 (BKCI, Scopus)": C-2 yalnız dizin beyanı BKCI / Scopus olan kayıtlarda sayılır.
+  const filtre = new Filtre({ kodlar: ['A-1a', 'C-2'], ozellikSuzgeci: { 'C-2': { secenek: ['bkciScopus'] } } });
+
+  test('uygulanır: süzgeçteki koda ait kayıt yalnız izinli seçenekle sayılır', () => {
+    expect(filtre.eslesir(pf('C-2', { secenek: 'bkciScopus' }), aday)).toBe(true);
+    expect(filtre.nedenler(pf('C-2', { secenek: 'ecmPqecJstorDoab' }), aday))
+      .toEqual(['seçenek (dizin / tür) beyanı bu koşulda sayılmıyor']);
+    expect(filtre.eslesir(pf('C-2'), aday)).toBe(false);
+  });
+
+  test('uygulanmaz: süzgeçte olmayan kodlar etkilenmez', () => {
+    expect(filtre.eslesir(pf('A-1a', { secenek: 'herhangi' }), aday)).toBe(true);
+  });
+
+  test('ozellikler alanına göre süzme (ör. patent durumu) ve birden çok alanın hepsi aranır', () => {
+    const f = new Filtre({ ozellikSuzgeci: { 'L-1': { secenek: ['patent'], durum: ['tescil', 'ticari'] } } });
+    expect(f.eslesir(pf('L-1', { secenek: 'patent', ozellikler: { durum: 'ticari' } }), aday)).toBe(true);
+    expect(f.nedenler(pf('L-1', { secenek: 'patent', ozellikler: { durum: 'basvuru' } }), aday))
+      .toEqual(['durum beyanı bu koşulda sayılmıyor']);
+    expect(f.nedenler(pf('L-1', { secenek: 'tasarim', ozellikler: { durum: 'basvuru' } }), aday)).toHaveLength(2);
+  });
+
+  test('geçersiz süzgeç tanımı hata verir', () => {
+    expect(() => new Filtre({ ozellikSuzgeci: [] })).toThrow('ozellikSuzgeci');
+    expect(() => new Filtre({ ozellikSuzgeci: { 'C-2': { secenek: 'bkciScopus' } } })).toThrow('ozellikSuzgeci');
+    expect(() => new Filtre({ ozellikSuzgeci: { 'C-2': [] } })).toThrow('ozellikSuzgeci');
+  });
+});
