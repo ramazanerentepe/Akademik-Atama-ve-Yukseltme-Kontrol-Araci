@@ -176,7 +176,7 @@ PDF belgelerinin kaynakları ve yeniden üretme adımları `belgeler/kaynak/` kl
 
 Copyright (C) 2026 Ramazan Eren Tepe.
 
-Bu program **GNU Affero Genel Kamu Lisansı sürüm 3 (AGPL-3.0-only)** ile lisanslanmıştır; lisansın sonraki sürümleri kapsam dışıdır. Tam metin ve ek şartlar [LICENSE](LICENSE) dosyasında, özet ve üçüncü taraf bileşenler [NOTICE](NOTICE) dosyasındadır. Lisans sayfası arayüzde `/lisans.html` adresindedir.
+Bu program **GNU Affero Genel Kamu Lisansı sürüm 3 (AGPL-3.0-only)** ile lisanslanmıştır; lisansın sonraki sürümleri kapsam dışıdır. Resmî lisans metni [LICENSE](LICENSE), AGPL-3.0 Madde 7 uyarınca ek atıf şartları [LICENSE-EK-SARTLAR](LICENSE-EK-SARTLAR) dosyasında, özet ve üçüncü taraf bileşenler [NOTICE](NOTICE) dosyasındadır. Lisans sayfası arayüzde `/lisans.html` adresindedir.
 
 AGPL-3.0 Madde 7 uyarınca ek atıf şartları (özet):
 

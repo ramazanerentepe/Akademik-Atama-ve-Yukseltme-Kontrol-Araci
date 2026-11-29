@@ -1,6 +1,7 @@
 // @ts-check
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { Filtre } from '../modeller/Filtre.js';
 import { KategoriTavani } from '../tavan/KategoriTavani.js';
 import { OransalTavan } from '../tavan/OransalTavan.js';

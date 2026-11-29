@@ -1,6 +1,7 @@
 // @ts-check
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { eksikTarihIpucu } from '../hesap/tarihIpuclari.js';
 import { el, ikon, kimlikUret, sayiMetni } from '../yardimcilar.js';
 import { kosulBasligi, kosulDurumu } from './kosulIlerleme.js';

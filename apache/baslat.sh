@@ -1,6 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Ramazan Eren Tepe
+# Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 # Apache başlatıcı: ortam değişkenlerini doğrular, TLS sertifikasını hazırlar ve httpd'yi başlatır.
 # httpd root olarak açılır (anahtarı root okur), işçi süreçler yetkisiz kullanıcıya düşer.
 set -eu

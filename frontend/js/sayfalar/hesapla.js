@@ -1,6 +1,7 @@
 // @ts-check
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { kuralSetiDeposuOlustur } from '../api.js';
 import { altCubukYuksekliginiIzle } from '../bilesenler/altCubuk.js';
 import { adimGostergesiBagla } from '../bilesenler/adimGostergesi.js';

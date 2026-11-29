@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 // Katı CSP (script-src 'self'; style-src 'self') ile uyumu kaynak düzeyinde denetler.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';

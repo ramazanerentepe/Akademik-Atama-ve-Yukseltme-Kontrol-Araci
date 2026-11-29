@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 // Lisans ve yazar atfı: AGPL-3.0-only, ek şartlar, NOTICE ve arayüzdeki atıf satırı.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -49,11 +50,16 @@ describe('lisans ve atıf', () => {
     expect(metin).toContain('AGPL-3.0-only');
   });
 
-  it('LICENSE AGPL v3 metnini ve ek şartları içerir', () => {
+  it('LICENSE yalnızca resmî AGPL v3 metnidir (GitHub lisansı tanısın diye başında ek metin yok)', () => {
     const metin = oku('LICENSE');
-    expect(metin).toContain('GNU AFFERO GENERAL PUBLIC LICENSE');
+    expect(metin.trimStart().startsWith('GNU AFFERO GENERAL PUBLIC LICENSE')).toBe(true);
     expect(metin).toContain('Version 3, 19 November 2007');
     expect(metin).toContain('13. Remote Network Interaction; Use with the GNU General Public License.');
+    expect(metin).not.toContain('Ramazan Eren Tepe');
+  });
+
+  it('LICENSE-EK-SARTLAR telif, kapsam ve Madde 7 ek şartlarını içerir', () => {
+    const metin = oku('LICENSE-EK-SARTLAR');
     expect(metin).toContain('Copyright (C) 2026 Ramazan Eren Tepe');
     expect(metin).toContain('AGPL-3.0-only');
     expect(metin).toContain('EK ŞARTLAR (AGPL-3.0 Madde 7 uyarınca)');
