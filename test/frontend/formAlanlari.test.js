@@ -100,10 +100,14 @@ describe('formAlanlari - başlıca eser', () => {
   });
 
   it('kutu, kodun kadro grubunda kuralı varsa çıkar', () => {
-    // D-1 yalnız DR_OGR grubunda (MIM_SOS_SAG, seçenek 3) başlıca eser olabilir
-    expect(adlar('D-1', 'DR_OGR_UYESI')).toContain('baslicaEser');
-    expect(adlar('D-1', 'DOCENT')).not.toContain('baslicaEser');
-    expect(adlar('D-1', 'PROFESOR')).not.toContain('baslicaEser');
+    // D-1 yalnız Mimarlık / Sosyal / Sağlık alanında ("3 adet A-3b / D-1", seçenek 3) başlıca eser olabilir
+    const adlarAlan = (kod, kadro, alan) => formAlanlari(turBul(kod), kuralSeti, kadro, alan).map((a) => a.ad);
+    expect(adlarAlan('D-1', 'DR_OGR_UYESI', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    expect(adlarAlan('D-1', 'DOCENT', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    expect(adlarAlan('D-1', 'PROFESOR', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    for (const kadro of ['DR_OGR_UYESI', 'DOCENT', 'PROFESOR']) {
+      expect(adlarAlan('D-1', kadro, 'MUH'), kadro).not.toContain('baslicaEser');
+    }
   });
 });
 

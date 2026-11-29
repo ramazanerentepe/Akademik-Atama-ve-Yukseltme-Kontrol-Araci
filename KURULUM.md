@@ -204,6 +204,17 @@ docker compose up -d --build
 
 Veriler `mysql-veri` volume'ünde kalır; `db/init` yeniden çalışmaz.
 
+### Kural seti güncelleme betikleri
+
+Kural setine yeni kural ya da şema değişikliği gelen sürümlerde, mevcut veritabanını güncelleyen betikler `db/guncellemeler/` klasöründedir (tarih sırasıyla). Yeni kurulumlar bunlara gerek duymaz; `db/init` aynı sonucu verir. Betikler yalnızca kural seti tablolarını günceller (`adminler`'e dokunmaz), panelde değiştirdiğiniz sayısal değerleri (eşik, adet) korur ve tekrar çalıştırılabilir; bir şey değiştiyse kural setinin sürüm damgası ilerler, böylece tarayıcılardaki eski kayıtlar sürüm uyarısı gösterir. Önce yedek alın, sonra:
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" akademik_puan' < db/guncellemeler/2026-11-29-beyan-tabanli-kurallar.sql
+docker compose exec redis sh -c 'REDISCLI_AUTH="$REDIS_SIFRE" redis-cli --no-auth-warning DEL kural-seti:v1'
+```
+
+İkinci komut kural seti önbelleğini siler (yoksa yeni kurallar önbellek süresi, en çok 10 dakika, dolunca görünür). Betik sonunda yazdırılan `degisen_satir` değeri ikinci çalıştırmada 0 olmalıdır.
+
 ### Eski kurulumlardan veri taşıma
 
 Önceki sürümler iki biçimde çalışıyordu: (a) yalnızca MySQL çalıştıran eski geliştirme compose'u, (b) tek konteynerde MySQL + API + arayüz. Yeni yapı bunlardan **veri taşımaz**; yeni volume'ler (`mysql-veri`, `redis-veri`, `apache-tls`) sıfırdan oluşur ve eski veriler kullanılmaz.

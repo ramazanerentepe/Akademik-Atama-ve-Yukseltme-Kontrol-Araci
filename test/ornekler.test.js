@@ -16,7 +16,7 @@ const klasor = `${kok}ornekler/`;
 const kuralSetiJson = JSON.parse(readFileSync(`${kok}test/frontend/yardimcilar/kuralSeti.json`, 'utf8'));
 const kuralSeti = KuralSeti.jsondanOlustur(kuralSetiJson);
 // Canlı kural setinin sürüm damgası (db/init/02_kural_seti.sql); örnekler bununla uyarısız yüklenir.
-const GUNCEL_DAMGA = '2026-11-28T11:03:52.243Z';
+const GUNCEL_DAMGA = '2026-11-29T09:00:00.000Z';
 const ESKI_DAMGA = '2026-10-01T09:00:00.000Z';
 
 const BEKLENEN = {
