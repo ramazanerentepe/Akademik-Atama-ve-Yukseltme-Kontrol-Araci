@@ -5,6 +5,8 @@ import { OransalTavan } from '../tavan/OransalTavan.js';
 import { DonemselAdetTavani } from '../tavan/DonemselAdetTavani.js';
 import { ToplamAdetTavani } from '../tavan/ToplamAdetTavani.js';
 import { GrupAdetTavani } from '../tavan/GrupAdetTavani.js';
+import { MukerrerEserKurali } from '../tavan/MukerrerEserKurali.js';
+import { MukerrerAtifKurali } from '../tavan/MukerrerAtifKurali.js';
 
 const TAVANLAR = {
   KATEGORI: KategoriTavani,
@@ -12,6 +14,8 @@ const TAVANLAR = {
   DONEMSEL_ADET: DonemselAdetTavani,
   TOPLAM_ADET: ToplamAdetTavani,
   GRUP_ADET: GrupAdetTavani,
+  MUKERRER_ESER: MukerrerEserKurali,
+  MUKERRER_ATIF: MukerrerAtifKurali,
 };
 
 /**
