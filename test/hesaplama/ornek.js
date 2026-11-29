@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 // Örnek: Mühendislik temel alanında doçentlik başvurusu (Madde 7 ve 11).
 // Çalıştır: npm run ornek
 //

@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 
 /** Süzgeç alanı → gerekçe metninde geçen ad. @type {Object<string, string>} */
 const ALAN_ADLARI = { secenek: 'seçenek (dizin / tür)', durum: 'durum' };

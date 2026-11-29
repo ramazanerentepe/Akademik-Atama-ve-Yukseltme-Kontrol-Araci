@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 // Arayüz testleri için ortak yardımcılar: kural seti örneği, sayfa yükleme, sahte fetch ve DOM sorguları.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL as NodeURL } from 'node:url';

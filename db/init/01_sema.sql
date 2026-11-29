@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-only
+-- Copyright (C) 2026 Ramazan Eren Tepe
 -- =====================================================================
 -- Akademik Puan · Veritabanı şeması
 -- 9 tablo: adminler ile kural seti tabloları (kural_setleri, kategoriler,

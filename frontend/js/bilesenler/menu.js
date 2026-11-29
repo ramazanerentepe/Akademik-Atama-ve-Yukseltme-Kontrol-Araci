@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 
 /**
  * Menü düğmesi: `aria-haspopup="menu"` düğmesi ve `role="menu"` listesi. Tıklama ya da Aşağı ok menüyü açar,

@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { adminRepository } from './adminRepository.js';
 import { kuralSetiRepository } from './kuralSetiRepository.js';
 import { islem } from './islem.js';

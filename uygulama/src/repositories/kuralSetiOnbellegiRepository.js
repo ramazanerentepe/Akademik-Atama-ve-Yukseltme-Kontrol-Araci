@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 
 export const KURAL_SETI_ANAHTARI = 'kural-seti:v1';
 export const KURAL_SETI_TTL_SN = 10 * 60;

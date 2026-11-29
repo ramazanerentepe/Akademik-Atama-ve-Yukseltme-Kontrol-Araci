@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { test, expect } from 'vitest';
 import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
 import { Aday } from '../../frontend/js/hesaplama/modeller/Aday.js';

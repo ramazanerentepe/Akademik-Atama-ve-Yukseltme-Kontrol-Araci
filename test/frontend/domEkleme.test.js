@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 // Yerleşik replaceChildren/append/prepend/after/before false ve null'ı "false"/"null" METNİ olarak yazar.
 // Koşullu çocuklar (kosul && el(...), kosul ? el(...) : null) bu yöntemlere doğrudan verilmemeli;
 // yardimcilar.js'deki yerlestir() ya da el() kullanılmalı.

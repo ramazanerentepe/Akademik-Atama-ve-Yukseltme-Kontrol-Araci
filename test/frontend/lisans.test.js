@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 // Lisans ve yazar atfı: AGPL-3.0-only, ek şartlar, NOTICE ve arayüzdeki atıf satırı.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';

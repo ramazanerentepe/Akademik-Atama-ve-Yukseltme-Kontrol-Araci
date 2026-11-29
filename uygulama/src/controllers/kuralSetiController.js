@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { asenkron } from '../utils/asenkron.js';
 
 /** @param {{ kuralSetiService: ReturnType<typeof import('../services/kuralSetiService.js').kuralSetiService> }} bagimliliklar */

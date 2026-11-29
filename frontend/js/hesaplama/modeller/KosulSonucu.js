@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { sayiYaz, yuvarla } from '../sayi.js';
 
 const VARSAYILAN_SABLON = 'Bu koşul için {gerekli} gerekmektedir, mevcut değeriniz {mevcut}.';

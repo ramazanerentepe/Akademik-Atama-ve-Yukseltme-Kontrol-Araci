@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { bildirimGoster } from '../../bilesenler/bildirim.js';
 import { canliOzetOlustur } from '../../bilesenler/canliOzet.js';
 import { faaliyetFormunuAc } from '../../bilesenler/faaliyetFormu.js';

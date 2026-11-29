@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { kuralSetiDeposuOlustur } from '../api.js';
 import { kabuguBagla } from '../bilesenler/kabuk.js';
 import { pencereAc, pencereKapat } from '../bilesenler/pencere.js';

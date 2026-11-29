@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-only
+-- Copyright (C) 2026 Ramazan Eren Tepe
 -- =====================================================================
 -- Akademik Puan · Kural seti verisi
 -- Yönetmelik kural seti: 1 kural seti, 18 kategori, 117 faaliyet türü,

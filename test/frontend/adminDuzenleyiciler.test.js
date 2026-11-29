@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { baslat as puanlarBaslat } from '../../frontend/js/admin/puanlar.js';
 import { baslat as ek1Baslat } from '../../frontend/js/admin/ek1.js';

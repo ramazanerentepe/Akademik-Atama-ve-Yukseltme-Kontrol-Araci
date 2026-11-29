@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { el, ikon, sayiMetni, tarihYaz } from '../yardimcilar.js';
 
 export const TUR_YOK_MESAJI = 'Bu tür artık kural setinde yok; silebilirsiniz';

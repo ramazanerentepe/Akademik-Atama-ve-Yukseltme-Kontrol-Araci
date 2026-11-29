@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 // Beyana dayalı kurallar için form alanları, mükerrer satır işaretleme, sonuç raporu ve kayıt normalleştirme.
 import { describe, expect, it } from 'vitest';
 import { formAlanlari } from '../../frontend/js/hesap/formAlanlari.js';

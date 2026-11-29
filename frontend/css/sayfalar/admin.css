@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Ramazan Eren Tepe */
 /* Korumalı yönetim sayfaları oturum doğrulanana kadar çizilmez: token yokken giriş sayfasına
    yönlendirilirken içerik bir an bile görünmesin. duzen.js oturum varsa <html>'e data-oturum ekler. */
 html[data-korumali]:not([data-oturum]) body {

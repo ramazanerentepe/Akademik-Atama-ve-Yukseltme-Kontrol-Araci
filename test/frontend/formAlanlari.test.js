@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { describe, expect, it } from 'vitest';
 import { beyanAlanlari } from '../../frontend/js/hesap/beyanAlanlari.js';
 import { beyanBilgisi, etiket } from '../../frontend/js/hesap/etiketler.js';

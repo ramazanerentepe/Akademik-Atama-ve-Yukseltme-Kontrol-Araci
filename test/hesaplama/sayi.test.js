@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { test, expect } from 'vitest';
 import { yuvarla, sayiYaz, ikiHane } from '../../frontend/js/hesaplama/sayi.js';
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Ramazan Eren Tepe
 # Akademik puan hesaplayıcı: mysql + redis + uygulama (Node API) + apache (statik site, /api vekili, HTTPS).
 # Çalıştırma:  cp .env.example .env  (varsayılanlar yerel kullanım için hazırdır)  ->  docker compose up -d --build
 # Servisler:   mysql (veritabanı), redis (önbellek + sayaç deposu), uygulama (Node API), apache (site + HTTPS)

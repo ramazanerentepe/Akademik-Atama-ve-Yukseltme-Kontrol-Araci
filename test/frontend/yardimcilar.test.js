@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { describe, expect, it } from 'vitest';
 import { el, ikon, sayiMetni, tarihYaz } from '../../frontend/js/yardimcilar.js';
 

@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: AGPL-3.0-only
+-- Copyright (C) 2026 Ramazan Eren Tepe
 -- =====================================================================
 -- Akademik Puan · Kural seti güncellemesi: beyana dayalı kurallar
 -- Mevcut kurulumlar içindir; yeni kurulumlar db/init dosyalarıyla aynı

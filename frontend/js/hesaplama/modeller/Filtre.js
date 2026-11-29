@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { OzellikSuzgeci } from './OzellikSuzgeci.js';
 
 /** Tarih sınırı → gerekçe metinlerinde geçen ad. @type {Object<string, string>} */

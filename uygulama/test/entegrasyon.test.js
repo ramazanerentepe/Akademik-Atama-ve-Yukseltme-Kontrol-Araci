@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 // Gerçek MySQL'e karşı repository ve uygulama testi. DB_TEST_HOST (ve DB_TEST_KULLANICI,
 // DB_TEST_SIFRE; isteğe bağlı DB_TEST_PORT, DB_TEST_ADI) tanımlı değilse atlanır.
 // Gerçek Redis testi: REDIS_TEST_HOST (isteğe bağlı REDIS_TEST_PORT, REDIS_TEST_SIFRE) yoksa atlanır;

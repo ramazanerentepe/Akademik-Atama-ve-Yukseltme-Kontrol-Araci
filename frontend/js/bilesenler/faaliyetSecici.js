@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { el, kimlikUret } from '../yardimcilar.js';
 
 const kucuk = (/** @type {unknown} */ metin) => String(metin ?? '').toLocaleLowerCase('tr');

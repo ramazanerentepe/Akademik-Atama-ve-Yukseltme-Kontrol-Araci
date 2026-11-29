@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import bcrypt from 'bcryptjs';
 import { sifreHatasi, ZAYIF_ADMIN_SIFRE_UYARISI } from './sifreKurali.js';
 

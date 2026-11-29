@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { ZodError } from 'zod';
 import { HttpHatasi } from '../utils/HttpHatasi.js';
 import '../utils/zodTurkce.js'; // Zod doğrulama mesajlarını Türkçeleştirir (yan etkili içe aktarma)

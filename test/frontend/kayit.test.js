@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { describe, expect, it, vi } from 'vitest';
 import { jsonIndir, jsonOku, jsonYukle } from '../../frontend/js/jsonDosya.js';
 import { baslangicDurumu, kayitDeposuOlustur, kayitReducer, kayitVarMi } from '../../frontend/js/kayit.js';

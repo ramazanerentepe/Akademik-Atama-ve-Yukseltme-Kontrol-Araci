@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { describe, expect, test } from 'vitest';
 import { HesaplamaMotoru, KuralSeti } from '../src/utils/hesaplama.js';
 import { kuralSetiJsonu } from '../src/services/kuralSetiDonusturucu.js';

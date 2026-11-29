@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 // Sayfa geçmişi (bfcache), çoklu sekme, bozuk kayıt ve küçük erişilebilirlik düzeltmeleri.
 import { describe, expect, it, vi } from 'vitest';
 import { kuralSetiDeposuOlustur } from '../../frontend/js/api.js';

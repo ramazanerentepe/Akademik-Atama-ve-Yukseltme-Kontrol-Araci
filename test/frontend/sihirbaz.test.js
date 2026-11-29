@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { describe, expect, it, vi } from 'vitest';
 import { KuralSeti } from '../../frontend/js/hesaplama/index.js';
 import { raporHesapla } from '../../frontend/js/hesap/hesap.js';
