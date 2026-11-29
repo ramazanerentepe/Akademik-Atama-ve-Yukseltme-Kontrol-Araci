@@ -461,7 +461,16 @@ select.alan__girdi {
   }
 }
 
-/* Onay kutusu ve anahtar */
+/* Onay kutusu ve anahtar; yardım metinli onay kutusunda metin etiketin altında durur */
+.onay-alani {
+  display: grid;
+  gap: 2px;
+}
+
+.onay-alani .alan__yardim {
+  padding-left: calc(18px + var(--a-3));
+}
+
 .onay {
   display: inline-flex;
   align-items: center;

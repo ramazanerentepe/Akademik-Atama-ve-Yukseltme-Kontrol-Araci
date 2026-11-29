@@ -22,12 +22,14 @@ describe('formAlanlari - yönteme göre alanlar', () => {
   });
 
   it('MIKTARLI: miktar etiketi birimi taşır, minMiktar yardım metni olur', () => {
-    expect(alan('G-1', 'miktar').etiket).toBe('Miktar (adet)');
+    expect(alan('N-4', 'miktar').etiket).toBe('Miktar (adet)');
+    // Atıflarda miktar atıf yapan yayın sayısıdır (Tablo 2, G).
+    expect(alan('G-1', 'miktar').etiket).toBe('Atıf yapan yayın sayısı');
     expect(alan('H-1', 'miktar').etiket).toBe('Miktar (yarıyıl)');
     expect(alan('O-2.1', 'miktar').etiket).toBe('Miktar (yıl)');
     expect(alan('N-1', 'miktar').etiket).toBe('Miktar (ay)');
     expect(alan('N-1', 'miktar').yardim).toBe('En az 3 ay olmalıdır');
-    expect(alan('G-1', 'miktar').yardim).toBeUndefined();
+    expect(alan('N-4', 'miktar').yardim).toBeUndefined();
     expect(adlar('G-1')).not.toContain('yazarSayisi');
   });
 

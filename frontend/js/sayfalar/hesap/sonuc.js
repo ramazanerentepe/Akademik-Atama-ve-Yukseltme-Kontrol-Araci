@@ -1,5 +1,5 @@
 // @ts-check
-import { DIGER } from '../../bilesenler/faaliyetTablosu.js';
+import { DIGER, mukerrerKimlikleri } from '../../bilesenler/faaliyetTablosu.js';
 import { kosulKarti } from '../../bilesenler/kosulKarti.js';
 import { uyariKutusu } from '../../bilesenler/uyari.js';
 import { etiket } from '../../hesap/etiketler.js';
@@ -81,7 +81,11 @@ export function sonucAdimi(baglam) {
     }
 
     const puanlar = new Map(rapor.faaliyetler.map((/** @type {any} */ f) => [f.id, f.puan]));
-    const satirlar = faaliyetler.map((/** @type {any} */ f) => ({ ...f, puan: puanlar.get(f.id) ?? null }));
+    // Mükerrer olduğu için puanlanmayan kayıt 0 puan gösterir; diğer atlananlar (ör. bilinmeyen kod) puansızdır.
+    const mukerrerler = mukerrerKimlikleri(rapor);
+    const satirlar = faaliyetler.map((/** @type {any} */ f) => ({
+      ...f, puan: puanlar.get(f.id) ?? (mukerrerler.has(f.id) ? 0 : null),
+    }));
     const bulunan = new Map(satirlar.map((/** @type {any} */ f) => [f.id, f]));
     const saglanan = rapor.kosulSonuclari.filter((/** @type {any} */ k) => k.saglandi).length;
     const tamam = rapor.tumuSaglandi;

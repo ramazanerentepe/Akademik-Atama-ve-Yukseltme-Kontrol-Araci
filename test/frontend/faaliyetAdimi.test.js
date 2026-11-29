@@ -131,7 +131,7 @@ describe('Faaliyet formu', () => {
     await faaliyetAdiminaGel();
     turSec('G', 'G-1');
     yaz(alan('Başlık'), 'Atıflar');
-    yaz(alan('Miktar (adet)'), '60');
+    yaz(alan('Atıf yapan yayın sayısı'), '60');
     kaydet();
     const s = satir('Atıflar');
     expect(s.querySelector('.faaliyet-puani').textContent).toBe('130');

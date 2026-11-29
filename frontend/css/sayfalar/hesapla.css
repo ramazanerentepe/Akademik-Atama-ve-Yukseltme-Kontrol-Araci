@@ -262,6 +262,17 @@
   white-space: nowrap;
 }
 
+/* Mükerrer eser / atıf: satır puanlanmaz (0), puan soluk ve üstü çizili görünür */
+.faaliyet-tablosu__satir--mukerrer .faaliyet-puani {
+  color: var(--metin-soluk);
+  text-decoration: line-through;
+}
+
+.mukerrer-notu {
+  border-radius: var(--kose-kucuk);
+  text-align: left;
+}
+
 @media (max-width: 599.98px) {
   .faaliyet-tablosu td.sag .cipler {
     justify-content: flex-start;
