@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 // Katı CSP (script-src 'self'; style-src 'self') ile uyumu kaynak düzeyinde denetler.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,7 +32,14 @@ const JS_YASAKLARI = {
   srcdoc: /srcdoc/i,
 };
 
-const html = dosyalar(kok, '.html').map((yol) => ({ yol, metin: readFileSync(yol, 'utf8') }));
+// Tek istisna: lisans sayfası, kaynak kodun GitHub adresine düz bir <a href> bağlantısı verir (yalnızca gezinti;
+// betik, stil ya da veri yüklemez). Başka hiçbir sayfada ya da adreste dış bağlantıya izin verilmez.
+const KAYNAK_KOD_BAGLANTISI = /href="https:\/\/github\.com\/ramazanerentepe\/Akademik-Atama-ve-Yukseltme-Kontrol-Araci"/g;
+
+const html = dosyalar(kok, '.html').map((yol) => {
+  const metin = readFileSync(yol, 'utf8');
+  return { yol, metin: yol.endsWith('lisans.html') ? metin.replace(KAYNAK_KOD_BAGLANTISI, 'href="/"') : metin };
+});
 const js = dosyalar(join(kok, 'js'), '.js').map((yol) => ({ yol, metin: readFileSync(yol, 'utf8') }));
 
 describe('CSP uyumu', () => {

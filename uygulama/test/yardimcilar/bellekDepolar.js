@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { HttpHatasi } from '../../src/utils/HttpHatasi.js';
 
 const BULUNAMADI = () => new HttpHatasi(404, 'Kayıt bulunamadı');

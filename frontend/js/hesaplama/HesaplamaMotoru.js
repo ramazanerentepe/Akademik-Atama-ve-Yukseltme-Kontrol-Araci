@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { FaaliyetHatasi } from './hatalar.js';
 import { Aday } from './modeller/Aday.js';
 import { Faaliyet } from './modeller/Faaliyet.js';
@@ -7,7 +10,7 @@ import { PuanliFaaliyet } from './modeller/PuanliFaaliyet.js';
 import { Rapor } from './modeller/Rapor.js';
 
 /**
- * Dört adımlı akış: puanlama → tavanlar → havuz → koşullar.
+ * Beş adımlı akış: puanlama → eleyen kurallar (mükerrer eser / atıf) → kırpan tavanlar → havuz → koşullar.
  */
 export class HesaplamaMotoru {
   /** @param {import('./modeller/KuralSeti.js').KuralSeti} kuralSeti */
@@ -42,6 +45,8 @@ export class HesaplamaMotoru {
    * ikincisi atlanır); tarihler `YYYY-MM-DD` metnidir ('' eksik sayılır, null/undefined gibi).
    * Yalnızca FaaliyetHatasi (geçersiz faaliyet verisi), tanımsız kod ve yinelenen id uyarıya
    * dönüşür ve o faaliyet atlanır; kural seti ya da aday verisi hataları fırlatılır.
+   * Eleyen kuralların (`tavan.eler`) çıkardığı faaliyetler de uyarıya yazılır (`tur`, `ilgiliId` ile);
+   * bunlar kural setindeki sıradan bağımsız olarak kırpan tavanlardan önce uygulanır.
    * @param {Object[]} faaliyetVerileri
    * @param {Object} adayVerisi
    * @returns {Rapor}
@@ -80,8 +85,12 @@ export class HesaplamaMotoru {
       toplamEsik: ks.toplamEsik(aday.kadro, aday.temelAlan),
       referansTarihi: aday.basvuruTarihi,
     };
-    for (const tavan of ks.tavanlar) {
-      if (!tavan.kadro || tavan.kadro === aday.kadro) tavan.uygula(liste, baglam);
+    const gecerliTavanlar = ks.tavanlar.filter((t) => !t.kadro || t.kadro === aday.kadro);
+    for (const tavan of gecerliTavanlar.filter((t) => /** @type {any} */ (t).eler === true)) {
+      uyarilar.push(.../** @type {any[]} */ (tavan.uygula(liste, baglam)));
+    }
+    for (const tavan of gecerliTavanlar.filter((t) => /** @type {any} */ (t).eler !== true)) {
+      tavan.uygula(liste, baglam);
     }
 
     const havuz = new Havuz(liste);

@@ -721,18 +721,26 @@
     "maddeNo": "11b",
     "sira": 2,
     "tip": "MIN_ADET",
-    "aciklama": "Doktora sonrası, 11a’da sayılmamış, kendi lisansüstü tezinden üretilmemiş A-1a, A-1b, A-2a, A-2b ya da C-1 türü en az bir faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "aciklama": "Doktora sonrası, 11a’da sayılmamış, kendi lisansüstü tezinden üretilmemiş A-1a, A-1b, A-2a, A-2b, C-1 ya da C-2 (BKCI, Scopus) türü en az bir faaliyet",
     "parametreler": {
       "kodlar": [
         "A-1a",
         "A-1b",
         "A-2a",
         "A-2b",
-        "C-1"
+        "C-1",
+        "C-2"
       ],
       "adet": 1,
       "tarihSiniri": "doktora",
-      "kendiTezindenHaric": true
+      "kendiTezindenHaric": true,
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
     },
     "tuketir": true,
     "referansToplam": false,
@@ -746,7 +754,7 @@
     "maddeNo": "11c",
     "sira": 3,
     "tip": "MIN_PUAN",
-    "aciklama": "Doktora sonrası, 11a ve 11b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, C-1 türü faaliyetlerden en az 100 puan (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "aciklama": "Doktora sonrası, 11a ve 11b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, C-1, C-2 (BKCI, Scopus) türü faaliyetlerden en az 100 puan",
     "parametreler": {
       "kodlar": [
         "A-1a",
@@ -754,10 +762,18 @@
         "A-2a",
         "A-2b",
         "A-3a",
-        "C-1"
+        "C-1",
+        "C-2"
       ],
       "esik": 100,
-      "tarihSiniri": "doktora"
+      "tarihSiniri": "doktora",
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
     },
     "tuketir": true,
     "referansToplam": false,
@@ -940,7 +956,7 @@
     "maddeNo": "12b",
     "sira": 2,
     "tip": "MIN_ADET",
-    "aciklama": "Doktora sonrası, 12a’da sayılmamış, kendi lisansüstü tezinden üretilmemiş A-1a, A-1b, A-2a, A-2b, A-3a, A-3b ya da C-1 türü en az bir faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "aciklama": "Doktora sonrası, 12a’da sayılmamış, kendi lisansüstü tezinden üretilmemiş A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1 ya da C-2 (BKCI, Scopus) türü en az bir faaliyet",
     "parametreler": {
       "kodlar": [
         "A-1a",
@@ -949,11 +965,19 @@
         "A-2b",
         "A-3a",
         "A-3b",
-        "C-1"
+        "C-1",
+        "C-2"
       ],
       "adet": 1,
       "tarihSiniri": "doktora",
-      "kendiTezindenHaric": true
+      "kendiTezindenHaric": true,
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
     },
     "tuketir": true,
     "referansToplam": false,
@@ -967,7 +991,7 @@
     "maddeNo": "12c",
     "sira": 3,
     "tip": "MIN_PUAN",
-    "aciklama": "Doktora sonrası, 12a ve 12b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1, D-1 türü faaliyetlerden en az 100 puan (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "aciklama": "Doktora sonrası, 12a ve 12b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1, C-2 (BKCI, Scopus), D-1 türü faaliyetlerden en az 100 puan",
     "parametreler": {
       "kodlar": [
         "A-1a",
@@ -977,10 +1001,18 @@
         "A-3a",
         "A-3b",
         "C-1",
+        "C-2",
         "D-1"
       ],
       "esik": 100,
-      "tarihSiniri": "doktora"
+      "tarihSiniri": "doktora",
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
     },
     "tuketir": true,
     "referansToplam": false,
@@ -1164,17 +1196,25 @@
     "maddeNo": "13b",
     "sira": 2,
     "tip": "MIN_ADET",
-    "aciklama": "Doçentlik sonrası, 13a’da sayılmamış A-1a, A-1b, A-2a, A-2b ya da C-1 türü en az iki faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "aciklama": "Doçentlik sonrası, 13a’da sayılmamış A-1a, A-1b, A-2a, A-2b, C-1 ya da C-2 (BKCI, Scopus) türü en az iki faaliyet",
     "parametreler": {
       "kodlar": [
         "A-1a",
         "A-1b",
         "A-2a",
         "A-2b",
-        "C-1"
+        "C-1",
+        "C-2"
       ],
       "adet": 2,
-      "tarihSiniri": "docentlik"
+      "tarihSiniri": "docentlik",
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
     },
     "tuketir": true,
     "referansToplam": false,
@@ -1423,7 +1463,7 @@
     "maddeNo": "14b",
     "sira": 2,
     "tip": "MIN_ADET",
-    "aciklama": "Doçentlik sonrası, 14a’da sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b ya da C-1 türü en az iki faaliyet (C-2 seçenek ayrımı yapılamadığından sayılmaz)",
+    "aciklama": "Doçentlik sonrası, 14a’da sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1 ya da C-2 (BKCI, Scopus) türü en az iki faaliyet",
     "parametreler": {
       "kodlar": [
         "A-1a",
@@ -1432,10 +1472,18 @@
         "A-2b",
         "A-3a",
         "A-3b",
-        "C-1"
+        "C-1",
+        "C-2"
       ],
       "adet": 2,
-      "tarihSiniri": "docentlik"
+      "tarihSiniri": "docentlik",
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
     },
     "tuketir": true,
     "referansToplam": false,
@@ -1449,7 +1497,7 @@
     "maddeNo": "14c",
     "sira": 3,
     "tip": "IKAMELI_PUAN",
-    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 14a ve 14b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1 faaliyetlerinden tamamlanabilir",
+    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 14a ve 14b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1, C-2 (BKCI, Scopus) faaliyetlerinden tamamlanabilir",
     "parametreler": {
       "kategoriler": [
         "K",
@@ -1466,8 +1514,16 @@
           "A-2b",
           "A-3a",
           "A-3b",
-          "C-1"
-        ]
+          "C-1",
+          "C-2"
+        ],
+        "ozellikSuzgeci": {
+          "C-2": {
+            "secenek": [
+              "bkciScopus"
+            ]
+          }
+        }
       },
       "kullanilanlarDahil": true
     },

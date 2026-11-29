@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { el, ikon, sayiMetni, tarihYaz } from '../yardimcilar.js';
 
 export const TUR_YOK_MESAJI = 'Bu tür artık kural setinde yok; silebilirsiniz';
@@ -16,6 +19,20 @@ export function kisaTavanMetni(notlar) {
     .filter(Boolean)
     .pop();
   return son ? `Tavan: ${son[1]} → ${son[2]}` : 'Tavan uygulandı';
+}
+
+/**
+ * Mükerrer olduğu için puanlanmayan faaliyetlerin kimlikleri (motor uyarılarında `tur` MUKERRER_ESER /
+ * MUKERRER_ATIF). Bunlar 0 puanla ve işaretli satır olarak gösterilir.
+ * @param {any|null} rapor
+ * @returns {Set<string>}
+ */
+export function mukerrerKimlikleri(rapor) {
+  return new Set(
+    (rapor?.uyarilar ?? [])
+      .filter((/** @type {any} */ u) => typeof u.tur === 'string' && u.tur.startsWith('MUKERRER_'))
+      .map((/** @type {any} */ u) => u.faaliyetId),
+  );
 }
 
 /**
@@ -98,7 +115,8 @@ function islemler(f, turYok, onDuzenle, onSil) {
 
 /**
  * Eklenen faaliyetler kategoriye göre gruplanır; grup başlığında kategori toplamı yazar. Satırda tarihsiz
- * uyarısı ve tavan notu çip olarak, düzenle ve sil ikon düğmesi olarak görünür. Liste boşsa boş durum gösterilir.
+ * uyarısı, mükerrer eser / atıf notu ve tavan notu çip olarak, düzenle ve sil ikon düğmesi olarak görünür.
+ * Mükerrer olduğu için puanlanmayan satır işaretlenir ve 0 puan gösterir. Liste boşsa boş durum gösterilir.
  * Dar ekranda tablo CSS ile yığılmış listeye dönüşür (`.tablo--yigin`); roller açıkça verildiği için
  * görünüm değişse de tablo anlamı korunur.
  * @param {{
@@ -121,6 +139,7 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
   }
   const puanlar = new Map((rapor?.faaliyetler ?? []).map((/** @type {any} */ s) => [s.id, s]));
   const uyarilar = new Map((rapor?.uyarilar ?? []).map((/** @type {any} */ u) => [u.faaliyetId, u.mesaj]));
+  const mukerrerler = mukerrerKimlikleri(rapor);
 
   const tablo = el(
     'table',
@@ -158,24 +177,30 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
     );
     for (const f of satirlar) {
       const satir = puanlar.get(f.id);
+      const mukerrer = mukerrerler.has(f.id);
       const turYok = Boolean(bilinenKodlar && !bilinenKodlar.has(f.kod));
       govde.append(
         el(
           'tr',
-          { role: 'row', veri: { id: f.id } },
+          { role: 'row', veri: { id: f.id }, sinif: mukerrer ? 'faaliyet-tablosu__satir--mukerrer' : undefined },
           el('td', { role: 'cell', sinif: 'faaliyet-tablosu__kod', metin: f.kod }),
           el(
             'td',
             { role: 'cell', sinif: 'faaliyet-tablosu__baslik' },
             el('span', { metin: f.baslik }),
-            !f.tarih && el('div', { sinif: 'cipler' }, el('span', { sinif: 'cip cip--cerceveli cip--uyari tarihsiz', metin: TARIHSIZ_UYARI })),
+            (!f.tarih || mukerrer) && el(
+              'div',
+              { sinif: 'cipler' },
+              mukerrer && el('span', { sinif: 'cip cip--cerceveli cip--uyari mukerrer-notu', role: 'note', metin: uyarilar.get(f.id) }),
+              !f.tarih && el('span', { sinif: 'cip cip--cerceveli cip--uyari tarihsiz', metin: TARIHSIZ_UYARI }),
+            ),
           ),
           el('td', { role: 'cell', 'data-etiket': 'Tarih', metin: tarihYaz(f.tarih) || '—' }),
           el(
             'td',
             { role: 'cell', sinif: 'sag', 'data-etiket': 'Puan' },
-            el('span', { sinif: 'kalin sayi faaliyet-puani', metin: satir ? sayiMetni(satir.puan) : '—' }),
-            satirCipleri(f, satir, uyarilar.get(f.id)),
+            el('span', { sinif: 'kalin sayi faaliyet-puani', metin: satir ? sayiMetni(satir.puan) : mukerrer ? '0' : '—' }),
+            satirCipleri(f, satir, mukerrer ? undefined : uyarilar.get(f.id)),
           ),
           el('td', { role: 'cell', sinif: 'tablo__islemler' }, islemler(f, turYok, onDuzenle, onSil)),
         ),

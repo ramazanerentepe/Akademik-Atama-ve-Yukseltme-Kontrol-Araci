@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { alanOku, alanYaz, faaliyetDogrula, formAlanlari } from '../hesap/formAlanlari.js';
 import { el, kimlikUret } from '../yardimcilar.js';
 import { pencereAc, pencereKapat } from './pencere.js';
@@ -150,7 +153,13 @@ function alanOlustur(alan, deger, degisti) {
     const girdi = /** @type {HTMLInputElement} */ (
       el('input', { type: 'checkbox', id: kimlik, checked: deger === true, onChange: () => degisti(girdi.checked) })
     );
-    return { kok: el('label', { sinif: 'onay', for: kimlik }, girdi, el('span', { metin: alan.etiket })), girdi, yardim: null };
+    const etiket = el('label', { sinif: 'onay', for: kimlik }, girdi, el('span', { metin: alan.etiket }));
+    if (!alan.yardim) return { kok: etiket, girdi, yardim: null };
+    // Yardım metni etiketin dışında durur (erişilebilir ada karışmaz), aria-describedby ile bağlanır.
+    const yardimKimligi = `${kimlik}-yardim`;
+    girdi.setAttribute('aria-describedby', yardimKimligi);
+    const kok = el('div', { sinif: 'onay-alani' }, etiket, el('p', { id: yardimKimligi, sinif: 'alan__yardim', metin: alan.yardim }));
+    return { kok, girdi, yardim: null };
   }
 
   const yardimKimligi = `${kimlik}-yardim`;

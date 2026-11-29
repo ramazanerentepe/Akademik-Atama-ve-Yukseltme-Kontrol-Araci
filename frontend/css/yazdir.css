@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Ramazan Eren Tepe */
+/* Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR */
 /*
  * Baskı: yalnızca rapor görünür; gezinti, menüler ve düğmeler gizlenir. Kapalı ayrıntı bölümleri ve
  * süzgeçle gizlenen koşul kartları da kâğıda dökülür, kırpılan açıklamalar tam basılır.
@@ -20,12 +23,19 @@
 
   .yazdirma-gizle,
   .ust-cubuk,
-  .alt-bilgi,
   .alt-cubuk,
   .menu,
   .bildirim-alani,
   dialog {
     display: none !important;
+  }
+
+  /* Alt bilgide yalnızca yazar atfı satırı basılır (lisans şartı); diğer satırlar yazdirma-gizle ile gizlenir. */
+  .alt-bilgi {
+    border: 0 !important;
+    background: none !important;
+    padding: 6mm 0 0 !important;
+    font-size: 9pt;
   }
 
   .kapsayici {

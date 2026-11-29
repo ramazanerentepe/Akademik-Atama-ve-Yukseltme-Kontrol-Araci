@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 
 /**
  * Kullanıcının girdiği verilerin yerel kaydı: saf reducer, doğrulama ve localStorage'a yazan depo.
@@ -135,12 +138,31 @@ function sayiVeya(x, varsayilan) {
 }
 
 /**
+ * Beyana dayalı kurallarla gelen isteğe bağlı alanlar: yalnız kayıtta varsa normalleştirilir, böylece
+ * eski kayıtlar olduğu gibi kalır. Metin olmayan `eserKimligi` / `atifYapanYayin` atılır,
+ * `tekIsimli` mantıksal değere çevrilir.
+ * @param {Object<string, any>} f
+ * @param {Object<string, any>} ozellikler
+ */
+function istegeBagliAlanlar(f, ozellikler) {
+  /** @type {Object<string, any>} */
+  const ek = {};
+  if (typeof f.eserKimligi === 'string') ek.eserKimligi = f.eserKimligi;
+  if ('atifYapanYayin' in ozellikler && typeof ozellikler.atifYapanYayin !== 'string') delete ozellikler.atifYapanYayin;
+  if ('tekIsimli' in ozellikler) ozellikler.tekIsimli = ozellikler.tekIsimli === true;
+  return ek;
+}
+
+/**
  * Faaliyet alanlarının tiplerini normalleştirir; bozuk değer varsayılana düşer, kayıt reddedilmez.
  * @param {Object<string, any>} f
  */
 function faaliyetNormalle(f) {
+  const { eserKimligi, ...geri } = f;
+  const ozellikler = nesneMi(f.ozellikler) ? { ...f.ozellikler } : {};
   return {
-    ...f,
+    ...geri,
+    ...istegeBagliAlanlar(f, ozellikler),
     id: f.id,
     kod: f.kod,
     baslik: metinVeya(f.baslik, ''),
@@ -150,7 +172,7 @@ function faaliyetNormalle(f) {
     yazarSirasi: sayiVeya(f.yazarSirasi, 1),
     miktar: sayiVeya(f.miktar, 1),
     baslicaEser: f.baslicaEser === true,
-    ozellikler: nesneMi(f.ozellikler) ? { ...f.ozellikler } : {},
+    ozellikler,
   };
 }
 

@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { HttpHatasi } from '../utils/HttpHatasi.js';
 import { kuralSetiJsonu } from './kuralSetiDonusturucu.js';
 import { kuralSetiniDogrula, parametreleriBirlestir } from './kuralSetiDogrulayici.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { describe, expect, it, vi } from 'vitest';
 import { apiIstek, BES_DAKIKA, kuralSetiDeposuOlustur } from '../../frontend/js/api.js';
 import { kuralSeti, yanit } from './yardimcilar/ortam.js';

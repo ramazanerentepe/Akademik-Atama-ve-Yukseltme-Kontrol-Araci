@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { afterEach, beforeEach, vi } from 'vitest';
 
 // Sayfa betikleri içe aktarılınca kendiliğinden başlamaz; testler baslat()'ı kendileri çağırır.

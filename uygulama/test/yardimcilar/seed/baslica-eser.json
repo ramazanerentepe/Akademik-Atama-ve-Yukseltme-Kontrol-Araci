@@ -98,7 +98,7 @@
         "enFazla3Yazar"
       ]
     },
-    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C); C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz"
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C)"
   },
   {
     "temelAlan": "MIM_SOS_SAG",
@@ -116,10 +116,11 @@
       "herhangiBiri": [
         "tekYazar",
         "danismaniIle",
+        "ilkYazar",
         "kProjesinden"
       ]
     },
-    "aciklama": "1) A-1a / A-1b / A-2a / A-2b / A-3a türü özgün araştırma makalesi: tek yazarlı, kendi lisansüstü çalışmasından yalnız danışmanı ile ya da bursiyer / araştırmacı / yürütücü olduğu K-1…K-4 projesinden"
+    "aciklama": "1) A-1a / A-1b / A-2a / A-2b / A-3a türü özgün araştırma makalesi: tek yazarlı, kendi lisansüstü çalışmasından yalnız danışmanı ile, ilk sırada yazar olarak ya da bursiyer / araştırmacı / yürütücü olduğu K-1…K-4 projesinden"
   },
   {
     "temelAlan": "MIM_SOS_SAG",
@@ -196,10 +197,11 @@
       "herhangiBiri": [
         "tekYazar",
         "danismaniIle",
+        "ilkYazar",
         "kProjesinden"
       ]
     },
-    "aciklama": "1) A-1a / A-1b / A-2a / A-2b / A-3a türü özgün araştırma makalesi: tek yazarlı, danışmanlığını yaptığı öğrenci(ler) ile ya da yürütücüsü olduğu K-1…K-4 projesinden"
+    "aciklama": "1) A-1a / A-1b / A-2a / A-2b / A-3a türü özgün araştırma makalesi: tek yazarlı, danışmanlığını yaptığı öğrenci(ler) ile, ilk sırada yazar olarak ya da yürütücüsü olduğu K-1…K-4 projesinden"
   },
   {
     "temelAlan": "MIM_SOS_SAG",
@@ -214,7 +216,7 @@
         "enFazla3Yazar"
       ]
     },
-    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C); C-2 BKCI / Scopus bölümleri seçenek ayrımı yapılamadığından sayılmaz"
+    "aciklama": "2) C-1 türü kitap: en fazla üç yazarlı (Tablo 2, C)"
   },
   {
     "temelAlan": "MIM_SOS_SAG",
@@ -227,5 +229,342 @@
     "gerekliAdet": null,
     "sartlar": {},
     "aciklama": "5) M-1 ve M-3 kapsamında 1., 2., 3.’lük dereceleri ya da mansiyonlar (Madde 12a ve 14a’da yalnız biri sayılır)"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar"
+      ],
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
+    },
+    "aciklama": "2) C-2 (BKCI, Scopus) kapsamında kitapta bölüm yazarlığı: tek yazarlı, dizini BKCI / Scopus olarak beyan edilmiş (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 2,
+    "faaliyetKodlari": [
+      "C-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar"
+      ],
+      "ozellikSuzgeci": {
+        "C-2": {
+          "secenek": [
+            "bkciScopus"
+          ]
+        }
+      }
+    },
+    "aciklama": "2) C-2 (BKCI, Scopus) kapsamında kitapta bölüm yazarlığı: tek yazarlı, dizini BKCI / Scopus olarak beyan edilmiş (Tablo 2, C)"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 3,
+    "faaliyetKodlari": [
+      "A-3b",
+      "D-1"
+    ],
+    "gerekliAdet": 3,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekYazar",
+        "danismaniIle"
+      ]
+    },
+    "aciklama": "3) A-3b / D-1 türü 3 adet özgün araştırma makalesi: tek yazarlı ya da danışmanlığını yaptığı öğrenci(ler) ile"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 4,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekIsimli"
+      ],
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "4) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) tek isimli patent"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 4,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": 2,
+    "sartlar": {
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "4) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) çok isimli patentlerden en az iki tane (tek isimli patent de sayılır)"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 3,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekIsimli"
+      ],
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "3) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) tek isimli patent"
+  },
+  {
+    "temelAlan": "MUH",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 3,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": 2,
+    "sartlar": {
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "3) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) çok isimli patentlerden en az iki tane (tek isimli patent de sayılır)"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 4,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekIsimli"
+      ],
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "4) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) tek isimli patent"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DR_OGR",
+    "secenekNo": 4,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": 2,
+    "sartlar": {
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "4) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) çok isimli patentlerden en az iki tane (tek isimli patent de sayılır)"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 4,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": null,
+    "sartlar": {
+      "herhangiBiri": [
+        "tekIsimli"
+      ],
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "4) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) tek isimli patent"
+  },
+  {
+    "temelAlan": "MIM_SOS_SAG",
+    "kadroGrubu": "DOC_PROF",
+    "secenekNo": 4,
+    "faaliyetKodlari": [
+      "L-1",
+      "L-2"
+    ],
+    "gerekliAdet": 2,
+    "sartlar": {
+      "ozellikSuzgeci": {
+        "L-1": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        },
+        "L-2": {
+          "secenek": [
+            "patent"
+          ],
+          "durum": [
+            "tescil",
+            "ticari"
+          ]
+        }
+      }
+    },
+    "aciklama": "4) Alanında uluslararası / ulusal tescillenmiş (ya da ticarileşmiş) çok isimli patentlerden en az iki tane (tek isimli patent de sayılır)"
   }
 ]

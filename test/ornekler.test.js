@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath, URL as NodeURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -16,7 +19,7 @@ const klasor = `${kok}ornekler/`;
 const kuralSetiJson = JSON.parse(readFileSync(`${kok}test/frontend/yardimcilar/kuralSeti.json`, 'utf8'));
 const kuralSeti = KuralSeti.jsondanOlustur(kuralSetiJson);
 // Canlı kural setinin sürüm damgası (db/init/02_kural_seti.sql); örnekler bununla uyarısız yüklenir.
-const GUNCEL_DAMGA = '2026-11-28T11:03:52.243Z';
+const GUNCEL_DAMGA = '2026-11-29T09:00:00.000Z';
 const ESKI_DAMGA = '2026-10-01T09:00:00.000Z';
 
 const BEKLENEN = {
@@ -28,6 +31,7 @@ const BEKLENEN = {
   '06-eski-surum-ve-gecersiz-kod.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 49, saglanan: 3, kosul: 10, eksik: ['7', '11a', '11c', '11d', '11e', '11g', '11h'], faaliyet: 3 },
   '07-bos-hesap.json': { kadro: 'DR_OGR_UYESI', alan: 'MUH', toplam: 0, saglanan: 0, kosul: 11, eksik: ['7', '9a', '9b', '9c', '9c', '9d', '9d', '9e', '9f', '9g', '9h'], faaliyet: 0 },
   '08-dr-ogretim-uyesi-yeniden-atama.json': { kadro: 'DR_OGR_YENIDEN', alan: 'MUH', toplam: 164.25, saglanan: 1, kosul: 1, eksik: [], faaliyet: 7 },
+  '09-beyan-tabanli-kurallar.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 459.5, saglanan: 8, kosul: 10, eksik: ['11c', '11h'], faaliyet: 14 },
 };
 
 const dosyalar = readdirSync(klasor).filter((ad) => ad.endsWith('.json')).sort();
@@ -36,6 +40,8 @@ const durumOku = (ad) => durumDogrula(JSON.parse(ham(ad)));
 const hesapla = (ad) => raporHesapla(kuralSeti, durumOku(ad));
 
 const FAALIYET_ALANLARI = ['id', 'kod', 'baslik', 'secenek', 'tarih', 'yazarSayisi', 'yazarSirasi', 'miktar', 'baslicaEser', 'ozellikler'];
+/** İsteğe bağlı faaliyet alanları (yalnız girildiyse dosyada bulunur). */
+const ISTEGE_BAGLI_ALANLAR = ['eserKimligi'];
 
 describe('örnek hesap dosyaları', () => {
   it('beklenen dosyalar klasörde var, fazlası yok', () => {
@@ -57,7 +63,9 @@ describe('örnek hesap dosyaları', () => {
       const ilk = JSON.parse(ham(ad));
       expect(yuklenen).toEqual(ilk);
       expect(yuklenen.faaliyetler).toHaveLength(bek.faaliyet);
-      for (const f of ilk.faaliyetler) expect(Object.keys(f).sort()).toEqual([...FAALIYET_ALANLARI].sort());
+      for (const f of ilk.faaliyetler) {
+        expect(Object.keys(f).filter((k) => !ISTEGE_BAGLI_ALANLAR.includes(k)).sort()).toEqual([...FAALIYET_ALANLARI].sort());
+      }
     });
 
     it('beyanlar ve faaliyet özellikleri formdaki gerçek alanlara karşılık gelir', () => {
@@ -80,6 +88,7 @@ describe('örnek hesap dosyaları', () => {
         const adlar = formAlanlari(tur, kuralSetiJson, kadro, temelAlan).map((a) => a.ad);
         for (const anahtar of Object.keys(f.ozellikler)) expect(adlar, `${f.id} ozellikler.${anahtar}`).toContain(`ozellikler.${anahtar}`);
         if (f.baslicaEser) expect(adlar, `${f.id} başlıca eser`).toContain('baslicaEser');
+        if ('eserKimligi' in f) expect(adlar, `${f.id} eser kimliği`).toContain('eserKimligi');
         if (adlar.includes('yazarSayisi')) expect(f.yazarSirasi).toBeLessThanOrEqual(f.yazarSayisi);
         else expect([f.yazarSayisi, f.yazarSirasi]).toEqual([1, 1]);
         if (f.tarih !== '') expect(f.tarih).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -100,13 +109,29 @@ describe('örnek hesap dosyaları', () => {
     });
   });
 
-  it('bilinmeyen faaliyet kodu ve uyarı yalnızca 06 numaralı dosyada var', () => {
+  it('bilinmeyen faaliyet kodu yalnızca 06, mükerrer kayıt uyarısı yalnızca 09 numaralı dosyada var', () => {
     const bilinen = new Set(kuralSetiJson.faaliyetTurleri.map((t) => t.kod));
     for (const ad of dosyalar) {
       const bilinmeyen = durumOku(ad).faaliyetler.filter((f) => !bilinen.has(f.kod));
       expect(bilinmeyen.map((f) => f.kod), ad).toEqual(ad.startsWith('06-') ? ['A-9z'] : []);
-      expect(hesapla(ad).rapor.uyarilar, ad).toHaveLength(ad.startsWith('06-') ? 1 : 0);
+      const beklenenUyari = ad.startsWith('06-') ? 1 : ad.startsWith('09-') ? 3 : 0;
+      expect(hesapla(ad).rapor.uyarilar, ad).toHaveLength(beklenenUyari);
     }
+  });
+
+  it('09: aynı eser, bildiri → makale ve aynı yayındaki atıf tek sayılır; C-2 dizin beyanı 11b / 11c ayrımını yapar', () => {
+    const { rapor } = hesapla('09-beyan-tabanli-kurallar.json');
+    expect(rapor.uyarilar.map((u) => [u.faaliyetId, u.tur, u.ilgiliId])).toEqual([
+      ['ornek-002', 'MUKERRER_ESER', 'ornek-001'], // aynı makale farklı yazımla ikinci kez
+      ['ornek-004', 'MUKERRER_ESER', 'ornek-005'], // bildiri sonra makale olarak yayımlanmış
+      ['ornek-011', 'MUKERRER_ATIF', 'ornek-010'], // aynı esere aynı yayından atıf iki kayıtta
+    ]);
+    const puan = (id) => rapor.faaliyetler.find((f) => f.id === id);
+    expect(puan('ornek-010')).toMatchObject({ hamPuan: 9, puan: 3 }); // atıf yapan tek yayın: 3 atıf → 1
+    const kosul = (no) => rapor.kosulSonuclari.find((k) => k.maddeNo === no);
+    expect(kosul('11b').kullanilanlar).toEqual(['ornek-006']); // BKCI / Scopus bölümü
+    expect(kosul('11c').kullanilanlar).not.toContain('ornek-007'); // ECM bölümü (BKCI, Scopus) koşulunda sayılmaz
+    expect(kosul('11d').kullanilanlar).toContain('ornek-007'); // ama B–F toplamında sayılır
   });
 
   it('kural seti damgası yalnızca 06 numaralı dosyada eski, diğerlerinde güncel', () => {

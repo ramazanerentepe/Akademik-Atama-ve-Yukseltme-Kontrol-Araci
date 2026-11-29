@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 
 /**
  * Menü düğmesi: `aria-haspopup="menu"` düğmesi ve `role="menu"` listesi. Tıklama ya da Aşağı ok menüyü açar,

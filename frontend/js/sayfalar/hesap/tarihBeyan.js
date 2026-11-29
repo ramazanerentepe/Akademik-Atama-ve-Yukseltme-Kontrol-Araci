@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { ipucuDugmesi } from '../../bilesenler/ipucu.js';
 import { beyanAlanlari } from '../../hesap/beyanAlanlari.js';
 import { el, kimlikUret, yerlestir } from '../../yardimcilar.js';

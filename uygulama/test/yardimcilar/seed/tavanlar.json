@@ -160,5 +160,40 @@
     },
     "kadro": "DR_OGR_YENIDEN",
     "aciklama": "Yeniden atamada G-1 ve G-2 kapsamında en fazla 5 puan değerlendirmeye alınır (Madde 8)"
+  },
+  {
+    "tip": "MUKERRER_ESER",
+    "kapsam": {
+      "kodlar": [
+        "M-1",
+        "M-2",
+        "M-3",
+        "M-4",
+        "M-5",
+        "M-8"
+      ],
+      "kategoriler": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    },
+    "parametreler": {},
+    "kadro": null,
+    "aciklama": "Aynı yayın farklı faaliyetler kapsamında yayımlanmışsa (bildirinin makale ya da kitap bölümü olarak da yayımlanması, eserin birden çok yerde sunulması dahil) yalnızca biri puanlanır (Tablo 2, B, E, M; Ek-2 md. 1)"
+  },
+  {
+    "tip": "MUKERRER_ATIF",
+    "kapsam": {
+      "kategoriler": [
+        "G"
+      ]
+    },
+    "parametreler": {},
+    "kadro": null,
+    "aciklama": "Adayın bir eserine aynı yayında birden fazla yapılan atıf tek atıf olarak sayılır (Tablo 2, G)"
   }
 ]

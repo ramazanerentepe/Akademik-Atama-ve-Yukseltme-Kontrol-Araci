@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { FaaliyetHatasi } from '../hatalar.js';
 import { tarihCoz } from '../tarih.js';
 
@@ -9,11 +12,15 @@ export class Faaliyet {
   /**
    * @param {{id: string, kod: string, secenek: string|null, tarih: Date|null,
    *   yazarSayisi: number, yazarSirasi: number, miktar: number,
-   *   baslicaEser: boolean, ozellikler: Object<string, any>}} alanlar
+   *   baslicaEser: boolean, ozellikler: Object<string, any>, baslik?: string, eserKimligi?: string}} alanlar
    */
   constructor(alanlar) {
     this.id = alanlar.id;
     this.kod = alanlar.kod;
+    /** Kullanıcının girdiği başlık; mükerrer eser karşılaştırmasında kullanılır. */
+    this.baslik = alanlar.baslik ?? '';
+    /** İsteğe bağlı eser kimliği (DOI, ISBN …); beyana dayanır, doğrulanmaz. */
+    this.eserKimligi = alanlar.eserKimligi ?? '';
     this.secenek = alanlar.secenek;
     this.tarih = alanlar.tarih;
     this.yazarSayisi = alanlar.yazarSayisi;
@@ -25,7 +32,8 @@ export class Faaliyet {
 
   /**
    * Düz nesneden doğrulayarak Faaliyet kurar. `tarih` girdisi `YYYY-MM-DD` metnidir
-   * (UTC gece yarısı olarak çözülür); null, undefined ve '' tarihsiz sayılır.
+   * (UTC gece yarısı olarak çözülür); null, undefined ve '' tarihsiz sayılır. `baslik` ve `eserKimligi`
+   * metin değilse boş metin olur (hesaplamayı bozmaz).
    * @param {Object<string, any>} veri
    * @returns {Faaliyet}
    */
@@ -69,6 +77,8 @@ export class Faaliyet {
       miktar,
       baslicaEser: veri.baslicaEser ?? false,
       ozellikler: veri.ozellikler ?? {},
+      baslik: typeof veri.baslik === 'string' ? veri.baslik : '',
+      eserKimligi: typeof veri.eserKimligi === 'string' ? veri.eserKimligi : '',
     });
   }
 

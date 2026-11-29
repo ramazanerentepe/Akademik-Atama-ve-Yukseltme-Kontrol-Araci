@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Ramazan Eren Tepe
 # Build context kök dizindir: docker build -f uygulama/Dockerfile .
 # (compose: build: { context: ., dockerfile: uygulama/Dockerfile })
 FROM node:24.22.3-alpine

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 // Yönetim sayfası testleri için ortak yardımcılar: sayfa açma, sahte sunucu ve oturum sıfırlama.
 import { vi } from 'vitest';
 import { adminOturumunuSifirla } from '../../../frontend/js/admin/oturum.js';

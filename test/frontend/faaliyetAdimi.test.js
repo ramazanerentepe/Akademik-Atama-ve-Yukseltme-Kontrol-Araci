@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { describe, expect, it, vi } from 'vitest';
 import { ilerlemeYuzdesi, onayTipiMi } from '../../frontend/js/bilesenler/kosulIlerleme.js';
 import { baslat } from '../../frontend/js/sayfalar/hesapla.js';
@@ -131,7 +134,7 @@ describe('Faaliyet formu', () => {
     await faaliyetAdiminaGel();
     turSec('G', 'G-1');
     yaz(alan('Başlık'), 'Atıflar');
-    yaz(alan('Miktar (adet)'), '60');
+    yaz(alan('Atıf yapan yayın sayısı'), '60');
     kaydet();
     const s = satir('Atıflar');
     expect(s.querySelector('.faaliyet-puani').textContent).toBe('130');

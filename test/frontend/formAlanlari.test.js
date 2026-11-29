@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { describe, expect, it } from 'vitest';
 import { beyanAlanlari } from '../../frontend/js/hesap/beyanAlanlari.js';
 import { beyanBilgisi, etiket } from '../../frontend/js/hesap/etiketler.js';
@@ -22,12 +25,14 @@ describe('formAlanlari - yönteme göre alanlar', () => {
   });
 
   it('MIKTARLI: miktar etiketi birimi taşır, minMiktar yardım metni olur', () => {
-    expect(alan('G-1', 'miktar').etiket).toBe('Miktar (adet)');
+    expect(alan('N-4', 'miktar').etiket).toBe('Miktar (adet)');
+    // Atıflarda miktar atıf yapan yayın sayısıdır (Tablo 2, G).
+    expect(alan('G-1', 'miktar').etiket).toBe('Atıf yapan yayın sayısı');
     expect(alan('H-1', 'miktar').etiket).toBe('Miktar (yarıyıl)');
     expect(alan('O-2.1', 'miktar').etiket).toBe('Miktar (yıl)');
     expect(alan('N-1', 'miktar').etiket).toBe('Miktar (ay)');
     expect(alan('N-1', 'miktar').yardim).toBe('En az 3 ay olmalıdır');
-    expect(alan('G-1', 'miktar').yardim).toBeUndefined();
+    expect(alan('N-4', 'miktar').yardim).toBeUndefined();
     expect(adlar('G-1')).not.toContain('yazarSayisi');
   });
 
@@ -100,10 +105,14 @@ describe('formAlanlari - başlıca eser', () => {
   });
 
   it('kutu, kodun kadro grubunda kuralı varsa çıkar', () => {
-    // D-1 yalnız DR_OGR grubunda (MIM_SOS_SAG, seçenek 3) başlıca eser olabilir
-    expect(adlar('D-1', 'DR_OGR_UYESI')).toContain('baslicaEser');
-    expect(adlar('D-1', 'DOCENT')).not.toContain('baslicaEser');
-    expect(adlar('D-1', 'PROFESOR')).not.toContain('baslicaEser');
+    // D-1 yalnız Mimarlık / Sosyal / Sağlık alanında ("3 adet A-3b / D-1", seçenek 3) başlıca eser olabilir
+    const adlarAlan = (kod, kadro, alan) => formAlanlari(turBul(kod), kuralSeti, kadro, alan).map((a) => a.ad);
+    expect(adlarAlan('D-1', 'DR_OGR_UYESI', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    expect(adlarAlan('D-1', 'DOCENT', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    expect(adlarAlan('D-1', 'PROFESOR', 'MIM_SOS_SAG')).toContain('baslicaEser');
+    for (const kadro of ['DR_OGR_UYESI', 'DOCENT', 'PROFESOR']) {
+      expect(adlarAlan('D-1', kadro, 'MUH'), kadro).not.toContain('baslicaEser');
+    }
   });
 });
 

@@ -1,4 +1,7 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { etiket } from './etiketler.js';
 
 /**
@@ -30,8 +33,78 @@ const SART_ETIKETLERI = {
   },
 };
 
+/** Beyana dayanan alanların yardım metinlerinde yinelenen not. */
+export const BELGE_NOTU = 'Beyanınıza dayanır, belge kontrolü yapılmaz.';
+
+/** Başlıca eser şart onaylarından kadro grubuna göre değişmeyenler. */
+const SABIT_SART_ALANLARI = {
+  tekIsimli: {
+    etiket: 'Tek isimli patent (buluş sahibi yalnızca benim)',
+    yardim: 'Tescilli tek isimli patent tek başına başlıca eserdir; çok isimli patentlerden en az iki tane gerekir (Madde 6).',
+  },
+};
+
 /** @param {any} d */
 const bos = (d) => d === undefined || d === null || d === '';
+
+/**
+ * Faaliyet türünü kapsayan belirli tipteki tavan kayıtları (ör. MUKERRER_ESER).
+ * @param {any} tur
+ * @param {any} kuralSetiVeri
+ * @param {string} tip
+ * @returns {any[]}
+ */
+function kapsayanTavanlar(tur, kuralSetiVeri, tip) {
+  const kategori = String(tur.kod).split('-')[0];
+  return (kuralSetiVeri?.tavanlar ?? []).filter(
+    (/** @type {any} */ t) =>
+      t.tip === tip && ((t.kapsam?.kodlar ?? []).includes(tur.kod) || (t.kapsam?.kategoriler ?? []).includes(kategori)),
+  );
+}
+
+/**
+ * Koşulların ve başlıca eser kurallarının bu kod için beyan süzgeçleri (`ozellikSuzgeci`): alan adı →
+ * koşullarda ve başlıca eserde izin verilen değerler. Kadro / alan verilirse yalnız onlara ait kayıtlar taranır.
+ * @param {string} kod
+ * @param {any} kuralSetiVeri
+ * @param {string} [kadro]
+ * @param {string} [temelAlan]
+ * @returns {Map<string, { kosul: Set<any>, baslica: Set<any> }>}
+ */
+function suzgecIzinleri(kod, kuralSetiVeri, kadro, temelAlan) {
+  /** @type {Map<string, { kosul: Set<any>, baslica: Set<any> }>} */
+  const harita = new Map();
+  /** @param {any} suzgec @param {'kosul'|'baslica'} yer */
+  const ekle = (suzgec, yer) => {
+    for (const [alan, degerler] of Object.entries(suzgec?.[kod] ?? {})) {
+      if (!harita.has(alan)) harita.set(alan, { kosul: new Set(), baslica: new Set() });
+      for (const d of /** @type {any[]} */ (degerler)) harita.get(alan)?.[yer].add(d);
+    }
+  };
+  for (const k of kuralSetiVeri?.kosullar ?? []) {
+    if (kadro && k.kadro !== kadro) continue;
+    if (temelAlan && k.temelAlan != null && k.temelAlan !== temelAlan) continue;
+    ekle(k.parametreler?.ozellikSuzgeci, 'kosul');
+    ekle(k.parametreler?.ikame?.ozellikSuzgeci, 'kosul');
+  }
+  for (const r of uygunBaslicaEserKurallari(kuralSetiVeri, kadro, temelAlan)) ekle(r.sartlar?.ozellikSuzgeci, 'baslica');
+  return harita;
+}
+
+/**
+ * Süzgeçli alanın yardım metni: hangi beyanın nerede sayıldığı. Süzgeç yoksa `undefined`.
+ * @param {{ kosul: Set<any>, baslica: Set<any> }|undefined} izin
+ * @param {(deger: any) => string} etiketle
+ * @returns {string|undefined}
+ */
+function suzgecYardimi(izin, etiketle) {
+  if (!izin) return undefined;
+  const liste = (/** @type {Set<any>} */ k) => [...k].map((d) => `“${etiketle(d)}”`).join(', ');
+  const parcalar = [];
+  if (izin.kosul.size > 0) parcalar.push(`Bazı koşullarda yalnızca ${liste(izin.kosul)} beyanı sayılır; diğerleri genel puanda sayılır.`);
+  if (izin.baslica.size > 0) parcalar.push(`Başlıca eser olarak yalnızca ${liste(izin.baslica)} beyanı sayılır.`);
+  return [...parcalar, BELGE_NOTU].join(' ');
+}
 
 /**
  * Faaliyet kaydından `ozellikler.rol` gibi noktalı yolla değer okur.
@@ -82,24 +155,51 @@ export function alanYaz(faaliyet, alan, ham) {
  */
 export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
   const p = tur.yontemParametreleri ?? {};
+  const mukerrerEser = kapsayanTavanlar(tur, kuralSetiVeri, 'MUKERRER_ESER').length > 0;
+  const mukerrerAtif = kapsayanTavanlar(tur, kuralSetiVeri, 'MUKERRER_ATIF').length > 0;
+  const izinler = suzgecIzinleri(tur.kod, kuralSetiVeri, kadro, temelAlan);
+  /** @type {Alan} */
+  const baslik = { ad: 'baslik', etiket: 'Başlık', tip: 'metin', zorunlu: true };
+  if (mukerrerAtif) baslik.yardim = 'Atıf alan eseriniz (toplu kayıtta kısa bir açıklama)';
   /** @type {Alan[]} */
-  const alanlar = [{ ad: 'baslik', etiket: 'Başlık', tip: 'metin', zorunlu: true }];
-
-  if ((tur.secenekler ?? []).length > 1) {
+  const alanlar = [baslik];
+  if (mukerrerEser) {
+    // Ek-2 md. 1: aynı yayın farklı faaliyetler kapsamında yalnızca bir kez puanlanır.
     alanlar.push({
-      ad: 'secenek',
-      etiket: 'Seçenek',
-      tip: 'secim',
-      zorunlu: true,
-      secenekler: tur.secenekler.map((/** @type {any} */ s) => ({ deger: s.secenekKodu, etiket: s.etiket })),
+      ad: 'eserKimligi',
+      etiket: 'Eser kimliği (DOI / ISBN, isteğe bağlı)',
+      tip: 'metin',
+      zorunlu: false,
+      yardim: 'Aynı eser iki kez puanlanmaz: başlığı ya da kimliği aynı kayıtlardan yalnızca en yüksek puanlısı sayılır. '
+        + `Yeni baskı ya da aynı adlı farklı eserler için kimliği girin. ${BELGE_NOTU}`,
     });
   }
 
+  if ((tur.secenekler ?? []).length > 1) {
+    /** @type {Alan} */
+    const secenek = {
+      ad: 'secenek',
+      // C kategorisinde seçenekler dizinlerdir (BKCI, Scopus / ECM, PQEC, Jstor, DOAB / diğer).
+      etiket: tur.kategori === 'C' ? 'Dizin' : 'Seçenek',
+      tip: 'secim',
+      zorunlu: true,
+      secenekler: tur.secenekler.map((/** @type {any} */ s) => ({ deger: s.secenekKodu, etiket: s.etiket })),
+    };
+    const yardim = suzgecYardimi(izinler.get('secenek'), (d) =>
+      tur.secenekler.find((/** @type {any} */ s) => s.secenekKodu === d)?.etiket ?? d);
+    if (yardim) secenek.yardim = yardim;
+    alanlar.push(secenek);
+  }
+
+  const ilkYazarSarti = uygunBaslicaEserKurallari(kuralSetiVeri, kadro, temelAlan).some(
+    (/** @type {any} */ r) => r.faaliyetKodlari.includes(tur.kod) && (r.sartlar?.herhangiBiri ?? []).includes('ilkYazar'),
+  );
   const yazarAlanlari = () => {
-    alanlar.push(
-      { ad: 'yazarSayisi', etiket: 'Yazar sayısı', tip: 'sayi', zorunlu: true, min: 1 },
-      { ad: 'yazarSirasi', etiket: 'Yazar sıranız', tip: 'sayi', zorunlu: true, min: 1 },
-    );
+    /** @type {Alan} */
+    const sira = { ad: 'yazarSirasi', etiket: 'Yazar sıranız', tip: 'sayi', zorunlu: true, min: 1 };
+    // Madde 6, Mimarlık / Sosyal / Sağlık 1.3: "Makalenin yazarlarından ilk sırada yer alan yazar".
+    if (ilkYazarSarti) sira.yardim = 'İlk sıradaki yazarsanız (1) bu makale başlıca eser şartını karşılar (Madde 6, 1.3).';
+    alanlar.push({ ad: 'yazarSayisi', etiket: 'Yazar sayısı', tip: 'sayi', zorunlu: true, min: 1 }, sira);
   };
 
   switch (tur.puanlamaYontemi) {
@@ -115,7 +215,22 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
       /** @type {Alan} */
       const alan = { ad: 'miktar', etiket: `Miktar (${birim})`, tip: 'sayi', zorunlu: true, min: 0 };
       if (p.minMiktar !== undefined) alan.yardim = `En az ${p.minMiktar} ${birim} olmalıdır`;
+      if (mukerrerAtif) {
+        // Tablo 2, G: "Adayın bir eserine aynı yayında birden fazla yapılan atıf tek atıf olarak sayılır."
+        alan.etiket = 'Atıf yapan yayın sayısı';
+        alan.yardim = `Aynı yayındaki birden çok atıf bir sayılır; atıf yapan farklı yayın sayısını girin. ${BELGE_NOTU}`;
+      }
       alanlar.push(alan);
+      if (mukerrerAtif) {
+        alanlar.push({
+          ad: 'ozellikler.atifYapanYayin',
+          etiket: 'Atıf yapan yayın (isteğe bağlı)',
+          tip: 'metin',
+          zorunlu: false,
+          yardim: 'Tek bir atıf yapan yayını giriyorsanız adını ya da DOI’sini yazın: kayıt 1 atıf sayılır ve aynı yayından '
+            + 'aynı eserinize gelen atıf birden çok kayıtta geçerse bir kez sayılır.',
+        });
+      }
       break;
     }
     case 'ROL':
@@ -136,8 +251,9 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
         kosul: (f) => f.ozellikler?.rol === 'bursiyer',
       });
       break;
-    case 'DURUM_CARPANLI':
-      alanlar.push({
+    case 'DURUM_CARPANLI': {
+      /** @type {Alan} */
+      const durum = {
         ad: 'ozellikler.durum',
         etiket: 'Durum',
         tip: 'secim',
@@ -146,8 +262,12 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
           deger: anahtar,
           etiket: etiket('durum', anahtar),
         })),
-      });
+      };
+      const yardim = suzgecYardimi(izinler.get('durum'), (d) => etiket('durum', d));
+      if (yardim) durum.yardim = yardim;
+      alanlar.push(durum);
       break;
+    }
     case 'EKIP':
       alanlar.push({ ad: 'ozellikler.ekip', etiket: 'Ekip çalışması', tip: 'onay', zorunlu: false });
       break;
@@ -242,7 +362,13 @@ function baslicaEserAlanlari(kod, kuralSetiVeri, kadro, temelAlan) {
   if (kurallar.length === 0) return [];
 
   /** @type {Alan[]} */
-  const alanlar = [{ ad: 'baslicaEser', etiket: 'Başlıca eser olarak kullan', tip: 'onay', zorunlu: false }];
+  const alanlar = [{
+    ad: 'baslicaEser',
+    etiket: 'Başlıca eser olarak kullan',
+    tip: 'onay',
+    zorunlu: false,
+    yardim: `Başlıca eser ve şart beyanları (danışman, proje, ilk yazar, tek isimli patent) ${BELGE_NOTU.charAt(0).toLocaleLowerCase('tr')}${BELGE_NOTU.slice(1)}`,
+  }];
   const sartlar = new Set(kurallar.flatMap((/** @type {any} */ r) => r.sartlar?.herhangiBiri ?? []));
   for (const ad of /** @type {const} */ (['danismaniIle', 'kProjesinden'])) {
     if (!sartlar.has(ad)) continue;
@@ -253,6 +379,10 @@ function baslicaEserAlanlari(kod, kuralSetiVeri, kadro, temelAlan) {
       zorunlu: false,
       kosul: (f) => Boolean(f.baslicaEser),
     });
+  }
+  for (const ad of /** @type {const} */ (['tekIsimli'])) {
+    if (!sartlar.has(ad)) continue;
+    alanlar.push({ ad: `ozellikler.${ad}`, ...SABIT_SART_ALANLARI[ad], tip: 'onay', zorunlu: false, kosul: (f) => Boolean(f.baslicaEser) });
   }
   return alanlar;
 }

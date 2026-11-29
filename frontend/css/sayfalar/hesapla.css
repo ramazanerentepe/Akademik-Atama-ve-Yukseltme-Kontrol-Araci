@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Ramazan Eren Tepe */
+/* Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR */
 /* Hesap sihirbazı */
 
 .sihirbaz__gizlilik {
@@ -260,6 +263,17 @@
 
 .faaliyet-tablosu__kod {
   white-space: nowrap;
+}
+
+/* Mükerrer eser / atıf: satır puanlanmaz (0), puan soluk ve üstü çizili görünür */
+.faaliyet-tablosu__satir--mukerrer .faaliyet-puani {
+  color: var(--metin-soluk);
+  text-decoration: line-through;
+}
+
+.mukerrer-notu {
+  border-radius: var(--kose-kucuk);
+  text-align: left;
 }
 
 @media (max-width: 599.98px) {

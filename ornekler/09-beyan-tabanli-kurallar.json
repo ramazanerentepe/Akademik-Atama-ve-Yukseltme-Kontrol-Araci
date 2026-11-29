@@ -1,0 +1,200 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-11-29T09:00:00.000Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2016-06-15",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "ARGE_PROJESI": true,
+      "DERS_VEYA_TEZ": true,
+      "DIL_PUANI": 82
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Kompozit levhalarda yorulma ömrünün veri güdümlü kestirimi",
+      "secenek": "Q1",
+      "tarih": "2019-03-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {},
+      "eserKimligi": "10.5555/ornek.2019.001"
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "Kompozit Levhalarda Yorulma Ömrünün Veri-Güdümlü Kestirimi",
+      "secenek": "Q1",
+      "tarih": "2019-03-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1a",
+      "baslik": "Hafif yapı elemanlarında topoloji eniyilemesi",
+      "secenek": "Q1",
+      "tarih": "2020-11-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "B-1",
+      "baslik": "Rüzgâr türbini kanatlarında hasar tespiti",
+      "secenek": "tamMetin",
+      "tarih": "2020-05-12",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Uluslararası Yapı Kongresi 2020"
+      }
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-2a",
+      "baslik": "Rüzgar türbini kanatlarında hasar tespiti",
+      "secenek": "standart",
+      "tarih": "2021-02-01",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "C-2",
+      "baslik": "Akıllı malzemeler için ölçüm yöntemleri",
+      "secenek": "bkciScopus",
+      "tarih": "2022-04-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "C-2",
+      "baslik": "Yapı sağlığı izlemede açık veri",
+      "secenek": "ecmPqecJstorDoab",
+      "tarih": "2022-09-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "L-2",
+      "baslik": "Titreşim sönümleyici bağlantı elemanı",
+      "secenek": "patent",
+      "tarih": "2023-01-20",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {
+        "durum": "tescil",
+        "tekIsimli": true
+      }
+    },
+    {
+      "id": "ornek-009",
+      "kod": "G-1",
+      "baslik": "SCI dizinli dergilerden alınan atıflar",
+      "secenek": "standart",
+      "tarih": "2026-01-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 20,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "G-1",
+      "baslik": "Kompozit levhalarda yorulma ömrünün veri güdümlü kestirimi",
+      "secenek": "standart",
+      "tarih": "2026-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 3,
+      "baslicaEser": false,
+      "ozellikler": {
+        "atifYapanYayin": "Composite Structures 312 (2025)"
+      }
+    },
+    {
+      "id": "ornek-011",
+      "kod": "G-2",
+      "baslik": "Kompozit levhalarda yorulma ömrünün veri güdümlü kestirimi",
+      "secenek": "standart",
+      "tarih": "2026-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "atifYapanYayin": "composite structures 312 (2025)"
+      }
+    },
+    {
+      "id": "ornek-012",
+      "kod": "K-3",
+      "baslik": "TÜBİTAK 1001 projesi: akıllı bağlantı elemanları",
+      "secenek": null,
+      "tarih": "2021-09-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-013",
+      "kod": "D-1",
+      "baslik": "Betonarme köprülerde titreşim ölçümü",
+      "secenek": "standart",
+      "tarih": "2018-06-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-014",
+      "kod": "E-1",
+      "baslik": "Yapı izleme sistemlerinde düşük maliyetli algılayıcılar",
+      "secenek": "tamMetin",
+      "tarih": "2019-10-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Ulusal Yapı Sempozyumu 2019"
+      }
+    }
+  ]
+}

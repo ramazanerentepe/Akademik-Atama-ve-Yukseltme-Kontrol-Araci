@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 // Ek-1 çarpanları yönetmeliğin Tablo 3'ünün (sayfa 17) birebir karşılığıdır;
 // faaliyet puanları ise test değeridir, Tablo 1 teyidi değildir. Tavan, koşul
 // ve başlıca eser kuralları boştur, ilgili testler kendi kayıtlarını ekler.

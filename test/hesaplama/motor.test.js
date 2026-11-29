@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { describe, expect, test } from 'vitest';
 import { HesaplamaMotoru, KuralSeti } from '../../frontend/js/hesaplama/index.js';
 import { kosulOlustur } from '../../frontend/js/hesaplama/fabrikalar/kosulFabrikasi.js';

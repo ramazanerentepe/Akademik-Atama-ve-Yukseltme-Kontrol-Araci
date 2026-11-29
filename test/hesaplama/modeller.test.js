@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
+// Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { test, expect } from 'vitest';
 import { Faaliyet } from '../../frontend/js/hesaplama/modeller/Faaliyet.js';
 import { Aday } from '../../frontend/js/hesaplama/modeller/Aday.js';
@@ -83,4 +86,13 @@ test('Aday: varsayılan başvuru tarihi UTC gece yarısıdır', () => {
 test('Rapor: koşul sonucu yoksa tumuSaglandi false', () => {
   const r = new Rapor({ kosulSonuclari: [], liste: [], uyarilar: [], kuralSeti: { id: 1, versiyon: 'v1' } });
   expect(r.tumuSaglandi).toBe(false);
+});
+
+test('Faaliyet: başlık ve isteğe bağlı eser kimliği metin olarak taşınır, eksikse boş metin', () => {
+  const f = Faaliyet.olustur({ id: 'f1', kod: 'A-1a', baslik: 'Bir makale', eserKimligi: '10.1/x' });
+  expect([f.baslik, f.eserKimligi]).toEqual(['Bir makale', '10.1/x']);
+  const g = Faaliyet.olustur({ id: 'f2', kod: 'A-1a' });
+  expect([g.baslik, g.eserKimligi]).toEqual(['', '']);
+  const h = Faaliyet.olustur({ id: 'f3', kod: 'A-1a', baslik: 5, eserKimligi: { x: 1 } });
+  expect([h.baslik, h.eserKimligi]).toEqual(['', '']);
 });

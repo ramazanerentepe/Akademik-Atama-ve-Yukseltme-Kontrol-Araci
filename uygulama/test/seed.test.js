@@ -1,4 +1,6 @@
 // @ts-check
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Ramazan Eren Tepe
 import { describe, expect, test } from 'vitest';
 import { HesaplamaMotoru, KuralSeti } from '../src/utils/hesaplama.js';
 import { kuralSetiJsonu } from '../src/services/kuralSetiDonusturucu.js';
@@ -286,6 +288,8 @@ const TAVAN_TIPLERI = {
   DONEMSEL_ADET: ['DonemselAdetTavani', ['donem', 'maxAdet']],
   TOPLAM_ADET: ['ToplamAdetTavani', ['maxAdet']],
   GRUP_ADET: ['GrupAdetTavani', ['grupAlani', 'maxAdet']],
+  MUKERRER_ESER: ['MukerrerEserKurali', []],
+  MUKERRER_ATIF: ['MukerrerAtifKurali', []],
 };
 
 /** "O-1, 7" satırındaki hakemlik kodları (Tablo 2, PDF sayfa 16). */
@@ -293,7 +297,8 @@ const O_HAKEMLIK_KODLARI = ['O-1.1', 'O-1.2', 'O-1.3', 'O-1.4', 'O-1.5', 'O-7.1'
 
 /**
  * Tablo 1 başlıkları, Tablo 2 ve Madde 8'deki üst sınırlar, uygulama sırasıyla.
- * Adet ve grup sınırları önce, toplam puan sınırları sonra gelir; Madde 8 en sondadır.
+ * Adet ve grup sınırları önce, toplam puan sınırları sonra gelir; Madde 8 sınırlarından sonra mükerrer eser ve
+ * atıf kuralları gelir (motor bu eleyen kuralları sıradan bağımsız olarak hepsinden önce uygular).
  * Son alan açıklamada geçmesi gereken kaynak atfıdır.
  */
 const BEKLENEN_TAVANLAR = [
@@ -308,6 +313,10 @@ const BEKLENEN_TAVANLAR = [
   ['ORANSAL', { kategoriler: ['G'] }, { oran: 0.2 }, null, '(Tablo 1 ve Tablo 2, G başlığı)'],
   ['KATEGORI', { kodlar: ['H-1'] }, { ustSinir: 5, pencereYil: null }, 'DR_OGR_YENIDEN', '(Madde 8)'],
   ['KATEGORI', { kodlar: ['G-1', 'G-2'] }, { ustSinir: 5, pencereYil: null }, 'DR_OGR_YENIDEN', '(Madde 8)'],
+  // Ek-2 md. 1 (s. 17), Tablo 2 B, E (s. 14) ve M (s. 15): aynı eser bir kez puanlanır.
+  ['MUKERRER_ESER', { kodlar: ['M-1', 'M-2', 'M-3', 'M-4', 'M-5', 'M-8'], kategoriler: ['A', 'B', 'C', 'D', 'E', 'F'] }, {}, null, '(Tablo 2, B, E, M; Ek-2 md. 1)'],
+  // Tablo 2, G (s. 15): aynı yayındaki birden çok atıf tek atıf sayılır.
+  ['MUKERRER_ATIF', { kategoriler: ['G'] }, {}, null, '(Tablo 2, G)'],
 ];
 
 describe('tavanlar.json', () => {
@@ -597,9 +606,12 @@ const TEZ_YONETIMI = onay('LISANSUSTU_TEZ_YONETIMI');
 const TIK = onay('TIK_UYELIGI_PROGRAMSIZ');
 const SAVUNMA = onay('TEZ_SAVUNMASI_PROGRAMSIZ');
 
+/** "C-2 (BKCI, Scopus)": C-2 yalnız dizin beyanı (seçeneği) BKCI / Scopus olan kayıtlarda sayılır. */
+const C2_BKCI = { 'C-2': { secenek: ['bkciScopus'] } };
+
 /**
  * Kadro / temel alan için üst koşullar `sira` düzeninde (PDF sayfa 5–9). "C-2 (BKCI, Scopus)" yazan
- * şıklarda C-2 sayılmaz: seçenek düzeyinde filtre olmadığından ECM, PQEC vb. bölümler de sayılırdı.
+ * şıklarda (11b, 11c, 12b, 12c, 13b, 14b, 14c) C-2 `ozellikSuzgeci` ile yalnız BKCI / Scopus beyanıyla sayılır.
  */
 const BEKLENEN_KOSULLAR = {
   'DR_OGR_UYESI/MUH': [
@@ -634,8 +646,12 @@ const BEKLENEN_KOSULLAR = {
   'DOCENT/MUH': [
     MADDE_7,
     kosul('11a', 'BASLICA_ESER', true, { adet: 2, tarihSiniri: 'doktora', kendiTezindenHaric: true }),
-    kosul('11b', 'MIN_ADET', true, { kodlar: [...A4, 'C-1'], adet: 1, tarihSiniri: 'doktora', kendiTezindenHaric: true }),
-    kosul('11c', 'MIN_PUAN', true, { kodlar: [...A4, 'A-3a', 'C-1'], esik: 100, tarihSiniri: 'doktora' }),
+    kosul('11b', 'MIN_ADET', true, {
+      kodlar: [...A4, 'C-1', 'C-2'], adet: 1, tarihSiniri: 'doktora', kendiTezindenHaric: true, ozellikSuzgeci: C2_BKCI,
+    }),
+    kosul('11c', 'MIN_PUAN', true, {
+      kodlar: [...A4, 'A-3a', 'C-1', 'C-2'], esik: 100, tarihSiniri: 'doktora', ozellikSuzgeci: C2_BKCI,
+    }),
     kosul('11d', 'IKAMELI_PUAN', true, {
       kategoriler: B_F, esik: 70, altEsik: { esik: 35, tarihSiniri: 'doktora' }, ikame: { kategoriler: ['A'] }, ...GORUR,
     }),
@@ -651,9 +667,11 @@ const BEKLENEN_KOSULLAR = {
     MADDE_7,
     kosul('12a', 'BASLICA_ESER', true, { adet: 2, tarihSiniri: 'doktora', kendiTezindenHaric: true }),
     kosul('12b', 'MIN_ADET', true, {
-      kodlar: [...A4, 'A-3a', 'A-3b', 'C-1'], adet: 1, tarihSiniri: 'doktora', kendiTezindenHaric: true,
+      kodlar: [...A4, 'A-3a', 'A-3b', 'C-1', 'C-2'], adet: 1, tarihSiniri: 'doktora', kendiTezindenHaric: true, ozellikSuzgeci: C2_BKCI,
     }),
-    kosul('12c', 'MIN_PUAN', true, { kodlar: [...A4, 'A-3a', 'A-3b', 'C-1', 'D-1'], esik: 100, tarihSiniri: 'doktora' }),
+    kosul('12c', 'MIN_PUAN', true, {
+      kodlar: [...A4, 'A-3a', 'A-3b', 'C-1', 'C-2', 'D-1'], esik: 100, tarihSiniri: 'doktora', ozellikSuzgeci: C2_BKCI,
+    }),
     kosul('12d', 'IKAMELI_PUAN', true, {
       kategoriler: B_F, esik: 70, altEsik: { esik: 35, tarihSiniri: 'doktora' }, ikame: { kategoriler: ['A'] }, ...GORUR,
     }),
@@ -668,7 +686,7 @@ const BEKLENEN_KOSULLAR = {
   'PROFESOR/MUH': [
     MADDE_7,
     kosul('13a', 'BASLICA_ESER', true, { adet: 3, enAzBiriSonra: 'docentlik' }),
-    kosul('13b', 'MIN_ADET', true, { kodlar: [...A4, 'C-1'], adet: 2, tarihSiniri: 'docentlik' }),
+    kosul('13b', 'MIN_ADET', true, { kodlar: [...A4, 'C-1', 'C-2'], adet: 2, tarihSiniri: 'docentlik', ozellikSuzgeci: C2_BKCI }),
     kosul('13c', 'IKAMELI_PUAN', true, {
       kategoriler: KLM, esik: 50, tarihSiniri: 'docentlik', ikame: { kodlar: A4 }, ...GORUR,
     }),
@@ -682,9 +700,12 @@ const BEKLENEN_KOSULLAR = {
   'PROFESOR/MIM_SOS_SAG': [
     MADDE_7,
     kosul('14a', 'BASLICA_ESER', true, { adet: 3, enAzBiriSonra: 'docentlik' }),
-    kosul('14b', 'MIN_ADET', true, { kodlar: [...A4, 'A-3a', 'A-3b', 'C-1'], adet: 2, tarihSiniri: 'docentlik' }),
+    kosul('14b', 'MIN_ADET', true, {
+      kodlar: [...A4, 'A-3a', 'A-3b', 'C-1', 'C-2'], adet: 2, tarihSiniri: 'docentlik', ozellikSuzgeci: C2_BKCI,
+    }),
     kosul('14c', 'IKAMELI_PUAN', true, {
-      kategoriler: KLM, esik: 50, tarihSiniri: 'docentlik', ikame: { kodlar: [...A4, 'A-3a', 'A-3b', 'C-1'] }, ...GORUR,
+      kategoriler: KLM, esik: 50, tarihSiniri: 'docentlik',
+      ikame: { kodlar: [...A4, 'A-3a', 'A-3b', 'C-1', 'C-2'], ozellikSuzgeci: C2_BKCI }, ...GORUR,
     }),
     kosul('14d', 'MIN_PUAN', false, { kategoriler: A_G_KLM, esik: 250, tarihSiniri: 'docentlik' }),
     kosul('14d', 'MIN_PUAN', false, { kategoriler: A_G_KLM, esik: 650 }),
@@ -976,19 +997,29 @@ describe('kosullar.json', () => {
 });
 
 const BASLICA_SARTLARI = ['tekYazar', 'danismaniIle', 'kProjesinden'];
+/** Mimarlık / Sosyal / Sağlık 1.1–1.4: 1.3 "Makalenin yazarlarından ilk sırada yer alan yazar". */
+const MIM_MAKALE_SARTLARI = ['tekYazar', 'danismaniIle', 'ilkYazar', 'kProjesinden'];
 /** BaslicaEserTanimi'nin tanıdığı şart adları. */
-const GECERLI_SARTLAR = [...BASLICA_SARTLARI, 'enFazla3Yazar'];
+const GECERLI_SARTLAR = [...BASLICA_SARTLARI, 'enFazla3Yazar', 'ilkYazar', 'tekIsimli'];
 /** Tablo 2, C: başlıca eser olan kitap en fazla üç yazarlı, kitapta bölüm tek yazarlı olmalıdır. */
 const KITAP = { herhangiBiri: ['enFazla3Yazar'] };
 const BOLUM = { herhangiBiri: ['tekYazar'] };
+/** Doçent / profesörde "C-2 (BKCI, Scopus)": tek yazarlı ve dizin beyanı BKCI / Scopus. */
+const BOLUM_BKCI = { herhangiBiri: ['tekYazar'], ozellikSuzgeci: { 'C-2': { secenek: ['bkciScopus'] } } };
+/** "Alanında Uluslararası / Ulusal tescillenmiş" patent: L-1 / L-2 patent seçeneği, tescil ya da ticarileşme. */
+const PATENT = { secenek: ['patent'], durum: ['tescil', 'ticari'] };
+const PATENT_SUZGECI = { 'L-1': PATENT, 'L-2': PATENT };
+const L = ['L-1', 'L-2'];
+const TEK_ISIMLI = { herhangiBiri: ['tekIsimli'], ozellikSuzgeci: PATENT_SUZGECI };
+const COK_ISIMLI = { ozellikSuzgeci: PATENT_SUZGECI };
 
 /**
  * Madde 6 (PDF sayfa 4–5): [temelAlan, kadroGrubu, secenekNo, faaliyetKodlari, gerekliAdet, sartlar].
- * 2. şık, Tablo 2 C'deki yazar şartları için C-1 (en fazla üç yazar) ve C-2 (tek yazar) diye ikiye ayrılır.
- * Yer almayanlar: patent şıkları (MUH 4 / 3, MİM 4), çünkü patent / faydalı model, tescil durumu ve yazar
- * sayısı ayrımı yapılamaz; doçent / profesörlükte C-2 (BKCI, Scopus), çünkü seçenek ayrımı yapılamaz;
- * MİM doçent / profesörlükte "3 adet A-3b / D-1", çünkü 2–3 başlıca eser istenen maddelerde 3 makaleyi yeterli
- * sayardı. "İlk sıradaki yazar" (MİM 1.3) şartı motorda yoktur.
+ * 2. şık, Tablo 2 C'deki yazar şartları için C-1 (en fazla üç yazar) ve C-2 (tek yazar) diye ikiye ayrılır;
+ * doçent / profesörde C-2 "(BKCI, Scopus)" dizin beyanıyla süzülür. Patent şıkkı (MUH 4 / 3, MİM 4) iki
+ * satırdır: tescilli tek isimli patent (onay beyanı) ya da tescilli patentlerden en az iki tane. Seçeneğin
+ * gerekliAdet'i koşulun adedinden az olamaz: MİM doçent / profesörlükte "3 adet A-3b / D-1" 3 makale ister.
+ * MİM 1.3 "ilk sırada yer alan yazar" yazar sırası beyanıyla (1) sınanır.
  */
 const BEKLENEN_BASLICA = [
   ['MUH', 'DR_OGR', 1, A4, null, { herhangiBiri: BASLICA_SARTLARI }],
@@ -997,14 +1028,25 @@ const BEKLENEN_BASLICA = [
   ['MUH', 'DR_OGR', 3, ['A-3a'], 3, { herhangiBiri: ['tekYazar', 'danismaniIle'] }],
   ['MUH', 'DOC_PROF', 1, A4, null, { herhangiBiri: BASLICA_SARTLARI }],
   ['MUH', 'DOC_PROF', 2, ['C-1'], null, KITAP],
-  ['MIM_SOS_SAG', 'DR_OGR', 1, [...A4, 'A-3a'], null, { herhangiBiri: BASLICA_SARTLARI }],
+  ['MIM_SOS_SAG', 'DR_OGR', 1, [...A4, 'A-3a'], null, { herhangiBiri: MIM_MAKALE_SARTLARI }],
   ['MIM_SOS_SAG', 'DR_OGR', 2, ['C-1'], null, KITAP],
   ['MIM_SOS_SAG', 'DR_OGR', 2, ['C-2'], null, BOLUM],
   ['MIM_SOS_SAG', 'DR_OGR', 3, ['A-3b', 'D-1'], 3, { herhangiBiri: ['tekYazar', 'danismaniIle'] }],
   ['MIM_SOS_SAG', 'DR_OGR', 5, ['M-1', 'M-3'], null, {}],
-  ['MIM_SOS_SAG', 'DOC_PROF', 1, [...A4, 'A-3a'], null, { herhangiBiri: BASLICA_SARTLARI }],
+  ['MIM_SOS_SAG', 'DOC_PROF', 1, [...A4, 'A-3a'], null, { herhangiBiri: MIM_MAKALE_SARTLARI }],
   ['MIM_SOS_SAG', 'DOC_PROF', 2, ['C-1'], null, KITAP],
   ['MIM_SOS_SAG', 'DOC_PROF', 5, ['M-1', 'M-3'], null, {}],
+  ['MUH', 'DOC_PROF', 2, ['C-2'], null, BOLUM_BKCI],
+  ['MIM_SOS_SAG', 'DOC_PROF', 2, ['C-2'], null, BOLUM_BKCI],
+  ['MIM_SOS_SAG', 'DOC_PROF', 3, ['A-3b', 'D-1'], 3, { herhangiBiri: ['tekYazar', 'danismaniIle'] }],
+  ['MUH', 'DR_OGR', 4, L, null, TEK_ISIMLI],
+  ['MUH', 'DR_OGR', 4, L, 2, COK_ISIMLI],
+  ['MUH', 'DOC_PROF', 3, L, null, TEK_ISIMLI],
+  ['MUH', 'DOC_PROF', 3, L, 2, COK_ISIMLI],
+  ['MIM_SOS_SAG', 'DR_OGR', 4, L, null, TEK_ISIMLI],
+  ['MIM_SOS_SAG', 'DR_OGR', 4, L, 2, COK_ISIMLI],
+  ['MIM_SOS_SAG', 'DOC_PROF', 4, L, null, TEK_ISIMLI],
+  ['MIM_SOS_SAG', 'DOC_PROF', 4, L, 2, COK_ISIMLI],
 ];
 
 describe('baslica-eser.json', () => {
@@ -1026,9 +1068,13 @@ describe('baslica-eser.json', () => {
       expect(r.aciklama.length, ad).toBeLessThanOrEqual(255);
       expect(r.aciklama, ad).toMatch(new RegExp(`^${r.secenekNo}\\) `));
       for (const kod of r.faaliyetKodlari) expect(kodlar.has(kod), `${ad} ${kod}`).toBe(true);
-      // Bir kod aynı grupta tek seçenekte geçer; BaslicaEserTanimi eseri ilk eşleşen seçeneğe göre değerlendirir.
+      // Bir kod aynı grupta yalnız patent şıkkında (tek isimli / en az iki) iki seçenekte geçer; eser,
+      // şartlarını sağladığı her seçenekte sayılır.
       const grup = baslicaEser.filter((d) => d.temelAlan === r.temelAlan && d.kadroGrubu === r.kadroGrubu && d !== r);
-      for (const kod of r.faaliyetKodlari) expect(grup.some((d) => d.faaliyetKodlari.includes(kod)), `${ad} ${kod}`).toBe(false);
+      for (const kod of r.faaliyetKodlari) {
+        if (L.includes(kod)) continue;
+        expect(grup.some((d) => d.faaliyetKodlari.includes(kod)), `${ad} ${kod}`).toBe(false);
+      }
     }
   });
 
@@ -1046,7 +1092,8 @@ describe('baslica-eser.json', () => {
       const baslica = /** @type {any} */ (ks.kosullar(kadro, alan).find((k) => k.constructor.name === 'BaslicaEserKosulu'));
       expect(baslica?.tanim.kadroGrubu, `${kadro}/${alan}`).toBe(grup);
       expect(baslica.tanim.secenekler.map((/** @type {any} */ s) => s.kodlar), `${kadro}/${alan}`).toEqual(
-        baslicaEser.filter((r) => r.temelAlan === alan && r.kadroGrubu === grup).map((r) => r.faaliyetKodlari),
+        baslicaEser.filter((r) => r.temelAlan === alan && r.kadroGrubu === grup)
+          .sort((a, b) => a.secenekNo - b.secenekNo).map((r) => r.faaliyetKodlari),
       );
     }
   });

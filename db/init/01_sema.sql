@@ -1,3 +1,6 @@
+-- SPDX-License-Identifier: AGPL-3.0-only
+-- Copyright (C) 2026 Ramazan Eren Tepe
+-- Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 -- =====================================================================
 -- Akademik Puan · Veritabanı şeması
 -- 9 tablo: adminler ile kural seti tabloları (kural_setleri, kategoriler,
@@ -109,11 +112,13 @@ CREATE TABLE `yazar_carpanlari` (
 
 -- ---------------------------------------------------------------------
 -- 7. Tavanlar (kategori, oransal, dönemsel ve toplam adet sınırları)
+--    MUKERRER_ESER ve MUKERRER_ATIF puan kırpmaz, mükerrer kaydı eler
+--    (aynı eser / aynı yayındaki atıf tek sayılır); motor bunları önce uygular.
 -- ---------------------------------------------------------------------
 CREATE TABLE `tavanlar` (
     `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `kural_seti_id` INTEGER UNSIGNED NOT NULL,
-    `tip` ENUM('KATEGORI', 'ORANSAL', 'DONEMSEL_ADET', 'TOPLAM_ADET', 'GRUP_ADET') NOT NULL,
+    `tip` ENUM('KATEGORI', 'ORANSAL', 'DONEMSEL_ADET', 'TOPLAM_ADET', 'GRUP_ADET', 'MUKERRER_ESER', 'MUKERRER_ATIF') NOT NULL,
     `kapsam` JSON NOT NULL,
     `parametreler` JSON NOT NULL,
     `kadro` VARCHAR(30) NULL,
