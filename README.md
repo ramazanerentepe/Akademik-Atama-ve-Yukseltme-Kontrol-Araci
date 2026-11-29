@@ -1,106 +1,192 @@
 # Akademik Atama ve Yükseltme Ön Kontrol Aracı
 
-Konya Teknik Üniversitesi'nin 1 Nisan 2027'de yürürlüğe girecek akademik atama ve yükseltme yönetmeliğindeki ölçütlere göre öğretim elemanının puanını hesaplayan ve **eksik koşulları gösteren** bir web sitesi.
+Konya Teknik Üniversitesi (KTÜN) **Akademik Atama ve Yükseltme Ölçütleri**ne (yürürlük: 01.04.2027) göre öğretim elemanının puanını hesaplayan ve **eksik koşulları gösteren** bir web uygulaması.
 
-Kullanıcı kadrosunu (doktor öğretim üyesi, doçent, profesör) ve temel alanını seçer, yayınlarını, projelerini ve diğer faaliyetlerini girer. Site her koşul için şu sonucu üretir:
+Kullanıcı kadrosunu (Dr. Öğretim Üyesi, Doçent, Profesör) ve temel alanını seçer; yayınlarını, projelerini ve diğer faaliyetlerini girer. Uygulama her faaliyeti yönetmelik tablolarına göre puanlar, tavanları uygular ve kadroya özgü her koşul için şu sonucu üretir:
 
 ```js
 { gerekli: 400, mevcut: 352, saglandi: false, eksik: 48 }
 ```
 
-- **Kullanıcı verisi tarayıcıda kalır.** Giriş yoktur; girilen değerler sunucuya gönderilmez. Tarayıcıda saklanır, JSON olarak indirilip daha sonra yüklenebilir.
-- **Hesaplama tarayıcıda yapılır.** Sunucu yalnızca kural setini (puanlar, Ek-1 çarpanları, tavanlar, koşul eşikleri) sunar. Hesaplama motoru (`frontend/js/hesaplama`) kod değişmeden hem tarayıcıda hem testlerde kullanılır.
-- **Katsayılar veritabanındadır.** Yönetmelik değerleri MySQL'de tutulur ve admin panelinden değiştirilebilir (aşağıya bakın).
+- **Hesaplama tarayıcıda yapılır.** Sunucu yalnızca kural setini (puanlar, Ek-1 yazar çarpanları, tavanlar, koşul eşikleri, başlıca eser seçenekleri) sunar. Hesaplama motoru (`frontend/js/hesaplama`) aynı kodla hem tarayıcıda hem testlerde hem de sunucudaki kural seti doğrulamasında kullanılır.
+- **Kullanıcı verisi cihazdan çıkmaz.** Giriş gerekmez; girilen faaliyetler sunucuya gönderilmez. Veri tarayıcının yerel deposunda tutulur, JSON olarak indirilip sonra yeniden yüklenebilir.
+- **Katsayılar veritabanındadır.** Yönetmelik değerleri MySQL'de tutulur ve yönetim panelinden kod değiştirmeden güncellenir.
 
-> Sonuç yalnızca girilen değerlere göre hesaplanır; **resmî değerlendirmenin yerini tutmaz**.
+> Sonuçlar yalnızca girilen bilgilere göre hesaplanır; **resmî değerlendirmenin yerini tutmaz**.
+
+## Özellikler
+
+**Hesaplama arayüzü**
+
+- Dört adımlı sihirbaz: kadro ve alan → tarihler ve beyanlar → faaliyetler → sonuç.
+- Canlı özet: faaliyet eklendikçe toplam puan ve koşulların durumu anında güncellenir.
+- Faaliyet seçici (arama ile), türe göre değişen form alanları ve kaydetmeden önce puan önizlemesi.
+- Koşul kartları: her koşul için gerekli / mevcut / eksik değer, ilerleme çubuğu, sayılan faaliyetler ve eksik tarih ipuçları; alt koşullu (birinden biri, ikameli) maddeler iç içe gösterilir.
+- Sonuç raporu: kategori dökümü, tavana takılan ve hesaba katılmayan faaliyetler, yazdırma / PDF için ayrı baskı stili (yazar atfı baskıda korunur).
+- JSON indir / yükle; kural seti sürümü değiştiyse eski kayıtta uyarı, kural setinde artık olmayan kodlar için bilgi.
+- Beyana dayalı kurallar:
+  - aynı eserin farklı faaliyetlerde ikinci kez girilmesi (eser kimliği beyanı) tek sayılır,
+  - bir esere aynı yayından gelen atıflar (atıf yapan yayın beyanı) tek atıf sayılır,
+  - başlıca eser seçenekleri: tescilli tek isimli patent ya da en az iki patent, ilk sırada yazarlık, 3 adet A-3b / D-1, C-2 (BKCI / Scopus) dizin beyanı.
+
+**Yönetim paneli** (`/admin/`)
+
+- Katsayılar: puan seçenekleri ve faaliyet türleri, Ek-1 yazar çarpanları, tavanlar, koşul eşikleri. Değişiklik anında kural setine ve dolayısıyla hesaplamaya yansır.
+- Adminler: yeni yönetici ekleme, pasifleştirme / etkinleştirme.
+- Hesabım: şifre değiştirme (değişince eski oturumlar düşer).
+
+**Güvenlik**
+
+- HTTPS (TLS 1.2 / 1.3), HTTP'den HTTPS'e yönlendirme, HSTS; kendinden imzalı ya da kendi sertifikanız.
+- Katı içerik güvenliği politikası (CSP: yalnızca `'self'`, satır içi betik / stil yok) ve diğer güvenlik başlıkları.
+- Deneme sınırları: giriş, şifre değiştirme ve yönetim yazmaları için; sayaçlar Redis'te, Redis kesintisinde bu uçlar kapalı kalır.
+- Oturum sürümü: şifre değişimi ya da pasifleştirme sonrası eski belirteçler hemen geçersiz olur.
+- Uygulama ve veritabanı yetkisiz kullanıcılarla çalışır; uygulama ve Redis dışarıya port açmaz.
+
+## Mimari
+
+```mermaid
+flowchart LR
+  T["Tarayıcı<br/>(hesaplama motoru,<br/>yerel kayıt)"] -- "HTTPS :8443" --> A["apache<br/>TLS, güvenlik başlıkları,<br/>statik site (frontend/)"]
+  A -- "/api/* (iç ağ, :8000)" --> U["uygulama<br/>Node.js + Express"]
+  U -- "kural seti, adminler" --> M[("mysql 8.4")]
+  U -- "önbellek, deneme sayaçları" --> R[("redis 7.4")]
+```
+
+Metin hâli:
+
+```
+tarayıcı --HTTPS--> apache --statik--> frontend/ (HTML, CSS, ES modülleri)
+                      |
+                      +-- /api/* --> uygulama (Express, iç ağ) --> mysql  (kalıcı veri)
+                                          |
+                                          +-------------------> redis  (önbellek + sayaçlar)
+```
+
+- **apache** TLS'i sonlandırır, güvenlik başlıklarını ekler, statik siteyi sunar ve `/api/` isteklerini uygulamaya iletir. Dışarıya açılan tek servistir.
+- **uygulama** kural setini sunar (`GET /api/kural-seti`) ve yönetim uçlarını barındırır; port yayımlamaz.
+- **mysql** kural setini ve admin hesaplarını tutar; yalnızca `127.0.0.1` üzerinden yerel araçlara açılır.
+- **redis** kalıcı veri tutmaz: kural seti önbelleği, deneme sınırı sayaçları ve admin oturum doğrulama önbelleği. Şifrelidir ve port yayımlamaz.
+- Kullanıcının girdiği faaliyetler hiçbir serviste saklanmaz.
+
+Ayrıntılı bileşen ağacı: [belgeler/bilesen-agaci.md](belgeler/bilesen-agaci.md).
+
+## Klasör yapısı
+
+```
+docker-compose.yml        dört servis: mysql, redis, uygulama, apache
+.env.example              ortam değişkenleri şablonu (.env olarak kopyalanır)
+apache/                   Apache imajı, yapılandırma (HTTPS, başlıklar, /api vekili), baslat.sh
+db/
+  init/                   01_sema.sql (şema), 02_kural_seti.sql (yönetmelik değerleri); yalnızca ilk açılışta
+  guncellemeler/          mevcut kurulumlar için kural seti güncelleme betikleri (tarih sırasıyla)
+frontend/                 Apache'nin sunduğu statik site (düz HTML, CSS, ES modülleri; derleme yok)
+  js/hesaplama/           hesaplama motoru: puanlama, tavanlar, havuz, koşullar (saf JavaScript)
+  js/sayfalar/            sayfa giriş modülleri ve sihirbaz adımları
+  js/bilesenler/          arayüz bileşenleri (koşul kartı, canlı özet, faaliyet formu, pencere ...)
+  js/hesap/               form alanları, beyan alanları, etiketler
+  js/admin/               yönetim paneli modülleri
+  admin/                  yönetim paneli sayfaları
+uygulama/                 Node.js API (Express + mysql2 + redis)
+  src/                    routes, controllers, services, repositories, middleware, config
+  test/                   API testleri
+test/                     kök testleri (vitest): hesaplama/, frontend/ (jsdom), ornekler.test.js
+ornekler/                 kurgusal örnek hesap dosyaları (JSON)
+belgeler/                 bileşen ağacı, proje belgesi ve yönetmelik soruları (PDF), üretim kaynakları
+```
 
 ## Hızlı başlangıç
 
-Gerekenler: Docker Desktop (Windows/macOS) ya da Docker Engine + Compose v2 (Linux).
+Gerekenler: Docker Desktop (Windows / macOS) ya da Docker Engine + Compose v2 (Linux).
 
 ```bash
 cp .env.example .env
-# Varsayılan değerler yerel kullanım için hazırdır; sunucuya kurmadan önce şifreleri değiştirin (ayrıntı: KURULUM.md)
+# Varsayılanlar yalnızca yerel deneme içindir; sunucuya kurmadan önce şifreleri değiştirin (KURULUM.md)
 docker compose up -d --build
 docker compose ps
 ```
 
 İlk açılış birkaç dakika sürebilir (imajlar derlenir, MySQL kurulur, kural seti yüklenir). Dört servis de `healthy` olunca site hazırdır.
 
-## Site nasıl kullanılır
-
-1. **Kadro ve alan:** kadronuzu (doktor öğretim üyesi, doçent, profesör) ve temel alanınızı seçin.
-2. **Tarih ve beyanlar:** başvuru tarihini ve istenen beyanları girin.
-3. **Faaliyetler:** yayın, proje ve diğer faaliyetlerinizi ekleyin.
-4. **Sonuç:** her koşul için gerekli, mevcut ve eksik puanı görün.
-
-- Girdiğiniz veriler yalnızca tarayıcınızda kalır, sunucuya gönderilmez. **JSON indir** ile kaydedip **JSON yükle** ile geri alabilirsiniz.
-- **Verileri temizle** tarayıcıdaki kaydı siler.
-- **Hesaplamaya başla** yeni bir hesap açar; tarayıcıda eski bir kayıt varsa silmeden önce onay ister.
-
-## Adresler
-
 | Ne | Adres |
 |---|---|
 | Site | <https://localhost:8443> |
 | HTTP (HTTPS'e yönlendirir) | <http://localhost:8080> |
-| Admin paneli | <https://localhost:8443/admin/> |
+| Yönetim paneli | <https://localhost:8443/admin/> |
 | MySQL (yalnızca bu bilgisayardan) | `127.0.0.1:3307` |
 
-Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Kendi sertifikanızı kullanma, port ve alan adı ayarları için [KURULUM.md](KURULUM.md).
+Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Varsayılan yönetici girişi `.env.example` değerleridir: `yonetici@ornek.com` / `Akademik2027Yonetici` (kendi `.env` dosyanızda değiştirdiyseniz onu kullanın). Port, alan adı, sertifika ve üretim ayarları için [KURULUM.md](KURULUM.md).
 
-## Klasör yapısı
+### Kullanım
 
-```
-docker-compose.yml     dört servis: mysql, redis, uygulama, apache
-.env.example           ortam değişkenleri şablonu (.env olarak kopyalanır)
-apache/                Apache imajı, yapılandırma (HTTPS, başlıklar, /api vekili) ve baslat.sh
-db/init/               01_sema.sql (şema), 02_kural_seti.sql (yönetmelik değerleri); yalnızca ilk açılışta yüklenir
-frontend/              Apache'nin sunduğu statik site (düz HTML, CSS, ES modülleri; derleme yok)
-  js/hesaplama/        puanlama, tavan ve koşul motoru (saf JavaScript)
-  admin/               admin paneli sayfaları
-uygulama/              Node.js (Express + mysql2 + redis) API: kural seti ve admin uçları
-  src/                 routes, controllers, services, repositories, middleware
-  test/                API testleri
-test/                  kök testleri (vitest): hesaplama/ ve frontend/ (jsdom)
-```
+1. **Kadro ve alan:** kadronuzu ve temel alanınızı seçin.
+2. **Tarihler ve beyanlar:** kadroya göre doktora, doçentlik ve son atama tarihlerini, kural setinin istediği beyanları girin.
+3. **Faaliyetler:** yayın, proje ve diğer faaliyetleri ekleyin; canlı özet koşulların durumunu gösterir.
+4. **Sonuç:** her koşul için gerekli, mevcut ve eksik değeri görün; raporu yazdırın ya da JSON olarak indirin.
 
-## Mimari
-
-```
-tarayıcı --HTTPS--> apache --statik--> frontend/
-                      |
-                      +-- /api/* --> uygulama (Node, iç ağ) --> mysql   (kalıcı veri)
-                                          |
-                                          +-----------------> redis   (önbellek + sayaçlar)
-```
-
-- **apache** TLS'i sonlandırır, güvenlik başlıklarını (CSP, HSTS vb.) ekler, statik siteyi sunar ve `/api/` isteklerini uygulamaya iletir. Dışarıya açılan tek web servisidir.
-- **uygulama** port yayımlamaz; yalnızca compose iç ağından erişilir. Yetkisiz kullanıcıyla çalışır.
-- **mysql** kural setini ve admin hesaplarını tutar. Yalnızca `127.0.0.1` üzerinden dışarı açılır.
-- **redis** yalnızca önbellek ve sayaç deposudur (kural seti önbelleği, deneme sınırı sayaçları, admin oturum doğrulama önbelleği); kalıcı veri tutmaz, şifrelidir ve host'a port yayımlamaz. Kesintide site çalışmaya devam eder (ayrıntı: [KURULUM.md](KURULUM.md#redis)).
-- Kullanıcının girdiği faaliyetler hiçbir serviste saklanmaz.
+**Verileri temizle** tarayıcıdaki kaydı siler. **Hesaplamaya başla** yeni bir hesap açar; tarayıcıda eski bir kayıt varsa silmeden önce onay ister.
 
 ## Test verileri
 
-[ornekler/](ornekler/) klasöründe kurgusal örnek hesap dosyaları vardır: ana sayfada **Kayıtlı hesabı yükle (JSON)** ile bir dosya seçince hesap hazır gelir (hangi dosya neyi gösterir: [ornekler/README.md](ornekler/README.md)). Yönetici varsayılan girişi `.env.example` değerleridir: `yonetici@ornek.com` / `Akademik2027Yonetici` (kendi `.env` dosyanızı değiştirdiyseniz onu kullanın).
+[ornekler/](ornekler/) klasöründe dokuz kurgusal örnek hesap dosyası vardır: ana sayfada **Kayıtlı hesabı yükle (JSON)** ile bir dosya seçince hesap dolu gelir.
+
+| Dosya | Gösterdiği durum |
+|---|---|
+| `01` | Doçent, Mühendislik: zengin faaliyet listesiyle tüm koşullar sağlanır |
+| `02` | Aynı kadro ve alan, eksik koşullar |
+| `03` | Profesör, Mimarlık-Sosyal-Beşeri-İdari-Sağlık alanı |
+| `04` | Dr. Öğretim Üyesi: yalnızca yabancı dil eksik |
+| `05` | Tavanların işleyişi ve Ek-1 yazar çarpanları |
+| `06` | Eski kural seti sürümü ve geçersiz faaliyet kodu uyarıları |
+| `07` | Boş hesap (yalnızca kadro ve alan) |
+| `08` | Dr. Öğretim Üyesi yeniden atama (Madde 8) |
+| `09` | Beyana dayalı kurallar: mükerrer eser, aynı yayındaki atıflar, C-2 dizin beyanı, tek isimli patent |
+
+Her dosyanın beklenen toplam puanı ve sağlanan koşul sayısı, yönetici test hesabı ve panelde denenebilecek senaryolar [ornekler/README.md](ornekler/README.md) dosyasındadır; bu değerler `test/ornekler.test.js` ile doğrulanır.
 
 ## Testler
 
-Gerekenler: Node.js 20.19 veya üzeri (uygulama testleri için Node 24).
+Gerekenler: Node.js 20.19 veya üzeri (uygulama testleri için Node.js 24).
 
 ```bash
 npm ci && npm --prefix uygulama ci && npm test
 ```
 
-`npm test` önce kök testlerini (hesaplama motoru ve arayüz, vitest), ardından `uygulama` testlerini çalıştırır. Yalnızca kök testleri için `npm run test:kok`.
+`npm test` önce kök testlerini (hesaplama motoru, arayüz bileşenleri, CSP ve lisans denetimleri, örnek dosyalar; vitest + jsdom), ardından `uygulama` testlerini (API, güvenlik, Redis, repository) çalıştırır. Yalnızca kök testleri için `npm run test:kok`. Gerçek MySQL ve Redis gerektiren entegrasyon testleri (`uygulama/test/entegrasyon.test.js`) yalnızca `DB_TEST_HOST`, `DB_TEST_KULLANICI`, `DB_TEST_SIFRE` ya da `REDIS_TEST_HOST` verilince çalışır; aksi hâlde atlanır.
 
 ## Katsayıları değiştirme
 
-Puanlar, yazar çarpanları, tavanlar ve koşul eşikleri admin panelinden (`/admin/`) değiştirilir; değişiklik anında `/api/kural-seti` çıktısına ve dolayısıyla sitenin hesaplamasına yansır, kod değişmez. Admin hesabı ilk açılışta `.env` içindeki `ADMIN_EPOSTA` ve `ADMIN_SIFRE` ile oluşturulur. Ayrıntılar için [KURULUM.md](KURULUM.md).
+Puanlar, yazar çarpanları, tavanlar ve koşul eşikleri yönetim panelinden değiştirilir; değişiklik `/api/kural-seti` çıktısına ve sitenin hesaplamasına hemen yansır. Kural setinin sürüm damgası ilerlediği için tarayıcılardaki eski kayıtlar sürüm uyarısı gösterir.
 
-Yönetmelik değerlerinin ilk hali `db/init/02_kural_seti.sql` dosyasındadır; veritabanı sıfırlanırsa panelde yapılan değişiklikler kaybolur ve bu dosyadaki değerler yeniden yüklenir.
+Yönetmelik değerlerinin ilk hâli `db/init/02_kural_seti.sql` dosyasındadır. Mevcut bir kurulumu yeni sürümün kurallarına taşımak için `db/guncellemeler/` betikleri kullanılır (bkz. [KURULUM.md](KURULUM.md#kural-seti-güncelleme-betikleri)).
+
+## Belgeler
+
+| Belge | İçerik |
+|---|---|
+| [KURULUM.md](KURULUM.md) | Kurulum, ortam değişkenleri, HTTPS, ters vekil, admin hesabı, veritabanı, Redis, yedekleme, güncelleme, eski sürüme dönüş, sorun giderme |
+| [belgeler/bilesen-agaci.md](belgeler/bilesen-agaci.md) | Ayrıntılı bileşen ağacı: dağıtım, arayüz, hesaplama motoru, API, veritabanı şeması, testler |
+| [belgeler/proje-belgesi.pdf](belgeler/proje-belgesi.pdf) | Proje belgesi: amaç, hesaplama mantığı, mimari, arayüz, API, güvenlik, test stratejisi |
+| [belgeler/yonetmelik-sorulari.pdf](belgeler/yonetmelik-sorulari.pdf) | Yönetmeliğin yoruma açık noktaları ve uygulamadaki karşılıkları |
+| [ornekler/README.md](ornekler/README.md) | Örnek hesap dosyaları ve beklenen sonuçlar |
+
+PDF belgelerinin kaynakları ve yeniden üretme adımları `belgeler/kaynak/` klasöründedir.
+
+## Lisans
+
+Copyright (C) 2026 Ramazan Eren Tepe.
+
+Bu program **GNU Affero Genel Kamu Lisansı sürüm 3 (AGPL-3.0-only)** ile lisanslanmıştır; lisansın sonraki sürümleri kapsam dışıdır. Tam metin ve ek şartlar [LICENSE](LICENSE) dosyasında, özet ve üçüncü taraf bileşenler [NOTICE](NOTICE) dosyasındadır. Lisans sayfası arayüzde `/lisans.html` adresindedir.
+
+AGPL-3.0 Madde 7 uyarınca ek atıf şartları (özet):
+
+- Kaynak koddaki telif ve yazar bildirimleri ile `NOTICE` dosyası korunmalıdır.
+- Program ya da değiştirilmiş sürümü ağ üzerinden sunulduğunda arayüzün her sayfasında "© 2026 Ramazan Eren Tepe" atfı ve lisansa / kaynak koda bağlantı görünür olmalı; basılı ve PDF raporlarda da korunmalıdır.
+- Değiştirilmiş sürümler özgün sürümden farklı oldukları belirtilerek işaretlenmelidir.
+- Yazarın adı yazılı izin olmadan tanıtım ya da onay izlenimi vermek için kullanılamaz.
+
+AGPL gereği, programı değiştirip ağ üzerinden kullanıcılara sunan herkes, değiştirilmiş kaynak kodu o kullanıcılara sunmakla yükümlüdür.
 
 ## Sorumluluk notu
 
-Bu araç bir ön kontrol aracıdır. Sonuçlar girilen verilere ve veritabanındaki katsayılara bağlıdır; **resmî değerlendirmenin yerini tutmaz**. Başvuru öncesinde yönetmeliğin güncel metni ve ilgili birim esas alınmalıdır.
+Bu araç bir ön kontrol aracıdır. Sonuçlar girilen verilere, kullanıcının beyanlarına ve veritabanındaki katsayılara bağlıdır; belge kontrolü yapılmaz ve **resmî değerlendirmenin yerini tutmaz**. Başvuru öncesinde yönetmeliğin güncel metni ve ilgili birimin değerlendirmesi esas alınmalıdır.
