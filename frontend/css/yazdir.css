@@ -20,12 +20,19 @@
 
   .yazdirma-gizle,
   .ust-cubuk,
-  .alt-bilgi,
   .alt-cubuk,
   .menu,
   .bildirim-alani,
   dialog {
     display: none !important;
+  }
+
+  /* Alt bilgide yalnızca yazar atfı satırı basılır (lisans şartı); diğer satırlar yazdirma-gizle ile gizlenir. */
+  .alt-bilgi {
+    border: 0 !important;
+    background: none !important;
+    padding: 6mm 0 0 !important;
+    font-size: 9pt;
   }
 
   .kapsayici {

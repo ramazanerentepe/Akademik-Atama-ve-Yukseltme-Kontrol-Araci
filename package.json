@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "Akademik atama ve yükseltme ön kontrol aracı: puan hesaplar, eksik koşulları gösterir.",
+  "author": "Ramazan Eren Tepe",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
     "test": "vitest run && npm --prefix uygulama test",

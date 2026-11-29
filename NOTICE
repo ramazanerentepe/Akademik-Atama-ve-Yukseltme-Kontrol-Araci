@@ -1,0 +1,39 @@
+Akademik Atama ve Yükseltme Ön Kontrol Aracı
+Copyright (C) 2026 Ramazan Eren Tepe
+
+Lisans: AGPL-3.0-only (GNU Affero Genel Kamu Lisansı sürüm 3; sonraki sürümler hariç).
+Ek şartlar için LICENSE dosyasına bakın (AGPL-3.0 Madde 7).
+Kaynak kod: https://github.com/ramazanerentepe/Akademik-Atama-ve-Yukseltme-Kontrol-Araci
+
+Atıf zorunluluğu (özet)
+-----------------------
+- Kaynak koddaki telif ve yazar bildirimleri ile bu NOTICE dosyası korunmalıdır.
+- Program ya da değiştirilmiş sürümü ağ üzerinden kullanıcılara sunulduğunda, arayüzün
+  her sayfasında "© 2026 Ramazan Eren Tepe" atfı ile lisansa/kaynak koda bağlantı
+  görünür olmalıdır; basılı/PDF raporlarda da bu atıf korunmalıdır.
+- Değiştirilmiş sürümler özgün sürümden farklı oldukları belirtilerek işaretlenmelidir.
+- Yazarın adı, yazılı izin olmadan tanıtım ya da onay izlenimi için kullanılamaz.
+
+Üçüncü taraf bileşenler
+-----------------------
+Arayüz (frontend)
+- Inter yazı tipi (frontend/fonts): Copyright 2016 The Inter Project Authors
+  (https://github.com/rsms/inter). SIL Open Font License 1.1 ile lisanslıdır; lisans metni
+  frontend/fonts/LICENSE-Inter.txt dosyasındadır.
+- Simgeler (frontend/img/ikonlar.svg): Material Icons yol verileri, @mui/icons-material 6.1.10
+  paketinin kaynaklarından alınmıştır. Paket MIT lisanslıdır (Copyright (c) Material-UI SAS /
+  MUI); simge çizimlerinin kendisi Google'a aittir ve Apache License 2.0 ile lisanslıdır.
+
+Çalışma zamanı bağımlılıkları (uygulama/package.json)
+- bcryptjs 2.4.3: MIT
+- express 4.21.2: MIT
+- express-rate-limit 8.7.5: MIT
+- helmet 8.0.0: MIT
+- jsonwebtoken 9.0.2: MIT
+- mysql2 3.24.6: MIT
+- rate-limit-redis 6.0.2: MIT
+- redis 6.4.0: MIT
+- zod 3.23.8: MIT
+
+Bu bileşenlerin her biri kendi lisansı altındadır; ilgili telif bildirimleri ve lisans metinleri
+paketlerin kendi dizinlerinde (node_modules) yer alır.

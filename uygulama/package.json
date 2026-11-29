@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "Express REST API: kural setlerini sunar ve admin panelini besler. Hesaplama yapmaz; veritabanı mysql2 ile ham SQL.",
+  "author": "Ramazan Eren Tepe",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "main": "src/server.js",
   "dependencies": {
