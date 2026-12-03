@@ -1,6 +1,6 @@
 # Kurulum ve İşletme Kılavuzu
 
-Bu belge, uygulamanın Docker ile kurulumunu, ayarlarını ve günlük işletimini anlatır. Genel tanıtım için [README.md](README.md), bileşenlerin ayrıntısı için [belgeler/bilesen-agaci.md](belgeler/bilesen-agaci.md).
+Bu belge, uygulamanın Docker ile kurulumunu, ayarlarını ve günlük işletimini anlatır. Genel tanıtım için [README.md](README.md).
 
 ## İçindekiler
 
@@ -157,7 +157,7 @@ Giriş yaptıktan sonra `ADMIN_SIFRE_SIFIRLA` değerini boşaltıp uygulamayı b
 
 ## Veritabanı
 
-- Veritabanı adı `akademik_puan`, karakter seti `utf8mb4` / `utf8mb4_turkish_ci`, saat dilimi UTC. Tablolar ve ilişkiler: [belgeler/bilesen-agaci.md](belgeler/bilesen-agaci.md#e-veritabanı-şeması).
+- Veritabanı adı `akademik_puan`, karakter seti `utf8mb4` / `utf8mb4_turkish_ci`, saat dilimi UTC. Tablolar ve ilişkiler: `db/init/01_sema.sql`.
 - `db/init` içindeki dosyalar (şema ve yönetmeliğin ilk değerleri) **yalnızca MySQL veri dizini boşken**, yani ilk açılışta çalışır. Sonradan değiştirmek bu dosyaların yeniden yüklenmesini sağlamaz; mevcut kurulumlar `db/guncellemeler/` betikleriyle güncellenir (aşağıda).
 - Veritabanını sıfırlamak için:
   ```bash
@@ -281,31 +281,20 @@ Veriler `mysql-veri` volume'ünde kalır; `db/init` yeniden çalışmaz. Kullan�
 
 ## Eski sürüme dönüş
 
-GitHub deposunda önceki kararlı sürümler yedek branch'ler olarak durur:
-
-| Branch | Sürüm | Compose proje adı | Servisler |
-|---|---|---|---|
-| `yedek/4-redis-ve-ornekler` | Redis ve örnek hesaplar; beyana dayalı kurallardan önceki sürüm | `akademik-atama-ve-yukseltme-kontrol-araci` (bugünküyle aynı) | mysql, redis, uygulama, apache |
-| `yedek/3-apache-compose-donusumu` | Apache + compose yapısının Redis'ten önceki sürümü | `akademik-puan` (farklı) | mysql, uygulama, apache |
-
-Dönüş adımları:
+Önceki sürümler git geçmişinde durur; ayrı branch tutulmaz. Dönmek istediğiniz sürümün commit'ini bulup ona geçin:
 
 ```bash
 # 1) Önce mevcut veritabanının yedeğini alın (Yedekleme bölümü)
-# 2) Branch'e geçin (yerelde yoksa origin'den izleyen branch oluşturulur)
-git fetch origin
-git checkout yedek/4-redis-ve-ornekler
+# 2) Sürümü bulun ve ona geçin
+git log --oneline
+git checkout <commit>
 # 3) Servisleri o sürümle yeniden derleyin
 docker compose up -d --build
 ```
 
-**Veritabanı uyumu:**
+**Veritabanı uyumu:** `2026-11-29-beyan-tabanli-kurallar.sql` uygulanmış (ya da bu sürümün `db/init` dosyalarıyla kurulmuş) bir veritabanında tavan tablosunda `MUKERRER_ESER` / `MUKERRER_ATIF` satırları bulunur; bu kuralları tanımayan eski bir sürümün hesaplama motoru kural setini yükleyemez. Böyle bir sürüme dönmeden önce güncelleme öncesinde aldığınız [yedeği](#yedekleme) geri yükleyin ya da veritabanını o sürümün ilk değerleriyle sıfırlayın (`docker compose down -v`, ardından `docker compose up -d --build`; panelde yapılan değişiklikler ve admin hesapları silinir). Kullanıcıların tarayıcıda kaydettiği hesaplar eski sürümde de yüklenir; yeni beyan alanları yok sayılır.
 
-- `yedek/4-redis-ve-ornekler` bugünkü sürümle **aynı volume'leri** kullanır. Veritabanına `2026-11-29-beyan-tabanli-kurallar.sql` uygulandıysa (ya da veritabanı bu sürümün `db/init` dosyalarıyla kurulduysa) tavan tablosunda o sürümün tanımadığı `MUKERRER_ESER` / `MUKERRER_ATIF` satırları bulunur ve eski hesaplama motoru kural setini yükleyemez. Bu durumda dönüşten önce **güncelleme öncesinde aldığınız yedeği** [geri yükleyin](#yedekleme) ya da veritabanını o sürümün ilk değerleriyle sıfırlayın (`docker compose down -v` ardından `docker compose up -d --build`; panelde yapılan değişiklikler ve admin hesapları silinir).
-- `yedek/3-apache-compose-donusumu` farklı bir proje adıyla çalışır; bugünkü veritabanını görmez, kendi volume'lerini (`akademik-puan_*`) kullanır ve ilk açılışta kendi `db/init` dosyalarıyla kurulur. Aynı portları kullandığı için önce bugünkü yığını **volume'leri silmeden** durdurun: geçişten önce `docker compose down` (`-v` olmadan). Redis gerektirmez; `.env` içindeki `REDIS_SIFRE` yok sayılır.
-- Kullanıcıların tarayıcıda kaydettiği hesaplar eski sürümde de yüklenir; yeni sürüme özgü beyan alanları (eser kimliği, atıf yapan yayın, tek isimli patent, dizin beyanı) yok sayılır.
-
-Güncel sürüme geri dönmek için: `git checkout main`, gerekirse `docker compose down` (yedek/3'ten dönüyorsanız), sonra [Güncelleme](#güncelleme) adımları.
+Güncel sürüme geri dönmek için: `git checkout main`, sonra [Güncelleme](#güncelleme) adımları.
 
 ## Eski kurulumlardan veri taşıma
 

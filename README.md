@@ -69,8 +69,6 @@ tarayıcı --HTTPS--> apache --statik--> frontend/ (HTML, CSS, ES modülleri)
 - **redis** kalıcı veri tutmaz: kural seti önbelleği, deneme sınırı sayaçları ve admin oturum doğrulama önbelleği. Şifrelidir ve port yayımlamaz.
 - Kullanıcının girdiği faaliyetler hiçbir serviste saklanmaz.
 
-Ayrıntılı bileşen ağacı: [belgeler/bilesen-agaci.md](belgeler/bilesen-agaci.md).
-
 ## Klasör yapısı
 
 ```
@@ -92,7 +90,6 @@ uygulama/                 Node.js API (Express + mysql2 + redis)
   test/                   API testleri
 test/                     kök testleri (vitest): hesaplama/, frontend/ (jsdom), ornekler.test.js
 ornekler/                 kurgusal örnek hesap dosyaları (JSON)
-belgeler/                 bileşen ağacı, proje belgesi ve yönetmelik soruları (PDF), üretim kaynakları
 ```
 
 ## Hızlı başlangıç
@@ -165,12 +162,7 @@ Yönetmelik değerlerinin ilk hâli `db/init/02_kural_seti.sql` dosyasındadır.
 | Belge | İçerik |
 |---|---|
 | [KURULUM.md](KURULUM.md) | Kurulum, ortam değişkenleri, HTTPS, ters vekil, admin hesabı, veritabanı, Redis, yedekleme, güncelleme, eski sürüme dönüş, sorun giderme |
-| [belgeler/bilesen-agaci.md](belgeler/bilesen-agaci.md) | Ayrıntılı bileşen ağacı: dağıtım, arayüz, hesaplama motoru, API, veritabanı şeması, testler |
-| [belgeler/proje-belgesi.pdf](belgeler/proje-belgesi.pdf) | Proje belgesi: amaç, hesaplama mantığı, mimari, arayüz, API, güvenlik, test stratejisi |
-| [belgeler/yonetmelik-sorulari.pdf](belgeler/yonetmelik-sorulari.pdf) | Yönetmeliğin yoruma açık noktaları ve uygulamadaki karşılıkları |
 | [ornekler/README.md](ornekler/README.md) | Örnek hesap dosyaları ve beklenen sonuçlar |
-
-PDF belgelerinin kaynakları ve yeniden üretme adımları `belgeler/kaynak/` klasöründedir.
 
 ## Lisans
 
