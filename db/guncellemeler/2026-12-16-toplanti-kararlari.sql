@@ -10,8 +10,8 @@
 -- Yönetim panelinde değiştirilmiş sayısal değerler korunur.
 --
 -- Değişiklikler:
--- 1. R-2 (Tablo 1, s. 13): iki seçenek adlandırılır (TÜBİTAK, TÜBA, YÖK
---    ödülü / eşdeğer kurum ödülü), ikisi de 75 puan.
+-- 1. R-2 (Tablo 1, s. 13): iki seçenek adlandırılır: TÜBİTAK, TÜBA, YÖK
+--    ödülü (150) ve eşdeğer kurum ödülü (75). Puanlar değişmez.
 -- 2. H-2 ve H-3 (Tablo 1, s. 11): jüri / komite üye sayıları (yüksek
 --    lisans savunması 3, doktora savunması 5, TİK 3); formda o kadar
 --    öğretim üyesi adı istenir.
@@ -32,9 +32,9 @@ SET NAMES utf8mb4;
 SET @ks := (SELECT `id` FROM `kural_setleri` ORDER BY `id` ASC LIMIT 1);
 SET @degisen := 0;
 
--- 1. R-2 seçenekleri. Puan yalnız ilk geçişte (eski etiket dururken) ve ilk değerindeyse değişir.
+-- 1. R-2 seçeneklerinin adları.
 UPDATE `puan_secenekleri` s JOIN `faaliyet_turleri` t ON t.`id` = s.`faaliyet_turu_id`
-  SET s.`puan` = IF(s.`puan` = 150, 75, s.`puan`), s.`etiket` = 'TÜBİTAK, TÜBA, YÖK ödülü'
+  SET s.`etiket` = 'TÜBİTAK, TÜBA, YÖK ödülü'
   WHERE t.`kural_seti_id` = @ks AND t.`kod` = 'R-2' AND s.`secenek_kodu` = 'birinci' AND s.`etiket` = 'Birinci dilim';
 SET @degisen := @degisen + ROW_COUNT();
 UPDATE `puan_secenekleri` s JOIN `faaliyet_turleri` t ON t.`id` = s.`faaliyet_turu_id`

@@ -47,10 +47,7 @@ const uluslararasiUlusal = (u, n) => ({ uluslararasi: u, ulusal: n });
 /** @param {number} p */
 const standart = (p) => ({ standart: p });
 
-/**
- * G–S seçenek puanları, PDF sayfa 11–13 görüntülerinden (ROL türleri hariç). R-2 yönetmelikte "150 / 75"tir;
- * iki seçenek de 75 puandır (toplantı kararı, Aralık 2026).
- */
+/** G–S seçenek puanları, PDF sayfa 11–13 görüntülerinden (ROL türleri hariç). */
 const G_S_PUANLARI = {
   'G-1': standart(3), 'G-2': standart(2), 'G-3': standart(1), 'G-4': standart(1), 'G-5': standart(4),
   'H-1': standart(1), 'H-2': { yuksekLisans: 1, doktora: 2 }, 'H-3': standart(3), 'H-4': { yurtDisinda: 10, yurtIcinde: 5 },
@@ -73,7 +70,7 @@ const G_S_PUANLARI = {
   'O-7.4': standart(1), 'O-8': standart(1), 'O-9': { baskan: 2, uye: 1 }, 'O-10': standart(15),
   'O-11': { kurulBaskani: 10, editor: 8, kurulUyesi: 5 }, 'O-12': { editor: 5, editorYardimcisi: 4, editorKuruluUyesi: 3 },
   P: uluslararasiUlusal(15, 5),
-  'R-1': standart(200), 'R-2': { birinci: 75, ikinci: 75 }, 'R-3': standart(80), 'R-4': standart(50),
+  'R-1': standart(200), 'R-2': { birinci: 150, ikinci: 75 }, 'R-3': standart(80), 'R-4': standart(50),
   'S-1': standart(2), 'S-2': standart(6), 'S-3': standart(5), 'S-4': standart(4), 'S-5': standart(4), 'S-6': standart(1), 'S-7': standart(1),
 };
 

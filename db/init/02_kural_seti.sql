@@ -325,7 +325,7 @@ INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etike
 INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (164,106,'uluslararasi','Uluslararası',15.00,1);
 INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (165,106,'ulusal','Ulusal',5.00,2);
 INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (166,107,'standart','Standart',200.00,1);
-INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (167,108,'birinci','TÜBİTAK, TÜBA, YÖK ödülü',75.00,1);
+INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (167,108,'birinci','TÜBİTAK, TÜBA, YÖK ödülü',150.00,1);
 INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (168,108,'ikinci','Eşdeğer kurum ödülü',75.00,2);
 INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (169,109,'standart','Standart',80.00,1);
 INSERT INTO `puan_secenekleri` (`id`, `faaliyet_turu_id`, `secenek_kodu`, `etiket`, `puan`, `sira`) VALUES (170,110,'standart','Standart',50.00,1);

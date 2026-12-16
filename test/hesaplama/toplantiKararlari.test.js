@@ -17,9 +17,9 @@ const calistir = (kadro, temelAlan, faaliyetler, ek = {}) =>
 const kosul = (rapor, maddeNo) => rapor.kosulSonuclari.find((k) => k.maddeNo === maddeNo);
 const puan = (rapor, faaliyet) => rapor.faaliyetler.find((x) => x.id === faaliyet.id).puan;
 
-test('R-2: TÜBİTAK / TÜBA / YÖK ödülü ve eşdeğer kurum ödülü 75 puandır', () => {
+test('R-2: TÜBİTAK / TÜBA / YÖK ödülü 150, eşdeğer kurum ödülü 75 puandır', () => {
   const r = calistir('DOCENT', 'MUH', [f('R-2', { secenek: 'birinci' }), f('R-2', { secenek: 'ikinci' })]);
-  expect(r.faaliyetler.map((x) => x.puan)).toEqual([75, 75]);
+  expect(r.faaliyetler.map((x) => x.puan)).toEqual([150, 75]);
 });
 
 describe('Madde 12d: B–F puanı ve A kategorisinden ekleme', () => {
