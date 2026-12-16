@@ -176,11 +176,12 @@ Betikler yalnızca kural seti tablolarını günceller (`adminler`'e dokunmaz), 
 | Betik | İçerik |
 |---|---|
 | `2026-11-29-beyan-tabanli-kurallar.sql` | `tavanlar.tip`'e `MUKERRER_ESER` ve `MUKERRER_ATIF`; mükerrer eser ve aynı yayındaki atıf kuralları; C-2 (BKCI, Scopus) koşullarında dizin beyanı süzgeci; Madde 6 başlıca eser seçenekleri (ilk yazar, 3 adet A-3b / D-1, C-2 BKCI / Scopus, patent) |
+| `2026-12-16-toplanti-kararlari.sql` | R-2 ödül seçenekleri (ikisi de 75 puan); tez savunma jürisi ve TİK üye sayıları (H-2, H-3); aynı toplantıda türüne bakılmaksızın en çok 2 bildiri; yeniden atamada H-1 ve G için yıldan bağımsız 5 puan; Madde 12d'de önce 35 puan sınırı; Madde 13c / 14c ikamesinde doktora sonrası yayınlar |
 
-Önce [yedek alın](#yedekleme), sonra betiği çalıştırıp kural seti önbelleğini silin:
+Önce [yedek alın](#yedekleme), sonra betiği (örnekte en yenisi) çalıştırıp kural seti önbelleğini silin:
 
 ```bash
-docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot akademik_puan' < db/guncellemeler/2026-11-29-beyan-tabanli-kurallar.sql
+docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot akademik_puan' < db/guncellemeler/2026-12-16-toplanti-kararlari.sql
 docker compose exec redis sh -c 'REDISCLI_AUTH="$REDIS_SIFRE" redis-cli --no-auth-warning DEL kural-seti:v1'
 ```
 
