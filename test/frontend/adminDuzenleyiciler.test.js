@@ -345,7 +345,7 @@ describe('Tavanlar sayfası', () => {
     const kart = document.querySelector('section[aria-label="Tavan 1"]');
     expect(kart.querySelector('h2').textContent).toBe('GRUP_ADET');
     expect(kart.textContent).toContain('grupAlani: toplanti');
-    expect(kart.textContent).toContain('Kapsam: {"kategoriler":["B"]}');
+    expect(kart.textContent).toContain('Kapsam: {"kategoriler":["B","E"]}');
     expect(alanVarMi('Tavan 1 grupAlani')).toBe(false);
   });
 

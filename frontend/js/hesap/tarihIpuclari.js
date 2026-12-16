@@ -27,7 +27,7 @@ export function eksikTarihIpucu(sonuc, kuralSetiVeri, aday) {
       (k.temelAlan === null || k.temelAlan === undefined || k.temelAlan === aday.temelAlan),
   );
   const p = kural?.parametreler ?? {};
-  const sinirlar = [p.tarihSiniri, p.altEsik?.tarihSiniri].filter(Boolean);
+  const sinirlar = [p.tarihSiniri, p.altEsik?.tarihSiniri, p.ikame?.tarihSiniri].filter(Boolean);
   for (const sinir of sinirlar) {
     const tanim = /** @type {Object<string, {alan: string, ad: string}>} */ (SINIR_ALANLARI)[sinir];
     if (tanim && !aday[tanim.alan]) return `${tanim.ad} girilmediği için bu koşulda faaliyet sayılmıyor`;

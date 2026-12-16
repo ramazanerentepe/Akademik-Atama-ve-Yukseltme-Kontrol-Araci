@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "kuralSetiGuncellenme": "2026-11-29T09:00:00.000Z",
+  "kuralSetiGuncellenme": "2026-12-16T09:00:00.000Z",
   "aday": {
     "kadro": "PROFESOR",
     "temelAlan": "MIM_SOS_SAG",
@@ -336,7 +336,13 @@
       "yazarSirasi": 1,
       "miktar": 1,
       "baslicaEser": false,
-      "ozellikler": {}
+      "ozellikler": {
+        "juriUyesi1": "Örnek Üye Bir",
+        "juriUyesi2": "Örnek Üye İki",
+        "juriUyesi3": "Örnek Üye Üç",
+        "juriUyesi4": "Örnek Üye Dört",
+        "juriUyesi5": "Örnek Üye Beş"
+      }
     },
     {
       "id": "ornek-027",

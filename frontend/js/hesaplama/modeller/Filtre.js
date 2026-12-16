@@ -8,6 +8,12 @@ import { OzellikSuzgeci } from './OzellikSuzgeci.js';
 const TARIH_SINIRI_ADLARI = { doktora: 'doktora', docentlik: 'doçentlik', sonAtama: 'son atama' };
 
 /**
+ * Unvan tarihleri: unvanın alındığı gün yayımlanan eser "unvanı aldıktan sonra" sayılır (Madde 11a, 13a).
+ * Son atama tarihi (Madde 8) unvan tarihi değildir; faaliyet bu tarihten kesin olarak sonra olmalıdır.
+ */
+const UNVAN_SINIRLARI = new Set(['doktora', 'docentlik']);
+
+/**
  * Bir puanlı faaliyetin bir tavan ya da koşul kapsamında sayılıp sayılmadığını belirler.
  */
 export class Filtre {
@@ -52,7 +58,7 @@ export class Filtre {
         const sinir = aday === null ? null : aday.sinirTarihi(this.tarihSiniri);
         if (sinir === null) {
           nedenler.push(`${ad} tarihi girilmemiş`);
-        } else if (!pf.faaliyet.sonrasindaMi(sinir)) {
+        } else if (!pf.faaliyet.sonrasindaMi(sinir, { ayniGunDahil: UNVAN_SINIRLARI.has(this.tarihSiniri) })) {
           nedenler.push(`${ad} tarihinden önce`);
         }
       }

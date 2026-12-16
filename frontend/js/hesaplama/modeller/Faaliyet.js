@@ -96,12 +96,14 @@ export class Faaliyet {
   }
 
   /**
-   * Faaliyet tarihi verilen tarihten kesin olarak sonra mı? Biri null ise false.
+   * Faaliyet tarihi verilen tarihten sonra mı? Biri null ise false. Aynı gün varsayılan olarak sonra
+   * sayılmaz; `ayniGunDahil` ise sayılır.
    * @param {Date|null} tarih
+   * @param {{ayniGunDahil?: boolean}} [secenekler]
    * @returns {boolean}
    */
-  sonrasindaMi(tarih) {
+  sonrasindaMi(tarih, { ayniGunDahil = false } = {}) {
     if (this.tarih === null || tarih === null) return false;
-    return this.tarih > tarih;
+    return ayniGunDahil ? this.tarih >= tarih : this.tarih > tarih;
   }
 }

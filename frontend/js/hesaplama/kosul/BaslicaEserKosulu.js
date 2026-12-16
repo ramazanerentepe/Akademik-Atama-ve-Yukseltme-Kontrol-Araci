@@ -91,7 +91,7 @@ export class BaslicaEserKosulu extends Kosul {
       if (this.enAzBiriSonra !== null) {
         const sinir = aday === null ? null : aday.sinirTarihi(this.enAzBiriSonra);
         const sonra = (/** @type {import('../modeller/PuanliFaaliyet.js').PuanliFaaliyet} */ pf) =>
-          pf.faaliyet.sonrasindaMi(sinir);
+          pf.faaliyet.sonrasindaMi(sinir, { ayniGunDahil: true });
         if (!secilenler.some(sonra) && secilenler.length > 0) {
           const yedek = sayilan.find((pf) => !secilenler.includes(pf) && sonra(pf));
           if (yedek !== undefined) secilenler = [...secilenler.slice(0, -1), yedek];

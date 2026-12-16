@@ -185,7 +185,7 @@ export function sayisalDuzenleyiciOlustur({ deger, onKaydet, etiketOnEki = '', k
     const degisiklikler = [];
     for (const y of degisen) {
       const ad = anahtarOf(y.yol);
-      const tam = TAM_SAYI_ANAHTARLARI.has(y.yol[y.yol.length - 1]);
+      const tam = TAM_SAYI_ANAHTARLARI.has(y.yol[y.yol.length - 1]) || y.yol.includes('juriUyeSayisi');
       const metin = girdi.get(ad) ?? '';
       const sayi = sayiCoz(metin, tam);
       if (sayi === null) {

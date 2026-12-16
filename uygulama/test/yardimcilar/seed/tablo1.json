@@ -1034,7 +1034,11 @@
     "kategoriKod": "H",
     "puanlamaYontemi": "SECENEKLI",
     "yontemParametreleri": {
-      "ikinciDanismanCarpani": 1
+      "ikinciDanismanCarpani": 1,
+      "juriUyeSayisi": {
+        "yuksekLisans": 3,
+        "doktora": 5
+      }
     },
     "aciklama": "Tez danışmanı dışındaki asil jüri üyeleri bu faaliyetten puan alır.",
     "sira": 55,
@@ -1057,7 +1061,10 @@
     "kategoriKod": "H",
     "puanlamaYontemi": "SECENEKLI",
     "yontemParametreleri": {
-      "ikinciDanismanCarpani": 1
+      "ikinciDanismanCarpani": 1,
+      "juriUyeSayisi": {
+        "standart": 3
+      }
     },
     "aciklama": "- Tamamlanmış veya devam eden tezler için her bir TİK (Tez İzleme Komitesi) Üyeliği.\n- Danışmanlar bu kapsamın dışındadır. Bu faaliyet Enstitüler’den alınacak belge ile kanıtlanmalıdır.",
     "sira": 56,
@@ -2207,12 +2214,12 @@
     "secenekler": [
       {
         "secenekKodu": "birinci",
-        "etiket": "Birinci dilim",
-        "puan": 150
+        "etiket": "TÜBİTAK, TÜBA, YÖK ödülü",
+        "puan": 75
       },
       {
         "secenekKodu": "ikinci",
-        "etiket": "İkinci dilim",
+        "etiket": "Eşdeğer kurum ödülü",
         "puan": 75
       }
     ]

@@ -85,7 +85,7 @@ export class HesaplamaMotoru {
       toplamEsik: ks.toplamEsik(aday.kadro, aday.temelAlan),
       referansTarihi: aday.basvuruTarihi,
     };
-    const gecerliTavanlar = ks.tavanlar.filter((t) => !t.kadro || t.kadro === aday.kadro);
+    const gecerliTavanlar = ks.tavanlar.filter((t) => t.kadrodaGecerliMi(aday.kadro));
     for (const tavan of gecerliTavanlar.filter((t) => /** @type {any} */ (t).eler === true)) {
       uyarilar.push(.../** @type {any[]} */ (tavan.uygula(liste, baglam)));
     }

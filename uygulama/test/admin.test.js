@@ -369,6 +369,16 @@ describe('tam sayı yaprakları', () => {
     expect(await t.yonetim()).toEqual(once);
   });
 
+  test('jüri üye sayısı (seçenek koduna göre) kesirli olamaz, tam sayı kabul edilir', async () => {
+    const t = yeni();
+    const { body: once } = await t.get('/api/admin/kural-seti');
+    const yol = `/api/admin/faaliyet-turleri/${once.faaliyetTurleri.find((/** @type {any} */ f) => f.kod === 'H-2').id}`;
+    const red = await t.patch(yol, { yontemParametreleri: { juriUyeSayisi: { doktora: 4.5 } } });
+    expect([red.status, red.body.ayrinti]).toEqual([400, ['juriUyeSayisi.doktora']]);
+    const kabul = await t.patch(yol, { yontemParametreleri: { juriUyeSayisi: { doktora: 7 } } });
+    expect(kabul.status).toBe(200);
+  });
+
   test('faaliyet türünde bursiyerMinAy kesirli olamaz, tam sayı kabul edilir', async () => {
     const t = yeni();
     const once = await t.yonetim();
@@ -402,7 +412,7 @@ describe('doğrulama ve geri alma', () => {
 
   test('bozuk kural seti 400 "Değişiklik kural setini bozuyor" ile reddedilir', async () => {
     const json = kuralSetiJsonu(await seedDepolar().kuralSeti.satirlari(), { pasifleriDahilEt: true });
-    json.tavanlar[3].parametreler.donem = 'ay';
+    json.tavanlar.find((/** @type {any} */ t) => t.tip === 'DONEMSEL_ADET').parametreler.donem = 'ay';
     try {
       kuralSetiniDogrula(json);
       expect.unreachable();

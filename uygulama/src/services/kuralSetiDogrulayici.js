@@ -69,13 +69,14 @@ function gecersizSayilariTopla(x, yol, sonuc) {
  * @param {any} x
  * @param {string} yol
  * @param {string[]} sonuc
+ * @param {boolean} [hepsi] altındaki bütün sayılar tam sayı olmalı (seçenek koduna göre jüri üye sayıları)
  */
-function tamSayiOlmayanlariTopla(x, yol, sonuc) {
+function tamSayiOlmayanlariTopla(x, yol, sonuc, hepsi = false) {
   if (!duzNesne(x)) return;
   for (const k of Object.keys(x)) {
     const altYol = yol ? `${yol}.${k}` : k;
-    if (typeof x[k] === 'number' && TAM_SAYI_ANAHTARLARI.has(k) && !Number.isInteger(x[k])) sonuc.push(altYol);
-    else tamSayiOlmayanlariTopla(x[k], altYol, sonuc);
+    if (typeof x[k] === 'number' && (hepsi || TAM_SAYI_ANAHTARLARI.has(k)) && !Number.isInteger(x[k])) sonuc.push(altYol);
+    else tamSayiOlmayanlariTopla(x[k], altYol, sonuc, hepsi || k === 'juriUyeSayisi');
   }
 }
 

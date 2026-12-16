@@ -1026,7 +1026,7 @@
     "maddeNo": "12d",
     "sira": 4,
     "tip": "IKAMELI_PUAN",
-    "aciklama": "B, C, D, E, F kategorilerinden en az 35’i doktora sonrası olmak üzere toplam 70 puan; eksik kısım 12a–12c’de sayılmamış A kategorisi faaliyetlerinden tamamlanabilir (metindeki “yoksa”, 11d gibi kısmi ikame sayıldı)",
+    "aciklama": "B, C, D, E, F kategorilerinden en az 35’i doktora sonrası olmak üzere toplam 70 puan; puan varsa önce 35 puan sınırı aranır, eksik kısım 12a–12c’de sayılmamış A kategorisi faaliyetlerinden tamamlanır; hiç puan yoksa tamamı A kategorisinden karşılanabilir",
     "parametreler": {
       "kategoriler": [
         "B",
@@ -1038,7 +1038,8 @@
       "esik": 70,
       "altEsik": {
         "esik": 35,
-        "tarihSiniri": "doktora"
+        "tarihSiniri": "doktora",
+        "onceAna": true
       },
       "ikame": {
         "kategoriler": [
@@ -1228,7 +1229,7 @@
     "maddeNo": "13c",
     "sira": 3,
     "tip": "IKAMELI_PUAN",
-    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 13a ve 13b’de sayılmamış A-1a, A-1b, A-2a, A-2b yayınlarından tamamlanabilir",
+    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 13a ve 13b’de sayılmamış, doktora sonrası A-1a, A-1b, A-2a, A-2b yayınlarından tamamlanabilir",
     "parametreler": {
       "kategoriler": [
         "K",
@@ -1243,7 +1244,8 @@
           "A-1b",
           "A-2a",
           "A-2b"
-        ]
+        ],
+        "tarihSiniri": "doktora"
       },
       "kullanilanlarDahil": true
     },
@@ -1497,7 +1499,7 @@
     "maddeNo": "14c",
     "sira": 3,
     "tip": "IKAMELI_PUAN",
-    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 14a ve 14b’de sayılmamış A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1, C-2 (BKCI, Scopus) faaliyetlerinden tamamlanabilir",
+    "aciklama": "Doçentlik sonrası K, L ve M faaliyetlerinden en az 50 puan; eksik kısım 14a ve 14b’de sayılmamış, doktora sonrası A-1a, A-1b, A-2a, A-2b, A-3a, A-3b, C-1, C-2 (BKCI, Scopus) faaliyetlerinden tamamlanabilir",
     "parametreler": {
       "kategoriler": [
         "K",
@@ -1523,7 +1525,8 @@
               "bkciScopus"
             ]
           }
-        }
+        },
+        "tarihSiniri": "doktora"
       },
       "kullanilanlarDahil": true
     },

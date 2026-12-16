@@ -40,9 +40,17 @@ describe('Filtre', () => {
       .toEqual(['doktora tarihinden önce']);
   });
 
-  test('sınır tarihinin kendisi sayılır (kesin sonra kuralı)', () => {
-    expect(new Filtre({ tarihSiniri: 'doktora' }).eslesir(pf('A-1a', { tarih: '2018-06-01' }), aday)).toBe(false);
-    expect(new Filtre({ tarihSiniri: 'doktora' }).eslesir(pf('A-1a', { tarih: '2018-06-02' }), aday)).toBe(true);
+  test('doktora ve doçentlik tarihiyle aynı gün yayımlanan eser sayılır, bir gün öncesi sayılmaz', () => {
+    const a = Aday.olustur({ kadro: 'x', temelAlan: 'x', doktoraTarihi: '2018-06-01', docentlikTarihi: '2022-03-10' });
+    const uyar = (sinir, tarih) => new Filtre({ tarihSiniri: sinir }).eslesir(pf('A-1a', { tarih }), a);
+    expect([uyar('doktora', '2018-05-31'), uyar('doktora', '2018-06-01'), uyar('doktora', '2018-06-02')]).toEqual([false, true, true]);
+    expect([uyar('docentlik', '2022-03-09'), uyar('docentlik', '2022-03-10')]).toEqual([false, true]);
+  });
+
+  test('son atama tarihinde (Madde 8) aynı gün sayılmaz: faaliyet kesin olarak sonra olmalıdır', () => {
+    const a = Aday.olustur({ kadro: 'x', temelAlan: 'x', sonAtamaTarihi: '2024-01-15' });
+    const uyar = (tarih) => new Filtre({ tarihSiniri: 'sonAtama' }).eslesir(pf('A-1a', { tarih }), a);
+    expect([uyar('2024-01-15'), uyar('2024-01-16')]).toEqual([false, true]);
   });
 
   test('doçentlik tarihi null iken docentlik sınırı çökmez, gerekçe verir', () => {
