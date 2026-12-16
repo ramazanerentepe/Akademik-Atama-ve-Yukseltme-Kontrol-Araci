@@ -45,7 +45,84 @@ const SABIT_SART_ALANLARI = {
 };
 
 /** @param {any} d */
-const bos = (d) => d === undefined || d === null || d === '';
+const bos = (d) => d === undefined || d === null || (typeof d === 'string' && d.trim() === '');
+
+/** Formda istenebilecek en çok jüri / komite üyesi adı (panelden girilen sayı formu taşırmasın). */
+const EN_COK_JURI_UYESI = 10;
+
+/**
+ * Türde istenen jüri / komite üyesi sayısı (kural setindeki `juriUyeSayisi`, seçeneğe göre). Tanım yoksa 0.
+ * @param {any} tur
+ * @param {string|null|undefined} secenek
+ * @returns {number}
+ */
+function juriUyeSayisi(tur, secenek) {
+  const secenekler = tur.secenekler ?? [];
+  const kod = secenek ?? (secenekler.length === 1 ? secenekler[0].secenekKodu : null);
+  const sayi = Number(tur.yontemParametreleri?.juriUyeSayisi?.[kod ?? ''] ?? 0);
+  return Math.min(Math.max(Math.trunc(sayi) || 0, 0), EN_COK_JURI_UYESI);
+}
+
+/**
+ * Faaliyet kaydındaki jüri / komite üyesi adları, sırasıyla; istenen sayıdan fazlası (seçenek değiştiyse kalan
+ * eski adlar) alınmaz.
+ * @param {any} faaliyet
+ * @param {any} tur
+ * @returns {string[]}
+ */
+export function juriUyeleri(faaliyet, tur) {
+  return Array.from({ length: tur ? juriUyeSayisi(tur, faaliyet.secenek) : 0 }, (_, i) => faaliyet.ozellikler?.[`juriUyesi${i + 1}`])
+    .filter((ad) => typeof ad === 'string' && ad.trim() !== '')
+    .map((ad) => ad.trim());
+}
+
+/**
+ * Jüri / komite üyeliğinde üyelerin adları: seçenek belli olunca o kadar ad alanı açılır, hepsi zorunludur.
+ * @param {any} tur
+ * @returns {Alan[]}
+ */
+function juriAlanlari(tur) {
+  const enCok = Math.max(0, ...(tur.secenekler ?? []).map((/** @type {any} */ s) => juriUyeSayisi(tur, s.secenekKodu)));
+  return Array.from({ length: enCok }, (_, i) => ({
+    ad: `ozellikler.juriUyesi${i + 1}`,
+    etiket: `${i + 1}. öğretim üyesi (adı soyadı)`,
+    tip: /** @type {const} */ ('metin'),
+    zorunlu: true,
+    ...(i === 0 ? { yardim: `Siz dahil jürideki / komitedeki bütün öğretim üyelerini yazın. ${BELGE_NOTU}` } : {}),
+    kosul: (/** @type {any} */ f) => i < juriUyeSayisi(tur, f.secenek),
+  }));
+}
+
+/**
+ * Eserin, adayın hangi eseri kullanacağını seçtiği (tüketen) adet koşulunda sayılıp sayılamayacağı: 11b, 12b, 13b, 14b.
+ * @param {any} tur
+ * @param {any} kuralSetiVeri
+ * @param {string} [kadro]
+ * @param {string} [temelAlan]
+ * @returns {Alan[]}
+ */
+function adetSecimAlani(tur, kuralSetiVeri, kadro, temelAlan) {
+  if (!kadro) return [];
+  const kosul = (kuralSetiVeri?.kosullar ?? []).find(
+    (/** @type {any} */ k) =>
+      k.tip === 'MIN_ADET' && k.tuketir && k.kadro === kadro && (k.temelAlan == null || !temelAlan || k.temelAlan === temelAlan) &&
+      ((k.parametreler?.kodlar ?? []).includes(tur.kod) || (k.parametreler?.kategoriler ?? []).includes(tur.kategori)),
+  );
+  if (!kosul) return [];
+  const { adet, kendiTezindenHaric, ozellikSuzgeci } = kosul.parametreler;
+  const secenekler = ozellikSuzgeci?.[tur.kod]?.secenek;
+  return [{
+    ad: 'ozellikler.adetteKullan',
+    etiket: `Madde ${kosul.maddeNo} adet koşulunda bu eseri kullan`,
+    tip: 'onay',
+    zorunlu: false,
+    yardim: `Madde ${kosul.maddeNo} için en az ${adet} eser gerekir; burada kullanılan eser sonraki koşullarda sayılmaz. `
+      + 'Hiçbir eseri seçmezseniz en yüksek puanlısı kullanılır.',
+    // Başlıca eser olarak kullanılan, kendi tezinden ya da sayılmayan dizindeki eserde seçenek açılmaz.
+    kosul: (f) =>
+      !f.baslicaEser && !(kendiTezindenHaric && f.ozellikler?.kendiTezinden) && (!secenekler || secenekler.includes(f.secenek)),
+  }];
+}
 
 /**
  * Faaliyet türünü kapsayan belirli tipteki tavan kayıtları (ör. MUKERRER_ESER).
@@ -190,6 +267,8 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
     if (yardim) secenek.yardim = yardim;
     alanlar.push(secenek);
   }
+  const juri = juriAlanlari(tur);
+  alanlar.push(...juri);
 
   const ilkYazarSarti = uygunBaslicaEserKurallari(kuralSetiVeri, kadro, temelAlan).some(
     (/** @type {any} */ r) => r.faaliyetKodlari.includes(tur.kod) && (r.sartlar?.herhangiBiri ?? []).includes('ilkYazar'),
@@ -287,8 +366,8 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
     ad: 'tarih',
     etiket: 'Tarih',
     tip: 'tarih',
-    zorunlu: false,
-    yardim: 'Tarih girilmezse tarih sınırlı koşullarda sayılmaz',
+    zorunlu: juri.length > 0,
+    yardim: juri.length > 0 ? 'Savunmanın ya da komite toplantısının tarihi' : 'Tarih girilmezse tarih sınırlı koşullarda sayılmaz',
   });
   alanlar.push({
     ad: 'ozellikler.kendiTezinden',
@@ -298,6 +377,7 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
   });
 
   alanlar.push(...baslicaEserAlanlari(tur.kod, kuralSetiVeri, kadro, temelAlan));
+  alanlar.push(...adetSecimAlani(tur, kuralSetiVeri, kadro, temelAlan));
   return alanlar;
 }
 

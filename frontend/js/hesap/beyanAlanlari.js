@@ -6,22 +6,31 @@
 import { beyanBilgisi } from './etiketler.js';
 
 /**
+ * @typedef {{ id: number, maddeNo: string, aciklama: string }} BeyanGrubu
+ * @typedef {{
+ *   kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay', birim?: string, yardim?: string,
+ *   secenek?: string, enAz?: number, grup?: BeyanGrubu,
+ * }} BeyanAlani
+ */
+
+/**
  * Seçilen kadro ve alan için kullanıcıdan alınacak beyan alanlarını kural setinden çıkarır.
  * BEYAN koşulları (BIRINDEN_BIRI altındakiler dahil) ve `esikCarpaniBeyan` anahtarları taranır.
  * `temelAlan` boş olan koşul her alan için geçerlidir. Kodlar ilk görülen etiketle benzersizleştirilir.
  *
  * `etiket` kısa etikettir (sözlükte yoksa koşul açıklaması), `aciklama` tam koşul metnidir; `birim` ve `yardim` sözlükten gelir.
- * Tür `beklenen`'den çıkar: `min` varsa sayı, `esit` varsa onay; `alternatif.beyanKodu` ayrıca onay alanıdır.
+ * Tür `beklenen`'den çıkar: `min` varsa sayı (`enAz` eşiğiyle), `esit` varsa onay; `alternatif.beyanKodu` ayrıca
+ * onay alanıdır. Biri yeterli olan (BIRINDEN_BIRI) koşulun beyanları `grup` taşır; formda tek seçim olarak sorulur.
  * @param {{ kosullar: any[] }} kuralSetiVeri
  * @param {string} kadro
  * @param {string} temelAlan
- * @returns {{ kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay', birim?: string, yardim?: string }[]}
+ * @returns {BeyanAlani[]}
  */
 export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
-  /** @type {Map<string, { kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay', birim?: string, yardim?: string }>} */
+  /** @type {Map<string, BeyanAlani>} */
   const alanlar = new Map();
-  /** @param {string} kod @param {string} aciklama @param {'sayi'|'onay'} tip @param {string} [yardim] sözlükteki yardım metnini geçersiz kılar */
-  const ekle = (kod, aciklama, tip, yardim) => {
+  /** @param {string} kod @param {string} aciklama @param {'sayi'|'onay'} tip @param {string} [yardim] sözlükteki yardım metnini geçersiz kılar @param {Partial<BeyanAlani>} [ek] */
+  const ekle = (kod, aciklama, tip, yardim, ek = {}) => {
     if (alanlar.has(kod)) return;
     const bilgi = beyanBilgisi(kod);
     alanlar.set(kod, {
@@ -31,7 +40,14 @@ export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
       tip,
       ...(bilgi?.birim ? { birim: bilgi.birim } : {}),
       ...(yardim ?? bilgi?.yardim ? { yardim: yardim ?? bilgi?.yardim } : {}),
+      ...(bilgi?.secenek ? { secenek: bilgi.secenek } : {}),
+      ...ek,
     });
+  };
+
+  const grupBul = (/** @type {any} */ k) => {
+    const ust = k.ustKosulId == null ? undefined : kuralSetiVeri.kosullar.find((u) => u.id === k.ustKosulId);
+    return ust?.tip === 'BIRINDEN_BIRI' ? { grup: { id: ust.id, maddeNo: ust.maddeNo, aciklama: ust.aciklama } } : {};
   };
 
   for (const k of kuralSetiVeri.kosullar) {
@@ -41,7 +57,10 @@ export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
     if (k.tip === 'BEYAN' && p.beyanKodu) {
       const beklenen = p.beklenen ?? {};
       const tip = beklenen.min !== undefined ? 'sayi' : 'onay';
-      ekle(p.beyanKodu, k.aciklama, tip);
+      ekle(p.beyanKodu, k.aciklama, tip, undefined, {
+        ...(tip === 'sayi' ? { enAz: beklenen.min } : {}),
+        ...grupBul(k),
+      });
       if (beklenen.alternatif?.beyanKodu) {
         ekle(
           beklenen.alternatif.beyanKodu,
@@ -62,4 +81,19 @@ export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
     }
   }
   return [...alanlar.values()];
+}
+
+/**
+ * Tekli seçim grubunda kayıtlı beyanlara göre seçili alan: önce koşulu sağlayan, yoksa beyan edilmiş ilk alan.
+ * Sayı alanında `null`, "seçildi ama değeri girilmedi" demektir.
+ * @param {BeyanAlani[]} alanlar
+ * @param {Object<string, any>} beyanlar
+ * @returns {BeyanAlani|undefined}
+ */
+export function seciliBeyan(alanlar, beyanlar) {
+  const deger = (/** @type {BeyanAlani} */ a) => beyanlar[a.kod];
+  return (
+    alanlar.find((a) => (a.tip === 'onay' ? deger(a) === true : typeof deger(a) === 'number' && deger(a) >= (a.enAz ?? 0))) ??
+    alanlar.find((a) => a.tip === 'sayi' && deger(a) !== undefined)
+  );
 }

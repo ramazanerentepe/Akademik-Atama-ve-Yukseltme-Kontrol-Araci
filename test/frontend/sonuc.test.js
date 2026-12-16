@@ -120,7 +120,7 @@ describe('Sonuç adımı', () => {
   it('resmî değerlendirme notu gösterilir', () => {
     ciz(docent, []);
     expect(document.querySelector('.degerlendirme-notu').textContent).toBe(DEGERLENDIRME_NOTU);
-    expect(DEGERLENDIRME_NOTU).toBe('Yalnızca girdiğiniz değerlere göre hesaplanır, belge kontrolü yapılmaz. Resmî değerlendirmenin yerini tutmaz.');
+    expect(DEGERLENDIRME_NOTU).toBe('Hesaplamalar kullanıcının kendi beyanına dayanır, belge kontrolü yapılmaz. Resmî değerlendirmenin yerini tutmaz.');
   });
 
   it('yazdır düğmesi window.print çağırır; JSON indir kural seti tarihini iletir; Faaliyetlere dön geri çağırır', () => {

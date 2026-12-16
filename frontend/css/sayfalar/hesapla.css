@@ -305,6 +305,38 @@
   min-width: 0;
 }
 
+/* Biri yeterli olan beyanlar: tek seçim; değer alanı yalnız seçeneği seçilince açılır */
+.beyan-grubu {
+  display: grid;
+  gap: var(--a-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--a-3) var(--a-4) var(--a-4);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+}
+
+.beyan-grubu__baslik {
+  padding-inline: var(--a-1);
+  font-weight: var(--kalinlik-yari);
+}
+
+.beyan-grubu__aciklama {
+  display: flex;
+  align-items: center;
+  gap: var(--a-1);
+}
+
+.beyan-grubu__secenek > .alan__yardim,
+.beyan-grubu__deger {
+  padding-left: calc(18px + var(--a-3));
+}
+
+.beyan-grubu__deger {
+  max-width: 24rem;
+  padding-top: var(--a-2);
+}
+
 .puan-onizleme {
   margin: 0;
 }

@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, URL as NodeURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { DEGERLENDIRME_NOTU } from '../../frontend/js/sayfalar/hesap/sonuc.js';
 
 const kok = fileURLToPath(new NodeURL('../../', import.meta.url));
 const oku = (yol) => readFileSync(join(kok, yol), 'utf8');
@@ -19,7 +20,7 @@ function htmller(klasor) {
 }
 
 describe('lisans ve atıf', () => {
-  it('tüm frontend sayfalarının alt bilgisinde yazar atfı ve lisans bağlantısı var', () => {
+  it('tüm frontend sayfalarının alt bilgisinde yazar atfı, lisans bağlantısı ve "kullanıcı beyanı" notu var', () => {
     const sayfalar = htmller(join(kok, 'frontend'));
     expect(sayfalar.length).toBeGreaterThanOrEqual(12);
     for (const yol of sayfalar) {
@@ -28,6 +29,7 @@ describe('lisans ve atıf', () => {
       expect(alt, yol).not.toBeNull();
       expect(alt[0], yol).toContain('© 2026 Ramazan Eren Tepe');
       expect(alt[0], yol).toContain('AGPL-3.0');
+      expect(alt[0], yol).toContain(DEGERLENDIRME_NOTU);
       expect(alt[0], yol).toMatch(/<a href="\/lisans\.html#kaynak-kod" rel="noopener">Kaynak kod<\/a>/);
     }
   });

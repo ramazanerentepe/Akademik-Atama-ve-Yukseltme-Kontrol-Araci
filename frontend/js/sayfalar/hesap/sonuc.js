@@ -6,10 +6,11 @@ import { DIGER, mukerrerKimlikleri } from '../../bilesenler/faaliyetTablosu.js';
 import { kosulKarti } from '../../bilesenler/kosulKarti.js';
 import { uyariKutusu } from '../../bilesenler/uyari.js';
 import { etiket } from '../../hesap/etiketler.js';
+import { juriUyeleri } from '../../hesap/formAlanlari.js';
 import { bugunMetni, el, ikon, sayiMetni, tarihYaz, yerlestir } from '../../yardimcilar.js';
 
 export const DEGERLENDIRME_NOTU =
-  'Yalnızca girdiğiniz değerlere göre hesaplanır, belge kontrolü yapılmaz. Resmî değerlendirmenin yerini tutmaz.';
+  'Hesaplamalar kullanıcının kendi beyanına dayanır, belge kontrolü yapılmaz. Resmî değerlendirmenin yerini tutmaz.';
 
 /**
  * Faaliyetleri kategoriye göre gruplar: adet ve puan toplamı. Kategori, faaliyet türünün kural setindeki
@@ -95,6 +96,12 @@ export function sonucAdimi(baglam) {
     const toplam = rapor.kosulSonuclari.length;
     const yuzde = toplam > 0 ? (saglanan / toplam) * 100 : 100;
     const durumTuru = tamam ? 'basari' : 'uyari';
+    const turler = new Map((kuralSetiVeri?.faaliyetTurleri ?? []).map((/** @type {any} */ t) => [t.kod, t]));
+    const baslikHucresi = (/** @type {any} */ f) => {
+      const uyeler = juriUyeleri(f, turler.get(f.kod));
+      if (uyeler.length === 0) return f.baslik ?? '';
+      return el('div', null, f.baslik ?? '', el('p', { sinif: 'kucuk soluk', metin: `Öğretim üyeleri: ${uyeler.join(', ')}` }));
+    };
     const dokum = kategoriDokumu(satirlar, kuralSetiVeri?.kategoriler ?? [], kuralSetiVeri?.faaliyetTurleri ?? []);
 
     const halka = el(
@@ -210,7 +217,7 @@ export function sonucAdimi(baglam) {
             'Rapordaki faaliyetler',
             ['Kod', 'Başlık', 'Tarih', 'Puan'],
             [null, null, null, 'sag'],
-            satirlar.map((/** @type {any} */ f) => [f.kod, f.baslik ?? '', tarihYaz(f.tarih), f.puan === null ? '—' : sayiMetni(f.puan)]),
+            satirlar.map((/** @type {any} */ f) => [f.kod, baslikHucresi(f), tarihYaz(f.tarih), f.puan === null ? '—' : sayiMetni(f.puan)]),
           ),
         ),
       rapor.uyarilar.length > 0 &&

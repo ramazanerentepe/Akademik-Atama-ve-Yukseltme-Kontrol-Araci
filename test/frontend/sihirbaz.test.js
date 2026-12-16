@@ -116,15 +116,15 @@ describe('Hesap sihirbazı', () => {
     expect(erisilebilirAciklama(ipucu)).toMatch(/Merkezi yabancı dil sınavından/);
     expect(document.getElementById(ipucu.getAttribute('aria-describedby')).getAttribute('role')).toBe('tooltip');
 
-    const anahtar = alan(/Ar-Ge projesi/);
+    const anahtar = alan(/Ders verme ya da tez yönetimi/);
     expect(anahtar.getAttribute('role')).toBe('switch');
     expect(anahtar.checked).toBe(false);
     anahtar.click();
     expect(anahtar.checked).toBe(true);
-    expect(kayitOku().aday.beyanlar.ARGE_PROJESI).toBe(true);
+    expect(kayitOku().aday.beyanlar.DERS_VEYA_TEZ).toBe(true);
     const grup = anahtar.closest('[role="group"]');
-    expect(grup.getAttribute('aria-label')).toBe('Ar-Ge projesi');
-    expect(erisilebilirAciklama(dugme('Ar-Ge projesi: açıklama', grup))).toMatch(/TÜBİTAK/);
+    expect(grup.getAttribute('aria-label')).toBe('Ders verme ya da tez yönetimi');
+    expect(erisilebilirAciklama(dugme('Ders verme ya da tez yönetimi: açıklama', grup))).toMatch(/asıl tez danışmanı/);
   });
 
   it('sayısal beyan Number olarak, boş değer undefined olarak kaydedilir', async () => {
