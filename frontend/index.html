@@ -7,8 +7,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f3a68">
-  <meta name="description" content="Faaliyetlerinizi girin; kadro ve temel alana göre puanınızı, karşılanan ve eksik kalan koşulları görün.">
-  <title>Akademik Puan Hesaplayıcı</title>
+  <meta name="description" content="Yayın, proje ve akademik çalışmalarınızı girin; kadro ve temel alana göre puanınızı ve eksik koşulları görün.">
+  <title>Akademik Atama ve Yükseltme Puan Hesaplayıcı</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/temel.css">
   <link rel="stylesheet" href="/css/duzen.css">
@@ -24,12 +24,14 @@
         <div class="ust-cubuk__marka">
           <span class="ust-cubuk__simge"><svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#okul"></use></svg></span>
           <span class="ust-cubuk__metin">
-            <a class="ust-cubuk__ad" href="/">Akademik Puan Hesaplayıcı</a>
+           
+	 <a class="ust-cubuk__ad" href="/">Akademik Atama Puan Hesaplayıcı</a>
+
             <span class="ust-cubuk__alt" id="kural-seti-adi" hidden></span>
           </span>
         </div>
         <nav class="ust-cubuk__gezinti" aria-label="Site">
-          <a class="ust-cubuk__bag" href="/admin/">Yönetim</a>
+          <a class="ust-cubuk__bag" href="/admin/">Yönetim Paneli</a>
         </nav>
       </div>
     </header>
@@ -37,26 +39,30 @@
     <main class="icerik kapsayici" id="ana-icerik">
       <div class="yukleniyor" id="yukleniyor" role="status">
         <span class="yukleniyor__simge" aria-hidden="true"></span>
-        <span class="gorunmez">Yükleniyor</span>
+       <span class="gorunmez">Puanlama kuralları yükleniyor...</span>
       </div>
 
       <div class="uyari-kutusu uyari-kutusu--hata" id="kural-seti-hatasi" role="alert" hidden>
         <svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#hata"></use></svg>
-        <div class="uyari-kutusu__metin">Kural seti yüklenemedi, sunucunun çalıştığından emin olun.</div>
+       <div class="uyari-kutusu__metin">Puanlama kuralları yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</div>
         <div class="uyari-kutusu__eylem">
-          <button type="button" class="dugme dugme--kucuk dugme--renk-miras" id="tekrar-dene">Tekrar dene</button>
+          <button type="button" class="dugme dugme--kucuk dugme--renk-miras" id="tekrar-dene">Yeniden Dene</button>
         </div>
       </div>
 
       <div class="yigin yigin--cok-genis" id="sayfa-icerigi" hidden>
         <section class="kart kart--genis tanitim" aria-labelledby="sayfa-basligi">
           <div class="yigin">
-            <h1 class="baslik-1" id="sayfa-basligi">Akademik Puan Hesaplayıcı</h1>
-            <p class="giris-metni">Faaliyetlerinizi girin; kadro ve temel alana göre puanınızı, karşılanan ve eksik kalan koşulları görün.</p>
+            <h1 class="baslik-1" id="sayfa-basligi">Akademik Atama ve Yükseltme Puan Hesaplayıcı</h1>
+            
+	<p class="giris-metni">Makale, kitap, bildiri, proje ve atıflarınızı girin; kadro ve temel alana göre puanınızı ve eksik şartları görün.</p>
+
             <p class="kucuk soluk" id="kural-seti-bilgisi"></p>
             <div class="tanitim__eylemler">
-              <a class="dugme dugme--ikincil" id="devam-et" href="/hesapla.html" hidden>Kaldığın yerden devam et</a>
-              <button type="button" class="dugme dugme--ana" id="hesaplamaya-basla">Hesaplamaya başla</button>
+          
+	<a class="dugme dugme--ikincil" id="devam-et" href="/hesapla.html" hidden>Önceki Hesaplamaya Devam Et</a>
+
+              <button type="button" class="dugme dugme--ana" id="hesaplamaya-basla">Yeni Hesaplama Başlat</button>
               <button type="button" class="dugme dugme--cerceveli" id="json-yukle">
                 <svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#yukle"></use></svg>
                 Kayıtlı hesabı yükle (JSON)
@@ -68,56 +74,65 @@
         </section>
 
         <section aria-labelledby="nasil-calisir">
-          <h2 class="baslik-2 bolum-basligi" id="nasil-calisir">Nasıl çalışır?</h2>
+          <h2 class="baslik-2 bolum-basligi" id="nasil-calisir">4 Adımda Puan Hesaplama</h2>
           <ol class="izgara izgara--4 adim-kartlari">
             <li class="kart adim-karti">
               <svg class="ikon ikon--buyuk adim-karti__ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#okul"></use></svg>
-              <h3 class="baslik-4">1. Kadro ve alan</h3>
-              <p class="kucuk soluk">Başvurduğunuz kadroyu ve temel alanınızı seçin.</p>
+              <h3 class="baslik-4">1. Kadro ve Temel Alan</h3>
+<p class="kucuk soluk">Başvuracağınız unvanı (Dr. Öğr. Üyesi, Doçent, Profesör) ve temel alanı seçin.</p>
+
+
             </li>
             <li class="kart adim-karti">
               <svg class="ikon ikon--buyuk adim-karti__ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#takvim-not"></use></svg>
-              <h3 class="baslik-4">2. Tarih ve beyanlar</h3>
-              <p class="kucuk soluk">Doktora, doçentlik ve atama tarihlerinizi ile beyanlarınızı girin.</p>
+              <h3 class="baslik-4">2. Tarihler ve Beyanlar</h3>
+<p class="kucuk soluk">Doktora, doçentlik, son atama tarihlerini ve yabancı dil/etik beyanlarını girin.</p>
+
             </li>
             <li class="kart adim-karti">
               <svg class="ikon ikon--buyuk adim-karti__ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#liste-onay"></use></svg>
-              <h3 class="baslik-4">3. Faaliyetler</h3>
-              <p class="kucuk soluk">Yayın, proje ve diğer faaliyetlerinizi ekleyin.</p>
+             <h3 class="baslik-4">3. Akademik Çalışmalar</h3>
+<p class="kucuk soluk">Makale, kitap, bildiri, proje, tez danışmanlığı ve atıflarınızı ekleyin.</p>
+
+
             </li>
             <li class="kart adim-karti">
               <svg class="ikon ikon--buyuk adim-karti__ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#gorev-tamam"></use></svg>
-              <h3 class="baslik-4">4. Sonuç</h3>
-              <p class="kucuk soluk">Puanınızı, karşılanan ve eksik kalan koşulları görün.</p>
+              <h3 class="baslik-4">4. Puan ve Eksik Şartlar</h3>
+<p class="kucuk soluk">Toplam puanınızı, sağlanan kriterleri ve eksik kalan şartları görün.</p>
+
+
             </li>
           </ol>
         </section>
 
         <div class="uyari-kutusu uyari-kutusu--bilgi uyari-kutusu--cerceveli">
           <svg class="ikon" aria-hidden="true" focusable="false"><use href="/img/ikonlar.svg#kilit"></use></svg>
-          <p class="uyari-kutusu__metin">Verileriniz bu tarayıcıdan çıkmaz. Hesaplama ve kayıt yalnızca bu cihazda yapılır.</p>
+          <p class="uyari-kutusu__metin">Girdiğiniz bilgiler sunucuya gönderilmez; yalnızca bu tarayıcıda saklanır.</p>
         </div>
       </div>
     </main>
 
     <footer class="alt-bilgi">
       <div class="kapsayici">
-        <p class="yazdirma-gizle">Bu hesaplama resmî bir değerlendirme değildir; yalnızca bilgilendirme amaçlıdır.</p>
-        <p class="yazdirma-gizle">Veriler yalnızca bu tarayıcıda tutulur.</p>
+        <p class="yazdirma-gizle">Bu sonuçlar resmî değerlendirme yerine geçmez; yalnızca ön kontrol amaçlıdır.</p>
+<p class="yazdirma-gizle">Çalışmanızı kaybetmemek için hesaplama ekranından bilgisayarınıza (.json) indirebilirsiniz.</p>
+
         <p class="atif">© 2026 Ramazan Eren Tepe · <a href="/lisans.html">AGPL-3.0</a> · <a href="/lisans.html#kaynak-kod" rel="noopener">Kaynak kod</a></p>
       </div>
     </footer>
   </div>
 
   <dialog class="pencere" id="yeni-hesap-penceresi" aria-labelledby="yeni-hesap-baslik" aria-describedby="yeni-hesap-metin">
-    <h2 class="pencere__baslik" id="yeni-hesap-baslik">Yeni hesap başlatılsın mı?</h2>
+    <h2 class="pencere__baslik" id="yeni-hesap-baslik">Yeni hesaplama başlatılsın mı?</h2>
     <div class="pencere__govde">
       <p class="pencere__metin" id="yeni-hesap-metin"></p>
     </div>
     <div class="pencere__eylemler">
-      <button type="button" class="dugme" id="once-json-indir">Önce JSON indir</button>
-      <button type="button" class="dugme" id="yeni-hesap-vazgec" data-ilk-odak>Vazgeç</button>
-      <button type="button" class="dugme dugme--tehlike" id="sil-ve-baslat">Sil ve yeni başlat</button>
+      <button type="button" class="dugme" id="once-json-indir">Önce Mevcut Kaydı İndir (.json)</button>
+<button type="button" class="dugme" id="yeni-hesap-vazgec" data-ilk-odak>Vazgeç</button>
+<button type="button" class="dugme dugme--tehlike" id="sil-ve-baslat">Mevcut Verileri Sil ve Başla</button>
+
     </div>
   </dialog>
 </body>
