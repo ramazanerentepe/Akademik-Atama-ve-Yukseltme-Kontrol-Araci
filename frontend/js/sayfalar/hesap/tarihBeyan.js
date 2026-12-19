@@ -11,18 +11,30 @@ import { el, kimlikUret, yerlestir } from '../../yardimcilar.js';
  */
 function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegis }) {
   const kimlik = kimlikUret('tarih');
+  const bugun = new Date().toISOString().split('T')[0];
   const girdi = /** @type {HTMLInputElement} */ (
     el('input', {
       id: kimlik,
       type: 'date',
       sinif: 'alan__girdi',
+      max: bugun,
       required: zorunlu,
       'aria-describedby': yardim ? `${kimlik}-yardim` : undefined,
       value: deger ?? '',
     })
   );
-  girdi.addEventListener('input', () => onDegis(girdi.value));
-  girdi.addEventListener('change', () => onDegis(girdi.value));
+  girdi.addEventListener('input', () => {
+    if (girdi.value && girdi.value > bugun) {
+      girdi.value = bugun;
+    }
+    onDegis(girdi.value);
+  });
+  girdi.addEventListener('change', () => {
+    if (girdi.value && girdi.value > bugun) {
+      girdi.value = bugun;
+    }
+    onDegis(girdi.value);
+  });
   return el(
     'div',
     { sinif: 'alan' },
@@ -31,7 +43,6 @@ function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegis }) {
     yardim && el('p', { sinif: 'alan__yardim', id: `${kimlik}-yardim`, metin: yardim }),
   );
 }
-
 /**
  * @param {{ kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay', birim?: string, yardim?: string }} alan
  * @param {any} deger
@@ -64,24 +75,50 @@ function beyanAlani(alan, deger, onDegis) {
       alan.yardim && el('p', { sinif: 'alan__yardim', id: yardimKimligi, metin: alan.yardim }),
     );
   }
+
+  const yenidenAtamaSuresiMi =
+    alan.birim === 'yıl' &&
+    (alan.etiket.toLowerCase().includes('son atama') || alan.kod.toLowerCase().includes('sure') || alan.kod.toLowerCase().includes('yil'));
+
+  const gorunenEtiket = yenidenAtamaSuresiMi ? 'Yeniden atama / uzatma süresi (En fazla 4 yıl)' : alan.etiket;
+
   const girdi = /** @type {HTMLInputElement} */ (
     el('input', {
       id: kimlik,
       type: 'number',
       sinif: 'alan__girdi',
-      min: 0,
+      min: yenidenAtamaSuresiMi ? 1 : 0,
+      ...(yenidenAtamaSuresiMi ? { max: 4 } : {}),
       step: 'any',
       inputmode: 'decimal',
       'aria-describedby': alan.yardim ? yardimKimligi : undefined,
       value: deger ?? '',
     })
   );
-  girdi.addEventListener('input', () => onDegis(alan.kod, girdi.value === '' ? undefined : Number(girdi.value)));
+
+  girdi.addEventListener('input', () => {
+    if (girdi.value === '') {
+      onDegis(alan.kod, undefined);
+      return;
+    }
+    let sayi = Number(girdi.value);
+    if (yenidenAtamaSuresiMi) {
+      if (sayi > 4) {
+        sayi = 4;
+        girdi.value = '4';
+      } else if (sayi < 0) {
+        sayi = 1;
+        girdi.value = '1';
+      }
+    }
+    onDegis(alan.kod, sayi);
+  });
+
   return el(
     'div',
     { sinif: 'alan' },
-    el('label', { sinif: 'alan__etiket', for: kimlik, metin: alan.etiket }),
-    el('div', { sinif: 'alan__kutu' }, girdi, alan.birim && el('span', { sinif: 'alan__ek', metin: alan.birim }), ipucuDugmesi(alan.etiket, alan.aciklama)),
+    el('label', { sinif: 'alan__etiket', for: kimlik, metin: gorunenEtiket }),
+    el('div', { sinif: 'alan__kutu' }, girdi, alan.birim && el('span', { sinif: 'alan__ek', metin: alan.birim }), ipucuDugmesi(gorunenEtiket, alan.aciklama)),
     alan.yardim && el('p', { sinif: 'alan__yardim', id: yardimKimligi, metin: alan.yardim }),
   );
 }
@@ -103,7 +140,7 @@ export function tarihBeyanAdimi(baglam) {
       tarihAlani({
         etiketMetni: 'Doktora tarihi',
         zorunlu: true,
-        yardim: 'Diplomadaki ya da mezuniyet belgesindeki tarih',
+        yardim: 'Diplomadaki veya mezuniyet belgesindeki tarih',
         deger: aday.doktoraTarihi,
         onDegis: (doktoraTarihi) => adayDegis({ doktoraTarihi }),
       }),
@@ -124,7 +161,7 @@ export function tarihBeyanAdimi(baglam) {
         tarihAlani({
           etiketMetni: 'Son atama tarihi',
           zorunlu: true,
-          yardim: 'Madde 8 yalnız bu tarihten sonraki faaliyetleri sayar',
+          yardim: 'Yalnızca bu tarihten sonraki faaliyetler değerlendirmeye alınır',
           deger: aday.sonAtamaTarihi,
           onDegis: (sonAtamaTarihi) => adayDegis({ sonAtamaTarihi }),
         }),
@@ -147,7 +184,7 @@ export function tarihBeyanAdimi(baglam) {
             'div',
             null,
             el('h2', { id: 'beyanlar-baslik', sinif: 'baslik-4', metin: 'Beyanlar' }),
-            el('p', { sinif: 'kucuk soluk', metin: 'Faaliyet olarak girilemeyen koşullar için beyanınız. Ayrıntı için "i" simgesine bakın.' }),
+            el('p', { sinif: 'kucuk soluk', metin: 'Faaliyet olarak girilemeyen koşullar için beyan bilgilerinizi giriniz. Ayrıntılar için "i" simgesine tıklayın.' }),
           ),
           el(
             'div',
