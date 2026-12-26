@@ -39,13 +39,34 @@ export function bosTaslak(tur, alanlar) {
  * @returns {HTMLDialogElement}
  */
 export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslangic, onKaydet, onKapandi }) {
-  const alanlar = formAlanlari(tur, kuralSetiVeri, aday.kadro, aday.temelAlan);
+  const yayinKategorisiMi = ['A', 'B', 'C', 'D', 'E', 'F', 'K'].includes((tur.kod ?? '').charAt(0).toUpperCase());
+
+  const alanlar = formAlanlari(tur, kuralSetiVeri, aday.kadro, aday.temelAlan)
+    .filter((alan) => {
+      if (!yayinKategorisiMi && alan.etiket && alan.etiket.toLowerCase().includes('lisansüstü tezimden')) {
+        return false;
+      }
+      return true;
+    })
+    .map((alan) => {
+      if (alan.tip === 'tarih' || alan.ad === 'tarih') {
+        return {
+          ...alan,
+          zorunlu: true,
+          yardim: 'Tarih zorunludur. Son atama veya doktora tarihinden sonraki faaliyetler ilgili koşullarda değerlendirilir.',
+        };
+      }
+      return alan;
+    });
+
   let taslak = baslangic ? { ...baslangic } : bosTaslak(tur, alanlar);
   let denendi = false;
 
   const baslikKimligi = kimlikUret('faaliyet-formu-baslik');
   /** @type {{ alan: any, kok: HTMLElement, girdi: HTMLInputElement|HTMLSelectElement, yardim: HTMLElement|null }[]} */
   const ogeler = [];
+
+  const duzeltilmisAltBaslik = (tur.ad ?? '').replace(/\s*\/\s*/g, ' / ');
 
   const form = /** @type {HTMLFormElement} */ (el('form', { sinif: 'pencere__govde pencere__govde--ayrik yigin', novalidate: true }));
   for (const alan of alanlar) {
@@ -69,7 +90,7 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
         'h2',
         { sinif: 'pencere__baslik', id: baslikKimligi },
         `${baslangic ? 'Faaliyeti düzenle' : 'Faaliyet ekle'}: ${tur.kod}`,
-        el('span', { sinif: 'pencere__alt-baslik', metin: tur.ad }),
+        el('span', { sinif: 'pencere__alt-baslik', metin: duzeltilmisAltBaslik }),
       ),
       form,
       onizlemeKabi,
@@ -102,7 +123,10 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
 
   /** Görünürlük, hatalar ve önizlemeyi taslağa göre günceller; geçerliyse true döner. */
   function yenile() {
-    const hatalar = faaliyetDogrula(taslak, alanlar);
+    const hatalar = { ...faaliyetDogrula(taslak, alanlar) };
+    if (!taslak.tarih) {
+      hatalar.tarih = 'Lütfen faaliyet tarihini seçiniz.';
+    }
     const gecerli = Object.keys(hatalar).length === 0;
     for (const { alan, kok, girdi, yardim } of ogeler) {
       kok.hidden = Boolean(alan.kosul && !alan.kosul(taslak));
@@ -184,17 +208,24 @@ function alanOlustur(alan, deger, degisti) {
     girdi.addEventListener('change', () => degisti(girdi.value));
   } else {
     const tip = alan.tip === 'sayi' ? 'number' : alan.tip === 'tarih' ? 'date' : 'text';
+    const bugun = new Date().toISOString().split('T')[0];
     girdi = /** @type {HTMLInputElement} */ (
       el('input', {
         ...ortak,
         type: tip,
         min: alan.tip === 'sayi' ? alan.min : undefined,
+        max: tip === 'date' ? bugun : undefined,
         step: alan.tip === 'sayi' ? 'any' : undefined,
         inputmode: alan.tip === 'sayi' ? 'decimal' : undefined,
         value: deger ?? '',
       })
     );
-    girdi.addEventListener('input', () => degisti(girdi.value));
+    girdi.addEventListener('input', () => {
+      if (tip === 'date' && girdi.value && girdi.value > bugun) {
+        girdi.value = bugun;
+      }
+      degisti(girdi.value);
+    });
   }
   const yardim = el('p', { id: yardimKimligi, sinif: 'alan__yardim' });
   const kok = el(

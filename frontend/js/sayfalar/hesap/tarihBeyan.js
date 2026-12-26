@@ -47,24 +47,50 @@ function beyanAlani(alan, deger, onDegis, aciklama = null) {
       aciklama && aciklamaKabi,
     );
   }
+
+  const yenidenAtamaSuresiMi =
+    alan.birim === 'yıl' &&
+    (alan.etiket.toLowerCase().includes('son atama') || alan.kod.toLowerCase().includes('sure') || alan.kod.toLowerCase().includes('yil'));
+
+  const gorunenEtiket = yenidenAtamaSuresiMi ? 'Yeniden atama / uzatma süresi (En fazla 4 yıl)' : alan.etiket;
+
   const girdi = /** @type {HTMLInputElement} */ (
     el('input', {
       id: kimlik,
       type: 'number',
       sinif: 'alan__girdi',
-      min: 0,
+      min: yenidenAtamaSuresiMi ? 1 : 0,
+      ...(yenidenAtamaSuresiMi ? { max: 4 } : {}),
       step: 'any',
       inputmode: 'decimal',
       'aria-describedby': alan.yardim ? yardimKimligi : undefined,
       value: deger ?? '',
     })
   );
-  girdi.addEventListener('input', () => onDegis(alan.kod, girdi.value === '' ? undefined : Number(girdi.value)));
+
+  girdi.addEventListener('input', () => {
+    if (girdi.value === '') {
+      onDegis(alan.kod, undefined);
+      return;
+    }
+    let sayi = Number(girdi.value);
+    if (yenidenAtamaSuresiMi) {
+      if (sayi > 4) {
+        sayi = 4;
+        girdi.value = '4';
+      } else if (sayi < 0) {
+        sayi = 1;
+        girdi.value = '1';
+      }
+    }
+    onDegis(alan.kod, sayi);
+  });
+
   return el(
     'div',
     { sinif: 'alan' },
-    el('label', { sinif: 'alan__etiket', for: kimlik, metin: alan.etiket }),
-    el('div', { sinif: 'alan__kutu' }, girdi, alan.birim && el('span', { sinif: 'alan__ek', metin: alan.birim }), ipucuDugmesi(alan.etiket, alan.aciklama)),
+    el('label', { sinif: 'alan__etiket', for: kimlik, metin: gorunenEtiket }),
+    el('div', { sinif: 'alan__kutu' }, girdi, alan.birim && el('span', { sinif: 'alan__ek', metin: alan.birim }), ipucuDugmesi(gorunenEtiket, alan.aciklama)),
     alan.yardim && el('p', { sinif: 'alan__yardim', id: yardimKimligi, metin: alan.yardim }),
   );
 }
@@ -173,7 +199,7 @@ export function tarihBeyanAdimi(baglam) {
       tarihAlani({
         etiketMetni: 'Doktora tarihi',
         zorunlu: true,
-        yardim: 'Diplomadaki ya da mezuniyet belgesindeki tarih',
+        yardim: 'Diplomadaki veya mezuniyet belgesindeki tarih',
         deger: aday.doktoraTarihi,
         onDegis: (doktoraTarihi) => adayDegis({ doktoraTarihi }),
       }),
@@ -194,7 +220,7 @@ export function tarihBeyanAdimi(baglam) {
         tarihAlani({
           etiketMetni: 'Son atama tarihi',
           zorunlu: true,
-          yardim: 'Madde 8 yalnız bu tarihten sonraki faaliyetleri sayar',
+          yardim: 'Yalnızca bu tarihten sonraki faaliyetler değerlendirmeye alınır',
           deger: aday.sonAtamaTarihi,
           onDegis: (sonAtamaTarihi) => adayDegis({ sonAtamaTarihi }),
         }),
@@ -221,34 +247,33 @@ export function tarihBeyanAdimi(baglam) {
             'div',
             null,
             el('h2', { id: 'beyanlar-baslik', sinif: 'baslik-4', metin: 'Beyanlar' }),
-            el('p', { sinif: 'kucuk soluk', metin: 'Faaliyet olarak girilemeyen koşullar için beyanınız. Ayrıntı için "i" simgesine bakın.' }),
-          ),
-          gruplar.map((grup) => beyanGrubu(grup, aday.beyanlar, beyanDegis)),
-          dilSinavi && dilSinaviAlani(dilSinavi, veri.dilSinavlari ?? [], aday.beyanlar, beyanDegis),
-          tekler.length > 0 &&
-            el(
-              'div',
-              { sinif: 'izgara izgara--2-md' },
-              tekler.map((alan) =>
-                beyanAlani(
-                  alan,
-                  aday.beyanlar[alan.kod],
-                  beyanDegis,
-                  alan.tip === 'onay' ? beyanAciklamasi(alan.kod, aday.beyanlar, beyanDegis) : null,
-                ),
-              ),
-            ),
-        ),
-    );
-  }
-
-  /** @param {{ durum: any, veri: any, gonder: (eylem: any) => void }} b */
-  function guncelle(b) {
-    const yeni = `${b.durum.aday.kadro}|${b.durum.aday.temelAlan}|${b.veri?.guncellenmeTarihi}`;
-    if (yeni === anahtar) return;
-    anahtar = yeni;
-    kur(b);
-  }
-  guncelle(baglam);
-  return { kok, guncelle };
+el('p', { sinif: 'kucuk soluk', metin: 'Faaliyet olarak girilemeyen koşullar için beyan bilgilerinizi giriniz. Ayrıntılar için "i" simgesine tıklayın.' }),
+),
+gruplar.map((grup) => beyanGrubu(grup, aday.beyanlar, beyanDegis)),
+dilSinavi && dilSinaviAlani(dilSinavi, veri.dilSinavlari ?? [], aday.beyanlar, beyanDegis),
+tekler.length > 0 &&
+el(
+'div',
+{ sinif: 'izgara izgara--2-md' },
+tekler.map((alan) =>
+beyanAlani(
+alan,
+aday.beyanlar[alan.kod],
+beyanDegis,
+alan.tip === 'onay' ? beyanAciklamasi(alan.kod, aday.beyanlar, beyanDegis) : null,
+),
+),
+),
+),
+);
+}
+/** @param {{ durum: any, veri: any, gonder: (eylem: any) => void }} b */
+function guncelle(b) {
+const yeni = ${b.durum.aday.kadro}|${b.durum.aday.temelAlan}|${b.veri?.guncellenmeTarihi};
+if (yeni === anahtar) return;
+anahtar = yeni;
+kur(b);
+}
+guncelle(baglam);
+return { kok, guncelle };
 }

@@ -6,14 +6,14 @@ import { etiket } from '../../hesap/etiketler.js';
 import { el, ikon } from '../../yardimcilar.js';
 
 const KADROLAR = [
-  { anahtar: 'DR_OGR_UYESI', aciklama: 'Madde 9 / 10 koşulları' },
-  { anahtar: 'DR_OGR_YENIDEN', aciklama: 'Madde 8: son atamadan sonraki faaliyetler' },
-  { anahtar: 'DOCENT', aciklama: 'Madde 11 / 12 koşulları' },
-  { anahtar: 'PROFESOR', aciklama: 'Madde 13 / 14 koşulları' },
+  { anahtar: 'DR_OGR_UYESI', aciklama: 'Asgari toplam 250 puan gerekir' },
+  { anahtar: 'DR_OGR_YENIDEN', aciklama: 'Her 1 yıllık atama süresi için en az 25 puan' },
+  { anahtar: 'DOCENT', aciklama: 'Asgari toplam 650 puan gerekir' },
+  { anahtar: 'PROFESOR', aciklama: 'Asgari toplam 850 puan gerekir' },
 ];
 const ALANLAR = [
-  { anahtar: 'MUH', aciklama: 'Madde 9, 11 ve 13 koşulları uygulanır' },
-  { anahtar: 'MIM_SOS_SAG', aciklama: 'Madde 10, 12 ve 14 koşulları uygulanır' },
+  { anahtar: 'MUH', aciklama: '' },
+  { anahtar: 'MIM_SOS_SAG', aciklama: '' },
 ];
 
 /**
@@ -48,14 +48,16 @@ export function kadroAlanAdimi({ durum, gonder }) {
               sinif: 'secim-karti',
               'aria-pressed': 'false',
               'aria-label': etiket(sozluk, s.anahtar),
-              'aria-describedby': aciklamaKimligi,
+              ...(s.aciklama ? { 'aria-describedby': aciklamaKimligi } : {}),
               onClick: () => gonder({ tur: 'ADAY_GUNCELLE', alanlar: { [sozluk]: s.anahtar } }),
             },
             el(
               'span',
               { sinif: 'secim-karti__metin' },
               el('span', { sinif: 'secim-karti__ad', metin: etiket(sozluk, s.anahtar) }),
-              el('span', { sinif: 'secim-karti__aciklama', id: aciklamaKimligi, metin: s.aciklama }),
+              ...(s.aciklama
+                ? [el('span', { sinif: 'secim-karti__aciklama', id: aciklamaKimligi, metin: s.aciklama })]
+                : []),
             ),
             ikon('onay-daire', 'secim-karti__isaret'),
           );
@@ -66,11 +68,26 @@ export function kadroAlanAdimi({ durum, gonder }) {
     );
   }
 
+  const bilgiNotu = el(
+    'div',
+    { sinif: 'uyari-kutusu uyari-kutusu--bilgi uyari-kutusu--cerceveli' },
+    ikon('bilgi', 'ikon'),
+    el(
+      'p',
+      {
+        sinif: 'uyari-kutusu__metin',
+        metin:
+          'Bu hesaplama aracı 01.04.2027 tarihinden itibaren geçerli KTÜN Akademik Atama-Yükseltme Ölçütleri esas alınarak hazırlanmıştır. (Doçent unvanına sahip olup Dr. Öğretim Üyesi kadrosunda görev yapanlar için yeniden atama kriterleri aranmaz.)',
+      },
+    ),
+  );
+
   const kok = el(
     'div',
     { sinif: 'yigin yigin--cok-genis' },
     secim('Başvurulan kadro', 'kadro', KADROLAR),
     secim('Temel alan', 'temelAlan', ALANLAR),
+    bilgiNotu,
   );
 
   /** @param {{ durum: any }} b */
