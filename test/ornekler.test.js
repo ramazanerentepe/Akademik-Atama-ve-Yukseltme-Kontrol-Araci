@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath, URL as NodeURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { beyanAlanlari } from '../frontend/js/hesap/beyanAlanlari.js';
+import { adimEksikleri } from '../frontend/js/hesap/eksikler.js';
 import { aciklamaKodu } from '../frontend/js/hesap/etiketler.js';
 import { formAlanlari } from '../frontend/js/hesap/formAlanlari.js';
 import { raporHesapla } from '../frontend/js/hesap/hesap.js';
@@ -34,6 +35,8 @@ const BEKLENEN = {
   '08-yeniden-atama.json': { kadro: 'DR_OGR_YENIDEN', alan: 'MIM_SOS_SAG', toplam: 115, saglanan: 1, kosul: 1, eksik: [], faaliyet: 6 },
   '09-tavanlar-ve-mukerrer-kayitlar.json': { kadro: 'DOCENT', alan: 'MIM_SOS_SAG', toplam: 793, saglanan: 10, kosul: 10, eksik: [], faaliyet: 24 },
   '10-eski-surum-ve-gecersiz-kod.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 79, saglanan: 4, kosul: 10, eksik: ['11a', '11c', '11d', '11e', '11g', '11h'], faaliyet: 3 },
+  '11-profesor-sosyal-aciklamali-tam.json': { kadro: 'PROFESOR', alan: 'MIM_SOS_SAG', toplam: 859.5, saglanan: 11, kosul: 11, eksik: [], faaliyet: 18 },
+  '12-eksik-ilerleme-toplu-liste.json': { kadro: 'DR_OGR_UYESI', alan: 'MIM_SOS_SAG', toplam: 94, saglanan: 1, kosul: 9, eksik: ['7', '10a', '10c', '10d', '10e', '10f', '10g', '10h'], faaliyet: 5 },
 };
 
 /** Dil sınavı alanının (DIL_PUANI) birlikte yazdığı beyanlar. */
@@ -153,6 +156,22 @@ describe('örnek hesap dosyaları', () => {
     expect(kosulBul('02-docent-sosyal-toefl.json', '12i').mevcut).toBe(75);
     expect(kosulBul('03-profesor-muhendislik-tam.json', '13g').mevcut).toBe(81.25);
     expect(kosulBul('05-dr-ogretim-uyesi-tam.json', '9h').mevcut).toBe(75);
+  });
+
+  it('12: iki adımın eksikleri, nedenleriyle birlikte listelenir', () => {
+    const durum = durumOku('12-eksik-ilerleme-toplu-liste.json');
+    const girdi = { ...durum, rapor: hesapla('12-eksik-ilerleme-toplu-liste.json').rapor, turler: kuralSetiJson.faaliyetTurleri };
+    const [ikinci, ucuncu] = [adimEksikleri(1, girdi), adimEksikleri(2, girdi)];
+    expect(ikinci.map((e) => [e.ad, e.nedenler])).toEqual([
+      ['Doktora tarihi', ['Tarih girilmedi']],
+      ['Madde 7', ['Yayın tarihi girilmedi', 'Açıklama girilmedi']],
+      ['Yabancı dil sınavı (Madde 10h)', [
+        'Bu koşul için gerekli puan 65, mevcut puanınız 55.', 'TOEFL iBT puanınız (70) 55 puan olarak sayılıyor, 23.08.2030 tarihine kadar geçerli',
+      ]],
+    ]);
+    expect(ucuncu.map((e) => e.ad)).toEqual(['Kantin denetimlerinin sonuçları (D-1)', 'Madde 10a', 'Madde 10c', 'Madde 10d', 'Madde 10e', 'Madde 10f', 'Madde 10g']);
+    expect(ucuncu[0].nedenler).toEqual(['01.01.1970 öncesi seçilemez']);
+    for (const e of ucuncu) expect(e.nedenler.length, e.ad).toBeGreaterThan(0);
   });
 
   it('08: son atamadan önceki yayın sayılmaz, H-1 ve G en çok 5 puandır', () => {

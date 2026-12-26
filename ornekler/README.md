@@ -26,6 +26,8 @@ Puanlar kural setinin ilk haline (`db/init/02_kural_seti.sql`) göre hesaplanmı
 | `08-yeniden-atama.json` | Yeniden atama (Madde 8), 3 yıl için 75 puan. Son atamadan önceki makale sayılmaz; ders ve atıf puanı 5'er ile sınırlanır | 115 | 1 / 1 | 4. Sonuç |
 | `09-tavanlar-ve-mukerrer-kayitlar.json` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. İki kez girilen makale, sonradan makale olan bildiri ve aynı yayından gelen atıf tek sayılır; toplantı, atıf, N-3, hakemlik ve O tavanları işler; yeni baskı kitap ve tek isimli patent | 793 | 10 / 10 | 4. Sonuç |
 | `10-eski-surum-ve-gecersiz-kod.json` | Eski kural seti sürümüyle kaydedilmiş hesap ve artık olmayan bir faaliyet kodu (`A-9z`): sürüm uyarısı ve "Kural setinde artık bulunmayan 1 faaliyet var" bilgisi | 79 | 4 / 10 | 3. Faaliyetler |
+| `11-profesor-sosyal-aciklamali-tam.json` | Profesör, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. Kuruluş, yayın ve açıklama bilgileri dolu beyanlar; DALF C1 (denk puanı 80); biri doçentlik sonrası üç başlıca eser | 859,5 | 11 / 11 | 4. Sonuç |
+| `12-eksik-ilerleme-toplu-liste.json` | Dr. Öğretim Üyesi, Mimarlık-Sosyal alanı: eksik ilerlemeyi denemek için. Doktora tarihi, Madde 7.1 yayın tarihi ve açıklaması boş, TOEFL 70 yetersiz (55), bir faaliyetin tarihi geçersiz; Sonuç adımında 10 eksik toplu listelenir | 94 | 1 / 9 | 2. Tarihler ve beyanlar |
 
 Yabancı dil sınavları 2024-2025 tarihlidir ve 5 yıl geçerlidir; dosyalar sınav tarihinden 5 yıl sonra açılırsa dil koşulu eksik görünür.
 

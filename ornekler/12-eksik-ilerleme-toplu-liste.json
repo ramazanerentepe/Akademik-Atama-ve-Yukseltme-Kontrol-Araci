@@ -1,0 +1,86 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T14:00:00.000Z",
+  "aday": {
+    "kadro": "DR_OGR_UYESI",
+    "temelAlan": "MIM_SOS_SAG",
+    "doktoraTarihi": "",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "SANAYI_ISBIRLIGI": true,
+      "SANAYI_KURULUS": "Örnek Halk Sağlığı Müdürlüğü",
+      "SANAYI_YAYIN_ADI": "Okullarda beslenme alışkanlıkları",
+      "DIL_SINAVI": "TOEFL_IBT",
+      "DIL_SINAV_TARIHI": "2025-08-23",
+      "DIL_PUANI": 70
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Okullarda beslenme alışkanlıkları",
+      "secenek": "Q1",
+      "tarih": "2023-03-10",
+      "yazarSayisi": 4,
+      "yazarSirasi": 3,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-3a",
+      "baslik": "Ergenlerde fiziksel etkinlik",
+      "secenek": "standart",
+      "tarih": "2022-10-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "kendiTezinden": true,
+        "tezTuru": "yuksekLisans"
+      }
+    },
+    {
+      "id": "ornek-003",
+      "kod": "D-1",
+      "baslik": "Kantin denetimlerinin sonuçları",
+      "secenek": "standart",
+      "tarih": "1965-05-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "B-1",
+      "baslik": "Beslenme eğitiminin etkisi",
+      "secenek": "tamMetin",
+      "tarih": "2024-05-17",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Halk Sağlığı Günleri 2024"
+      }
+    },
+    {
+      "id": "ornek-005",
+      "kod": "G-1",
+      "baslik": "Atıflar",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 4,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

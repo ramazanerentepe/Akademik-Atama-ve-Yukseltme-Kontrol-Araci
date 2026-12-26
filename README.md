@@ -136,7 +136,7 @@ Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Varsayılan y�
 
 ## Test verileri
 
-[ornekler/](ornekler/) klasöründe on kurgusal örnek hesap dosyası vardır: ana sayfada **Kayıtlı hesabı yükle (JSON)** ile bir dosya seçince hesap dolu gelir.
+[ornekler/](ornekler/) klasöründe on iki kurgusal örnek hesap dosyası vardır: ana sayfada **Kayıtlı hesabı yükle (JSON)** ile bir dosya seçince hesap dolu gelir.
 
 | Dosya | Gösterdiği durum |
 |---|---|
@@ -150,6 +150,8 @@ Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Varsayılan y�
 | `08` | Dr. Öğretim Üyesi yeniden atama (Madde 8) |
 | `09` | Tavanlar ve mükerrer kayıtlar |
 | `10` | Eski kural seti sürümü ve geçersiz faaliyet kodu uyarıları |
+| `11` | Profesör, Mimarlık-Sosyal alanı: bütün koşullar sağlanır (zorunlu açıklamalar dolu) |
+| `12` | Eksik ilerleme: iki adımda 10 eksik, Sonuç adımında toplu liste |
 
 Her dosyanın beklenen toplam puanı ve sağlanan koşul sayısı, yönetici test hesabı ve panelde denenebilecek senaryolar [ornekler/README.md](ornekler/README.md) dosyasındadır; bu değerler `test/ornekler.test.js` ile doğrulanır.
 

@@ -1,0 +1,249 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T14:00:00.000Z",
+  "aday": {
+    "kadro": "PROFESOR",
+    "temelAlan": "MIM_SOS_SAG",
+    "doktoraTarihi": "2009-07-03",
+    "docentlikTarihi": "2016-10-21",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "SANAYI_ISBIRLIGI": true,
+      "SANAYI_KURULUS": "Örnek Mimarlar Odası Şubesi",
+      "SANAYI_YAYIN_ADI": "Tarihî yapılarda afet hazırlığı",
+      "SANAYI_YAYIN_TARIHI": "2021-06-18",
+      "SANAYI_ISBIRLIGI_ACIKLAMA": "Üçüncü yazar oda şubesinin restorasyon biriminde çalışıyor.",
+      "LISANSUSTU_PROGRAMI_VAR": true,
+      "LISANSUSTU_PROGRAMI_VAR_ACIKLAMA": "Bölümde tezli yüksek lisans ve doktora programı var.",
+      "LISANSUSTU_TEZ_YONETIMI": true,
+      "LISANSUSTU_TEZ_YONETIMI_ACIKLAMA": "İki yüksek lisans tezi tamamlandı, bir doktora tezi sürüyor.",
+      "DOCENTLIK_SONRASI_CALISMA_YIL": 10,
+      "DOCENTLIK_SONRASI_CALISMA_YIL_ACIKLAMA": "Ekim 2016’dan beri restorasyon anabilim dalında.",
+      "DIL_SINAVI": "DELF_DALF",
+      "DIL_SINAV_TARIHI": "2024-06-14",
+      "DIL_DUZEYI": "DALF_C1"
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Kâgir yapılarda nem kaynaklı bozulma",
+      "secenek": "yuzde10",
+      "tarih": "2012-03-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "Endüstri mirasının yeniden kullanımı",
+      "secenek": "Q1",
+      "tarih": "2014-09-09",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1a",
+      "baslik": "Kırsal mimaride malzeme bilgisi",
+      "secenek": "Q1",
+      "tarih": "2018-05-24",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-1a",
+      "baslik": "Tarihî yapılarda afet hazırlığı",
+      "secenek": "yuzde10",
+      "tarih": "2021-06-18",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-1a",
+      "baslik": "Çarşı örtülerinin belgelenmesi",
+      "secenek": "yuzde10",
+      "tarih": "2019-10-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-3a",
+      "baslik": "Taş onarımında harç seçimi",
+      "secenek": "standart",
+      "tarih": "2022-02-17",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "C-1",
+      "baslik": "Selçuklu dönemi avluları",
+      "secenek": "bkciScopus",
+      "tarih": "2020-12-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "B-1",
+      "baslik": "Lazer taramayla rölöve",
+      "secenek": "davetli",
+      "tarih": "2017-09-28",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Kültürel Miras Kongresi 2017"
+      }
+    },
+    {
+      "id": "ornek-009",
+      "kod": "D-1",
+      "baslik": "Bir hamamın dönem analizi",
+      "secenek": "standart",
+      "tarih": "2013-11-12",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "F-1",
+      "baslik": "Rölöve ve restorasyon uygulamaları",
+      "secenek": "standart",
+      "tarih": "2023-01-20",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "G-1",
+      "baslik": "Atıflar",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 40,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-012",
+      "kod": "I-1",
+      "baslik": "Tamamlanan yüksek lisans tezi: ahşap çatılar",
+      "secenek": "turkce",
+      "tarih": "2022-07-08",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "I-1",
+      "baslik": "Tamamlanan yüksek lisans tezi: kerpiç evler",
+      "secenek": "turkce",
+      "tarih": "2024-01-26",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-014",
+      "kod": "K-3",
+      "baslik": "Taş yapılar için hasar atlası (TÜBİTAK)",
+      "secenek": null,
+      "tarih": "2023-04-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-015",
+      "kod": "M-1",
+      "baslik": "Müze yenileme yarışması, birincilik",
+      "secenek": "ulusal",
+      "tarih": "2019-03-22",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-016",
+      "kod": "N-2",
+      "baslik": "Koruma bölge kurulu üyeliği",
+      "secenek": "standart",
+      "tarih": "2022-05-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "O-1.1",
+      "baslik": "Dergi hakemlikleri (2023)",
+      "secenek": "standart",
+      "tarih": "2023-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 9,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-018",
+      "kod": "O-1.1",
+      "baslik": "Dergi hakemlikleri (2024)",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 8,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

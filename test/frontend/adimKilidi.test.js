@@ -150,6 +150,8 @@ describe('örnek dosyaların eksiksiz ulaştığı son adım (ornekler/README.md
     ['08-yeniden-atama', 'Sonuç'],
     ['09-tavanlar-ve-mukerrer-kayitlar', 'Sonuç'],
     ['10-eski-surum-ve-gecersiz-kod', 'Faaliyetler'],
+    ['11-profesor-sosyal-aciklamali-tam', 'Sonuç'],
+    ['12-eksik-ilerleme-toplu-liste', 'Tarihler ve beyanlar'],
   ])('%s → %s', (ad, adim) => {
     const kayit = ornekKayit(ad);
     expect(ADIMLAR[ulasilabilirSonAdim({ ...kayit, rapor: raporHesapla(ks, kayit).rapor, turler: kuralSeti.faaliyetTurleri })]).toBe(adim);
