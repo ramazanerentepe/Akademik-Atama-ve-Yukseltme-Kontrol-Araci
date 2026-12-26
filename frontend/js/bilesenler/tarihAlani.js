@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
-import { tarihHatasi } from '../hesap/tarihSinirlari.js';
+import { tarihHatasi, yariYilMi } from '../hesap/tarihSinirlari.js';
 import { el, kimlikUret } from '../yardimcilar.js';
 
 /** Tarih girdisi → sınırlarını ve uyarısını yenileyen işlev. @type {WeakMap<Element, () => void>} */
@@ -49,13 +49,16 @@ export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegi
   /** Sınırları ve uyarıyı günceller. @returns {string|null} hata */
   function yenile() {
     const s = sinir();
-    girdi.min = s.min;
-    girdi.max = s.max;
+    // Yalnız değişince yazılır: Chrome, min / max yeniden atanınca elle yazılmakta olan tarihi siler.
+    if (girdi.min !== s.min) girdi.min = s.min;
+    if (girdi.max !== s.max) girdi.max = s.max;
     const hata = tarihHatasi(girdi.value, s);
-    kok.classList.toggle('alan--hata', hata !== null);
-    if (hata) girdi.setAttribute('aria-invalid', 'true');
+    // Yıl yazılırken (ör. 2015 için 0002, 0020 …) uyarı gösterilmez; alandan çıkınca gösterilir.
+    const goster = hata !== null && !(yariYilMi(girdi.value) && document.activeElement === girdi);
+    kok.classList.toggle('alan--hata', goster);
+    if (goster) girdi.setAttribute('aria-invalid', 'true');
     else girdi.removeAttribute('aria-invalid');
-    const metin = hata ?? yardim ?? '';
+    const metin = (goster ? hata : yardim) ?? '';
     if (aciklama.textContent !== metin) aciklama.textContent = metin;
     aciklama.hidden = !metin;
     return hata;
@@ -70,6 +73,7 @@ export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegi
   }
   girdi.addEventListener('input', bildir);
   girdi.addEventListener('change', bildir);
+  girdi.addEventListener('blur', yenile);
   yenileyiciler.set(girdi, bildir);
   yenile();
   return kok;

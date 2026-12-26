@@ -68,6 +68,25 @@ describe('2. adımdaki tarihler', () => {
     expect(kayitOku().aday.doktoraTarihi).toBe('2015-06-01');
   });
 
+  it('elle yazarken min / max yeniden atanmaz (Chrome yarım tarihi siler) ve yıl tamamlanmadan uyarı çıkmaz', async () => {
+    await adim2({ kadro: 'DOCENT' });
+    const doktora = alan(/Doktora tarihi/);
+    const izleyici = new MutationObserver(() => {});
+    izleyici.observe(doktora, { attributes: true, attributeFilter: ['min', 'max'] });
+    doktora.focus();
+    for (const ara of ['0002-06-06', '0020-06-06', '0201-06-06']) {
+      yaz(doktora, ara);
+      expect(doktora.hasAttribute('aria-invalid'), ara).toBe(false);
+      expect(kayitOku().aday.doktoraTarihi, ara).toBeFalsy();
+    }
+    doktora.blur();
+    expect(doktora.getAttribute('aria-invalid')).toBe('true');
+    yaz(doktora, '2015-06-06');
+    expect(doktora.hasAttribute('aria-invalid')).toBe(false);
+    expect(kayitOku().aday.doktoraTarihi).toBe('2015-06-06');
+    expect(izleyici.takeRecords()).toEqual([]);
+  });
+
   it('doktora tarihi değişince doçentlik sınırı ve geçerliliği de güncellenir', async () => {
     await adim2({ kadro: 'PROFESOR' });
     const [doktora, docentlik] = [alan(/Doktora tarihi/), alan(/Doçentlik tarihi/)];

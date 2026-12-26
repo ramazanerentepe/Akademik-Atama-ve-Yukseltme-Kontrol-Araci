@@ -56,6 +56,12 @@ const ADAY_SINIRLARI = {
 export const adayTarihSiniri = (alan, aday) => ADAY_SINIRLARI[alan](aday);
 
 /**
+ * Elle yazılırken yılı henüz tamamlanmamış değer (tarayıcı 2015 yazılırken 0002, 0020, 0201 bildirir).
+ * @param {string} deger
+ */
+export const yariYilMi = (deger) => deger.startsWith('0');
+
+/**
  * Sınır dışındaki tarihin açıklaması; tarih boşsa ya da sınırlar içindeyse null.
  * @param {string|null|undefined} deger
  * @param {TarihSiniri} sinir
