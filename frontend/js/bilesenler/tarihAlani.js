@@ -2,13 +2,30 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
+import { tarihHatasi } from '../hesap/tarihSinirlari.js';
 import { el, kimlikUret } from '../yardimcilar.js';
 
+/** Tarih girdisi → sınırlarını ve uyarısını yenileyen işlev. @type {WeakMap<Element, () => void>} */
+const yenileyiciler = new WeakMap();
+
 /**
- * Etiketli tarih girdisi (`YYYY-MM-DD`); boşaltılınca '' bildirir.
- * @param {{ etiketMetni: string, deger: string, zorunlu?: boolean, yardim?: string, onDegis: (deger: string) => void }} p
+ * Kaptaki tarih alanlarının sınırlarını yeniden okur; bir tarih diğerinin sınırıysa (ör. doktora → doçentlik)
+ * değişiklikten sonra çağrılır.
+ * @param {Element} kap
  */
-export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegis }) {
+export function tarihSinirlariniYenile(kap) {
+  for (const girdi of kap.querySelectorAll('input[type="date"]')) yenileyiciler.get(girdi)?.();
+}
+
+/**
+ * Etiketli tarih girdisi (`YYYY-MM-DD`). Sınır dışındaki tarih takvimde seçilemez; elle yazılırsa nedeni alanın
+ * altında yazar ve '' (girilmemiş) bildirilir. Boşaltılınca da '' bildirilir.
+ * @param {{
+ *   etiketMetni: string, deger: string, zorunlu?: boolean, yardim?: string, onDegis: (deger: string) => void,
+ *   sinir: () => import('../hesap/tarihSinirlari.js').TarihSiniri,
+ * }} p
+ */
+export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegis, sinir }) {
   const kimlik = kimlikUret('tarih');
   const girdi = /** @type {HTMLInputElement} */ (
     el('input', {
@@ -16,17 +33,44 @@ export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegi
       type: 'date',
       sinif: 'alan__girdi',
       required: zorunlu,
-      'aria-describedby': yardim ? `${kimlik}-yardim` : undefined,
+      'aria-describedby': `${kimlik}-yardim`,
       value: deger ?? '',
     })
   );
-  girdi.addEventListener('input', () => onDegis(girdi.value));
-  girdi.addEventListener('change', () => onDegis(girdi.value));
-  return el(
+  const aciklama = el('p', { sinif: 'alan__yardim', id: `${kimlik}-yardim` });
+  const kok = el(
     'div',
     { sinif: 'alan' },
     el('label', { sinif: 'alan__etiket', for: kimlik }, etiketMetni, zorunlu && el('span', { sinif: 'alan__zorunlu', 'aria-hidden': 'true', metin: ' *' })),
     el('div', { sinif: 'alan__kutu' }, girdi),
-    yardim && el('p', { sinif: 'alan__yardim', id: `${kimlik}-yardim`, metin: yardim }),
+    aciklama,
   );
+
+  /** Sınırları ve uyarıyı günceller. @returns {string|null} hata */
+  function yenile() {
+    const s = sinir();
+    girdi.min = s.min;
+    girdi.max = s.max;
+    const hata = tarihHatasi(girdi.value, s);
+    kok.classList.toggle('alan--hata', hata !== null);
+    if (hata) girdi.setAttribute('aria-invalid', 'true');
+    else girdi.removeAttribute('aria-invalid');
+    const metin = hata ?? yardim ?? '';
+    if (aciklama.textContent !== metin) aciklama.textContent = metin;
+    aciklama.hidden = !metin;
+    return hata;
+  }
+  // En son bildirilen değer: bağlı olduğu tarih değişince geçerliliği değişen alan yeni durumunu kendisi bildirir.
+  let bildirilen = deger ?? '';
+  function bildir() {
+    const yeni = yenile() === null ? girdi.value : '';
+    if (yeni === bildirilen) return;
+    bildirilen = yeni;
+    onDegis(yeni);
+  }
+  girdi.addEventListener('input', bildir);
+  girdi.addEventListener('change', bildir);
+  yenileyiciler.set(girdi, bildir);
+  yenile();
+  return kok;
 }

@@ -3,6 +3,7 @@
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { alanOku, alanYaz, faaliyetDogrula, formAlanlari } from '../hesap/formAlanlari.js';
+import { gecmisSiniri } from '../hesap/tarihSinirlari.js';
 import { el, kimlikUret } from '../yardimcilar.js';
 import { pencereAc, pencereKapat } from './pencere.js';
 import { puanOnizleme } from './puanOnizleme.js';
@@ -107,7 +108,8 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
     for (const { alan, kok, girdi, yardim } of ogeler) {
       kok.hidden = Boolean(alan.kosul && !alan.kosul(taslak));
       if (!yardim) continue;
-      const hata = denendi ? hatalar[alan.ad] : undefined;
+      // Sınır dışı tarih, kaydetme denenmeden de alanın altında yazar.
+      const hata = denendi || (alan.tip === 'tarih' && girdi.value !== '') ? hatalar[alan.ad] : undefined;
       kok.classList.toggle('alan--hata', Boolean(hata));
       yardim.textContent = hata ?? alan.yardim ?? '';
       yardim.hidden = !yardim.textContent;
@@ -188,7 +190,8 @@ function alanOlustur(alan, deger, degisti) {
       el('input', {
         ...ortak,
         type: tip,
-        min: alan.tip === 'sayi' ? alan.min : undefined,
+        min: alan.tip === 'sayi' ? alan.min : alan.tip === 'tarih' ? gecmisSiniri().min : undefined,
+        max: alan.tip === 'tarih' ? gecmisSiniri().max : undefined,
         step: alan.tip === 'sayi' ? 'any' : undefined,
         inputmode: alan.tip === 'sayi' ? 'decimal' : undefined,
         value: deger ?? '',

@@ -4,9 +4,10 @@
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { metinAlani } from '../../bilesenler/metinAlani.js';
 import { secimAlani } from '../../bilesenler/secimAlani.js';
-import { tarihAlani } from '../../bilesenler/tarihAlani.js';
+import { tarihAlani, tarihSinirlariniYenile } from '../../bilesenler/tarihAlani.js';
 import { aciklamaKodu, beyanBilgisi } from '../../hesap/etiketler.js';
 import { detayEksigiMetni } from '../../hesap/kosulNedenleri.js';
+import { gecmisSiniri } from '../../hesap/tarihSinirlari.js';
 import { arananDetaylar, detayEksikleri } from '../../hesaplama/beyanDetaylari.js';
 import { el, yerlestir } from '../../yardimcilar.js';
 
@@ -43,19 +44,22 @@ export function beyanDetayAlanlari(detaylar, beyanlar, onDegis) {
     yerel[kod] = deger || undefined;
     onDegis(kod, yerel[kod]);
     durumuYaz();
+    for (const a of alanlar) tarihSinirlariniYenile(a.kap);
   }
 
-  /** @param {string} kod */
-  function alanKur(kod) {
+  /** @param {import('../../hesaplama/beyanDetaylari.js').BeyanDetayi} detay */
+  function alanKur({ kod, sonra }) {
     const bilgi = beyanBilgisi(kod);
     const ortak = { etiketMetni: bilgi?.etiket ?? kod, yardim: bilgi?.yardim, deger: yerel[kod], onDegis: (/** @type {string} */ d) => yaz(kod, d) };
     if (bilgi?.secenekler) {
       return secimAlani({ ...ortak, secenekler: Object.entries(bilgi.secenekler).map(([d, ad]) => el('option', { value: d, metin: ad })) });
     }
-    if (bilgi?.tip === 'tarih') return tarihAlani(ortak);
+    if (bilgi?.tip === 'tarih') {
+      return tarihAlani({ ...ortak, sinir: () => (sonra ? gecmisSiniri(yerel[sonra], beyanBilgisi(sonra)?.etiket) : gecmisSiniri()) });
+    }
     return metinAlani({ ...ortak, cokSatir: bilgi?.tip === 'uzunMetin' });
   }
-  const alanlar = detaylar.map((d) => ({ kod: d.kod, kap: alanKur(d.kod) }));
+  const alanlar = detaylar.map((d) => ({ kod: d.kod, kap: alanKur(d) }));
 
   function durumuYaz() {
     const aranan = new Set(arananDetaylar(detaylar, yerel).map((d) => d.kod));

@@ -3,6 +3,7 @@
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { etiket } from './etiketler.js';
+import { gecmisSiniri, tarihHatasi } from './tarihSinirlari.js';
 
 /**
  * @typedef {{ deger: string, etiket: string }} AlanSecenegi
@@ -506,6 +507,10 @@ export function faaliyetDogrula(faaliyet, alanlar) {
   for (const alan of alanlar) {
     if (alan.kosul && !alan.kosul(faaliyet)) continue;
     if (alan.zorunlu && bos(alanOku(faaliyet, alan.ad))) hatalar[alan.ad] = 'Bu alan zorunludur';
+  }
+  for (const alan of alanlar.filter((a) => a.tip === 'tarih' && !hatalar[a.ad])) {
+    const hata = tarihHatasi(alanOku(faaliyet, alan.ad), gecmisSiniri());
+    if (hata) hatalar[alan.ad] = hata;
   }
   /** @type {(ad: string) => Alan|undefined} */
   const gorunen = (ad) => alanlar.find((a) => a.ad === ad && (!a.kosul || a.kosul(faaliyet)));

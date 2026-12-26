@@ -4,8 +4,9 @@
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { ipucuDugmesi } from '../../bilesenler/ipucu.js';
 import { secimAlani } from '../../bilesenler/secimAlani.js';
-import { tarihAlani } from '../../bilesenler/tarihAlani.js';
+import { tarihAlani, tarihSinirlariniYenile } from '../../bilesenler/tarihAlani.js';
 import { dilSinaviMetni } from '../../hesap/dilSinaviMetni.js';
+import { belgeGecerlilikSiniri, gecmisSiniri } from '../../hesap/tarihSinirlari.js';
 import { dilSinaviDegerlendir } from '../../hesaplama/dilSinavi.js';
 import { el, kimlikUret, sayiMetni, yerlestir } from '../../yardimcilar.js';
 
@@ -101,7 +102,11 @@ export function dilSinaviAlani(alan, sinavlar, beyanlar, onDegis) {
         etiketMetni: 'Sınav tarihi',
         yardim: `Sınav tarihinden itibaren ${sinav.gecerlilikYil} yıl geçerlidir`,
         deger: yerel.DIL_SINAV_TARIHI,
-        onDegis: (t) => yaz('DIL_SINAV_TARIHI', t || undefined),
+        sinir: () => gecmisSiniri(),
+        onDegis: (t) => {
+          yaz('DIL_SINAV_TARIHI', t || undefined);
+          tarihSinirlariniYenile(alanlar);
+        },
       }),
       sinav.giris === 'DUZEY'
         ? secimAlani({
@@ -118,6 +123,7 @@ export function dilSinaviAlani(alan, sinavlar, beyanlar, onDegis) {
           etiketMetni: 'Belgedeki geçerlilik tarihi',
           yardim: `Sonuç belgesinde yazıyorsa girin; ${sinav.gecerlilikYil} yıl yerine bu tarih esas alınır`,
           deger: yerel.DIL_GECERLILIK_SONU,
+          sinir: () => belgeGecerlilikSiniri(yerel.DIL_SINAV_TARIHI),
           onDegis: (t) => yaz('DIL_GECERLILIK_SONU', t || undefined),
         }),
       );

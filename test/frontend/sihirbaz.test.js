@@ -352,7 +352,7 @@ describe('Adım kuralları', () => {
     expect(ulasilabilirSonAdim(aday)).toBe(0);
     expect(ulasilabilirSonAdim({ ...aday, kadro: 'DOCENT', temelAlan: 'MUH' })).toBe(1);
     expect(ulasilabilirSonAdim({ ...aday, kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2015-01-01' })).toBe(3);
-    expect(eksikAlanlar(1, { ...aday, kadro: 'DR_OGR_YENIDEN', doktoraTarihi: 'x' })).toEqual(['Son atama tarihi']);
+    expect(eksikAlanlar(1, { ...aday, kadro: 'DR_OGR_YENIDEN', doktoraTarihi: '2015-01-01' })).toEqual(['Son atama tarihi']);
   });
 });
 

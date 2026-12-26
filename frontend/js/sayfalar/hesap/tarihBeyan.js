@@ -3,8 +3,9 @@
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { ipucuDugmesi } from '../../bilesenler/ipucu.js';
-import { tarihAlani } from '../../bilesenler/tarihAlani.js';
+import { tarihAlani, tarihSinirlariniYenile } from '../../bilesenler/tarihAlani.js';
 import { beyanAlanlari, seciliBeyan } from '../../hesap/beyanAlanlari.js';
+import { adayTarihSiniri } from '../../hesap/tarihSinirlari.js';
 import { el, kimlikUret, sayiMetni, yerlestir } from '../../yardimcilar.js';
 import { beyanAciklamasi, beyanDetayAlanlari } from './beyanDetay.js';
 import { dilSinaviAlani } from './dilSinavi.js';
@@ -168,13 +169,20 @@ export function tarihBeyanAdimi(baglam) {
   /** @param {{ durum: any, veri: any, gonder: (eylem: any) => void }} b */
   function kur({ durum, veri, gonder }) {
     const { aday } = durum;
-    const adayDegis = (/** @type {Object<string, any>} */ alanlar) => gonder({ tur: 'ADAY_GUNCELLE', alanlar });
+    // Bir tarih diğerinin sınırıdır (doçentlik ve son atama doktoradan önce olamaz); güncel değerler burada izlenir.
+    const guncelTarihler = { doktoraTarihi: aday.doktoraTarihi, docentlikTarihi: aday.docentlikTarihi, sonAtamaTarihi: aday.sonAtamaTarihi };
+    const adayDegis = (/** @type {Object<string, any>} */ alanlar) => {
+      Object.assign(guncelTarihler, alanlar);
+      gonder({ tur: 'ADAY_GUNCELLE', alanlar });
+      tarihSinirlariniYenile(kok);
+    };
     const tarihler = [
       tarihAlani({
         etiketMetni: 'Doktora tarihi',
         zorunlu: true,
         yardim: 'Diplomadaki ya da mezuniyet belgesindeki tarih',
         deger: aday.doktoraTarihi,
+        sinir: () => adayTarihSiniri('doktoraTarihi', guncelTarihler),
         onDegis: (doktoraTarihi) => adayDegis({ doktoraTarihi }),
       }),
     ];
@@ -185,6 +193,7 @@ export function tarihBeyanAdimi(baglam) {
           zorunlu: true,
           yardim: 'Doçentlik unvanının alındığı tarih',
           deger: aday.docentlikTarihi,
+          sinir: () => adayTarihSiniri('docentlikTarihi', guncelTarihler),
           onDegis: (docentlikTarihi) => adayDegis({ docentlikTarihi }),
         }),
       );
@@ -196,6 +205,7 @@ export function tarihBeyanAdimi(baglam) {
           zorunlu: true,
           yardim: 'Madde 8 yalnız bu tarihten sonraki faaliyetleri sayar',
           deger: aday.sonAtamaTarihi,
+          sinir: () => adayTarihSiniri('sonAtamaTarihi', guncelTarihler),
           onDegis: (sonAtamaTarihi) => adayDegis({ sonAtamaTarihi }),
         }),
       );

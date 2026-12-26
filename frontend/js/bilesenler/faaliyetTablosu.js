@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
+import { gecmisSiniri, tarihHatasi } from '../hesap/tarihSinirlari.js';
 import { el, ikon, sayiMetni, tarihYaz } from '../yardimcilar.js';
 
 export const TUR_YOK_MESAJI = 'Bu tür artık kural setinde yok; silebilirsiniz';
@@ -177,6 +178,7 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
     );
     for (const f of satirlar) {
       const satir = puanlar.get(f.id);
+      const gecersizTarih = tarihHatasi(f.tarih, gecmisSiniri());
       const mukerrer = mukerrerler.has(f.id);
       const turYok = Boolean(bilinenKodlar && !bilinenKodlar.has(f.kod));
       govde.append(
@@ -188,11 +190,12 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
             'td',
             { role: 'cell', sinif: 'faaliyet-tablosu__baslik' },
             el('span', { metin: f.baslik }),
-            (!f.tarih || mukerrer) && el(
+            (!f.tarih || gecersizTarih || mukerrer) && el(
               'div',
               { sinif: 'cipler' },
               mukerrer && el('span', { sinif: 'cip cip--cerceveli cip--uyari mukerrer-notu', role: 'note', metin: uyarilar.get(f.id) }),
               !f.tarih && el('span', { sinif: 'cip cip--cerceveli cip--uyari tarihsiz', metin: TARIHSIZ_UYARI }),
+              gecersizTarih && el('span', { sinif: 'cip cip--cerceveli cip--uyari', metin: `Tarihi düzeltin: ${gecersizTarih}` }),
             ),
           ),
           el('td', { role: 'cell', 'data-etiket': 'Tarih', metin: tarihYaz(f.tarih) || '—' }),
