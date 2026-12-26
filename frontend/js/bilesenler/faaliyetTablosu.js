@@ -152,7 +152,7 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
         { role: 'row' },
         el('th', { scope: 'col', role: 'columnheader', metin: 'Kod' }),
         el('th', { scope: 'col', role: 'columnheader', metin: 'Başlık' }),
-        el('th', { scope: 'col', role: 'columnheader', metin: 'Tarih' }),
+        el('th', { scope: 'col', role: 'columnheader', metin: 'Yayın, tescil veya tamamlanma tarihi' }),
         el('th', { scope: 'col', role: 'columnheader', sinif: 'sag', metin: 'Puan' }),
         el('th', { scope: 'col', role: 'columnheader', sinif: 'sag', metin: 'İşlemler' }),
       ),

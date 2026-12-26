@@ -364,7 +364,7 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
   }
   alanlar.push({
     ad: 'tarih',
-    etiket: 'Tarih',
+    etiket: 'Yayın, tescil veya tamamlanma tarihi',
     tip: 'tarih',
     zorunlu: juri.length > 0,
     yardim: juri.length > 0 ? 'Savunmanın ya da komite toplantısının tarihi' : 'Tarih girilmezse tarih sınırlı koşullarda sayılmaz',
