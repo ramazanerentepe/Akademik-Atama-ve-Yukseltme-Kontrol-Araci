@@ -10,7 +10,7 @@ import { gecmisSiniri, tarihHatasi } from './tarihSinirlari.js';
  * @typedef {{
  *   ad: string, etiket: string, tip: 'metin'|'sayi'|'tarih'|'secim'|'onay', zorunlu: boolean,
  *   secenekler?: AlanSecenegi[], min?: number, max?: number, yardim?: string,
- *   kosul?: (faaliyet: any) => boolean,
+ *   kosul?: (faaliyet: any) => boolean, sinir?: (aday: any) => import('./tarihSinirlari.js').TarihSiniri,
  * }} Alan
  */
 
@@ -92,6 +92,19 @@ function juriAlanlari(tur) {
     ...(i === 0 ? { yardim: `Siz dahil jürideki / komitedeki bütün öğretim üyelerini yazın. ${BELGE_NOTU}` } : {}),
     kosul: (/** @type {any} */ f) => i < juriUyeSayisi(tur, f.secenek),
   }));
+}
+
+/**
+ * Faaliyet tarihinin sınırları. Tez jürisi ve komitesi (H-2, H-3: `juriUyeSayisi`) ile tez danışmanlığı
+ * (I-1, I-2: `ikinciDanismanCarpani` 1'den küçük) doktoralı öğretim üyesinin görevidir; doktoradan önce olamaz.
+ * @param {any|undefined} tur kural setindeki faaliyet türü
+ * @param {any} aday
+ * @returns {import('./tarihSinirlari.js').TarihSiniri}
+ */
+export function faaliyetTarihSiniri(tur, aday) {
+  const p = tur?.yontemParametreleri ?? {};
+  const tezGorevi = p.juriUyeSayisi !== undefined || (tur?.puanlamaYontemi === 'SECENEKLI' && (p.ikinciDanismanCarpani ?? 0.5) < 1);
+  return tezGorevi ? gecmisSiniri(aday?.doktoraTarihi, 'Doktora tarihi') : gecmisSiniri();
 }
 
 /**
@@ -399,6 +412,7 @@ export function formAlanlari(tur, kuralSetiVeri, kadro, temelAlan) {
     etiket: 'Tarih',
     tip: 'tarih',
     zorunlu: juri.length > 0,
+    sinir: (aday) => faaliyetTarihSiniri(tur, aday),
     yardim: juri.length > 0 ? 'Savunmanın ya da komite toplantısının tarihi' : 'Tarih girilmezse tarih sınırlı koşullarda sayılmaz',
   });
   // Jüri / komite üyeliği (H-2, H-3) kendi tezinden üretilmiş olamaz.
@@ -499,18 +513,19 @@ function baslicaEserAlanlari(kod, kuralSetiVeri, kadro, temelAlan) {
  * Faaliyet kaydını alanlara göre doğrular. Hata yoksa `{}` döner.
  * @param {any} faaliyet
  * @param {Alan[]} alanlar
+ * @param {any} [aday] tarih sınırları için (ör. tez jürisi doktoradan önce olamaz)
  * @returns {Object<string, string>}
  */
-export function faaliyetDogrula(faaliyet, alanlar) {
+export function faaliyetDogrula(faaliyet, alanlar, aday) {
   /** @type {Object<string, string>} */
   const hatalar = {};
   for (const alan of alanlar) {
     if (alan.kosul && !alan.kosul(faaliyet)) continue;
     if (alan.zorunlu && bos(alanOku(faaliyet, alan.ad))) hatalar[alan.ad] = 'Bu alan zorunludur';
   }
-  for (const alan of alanlar.filter((a) => a.tip === 'tarih' && !hatalar[a.ad])) {
-    const hata = tarihHatasi(alanOku(faaliyet, alan.ad), gecmisSiniri());
-    if (hata) hatalar[alan.ad] = hata;
+  for (const { ad, sinir } of alanlar) {
+    const hata = sinir && !hatalar[ad] ? tarihHatasi(alanOku(faaliyet, ad), sinir(aday)) : null;
+    if (hata) hatalar[ad] = hata;
   }
   /** @type {(ad: string) => Alan|undefined} */
   const gorunen = (ad) => alanlar.find((a) => a.ad === ad && (!a.kosul || a.kosul(faaliyet)));

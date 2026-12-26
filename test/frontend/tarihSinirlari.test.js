@@ -3,7 +3,7 @@
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 // Tarih alanlarının sınırları: çok eski ve gelecek tarihler seçilemez, elle yazılırsa kabul edilmez.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { formAlanlari, faaliyetDogrula } from '../../frontend/js/hesap/formAlanlari.js';
+import { faaliyetDogrula, faaliyetTarihSiniri, formAlanlari } from '../../frontend/js/hesap/formAlanlari.js';
 import { adayTarihSiniri, belgeGecerlilikSiniri, gecmisSiniri, tarihHatasi } from '../../frontend/js/hesap/tarihSinirlari.js';
 import { baslat, eksikAlanlar } from '../../frontend/js/sayfalar/hesapla.js';
 import {
@@ -129,6 +129,27 @@ describe('faaliyet tarihi', () => {
     expect(f('')).toEqual({});
     expect(f('2027-05-11')).toEqual({ tarih: 'Gelecek bir tarih seçilemez' });
     expect(f('1969-12-31').tarih).toMatch(/öncesi seçilemez/);
+  });
+
+  it('tez jürisi, komitesi ve danışmanlığı doktoradan önce olamaz; diğer türler olabilir', () => {
+    const aday = { kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2017-02-10' };
+    const bagli = kuralSeti.faaliyetTurleri.filter((t) => faaliyetTarihSiniri(t, aday).min === '2017-02-10').map((t) => t.kod);
+    expect(bagli).toEqual(['H-2', 'H-3', 'I-1', 'I-2']);
+    const hata = (kod, tarih) => faaliyetDogrula({ tarih, ozellikler: {} }, formAlanlari(turBul(kod), kuralSeti, 'DOCENT', 'MUH'), aday).tarih;
+    expect(hata('I-1', '2016-01-01')).toBe('Doktora tarihi (10.02.2017) öncesi seçilemez');
+    expect(hata('H-2', '2017-02-10')).toBeUndefined();
+    expect(hata('A-1a', '2016-01-01')).toBeUndefined();
+  });
+
+  it('doktora tarihi sonradan ileri alınınca önceki tez görevi listede işaretlenir ve kilitler', async () => {
+    const juri = { id: 'j', kod: 'I-1', baslik: 'Eski tez', secenek: 'turkce', tarih: '2016-01-01', yazarSayisi: 1, yazarSirasi: 1, miktar: 1, baslicaEser: false, ozellikler: {} };
+    await adim2({ kadro: 'DOCENT', doktoraTarihi: '2015-06-01', beyanlar: TAM_BEYANLAR }, [juri]);
+    yaz(alan(/Doktora tarihi/), '2017-02-10');
+    ileri().click();
+    expect(document.querySelector('tr[data-id="j"]').textContent).toContain('Tarihi düzeltin: Doktora tarihi (10.02.2017) öncesi seçilemez');
+    expect(neden()).toContain('tarihi geçersiz 1 faaliyeti düzeltmek');
+    dugme('Düzenle: Eski tez').click();
+    expect(alan('Tarih', acikPencere()).min).toBe('2017-02-10');
   });
 
   it('formda takvim sınırlıdır ve neden hemen görünür; listedeki geçersiz kayıt işaretlenir ve kilitler', async () => {

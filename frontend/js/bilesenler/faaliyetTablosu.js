@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
-import { gecmisSiniri, tarihHatasi } from '../hesap/tarihSinirlari.js';
+import { faaliyetTarihSiniri } from '../hesap/formAlanlari.js';
+import { tarihHatasi } from '../hesap/tarihSinirlari.js';
 import { el, ikon, sayiMetni, tarihYaz } from '../yardimcilar.js';
 
 export const TUR_YOK_MESAJI = 'Bu tür artık kural setinde yok; silebilirsiniz';
@@ -123,12 +124,12 @@ function islemler(f, turYok, onDuzenle, onSil) {
  * @param {{
  *   faaliyetler: any[], rapor: any|null,
  *   kategoriler?: { kod: string, ad: string }[], turler?: { kod: string, kategori: string }[],
- *   bilinenKodlar?: Set<string>,
+ *   bilinenKodlar?: Set<string>, aday?: any,
  *   onDuzenle: (f: any) => void, onSil: (f: any) => void,
  * }} props
  * @returns {HTMLElement}
  */
-export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler = [], bilinenKodlar, onDuzenle, onSil }) {
+export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler = [], bilinenKodlar, aday, onDuzenle, onSil }) {
   if (faaliyetler.length === 0) {
     return el(
       'div',
@@ -141,6 +142,7 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
   const puanlar = new Map((rapor?.faaliyetler ?? []).map((/** @type {any} */ s) => [s.id, s]));
   const uyarilar = new Map((rapor?.uyarilar ?? []).map((/** @type {any} */ u) => [u.faaliyetId, u.mesaj]));
   const mukerrerler = mukerrerKimlikleri(rapor);
+  const turHaritasi = new Map(turler.map((t) => [t.kod, t]));
 
   const tablo = el(
     'table',
@@ -178,7 +180,7 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
     );
     for (const f of satirlar) {
       const satir = puanlar.get(f.id);
-      const gecersizTarih = tarihHatasi(f.tarih, gecmisSiniri());
+      const gecersizTarih = tarihHatasi(f.tarih, faaliyetTarihSiniri(turHaritasi.get(f.kod), aday));
       const mukerrer = mukerrerler.has(f.id);
       const turYok = Boolean(bilinenKodlar && !bilinenKodlar.has(f.kod));
       govde.append(

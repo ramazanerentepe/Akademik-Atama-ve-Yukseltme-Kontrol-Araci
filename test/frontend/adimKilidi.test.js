@@ -72,7 +72,7 @@ describe('örnek dosyaların ulaştığı son adım (ornekler/README.md)', () =>
     ['10-eski-surum-ve-gecersiz-kod', 'Faaliyetler'],
   ])('%s → %s', (ad, adim) => {
     const kayit = ornekKayit(ad);
-    expect(ADIMLAR[ulasilabilirSonAdim(kayit.aday, raporHesapla(ks, kayit).rapor)]).toBe(adim);
+    expect(ADIMLAR[ulasilabilirSonAdim(kayit.aday, raporHesapla(ks, kayit).rapor, kayit.faaliyetler, kuralSeti.faaliyetTurleri)]).toBe(adim);
   });
 });
 

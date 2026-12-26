@@ -12,7 +12,8 @@ import { pencereAc, pencereKapat } from '../bilesenler/pencere.js';
 import { uyariKutusu } from '../bilesenler/uyari.js';
 import { beyanBilgisi } from '../hesap/etiketler.js';
 import { raporHesapla } from '../hesap/hesap.js';
-import { adayTarihSiniri, gecmisSiniri, tarihHatasi } from '../hesap/tarihSinirlari.js';
+import { faaliyetTarihSiniri } from '../hesap/formAlanlari.js';
+import { adayTarihSiniri, tarihHatasi } from '../hesap/tarihSinirlari.js';
 import { jsonIndir, jsonYukle, UYARI_ANAHTARI } from '../jsonDosya.js';
 import { kayitDeposuOlustur, kayitSenkronla, SURUM_UYARISI } from '../kayit.js';
 import { profilDeposuOlustur } from '../profiller.js';
@@ -30,8 +31,9 @@ export const ADIMLAR = ['Kadro ve alan', 'Tarihler ve beyanlar', 'Faaliyetler', 
  * @param {number} adim
  * @param {any} aday
  * @param {any[]} [faaliyetler]
+ * @param {any[]} [turler] kural setindeki faaliyet türleri
  */
-export function eksikAlanlar(adim, aday, faaliyetler = []) {
+export function eksikAlanlar(adim, aday, faaliyetler = [], turler = []) {
   /** @param {'doktoraTarihi'|'docentlikTarihi'|'sonAtamaTarihi'} alan @param {string} ad */
   const tarihEkle = (alan, ad) => {
     if (!aday[alan]) eksik.push(ad);
@@ -47,7 +49,8 @@ export function eksikAlanlar(adim, aday, faaliyetler = []) {
     if (aday.kadro === 'PROFESOR') tarihEkle('docentlikTarihi', 'Doçentlik tarihi');
     if (aday.kadro === 'DR_OGR_YENIDEN') tarihEkle('sonAtamaTarihi', 'Son atama tarihi');
   } else if (adim === 2) {
-    const sayi = faaliyetler.filter((f) => tarihHatasi(f.tarih, gecmisSiniri())).length;
+    const tur = new Map(turler.map((t) => [t.kod, t]));
+    const sayi = faaliyetler.filter((f) => tarihHatasi(f.tarih, faaliyetTarihSiniri(tur.get(f.kod), aday))).length;
     if (sayi > 0) eksik.push(`tarihi geçersiz ${sayi} faaliyeti düzeltmek`);
   }
   return eksik;
@@ -90,9 +93,10 @@ export function eksikKosullar(adim, rapor) {
  * @param {any} aday
  * @param {any|null} [rapor]
  * @param {any[]} [faaliyetler]
+ * @param {any[]} [turler]
  */
-export function ulasilabilirSonAdim(aday, rapor = null, faaliyetler = []) {
-  const eksik = ADIMLAR.findIndex((_, adim) => eksikAlanlar(adim, aday, faaliyetler).length > 0 || eksikKosullar(adim, rapor).length > 0);
+export function ulasilabilirSonAdim(aday, rapor = null, faaliyetler = [], turler = []) {
+  const eksik = ADIMLAR.findIndex((_, adim) => eksikAlanlar(adim, aday, faaliyetler, turler).length > 0 || eksikKosullar(adim, rapor).length > 0);
   return eksik === -1 ? ADIMLAR.length - 1 : eksik;
 }
 
@@ -230,11 +234,11 @@ export function baslat({ depoSecenekleri } = {}) {
     const { aday } = durum;
 
     const guncelRapor = rapor().rapor;
-    const sinir = ulasilabilirSonAdim(aday, guncelRapor, durum.faaliyetler);
+    const sinir = ulasilabilirSonAdim(aday, guncelRapor, durum.faaliyetler, veri?.faaliyetTurleri);
     if (istenenAdim > sinir) istenenAdim = sinir;
     const adim = istenenAdim;
     const sonAdim = adim === ADIMLAR.length - 1;
-    const eksik = eksikAlanlar(adim, aday, durum.faaliyetler);
+    const eksik = eksikAlanlar(adim, aday, durum.faaliyetler, veri?.faaliyetTurleri);
     const kosullar = eksikKosullar(adim, guncelRapor);
     const kilitli = eksik.length > 0 || kosullar.length > 0;
 
@@ -289,7 +293,7 @@ export function baslat({ depoSecenekleri } = {}) {
     if (istenenAdim > 0) adimaGit(istenenAdim - 1);
   });
   ileri.addEventListener('click', () => {
-    const sinir = ulasilabilirSonAdim(kayit.durum.aday, rapor().rapor, kayit.durum.faaliyetler);
+    const sinir = ulasilabilirSonAdim(kayit.durum.aday, rapor().rapor, kayit.durum.faaliyetler, kuralSetiDeposu.durum.veri?.faaliyetTurleri);
     if (istenenAdim < sinir) adimaGit(istenenAdim + 1);
   });
 

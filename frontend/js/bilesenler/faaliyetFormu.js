@@ -3,7 +3,7 @@
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { alanOku, alanYaz, faaliyetDogrula, formAlanlari } from '../hesap/formAlanlari.js';
-import { gecmisSiniri, yariYilMi } from '../hesap/tarihSinirlari.js';
+import { yariYilMi } from '../hesap/tarihSinirlari.js';
 import { el, kimlikUret } from '../yardimcilar.js';
 import { pencereAc, pencereKapat } from './pencere.js';
 import { puanOnizleme } from './puanOnizleme.js';
@@ -53,7 +53,7 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
     const ogeler2 = alanOlustur(alan, alanOku(taslak, alan.ad), (ham) => {
       taslak = alanYaz(taslak, alan, ham);
       yenile();
-    });
+    }, alan.sinir?.(aday));
     ogeler.push({ alan, ...ogeler2 });
     form.append(ogeler2.kok);
   }
@@ -103,7 +103,7 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
 
   /** Görünürlük, hatalar ve önizlemeyi taslağa göre günceller; geçerliyse true döner. */
   function yenile() {
-    const hatalar = faaliyetDogrula(taslak, alanlar);
+    const hatalar = faaliyetDogrula(taslak, alanlar, aday);
     const gecerli = Object.keys(hatalar).length === 0;
     for (const { alan, kok, girdi, yardim } of ogeler) {
       kok.hidden = Boolean(alan.kosul && !alan.kosul(taslak));
@@ -148,8 +148,9 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
  * @param {import('../hesap/formAlanlari.js').Alan} alan
  * @param {any} deger
  * @param {(ham: any) => void} degisti
+ * @param {import('../hesap/tarihSinirlari.js').TarihSiniri} [sinir] tarih alanının sınırları
  */
-function alanOlustur(alan, deger, degisti) {
+function alanOlustur(alan, deger, degisti, sinir) {
   const kimlik = kimlikUret('ff');
   if (alan.tip === 'onay') {
     const girdi = /** @type {HTMLInputElement} */ (
@@ -190,8 +191,8 @@ function alanOlustur(alan, deger, degisti) {
       el('input', {
         ...ortak,
         type: tip,
-        min: alan.tip === 'sayi' ? alan.min : alan.tip === 'tarih' ? gecmisSiniri().min : undefined,
-        max: alan.tip === 'tarih' ? gecmisSiniri().max : undefined,
+        min: alan.tip === 'sayi' ? alan.min : sinir?.min,
+        max: sinir?.max,
         step: alan.tip === 'sayi' ? 'any' : undefined,
         inputmode: alan.tip === 'sayi' ? 'decimal' : undefined,
         value: deger ?? '',

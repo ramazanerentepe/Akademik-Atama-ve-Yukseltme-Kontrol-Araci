@@ -28,7 +28,7 @@ Kullanıcı kadrosunu (Dr. Öğretim Üyesi, Doçent, Profesör) ve temel alanı
 - Sonuç raporu: kategori dökümü, tavana takılan ve hesaba katılmayan faaliyetler, yazdırma / PDF için ayrı baskı stili (yazar atfı baskıda korunur).
 - JSON indir / yükle; kural seti sürümü değiştiyse eski kayıtta uyarı, kural setinde artık olmayan kodlar için bilgi.
 - Adım kilidi: beyan koşulları sağlanmadan Faaliyetler adımına, bütün koşullar sağlanmadan Sonuç adımına geçilemez. Eksikler ve nedenleri alt çubukta ve canlı özette yazar.
-- Tarih sınırları: 01.01.1970 öncesi ve gelecek tarihler seçilemez; doçentlik ve son atama doktoradan, proje bitişi başlangıçtan önce olamaz.
+- Tarih sınırları: 01.01.1970 öncesi ve gelecek tarihler seçilemez; doçentlik, son atama, tez jürisi ve tez danışmanlığı doktoradan, proje bitişi başlangıçtan önce olamaz.
 - Başvuru profilleri: her başvuru ayrı tutulur, ad verilebilir ve aralarında geçilebilir; hepsi yalnızca tarayıcıda durur.
 - Madde 7 ayrıntıları: post-doktorada süre (en az 6 ay), üniversite türü ve adı; Ar-Ge projesinde kaynak, ekip, tarihler ve rol (yalnız yürütücü / araştırmacı sayılır). Diğer beyanlara isteğe bağlı açıklama yazılabilir.
 - Tezden üretilen faaliyetler (Madde 9d, 10d) faaliyet formundaki "Kendi lisansüstü tezimden" bilgisiyle sayılır.

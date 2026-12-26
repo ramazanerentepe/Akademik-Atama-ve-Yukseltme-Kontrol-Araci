@@ -163,6 +163,7 @@ export function faaliyetlerAdimi(ilkBaglam) {
         bilinenKodlar: bilinen,
         kategoriler: veri.kategoriler,
         turler: veri.faaliyetTurleri,
+        aday: durum.aday,
         rapor,
         onDuzenle: duzenle,
         onSil: sil,
