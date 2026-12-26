@@ -1,0 +1,63 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-10-01T09:00:00.000Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2019-12-20",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "ARGE_PROJESI": true,
+      "ARGE_KAYNAK": "TUBITAK",
+      "ARGE_PROJE_ADI": "Deprem yalıtım sistemlerinin izlenmesi",
+      "ARGE_ROL": "yurutucu",
+      "ARGE_EKIP": "Deniz Örnek (yürütücü), Umut Deneme (araştırmacı), Ekin Kurgu (bursiyer)",
+      "ARGE_BASLANGIC": "2022-04-01",
+      "ARGE_DURUM": "tamamlandi",
+      "ARGE_BITIS": "2024-04-01",
+      "DERS_VEYA_TEZ": true,
+      "DIL_SINAVI": "E_YDS",
+      "DIL_SINAV_TARIHI": "2024-09-14",
+      "DIL_PUANI": 68.75
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Gömülü sistemlerde enerji tüketimi",
+      "secenek": "Q1",
+      "tarih": "2021-07-07",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-9z",
+      "baslik": "Kaldırılmış bir türden kayıt",
+      "secenek": null,
+      "tarih": "2022-02-02",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "D-1",
+      "baslik": "Açık kaynak donanım araçları",
+      "secenek": "standart",
+      "tarih": "2023-06-15",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

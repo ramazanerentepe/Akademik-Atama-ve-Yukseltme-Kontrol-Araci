@@ -1,0 +1,48 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2018-05-04",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "POSTDOK_AY": 4,
+      "POSTDOK_UNIVERSITE_TURU": "arastirma",
+      "POSTDOK_UNIVERSITE": "Örnek Araştırma Üniversitesi",
+      "DERS_VEYA_TEZ": true,
+      "DIL_SINAVI": "KPDS",
+      "DIL_SINAV_TARIHI": "2012-05-06",
+      "DIL_PUANI": 88
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Robot kollarında titreşim sönümleme",
+      "secenek": "Q1",
+      "tarih": "2020-03-23",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "K-3",
+      "baslik": "Esnek üretim hücresi",
+      "secenek": null,
+      "tarih": "2022-10-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "arastirmaci"
+      }
+    }
+  ]
+}

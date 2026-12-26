@@ -1,0 +1,252 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "aday": {
+    "kadro": "PROFESOR",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2010-01-22",
+    "docentlikTarihi": "2018-04-13",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "ARGE_PROJESI": true,
+      "ARGE_KAYNAK": "AB",
+      "ARGE_PROJE_ADI": "Akıllı şebekelerde talep tahmini",
+      "ARGE_ROL": "arastirmaci",
+      "ARGE_EKIP": "Umut Deneme (yürütücü), Deniz Örnek (araştırmacı)",
+      "ARGE_BASLANGIC": "2024-09-01",
+      "ARGE_DURUM": "devam",
+      "LISANSUSTU_TEZ_YONETIMI": true,
+      "LISANSUSTU_TEZ_YONETIMI_ACIKLAMA": "Biri tamamlanmış doktora, ikisi süren yüksek lisans tezi.",
+      "DOCENTLIK_SONRASI_CALISMA_YIL": 8,
+      "DIL_SINAVI": "YOKDIL",
+      "DIL_SINAV_TARIHI": "2024-03-17",
+      "DIL_PUANI": 81.25
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Dağıtım şebekelerinde arıza yerinin bulunması",
+      "secenek": "yuzde10",
+      "tarih": "2013-04-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "Rüzgâr türbini çıkış gücünün kestirimi",
+      "secenek": "Q1",
+      "tarih": "2015-08-19",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1b",
+      "baslik": "Batarya yönetiminde sıcaklık dengesi",
+      "secenek": "standart",
+      "tarih": "2021-04-16",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-1a",
+      "baslik": "Elektrikli araç şarjının şebekeye etkisi",
+      "secenek": "yuzde10",
+      "tarih": "2019-02-27",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-1a",
+      "baslik": "Mikro şebekelerde gerilim kararlılığı",
+      "secenek": "yuzde10",
+      "tarih": "2020-07-08",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-1a",
+      "baslik": "Güneş panellerinde gölgelenme modeli",
+      "secenek": "Q1",
+      "tarih": "2022-01-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "A-2a",
+      "baslik": "Transformatör yağlarında yaşlanma göstergeleri",
+      "secenek": "standart",
+      "tarih": "2012-11-02",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "C-2",
+      "baslik": "Akıllı ölçüm sistemleri",
+      "secenek": "bkciScopus",
+      "tarih": "2021-10-10",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-009",
+      "kod": "B-1",
+      "baslik": "Talep tarafı katılımı için bir çerçeve",
+      "secenek": "davetli",
+      "tarih": "2019-06-13",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Enerji Sistemleri Konferansı 2019"
+      }
+    },
+    {
+      "id": "ornek-010",
+      "kod": "D-1",
+      "baslik": "Sanayi tesislerinde güç kalitesi ölçümleri",
+      "secenek": "standart",
+      "tarih": "2014-05-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "E-1",
+      "baslik": "Üniversite yerleşkesinde enerji izleme",
+      "secenek": "tamMetin",
+      "tarih": "2020-11-26",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Ulusal Elektrik Kongresi 2020"
+      }
+    },
+    {
+      "id": "ornek-012",
+      "kod": "G-1",
+      "baslik": "Web of Science atıfları",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 45,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "I-2",
+      "baslik": "Tamamlanan doktora tezi: dağıtık üretim planlaması",
+      "secenek": "turkce",
+      "tarih": "2023-06-22",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-014",
+      "kod": "K-3",
+      "baslik": "Yerli enerji yönetim yazılımı (TÜBİTAK)",
+      "secenek": null,
+      "tarih": "2021-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-015",
+      "kod": "L-1",
+      "baslik": "Hat arızası algılama düzeneği",
+      "secenek": "patent",
+      "tarih": "2022-09-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "durum": "tescil"
+      }
+    },
+    {
+      "id": "ornek-016",
+      "kod": "N-2",
+      "baslik": "Bilim kurulu görevi",
+      "secenek": "standart",
+      "tarih": "2023-03-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "O-1.1",
+      "baslik": "Dergi hakemlikleri (2023)",
+      "secenek": "standart",
+      "tarih": "2023-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 10,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-018",
+      "kod": "O-1.1",
+      "baslik": "Dergi hakemlikleri (2024)",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 7,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

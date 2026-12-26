@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath, URL as NodeURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { beyanAlanlari } from '../frontend/js/hesap/beyanAlanlari.js';
+import { aciklamaKodu } from '../frontend/js/hesap/etiketler.js';
 import { formAlanlari } from '../frontend/js/hesap/formAlanlari.js';
 import { raporHesapla } from '../frontend/js/hesap/hesap.js';
 import { KuralSeti } from '../frontend/js/hesaplama/index.js';
@@ -23,15 +24,16 @@ const GUNCEL_DAMGA = '2026-12-26T13:00:00.000Z';
 const ESKI_DAMGA = '2026-10-01T09:00:00.000Z';
 
 const BEKLENEN = {
-  '01-docent-muhendislik-sartlari-sagliyor.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 847.1, saglanan: 10, kosul: 10, eksik: [], faaliyet: 27 },
-  '02-docent-eksik-kosullar.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 323.1, saglanan: 4, kosul: 10, eksik: ['7', '11a', '11c', '11g', '11h', '11i'], faaliyet: 14 },
-  '03-profesor-saglik.json': { kadro: 'PROFESOR', alan: 'MIM_SOS_SAG', toplam: 886.6, saglanan: 11, kosul: 11, eksik: [], faaliyet: 28 },
-  '04-dr-ogretim-uyesi.json': { kadro: 'DR_OGR_UYESI', alan: 'MUH', toplam: 293.1, saglanan: 9, kosul: 10, eksik: ['9h'], faaliyet: 11 },
-  '05-tavan-ornegi.json': { kadro: 'DOCENT', alan: 'MIM_SOS_SAG', toplam: 611.35, saglanan: 7, kosul: 10, eksik: ['7', '12a', '12h'], faaliyet: 23 },
-  '06-eski-surum-ve-gecersiz-kod.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 49, saglanan: 3, kosul: 10, eksik: ['7', '11a', '11c', '11d', '11e', '11g', '11h'], faaliyet: 3 },
-  '07-bos-hesap.json': { kadro: 'DR_OGR_UYESI', alan: 'MUH', toplam: 0, saglanan: 0, kosul: 10, eksik: ['7', '9a', '9b', '9c', '9c', '9d', '9e', '9f', '9g', '9h'], faaliyet: 0 },
-  '08-dr-ogretim-uyesi-yeniden-atama.json': { kadro: 'DR_OGR_YENIDEN', alan: 'MUH', toplam: 164.25, saglanan: 1, kosul: 1, eksik: [], faaliyet: 7 },
-  '09-beyan-tabanli-kurallar.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 459.5, saglanan: 8, kosul: 10, eksik: ['11c', '11h'], faaliyet: 14 },
+  '01-docent-muhendislik-tam.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 667.5, saglanan: 10, kosul: 10, eksik: [], faaliyet: 17 },
+  '02-docent-sosyal-toefl.json': { kadro: 'DOCENT', alan: 'MIM_SOS_SAG', toplam: 660, saglanan: 10, kosul: 10, eksik: [], faaliyet: 20 },
+  '03-profesor-muhendislik-tam.json': { kadro: 'PROFESOR', alan: 'MUH', toplam: 1033.5, saglanan: 10, kosul: 10, eksik: [], faaliyet: 18 },
+  '04-profesor-docentlik-sonrasi-eser-eksik.json': { kadro: 'PROFESOR', alan: 'MUH', toplam: 1033.5, saglanan: 9, kosul: 10, eksik: ['13a'], faaliyet: 18 },
+  '05-dr-ogretim-uyesi-tam.json': { kadro: 'DR_OGR_UYESI', alan: 'MUH', toplam: 280.5, saglanan: 10, kosul: 10, eksik: [], faaliyet: 10 },
+  '06-dr-ogretim-uyesi-doktora-tezi-eksik.json': { kadro: 'DR_OGR_UYESI', alan: 'MUH', toplam: 280.5, saglanan: 9, kosul: 10, eksik: ['9d'], faaliyet: 10 },
+  '07-ikinci-adimda-kilitli.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 105, saglanan: 2, kosul: 10, eksik: ['7', '11a', '11b', '11c', '11d', '11g', '11h', '11i'], faaliyet: 2 },
+  '08-yeniden-atama.json': { kadro: 'DR_OGR_YENIDEN', alan: 'MIM_SOS_SAG', toplam: 115, saglanan: 1, kosul: 1, eksik: [], faaliyet: 6 },
+  '09-tavanlar-ve-mukerrer-kayitlar.json': { kadro: 'DOCENT', alan: 'MIM_SOS_SAG', toplam: 793, saglanan: 10, kosul: 10, eksik: [], faaliyet: 24 },
+  '10-eski-surum-ve-gecersiz-kod.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 79, saglanan: 4, kosul: 10, eksik: ['11a', '11c', '11d', '11e', '11g', '11h'], faaliyet: 3 },
 };
 
 /** Dil sınavı alanının (DIL_PUANI) birlikte yazdığı beyanlar. */
@@ -74,7 +76,7 @@ describe('örnek hesap dosyaları', () => {
     it('beyanlar ve faaliyet özellikleri formdaki gerçek alanlara karşılık gelir', () => {
       const durum = durumOku(ad);
       const { kadro, temelAlan } = durum.aday;
-      const beyanKodlari = beyanAlanlari(kuralSetiJson, kadro, temelAlan).flatMap((a) => [a.kod, ...(a.detaylar ?? []).map((d) => d.kod)]);
+      const beyanKodlari = beyanAlanlari(kuralSetiJson, kadro, temelAlan).flatMap((a) => [a.kod, aciklamaKodu(a.kod), ...(a.detaylar ?? []).map((d) => d.kod)]);
       if (beyanKodlari.includes('DIL_PUANI')) beyanKodlari.push(...DIL_BEYANLARI);
       for (const kod of Object.keys(durum.aday.beyanlar)) expect(beyanKodlari, `beyan ${kod}`).toContain(kod);
 
@@ -83,7 +85,7 @@ describe('örnek hesap dosyaları', () => {
         expect(kimlikler.has(f.id)).toBe(false);
         kimlikler.add(f.id);
         const tur = kuralSetiJson.faaliyetTurleri.find((t) => t.kod === f.kod);
-        if (!tur) continue; // yalnızca 06'daki bilinmeyen kod; aşağıda ayrıca denetlenir
+        if (!tur) continue; // yalnızca 10'daki bilinmeyen kod; aşağıda ayrıca denetlenir
         if (tur.secenekler.length > 0) {
           expect(tur.secenekler.map((s) => s.secenekKodu), `${f.id} seçenek`).toContain(f.secenek);
         } else {
@@ -113,52 +115,72 @@ describe('örnek hesap dosyaları', () => {
     });
   });
 
-  it('bilinmeyen faaliyet kodu yalnızca 06, mükerrer kayıt uyarısı yalnızca 09 numaralı dosyada var', () => {
+  it('bilinmeyen faaliyet kodu yalnızca 10, mükerrer kayıt uyarısı yalnızca 09 numaralı dosyada var', () => {
     const bilinen = new Set(kuralSetiJson.faaliyetTurleri.map((t) => t.kod));
     for (const ad of dosyalar) {
       const bilinmeyen = durumOku(ad).faaliyetler.filter((f) => !bilinen.has(f.kod));
-      expect(bilinmeyen.map((f) => f.kod), ad).toEqual(ad.startsWith('06-') ? ['A-9z'] : []);
-      const beklenenUyari = ad.startsWith('06-') ? 1 : ad.startsWith('09-') ? 3 : 0;
+      expect(bilinmeyen.map((f) => f.kod), ad).toEqual(ad.startsWith('10-') ? ['A-9z'] : []);
+      const beklenenUyari = ad.startsWith('10-') ? 1 : ad.startsWith('09-') ? 3 : 0;
       expect(hesapla(ad).rapor.uyarilar, ad).toHaveLength(beklenenUyari);
     }
   });
 
-  it('09: aynı eser, bildiri → makale ve aynı yayındaki atıf tek sayılır; C-2 dizin beyanı 11b / 11c ayrımını yapar', () => {
-    const { rapor } = hesapla('09-beyan-tabanli-kurallar.json');
-    expect(rapor.uyarilar.map((u) => [u.faaliyetId, u.tur, u.ilgiliId])).toEqual([
-      ['ornek-002', 'MUKERRER_ESER', 'ornek-001'], // aynı makale farklı yazımla ikinci kez
-      ['ornek-004', 'MUKERRER_ESER', 'ornek-005'], // bildiri sonra makale olarak yayımlanmış
-      ['ornek-011', 'MUKERRER_ATIF', 'ornek-010'], // aynı esere aynı yayından atıf iki kayıtta
-    ]);
-    const puan = (id) => rapor.faaliyetler.find((f) => f.id === id);
-    expect(puan('ornek-010')).toMatchObject({ hamPuan: 9, puan: 3 }); // atıf yapan tek yayın: 3 atıf → 1
-    const kosul = (no) => rapor.kosulSonuclari.find((k) => k.maddeNo === no);
-    expect(kosul('11b').kullanilanlar).toEqual(['ornek-006']); // BKCI / Scopus bölümü
-    expect(kosul('11c').kullanilanlar).not.toContain('ornek-007'); // ECM bölümü (BKCI, Scopus) koşulunda sayılmaz
-    expect(kosul('11d').kullanilanlar).toContain('ornek-007'); // ama B–F toplamında sayılır
-  });
-
-  it('kural seti damgası yalnızca 06 numaralı dosyada eski, diğerlerinde güncel', () => {
+  it('kural seti damgası yalnızca 10 numaralı dosyada eski, diğerlerinde güncel', () => {
     for (const ad of dosyalar) {
-      expect(durumOku(ad).kuralSetiGuncellenme, ad).toBe(ad.startsWith('06-') ? ESKI_DAMGA : GUNCEL_DAMGA);
+      expect(durumOku(ad).kuralSetiGuncellenme, ad).toBe(ad.startsWith('10-') ? ESKI_DAMGA : GUNCEL_DAMGA);
     }
   });
 
-  it('05: tavanlar uygulanır (G oransal, B toplantı, N-3 dönemsel, O kategori) ve Ek-1 çarpanları işler', () => {
-    const { rapor } = hesapla('05-tavan-ornegi.json');
-    const kirpilan = rapor.faaliyetler.filter((f) => f.puan < f.hamPuan);
-    expect(kirpilan.map((f) => f.kod).sort()).toEqual(['B-1', 'G-1', 'N-3', 'O-1.1', 'O-10', 'O-4']);
-    for (const f of kirpilan) expect(f.notlar.length).toBeGreaterThan(0);
-    expect(rapor.kategoriToplamlari.G).toBe(130); // 60 atıf x 3 = 180; Doçent eşiği 650'nin %20'si
-    expect(rapor.kategoriToplamlari.O).toBe(100);
-    // Ek-1: A-1a (Q1, 60 puan) için yazar sayısı ve sırasına göre çarpanlar.
-    expect(rapor.faaliyetler.filter((f) => f.kod === 'A-1a').map((f) => f.puan)).toEqual([60, 57, 45, 45, 30, 33, 18, 9, 3, 6]);
+  const kosulBul = (ad, no) => hesapla(ad).rapor.kosulSonuclari.find((k) => k.maddeNo === no);
+
+  it('04: 03 ile tek farkı üçüncü başlıca eserin doçentlikten önce olmasıdır', () => {
+    const durumlar = (ad) => kosulBul(ad, '13a').detay.tarihAnalizi.eserler.map((e) => e.durum);
+    expect(durumlar('03-profesor-muhendislik-tam.json')).toEqual(expect.arrayContaining(['once', 'once', 'sonra']));
+    expect(durumlar('04-profesor-docentlik-sonrasi-eser-eksik.json')).toEqual(['once', 'once', 'once']);
   });
 
-  it('01: tüm koşullar sağlanır; 02: en az bir koşul eksik kalır; 04: yalnızca yabancı dil puanı eksiktir', () => {
-    expect(hesapla('01-docent-muhendislik-sartlari-sagliyor.json').rapor.tumuSaglandi).toBe(true);
-    expect(hesapla('02-docent-eksik-kosullar.json').rapor.kosulSonuclari.some((k) => !k.saglandi)).toBe(true);
-    const eksikler = hesapla('04-dr-ogretim-uyesi.json').rapor.kosulSonuclari.filter((k) => !k.saglandi);
-    expect(eksikler.map((k) => k.detay.beyanKodu)).toEqual(['DIL_PUANI']);
+  it('06: tezden iki faaliyet var ama hiçbiri doktora tezinden değil', () => {
+    expect(kosulBul('06-dr-ogretim-uyesi-doktora-tezi-eksik.json', '9d')).toMatchObject({ mevcut: 2, gerekli: 2, detay: { altSartMevcut: 0 } });
+  });
+
+  it('07: post-doktora 6 aydan kısa, KPDS süresi dolmuş', () => {
+    const ad = '07-ikinci-adimda-kilitli.json';
+    expect(kosulBul(ad, '7').altSonuclar.find((a) => a.maddeNo === '7.2')).toMatchObject({ mevcut: 4, gerekli: 6, saglandi: false });
+    expect(kosulBul(ad, '11i').detay.dilSinavi).toMatchObject({ durum: 'SURESI_DOLMUS', karsilik: 88 });
+  });
+
+  it('sınav türüne göre denk puan: 02 TOEFL 94 → 75, 03 YÖKDİL, 05 Goethe C1 Gut → 75', () => {
+    expect(kosulBul('02-docent-sosyal-toefl.json', '12i').mevcut).toBe(75);
+    expect(kosulBul('03-profesor-muhendislik-tam.json', '13g').mevcut).toBe(81.25);
+    expect(kosulBul('05-dr-ogretim-uyesi-tam.json', '9h').mevcut).toBe(75);
+  });
+
+  it('08: son atamadan önceki yayın sayılmaz, H-1 ve G en çok 5 puandır', () => {
+    const ad = '08-yeniden-atama.json';
+    expect(kosulBul(ad, '8')).toMatchObject({ gerekli: 75, mevcut: 75 });
+    expect(kosulBul(ad, '8').kullanilanlar).not.toContain('ornek-001');
+    expect(hesapla(ad).rapor.kategoriToplamlari).toMatchObject({ H: 5, G: 5 });
+  });
+
+  it('09: mükerrer kayıtlar elenir; tavanlar uygulanır; C-2 yalnız BKCI / Scopus beyanıyla 12c’de sayılır', () => {
+    const { rapor } = hesapla('09-tavanlar-ve-mukerrer-kayitlar.json');
+    expect(rapor.uyarilar.map((u) => [u.faaliyetId, u.tur, u.ilgiliId])).toEqual([
+      ['ornek-002', 'MUKERRER_ESER', 'ornek-001'], // aynı makale büyük harfle ve bağlantı biçimindeki DOI ile
+      ['ornek-005', 'MUKERRER_ESER', 'ornek-006'], // bildiri sonra makale olarak yayımlanmış
+      ['ornek-019', 'MUKERRER_ATIF', 'ornek-018'], // aynı esere aynı yayından atıf iki kayıtta
+    ]);
+    const kirpilan = rapor.faaliyetler.filter((f) => f.puan < f.hamPuan);
+    expect(kirpilan.map((f) => [f.kod, f.hamPuan, f.puan])).toEqual([
+      ['E-1', 13, 0], // aynı toplantıdaki 3. bildiri
+      ['G-1', 9, 3], // tek yayından 3 atıf → 1
+      ['G-1', 165, 127], // G toplamı 650 eşiğinin %20'si: 130
+      ['N-3', 60, 40], // yılda en çok 4
+      ['O-1.1', 70, 50], // yılda en çok 10 hakemlik
+      ['O-10', 30, 10], // O toplamı en çok 100
+    ]);
+    for (const f of kirpilan) expect(f.notlar.length).toBeGreaterThan(0);
+    const sayilanlar = rapor.kosulSonuclari.flatMap((k) => (['12b', '12c'].includes(k.maddeNo) ? k.kullanilanlar : []));
+    const kod = (secenek) => durumOku('09-tavanlar-ve-mukerrer-kayitlar.json').faaliyetler.find((f) => f.kod === 'C-2' && f.secenek === secenek).id;
+    expect(sayilanlar).not.toContain(kod('ecmPqecJstorDoab'));
   });
 });

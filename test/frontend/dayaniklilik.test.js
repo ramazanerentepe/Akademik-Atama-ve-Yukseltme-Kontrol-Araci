@@ -210,7 +210,7 @@ describe('Sonuç adımı gereksiz yeniden kurulmaz', () => {
   });
 
   it('sihirbazda sürüm uyarısı kapatılınca açılan koşul ayrıntıları kapanmaz', async () => {
-    kayitYaz({ ...ornekKayit('01-docent-muhendislik-sartlari-sagliyor'), kuralSetiGuncellenme: '2020-01-01T00:00:00.000Z' });
+    kayitYaz({ ...ornekKayit('01-docent-muhendislik-tam'), kuralSetiGuncellenme: '2020-01-01T00:00:00.000Z' });
     await hesaplaAc();
     ileri().click();
     ileri().click();

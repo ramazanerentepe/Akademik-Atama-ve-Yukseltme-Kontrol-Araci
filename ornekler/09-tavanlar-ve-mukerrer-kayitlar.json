@@ -1,0 +1,335 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "doktoraTarihi": "2015-09-30",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "ARGE_PROJESI": true,
+      "ARGE_KAYNAK": "TUSEB",
+      "ARGE_PROJE_ADI": "Evde bakım için uzaktan izlem",
+      "ARGE_ROL": "yurutucu",
+      "ARGE_EKIP": "Deniz Örnek (yürütücü), Ekin Kurgu (araştırmacı)",
+      "ARGE_BASLANGIC": "2022-04-01",
+      "ARGE_DURUM": "tamamlandi",
+      "ARGE_BITIS": "2024-04-01",
+      "DERS_VEYA_TEZ": true,
+      "DIL_SINAVI": "E_YDS",
+      "DIL_SINAV_TARIHI": "2025-02-22",
+      "DIL_PUANI": 70
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Evde bakımda ilaç uyumu",
+      "secenek": "Q1",
+      "tarih": "2018-02-06",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {},
+      "eserKimligi": "10.0000/ornek.2018.01"
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "EVDE BAKIMDA İLAÇ UYUMU",
+      "secenek": "Q1",
+      "tarih": "2018-02-06",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {},
+      "eserKimligi": "https://doi.org/10.0000/ornek.2018.01"
+    },
+    {
+      "id": "ornek-003",
+      "kod": "L-1",
+      "baslik": "Doz hatırlatıcı düzenek",
+      "secenek": "patent",
+      "tarih": "2021-03-29",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "durum": "tescil",
+        "tekIsimli": true
+      }
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-1a",
+      "baslik": "Hemşirelerde vardiya ve uyku düzeni",
+      "secenek": "yuzde10",
+      "tarih": "2019-11-18",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "B-1",
+      "baslik": "Yoğun bakımda gürültü düzeyi",
+      "secenek": "tamMetin",
+      "tarih": "2020-01-24",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Hasta Güvenliği Kongresi 2020"
+      }
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-2a",
+      "baslik": "Yoğun bakımda gürültü düzeyi",
+      "secenek": "standart",
+      "tarih": "2021-06-11",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "A-1b",
+      "baslik": "Kronik ağrıda uzaktan danışmanlık",
+      "secenek": "standart",
+      "tarih": "2022-04-20",
+      "yazarSayisi": 5,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "A-1a",
+      "baslik": "Çok merkezli yara bakımı çalışması",
+      "secenek": "Q1",
+      "tarih": "2023-01-09",
+      "yazarSayisi": 12,
+      "yazarSirasi": 7,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-009",
+      "kod": "A-1b",
+      "baslik": "Diyabetli bireylerde öz bakım",
+      "secenek": "standart",
+      "tarih": "2021-10-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "A-3a",
+      "baslik": "Aile sağlığı merkezlerinde izlem",
+      "secenek": "standart",
+      "tarih": "2020-08-27",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "C-2",
+      "baslik": "Yaşlı bakımında teknoloji (Scopus)",
+      "secenek": "bkciScopus",
+      "tarih": "2022-12-19",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-012",
+      "kod": "C-2",
+      "baslik": "Bakım veren yükü (PQEC)",
+      "secenek": "ecmPqecJstorDoab",
+      "tarih": "2023-08-08",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "B-1",
+      "baslik": "Düşme riskinin değerlendirilmesi",
+      "secenek": "tamMetin",
+      "tarih": "2022-10-14",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Yaşlı Sağlığı Kongresi 2022"
+      }
+    },
+    {
+      "id": "ornek-014",
+      "kod": "B-1",
+      "baslik": "Evde bakım planlaması",
+      "secenek": "davetli",
+      "tarih": "2022-10-14",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Yaşlı Sağlığı Kongresi 2022"
+      }
+    },
+    {
+      "id": "ornek-015",
+      "kod": "E-1",
+      "baslik": "Bakım evlerinde beslenme",
+      "secenek": "tamMetin",
+      "tarih": "2022-10-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Yaşlı Sağlığı Kongresi 2022"
+      }
+    },
+    {
+      "id": "ornek-016",
+      "kod": "F-1",
+      "baslik": "Hemşirelikte hasta eğitimi",
+      "secenek": "standart",
+      "tarih": "2019-05-02",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "F-1",
+      "baslik": "Hemşirelikte hasta eğitimi (gözden geçirilmiş)",
+      "secenek": "standart",
+      "tarih": "2023-05-02",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "yeniBaski": true
+      },
+      "eserKimligi": "ISBN 978-0-00-000000-2"
+    },
+    {
+      "id": "ornek-018",
+      "kod": "G-1",
+      "baslik": "Evde bakımda ilaç uyumu",
+      "secenek": "standart",
+      "tarih": "2023-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 3,
+      "baslicaEser": false,
+      "ozellikler": {
+        "atifYapanYayin": "Örnek derleme, 2023"
+      }
+    },
+    {
+      "id": "ornek-019",
+      "kod": "G-1",
+      "baslik": "Evde bakımda ilaç uyumu",
+      "secenek": "standart",
+      "tarih": "2023-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "atifYapanYayin": "örnek derleme 2023"
+      }
+    },
+    {
+      "id": "ornek-020",
+      "kod": "G-1",
+      "baslik": "Atıflar (toplu)",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 55,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-021",
+      "kod": "N-3",
+      "baslik": "Halk sağlığı etkinlikleri",
+      "secenek": "standart",
+      "tarih": "2024-05-12",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 6,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-022",
+      "kod": "O-1.1",
+      "baslik": "Dergi hakemlikleri",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 14,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-023",
+      "kod": "O-4",
+      "baslik": "Kongre düzenleme",
+      "secenek": "standart",
+      "tarih": "2023-09-28",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 2,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-024",
+      "kod": "O-10",
+      "baslik": "Çalıştay yürütücülüğü",
+      "secenek": "standart",
+      "tarih": "2024-03-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 2,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

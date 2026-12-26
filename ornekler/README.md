@@ -6,7 +6,7 @@ Siteyi hızlıca denemek için hazır, kurgusal hesap dosyaları. Hiçbiri gerç
 
 1. Siteyi açın (<https://localhost:8443>).
 2. Ana sayfada **Kayıtlı hesabı yükle (JSON)** düğmesine basın ve bu klasörden bir dosya seçin.
-3. Sihirbaz açılır; kadro, tarihler, beyanlar ve faaliyetler dolu gelir. **İleri** ile ilerleyin. Eksik koşul varken sonraki adım kilitlidir: **Sonuç** adımı yalnızca bütün koşulları sağlayan 01, 03 ve 08 numaralı dosyalarda açılır, diğerlerinde eksikler alt çubukta ve canlı özette görünür.
+3. Sihirbaz açılır; kadro, tarihler, beyanlar ve faaliyetler dolu gelir. **İleri** ile ilerleyin. Eksik koşul varken sonraki adım kilitlidir: aşağıdaki tabloda her dosyanın ulaştığı son adım yazar; takılan dosyalarda eksikler alt çubukta ve canlı özette görünür.
 
 Ana sayfadan yüklenen hesap ayrı bir başvuru olarak eklenir, mevcut başvurunuz korunur; sunucuya hiçbir şey gönderilmez. Sihirbazdaki **JSON yükle** ise açık olan başvurunun yerine geçer.
 
@@ -14,21 +14,22 @@ Ana sayfadan yüklenen hesap ayrı bir başvuru olarak eklenir, mevcut başvurun
 
 Puanlar kural setinin ilk haline (`db/init/02_kural_seti.sql`) göre hesaplanmıştır; admin panelinde değer değiştirdiyseniz sonuçlar farklı çıkar (aşağıdaki senaryolara bakın). Aşağıdaki değerler `test/ornekler.test.js` testiyle doğrulanır.
 
-| Dosya | Gösterdiği durum | Toplam puan | Sağlanan koşul |
-|---|---|---|---|
-| `01-docent-muhendislik-sartlari-sagliyor.json` | Doçent, Mühendislik: zengin bir faaliyet listesiyle (farklı kategorilerde makaleler, farklı yazar sayısı ve sırası, kitap, bildiri, proje, patent, atıf, tez danışmanlığı, hakemlik) tüm koşullar sağlanır | 847,1 | 10 / 10 |
-| `02-docent-eksik-kosullar.json` | Aynı kadro ve alan, daha az faaliyet: Ar-Ge projesi beyanı yok, tek başlıca eser, düşük yabancı dil puanı. 2. adımda kilitlenir | 323,1 | 4 / 10 (eksik: 7, 11a, 11c, 11g, 11h, 11i) |
-| `03-profesor-saglik.json` | Profesör, Mimarlık-Sosyal-Beşeri-İdari-Sağlık alanı: doçentlik sonrası başlıca eser, tez yönetimi beyanı, doçentlik sonrası çalışma yılı; yabancı dil TOEFL iBT 100, denk puanı 80 | 886,6 | 11 / 11 |
-| `04-dr-ogretim-uyesi.json` | Dr. Öğretim Üyesi, Mühendislik: yalnızca yabancı dil puanı (62, gereken 65) eksik | 293,1 | 9 / 10 (eksik: 9h) |
-| `05-tavan-ornegi.json` | Doçent, Mimarlık-Sosyal alanı: tavanlar işler. Atıflar (G) 180 yerine 130, aynı toplantıdaki 3. bildiri 0 (adet koşullarında da sayılmaz), yılda 4'ü aşan N-3 faaliyeti 0, O kategorisi 100'de kesilir. Ayrıca 1, 2, 3, 5, 12 ve 100 yazarlı makalelerle Ek-1 yazar çarpanları ve yeni baskı kitap çarpanı görülür | 611,35 | 7 / 10 (eksik: 7, 12a, 12h) |
-| `06-eski-surum-ve-gecersiz-kod.json` | Eski bir kural seti sürümüyle kaydedilmiş hesap ve kural setinde artık olmayan bir faaliyet kodu (`A-9z`): "farklı bir kural seti sürümüyle oluşturulmuş" uyarısı ve "Kural setinde artık bulunmayan 1 faaliyet var" bilgisi çıkar; o faaliyet hesaba katılmaz | 49 | 3 / 10 |
-| `07-bos-hesap.json` | Yalnızca kadro (Dr. Öğretim Üyesi) ve alan (Mühendislik) seçili; hiç faaliyet yok | 0 | 0 / 10 |
-| `08-dr-ogretim-uyesi-yeniden-atama.json` | Yeniden atama (Madde 8): son atama tarihinden önceki makale sayılmaz, atıf puanı 12 yerine 5 ile sınırlanır; 4 yıllık süre için 100 puan gerekir | 164,25 | 1 / 1 |
-| `09-beyan-tabanli-kurallar.json` | Doçent, Mühendislik: beyana dayalı kurallar. Aynı makale farklı yazımla ikinci kez girilmiş ve bir bildiri sonra makale olarak yayımlanmış (ikinciler "Hesaba katılmayan faaliyetler" altında, 0 puan); aynı esere aynı yayından gelen atıf iki kayıtta (biri sayılır) ve 3 atıflı tek yayın (1 atıf sayılır); BKCI / Scopus beyanlı C-2 bölümü 11b'de sayılır, ECM beyanlı bölüm (BKCI, Scopus) koşullarında sayılmaz; tescilli tek isimli patent başlıca eser olarak işaretli | 459,5 | 8 / 10 (eksik: 11c, 11h) |
+| Dosya | Gösterdiği durum | Toplam puan | Sağlanan koşul | Ulaşılan son adım |
+|---|---|---|---|---|
+| `01-docent-muhendislik-tam.json` | Doçent, Mühendislik: bütün koşullar sağlanır. Teknik üniversitede 9 ay post-doktora, YDS, iki tek yazarlı başlıca eser | 667,5 | 10 / 10 | 4. Sonuç |
+| `02-docent-sosyal-toefl.json` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. Açıklamalı sanayi işbirliği beyanı, TOEFL iBT 94 (denk puanı 75) ve belgede yazan geçerlilik tarihi | 660 | 10 / 10 | 4. Sonuç |
+| `03-profesor-muhendislik-tam.json` | Profesör, Mühendislik: bütün koşullar sağlanır. Süren AB projesinde araştırmacı, YÖKDİL, biri doçentlik sonrası üç başlıca eser | 1033,5 | 10 / 10 | 4. Sonuç |
+| `04-profesor-docentlik-sonrasi-eser-eksik.json` | 03 ile aynı hesap; yalnızca üçüncü başlıca eser doçentlikten önce. Canlı özette tarih analizi görünür | 1033,5 | 9 / 10 (eksik: 13a) | 3. Faaliyetler |
+| `05-dr-ogretim-uyesi-tam.json` | Dr. Öğretim Üyesi, Mühendislik: bütün koşullar sağlanır. Biri doktora, biri yüksek lisans tezinden iki faaliyet; BAP Öncelikli Alan projesi; Goethe C1 (denk puanı 75) | 280,5 | 10 / 10 | 4. Sonuç |
+| `06-dr-ogretim-uyesi-doktora-tezi-eksik.json` | 05 ile aynı hesap; tezden üretilen iki faaliyet de yüksek lisans tezinden | 280,5 | 9 / 10 (eksik: 9d) | 3. Faaliyetler |
+| `07-ikinci-adimda-kilitli.json` | Doçent, Mühendislik: 4 aylık post-doktora ve süresi dolmuş KPDS yüzünden Faaliyetler adımına geçilemez | 105 | 2 / 10 | 2. Tarihler ve beyanlar |
+| `08-yeniden-atama.json` | Yeniden atama (Madde 8), 3 yıl için 75 puan. Son atamadan önceki makale sayılmaz; ders ve atıf puanı 5'er ile sınırlanır | 115 | 1 / 1 | 4. Sonuç |
+| `09-tavanlar-ve-mukerrer-kayitlar.json` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. İki kez girilen makale, sonradan makale olan bildiri ve aynı yayından gelen atıf tek sayılır; toplantı, atıf, N-3, hakemlik ve O tavanları işler; yeni baskı kitap ve tek isimli patent | 793 | 10 / 10 | 4. Sonuç |
+| `10-eski-surum-ve-gecersiz-kod.json` | Eski kural seti sürümüyle kaydedilmiş hesap ve artık olmayan bir faaliyet kodu (`A-9z`): sürüm uyarısı ve "Kural setinde artık bulunmayan 1 faaliyet var" bilgisi | 79 | 4 / 10 | 3. Faaliyetler |
 
 Yabancı dil sınavları 2024-2025 tarihlidir ve 5 yıl geçerlidir; dosyalar sınav tarihinden 5 yıl sonra açılırsa dil koşulu eksik görünür.
 
-Sağlanan koşul sayısı sonuç ekranındaki "x / y koşul sağlandı" ifadesidir. 06 dışındaki dosyalarda güncel sürüm damgası bulunur; yüklerken sürüm uyarısı çıkmaz. 06 dışındaki dosyalar da admin panelinde bir kural değiştirildikten sonra (sürüm damgası değişeceği için) uyarı gösterir.
+Sağlanan koşul sayısı sonuç ekranındaki "x / y koşul sağlandı" ifadesidir. 10 dışındaki dosyalarda güncel sürüm damgası bulunur; yeni kurulumda yüklerken sürüm uyarısı çıkmaz (geçiş betiğiyle güncellenen kurulumda damga farklı olduğu için çıkar). Bu dosyalar da admin panelinde bir kural değiştirildikten sonra (sürüm damgası değişeceği için) uyarı gösterir.
 
 ## Yönetici test hesabı
 
@@ -43,8 +44,8 @@ Bu değerler yalnızca `.env.example` varsayılanlarını kopyalayarak kurulumda
 
 ## Admin panelinde denenebilecek senaryolar
 
-1. **Puan değiştirip sonucun değişmesini görme:** `01` dosyasını yükleyip sonucu not edin (847,1; 10 / 10). Admin panelinde **Puanlar** sayfasından bir türün puanını değiştirin (örneğin A-1a Q1: 60 puanı 30 yapın). Siteye dönüp `01` dosyasını yeniden yükleyin; toplam puan düşer, 11c gibi eşiklere yakın koşullar eksik kalabilir ve kural seti sürümü değiştiği için eski kayıtlarda sürüm uyarısı görünür.
-2. **Tavan ve koşul eşiklerini değiştirme:** **Tavanlar** ve **Koşullar** sayfalarında değer değiştirip `05` ya da `02` dosyasıyla farkı izleyin.
+1. **Puan değiştirip sonucun değişmesini görme:** `01` dosyasını yükleyip sonucu not edin (667,5; 10 / 10). Admin panelinde **Puanlar** sayfasından bir türün puanını değiştirin (örneğin A-1a Q1: 60 puanı 30 yapın). Siteye dönüp `01` dosyasını yeniden yükleyin; toplam puan düşer, eşiğe yakın koşullar eksik kalıp **Sonuç** adımını kilitler ve kural seti sürümü değiştiği için eski kayıtlarda sürüm uyarısı görünür.
+2. **Tavan ve koşul eşiklerini değiştirme:** **Tavanlar** ve **Koşullar** sayfalarında değer değiştirip `09` ya da `02` dosyasıyla farkı izleyin.
 3. **Yeni yönetici ekleme:** **Adminler** sayfasından yeni bir hesap ekleyin (şifre 12-200 karakter, harf ve rakam içermeli, e-postayla aynı olmamalı); çıkış yapıp yeni hesapla giriş deneyin.
 4. **Şifre değiştirme:** **Hesabım** sayfasından şifrenizi değiştirin; çıkış yapıp yeni şifreyle girin.
 

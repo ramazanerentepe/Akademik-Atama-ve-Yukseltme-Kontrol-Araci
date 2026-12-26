@@ -1,0 +1,88 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "aday": {
+    "kadro": "DR_OGR_YENIDEN",
+    "temelAlan": "MIM_SOS_SAG",
+    "doktoraTarihi": "2019-01-18",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "2023-02-20",
+    "beyanlar": {
+      "ATAMA_YIL": 3
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1b",
+      "baslik": "Göç ve kentsel aidiyet",
+      "secenek": "standart",
+      "tarih": "2022-08-12",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-3a",
+      "baslik": "Yerel basında çevre haberleri",
+      "secenek": "standart",
+      "tarih": "2023-10-03",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "D-1",
+      "baslik": "Gençlerin sosyal medya kullanımı",
+      "secenek": "standart",
+      "tarih": "2024-06-07",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "F-1",
+      "baslik": "Araştırma yöntemlerine giriş",
+      "secenek": "standart",
+      "tarih": "2025-03-14",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "H-1",
+      "baslik": "Verilen dersler",
+      "secenek": "standart",
+      "tarih": "2025-01-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 8,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "G-1",
+      "baslik": "Atıflar",
+      "secenek": "standart",
+      "tarih": "2025-06-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 6,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MIM_SOS_SAG",
+    "doktoraTarihi": "2016-06-24",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "SANAYI_ISBIRLIGI": true,
+      "SANAYI_ISBIRLIGI_ACIKLAMA": "Belediyenin imar müdürlüğünden bir uzmanla ortak yazılan A-1b makalesi.",
+      "DERS_VEYA_TEZ": true,
+      "DERS_VEYA_TEZ_ACIKLAMA": "2023 güzünden beri iki lisans, bir yüksek lisans dersi veriyorum.",
+      "DIL_SINAVI": "TOEFL_IBT",
+      "DIL_SINAV_TARIHI": "2025-11-15",
+      "DIL_PUANI": 94,
+      "DIL_GECERLILIK_SONU": "2027-11-15"
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Kentsel dönüşümde katılım düzeyleri",
+      "secenek": "Q1",
+      "tarih": "2018-03-09",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "M-1",
+      "baslik": "Kıyı parkı yarışması, birincilik",
+      "secenek": "uluslararasi",
+      "tarih": "2021-05-21",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1b",
+      "baslik": "Mahalle ölçeğinde yürünebilirlik",
+      "secenek": "standart",
+      "tarih": "2019-07-30",
+      "yazarSayisi": 3,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-1a",
+      "baslik": "Yaşlı dostu kamusal mekânlar",
+      "secenek": "yuzde10",
+      "tarih": "2020-10-12",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-2b",
+      "baslik": "Müze ziyaretçilerinin mekân algısı",
+      "secenek": "standart",
+      "tarih": "2021-12-03",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-3a",
+      "baslik": "Tarihî çarşıların mekânsal sürekliliği",
+      "secenek": "standart",
+      "tarih": "2022-02-14",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "C-1",
+      "baslik": "Anadolu kentlerinde konut kültürü",
+      "secenek": "bkciScopus",
+      "tarih": "2023-04-28",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-008",
+      "kod": "B-1",
+      "baslik": "Kampüs planlamasında yeşil altyapı",
+      "secenek": "tamMetin",
+      "tarih": "2019-10-04",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Kent ve Mimarlık Konferansı 2019"
+      }
+    },
+    {
+      "id": "ornek-009",
+      "kod": "D-1",
+      "baslik": "Kırsal yerleşmelerde doku değişimi",
+      "secenek": "standart",
+      "tarih": "2017-12-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "D-1",
+      "baslik": "Han yapılarında işlev dönüşümü",
+      "secenek": "standart",
+      "tarih": "2020-06-16",
+      "yazarSayisi": 2,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "D-3",
+      "baslik": "Okul bahçelerinin kullanımı",
+      "secenek": "standart",
+      "tarih": "2021-09-23",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-012",
+      "kod": "F-1",
+      "baslik": "Mimari proje okuma rehberi",
+      "secenek": "standart",
+      "tarih": "2022-11-11",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "G-1",
+      "baslik": "Atıflar (SCI-E, SSCI, AHCI)",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 25,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-014",
+      "kod": "K-4",
+      "baslik": "Yerel yönetimler için tasarım rehberi",
+      "secenek": null,
+      "tarih": "2022-08-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-015",
+      "kod": "M-5",
+      "baslik": "Satın alma ödülü alan meydan projesi",
+      "secenek": "uluslararasi",
+      "tarih": "2020-03-13",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-016",
+      "kod": "N-2",
+      "baslik": "Koruma kurulu görevi",
+      "secenek": "standart",
+      "tarih": "2023-02-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "O-4",
+      "baslik": "Uluslararası çalıştay düzenleme",
+      "secenek": "standart",
+      "tarih": "2022-06-24",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-018",
+      "kod": "M-4",
+      "baslik": "Karma sergiye kabul edilen çalışma",
+      "secenek": "uluslararasi",
+      "tarih": "2023-05-06",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-019",
+      "kod": "O-5",
+      "baslik": "Uluslararası konferansta düzenleme kurulu üyeliği",
+      "secenek": "kurulUyesi",
+      "tarih": "2023-10-20",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Kent ve Mimarlık Konferansı 2023"
+      }
+    },
+    {
+      "id": "ornek-020",
+      "kod": "O-1.1",
+      "baslik": "Dergi hakemlikleri",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 9,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

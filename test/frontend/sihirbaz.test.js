@@ -228,7 +228,7 @@ describe('Hesap sihirbazı', () => {
   });
 
   it('son adımda İleri pasiftir ve neden yazmaz', async () => {
-    kayitYaz({ ...ornekKayit('01-docent-muhendislik-sartlari-sagliyor'), kuralSetiGuncellenme: kuralSetiJson.guncellenmeTarihi });
+    kayitYaz({ ...ornekKayit('01-docent-muhendislik-tam'), kuralSetiGuncellenme: kuralSetiJson.guncellenmeTarihi });
     await ac();
     ileri().click();
     ileri().click();

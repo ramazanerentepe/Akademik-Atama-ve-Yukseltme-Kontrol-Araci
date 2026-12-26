@@ -1,0 +1,237 @@
+{
+  "surum": 1,
+  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "aday": {
+    "kadro": "DOCENT",
+    "temelAlan": "MUH",
+    "doktoraTarihi": "2017-02-10",
+    "docentlikTarihi": "",
+    "sonAtamaTarihi": "",
+    "beyanlar": {
+      "POSTDOK_AY": 9,
+      "POSTDOK_UNIVERSITE_TURU": "teknik",
+      "POSTDOK_UNIVERSITE": "Örnek Teknik Üniversitesi",
+      "DERS_VEYA_TEZ": true,
+      "DERS_VEYA_TEZ_ACIKLAMA": "2023 güzünden beri iki lisans, bir yüksek lisans dersi veriyorum.",
+      "DIL_SINAVI": "YDS",
+      "DIL_SINAV_TARIHI": "2025-04-06",
+      "DIL_PUANI": 76.25
+    }
+  },
+  "faaliyetler": [
+    {
+      "id": "ornek-001",
+      "kod": "A-1a",
+      "baslik": "Betonarme çerçevelerde hasar tespiti için titreşim analizi",
+      "secenek": "yuzde10",
+      "tarih": "2019-05-14",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-002",
+      "kod": "A-1a",
+      "baslik": "Zemin yapı etkileşiminin sayısal modellenmesi",
+      "secenek": "Q1",
+      "tarih": "2020-09-02",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": true,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-003",
+      "kod": "A-1a",
+      "baslik": "Sismik yalıtım birimlerinin yaşlanma davranışı",
+      "secenek": "yuzde10",
+      "tarih": "2021-11-20",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-004",
+      "kod": "A-1a",
+      "baslik": "Köprü ayaklarında oyulma riski",
+      "secenek": "Q1",
+      "tarih": "2022-06-08",
+      "yazarSayisi": 3,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-005",
+      "kod": "A-1b",
+      "baslik": "Çelik birleşimlerde yorulma ömrü",
+      "secenek": "standart",
+      "tarih": "2023-03-17",
+      "yazarSayisi": 2,
+      "yazarSirasi": 2,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-006",
+      "kod": "A-2a",
+      "baslik": "Yığma yapıların güçlendirilmesinde lifli harçlar",
+      "secenek": "standart",
+      "tarih": "2018-10-01",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-007",
+      "kod": "B-1",
+      "baslik": "Uçucu küllü betonun erken dayanımı",
+      "secenek": "tamMetin",
+      "tarih": "2019-09-12",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Uluslararası Yapı Kongresi 2019"
+      }
+    },
+    {
+      "id": "ornek-008",
+      "kod": "B-1",
+      "baslik": "Prefabrik birleşimlerde enerji sönümü",
+      "secenek": "davetli",
+      "tarih": "2022-05-19",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "toplanti": "Deprem Mühendisliği Sempozyumu 2022"
+      }
+    },
+    {
+      "id": "ornek-009",
+      "kod": "D-1",
+      "baslik": "Konya havzasında zemin büyütmesi",
+      "secenek": "standart",
+      "tarih": "2018-04-11",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-010",
+      "kod": "D-1",
+      "baslik": "Eski yapı stokunun hızlı değerlendirilmesi",
+      "secenek": "standart",
+      "tarih": "2021-02-25",
+      "yazarSayisi": 2,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-011",
+      "kod": "F-2",
+      "baslik": "Yapı sağlığı izleme bölümü",
+      "secenek": "standart",
+      "tarih": "2020-12-15",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-012",
+      "kod": "G-1",
+      "baslik": "Web of Science atıfları",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 28,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-013",
+      "kod": "H-2",
+      "baslik": "Yüksek lisans tez savunması",
+      "secenek": "yuksekLisans",
+      "tarih": "2024-01-18",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "juriUyesi1": "Deniz Örnek",
+        "juriUyesi2": "Umut Deneme",
+        "juriUyesi3": "Ekin Kurgu"
+      }
+    },
+    {
+      "id": "ornek-014",
+      "kod": "I-1",
+      "baslik": "Tamamlanan yüksek lisans tezi: ısı yalıtımlı duvarlar",
+      "secenek": "turkce",
+      "tarih": "2023-07-05",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-015",
+      "kod": "K-3",
+      "baslik": "Köprülerin uzaktan izlenmesi (TÜBİTAK)",
+      "secenek": null,
+      "tarih": "2023-10-30",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 1,
+      "baslicaEser": false,
+      "ozellikler": {
+        "rol": "yurutucu"
+      }
+    },
+    {
+      "id": "ornek-016",
+      "kod": "O-1.1",
+      "baslik": "Q1 ve Q2 dergilerde hakemlik (2023)",
+      "secenek": "standart",
+      "tarih": "2023-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 8,
+      "baslicaEser": false,
+      "ozellikler": {}
+    },
+    {
+      "id": "ornek-017",
+      "kod": "O-1.1",
+      "baslik": "Q1 ve Q2 dergilerde hakemlik (2024)",
+      "secenek": "standart",
+      "tarih": "2024-12-31",
+      "yazarSayisi": 1,
+      "yazarSirasi": 1,
+      "miktar": 6,
+      "baslicaEser": false,
+      "ozellikler": {}
+    }
+  ]
+}

@@ -3,7 +3,9 @@
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 // Eksik koşulda sonraki adım kilidi ve beyan ayrıntılarının formdaki davranışı.
 import { describe, expect, it } from 'vitest';
-import { baslat } from '../../frontend/js/sayfalar/hesapla.js';
+import { raporHesapla } from '../../frontend/js/hesap/hesap.js';
+import { KuralSeti } from '../../frontend/js/hesaplama/index.js';
+import { ADIMLAR, baslat, ulasilabilirSonAdim } from '../../frontend/js/sayfalar/hesapla.js';
 import { formAlanlari } from '../../frontend/js/hesap/formAlanlari.js';
 import {
   alan, alanVarMi, fetchKur, kayitOku, kayitYaz, kuralSeti, ornekKayit, sayfaYukle, TAM_BEYANLAR, turBul, yaz,
@@ -49,9 +51,28 @@ describe('adım kilidi', () => {
   });
 
   it('bütün koşullar sağlanınca Sonuç açılır', async () => {
-    await ac(ornekKayit('01-docent-muhendislik-sartlari-sagliyor'));
+    await ac(ornekKayit('01-docent-muhendislik-tam'));
     for (let i = 0; i < 3; i++) ileri().click();
     expect(etkinAdim()).toBe('Sonuç');
+  });
+});
+
+describe('örnek dosyaların ulaştığı son adım (ornekler/README.md)', () => {
+  const ks = KuralSeti.jsondanOlustur(kuralSeti);
+  it.each([
+    ['01-docent-muhendislik-tam', 'Sonuç'],
+    ['02-docent-sosyal-toefl', 'Sonuç'],
+    ['03-profesor-muhendislik-tam', 'Sonuç'],
+    ['04-profesor-docentlik-sonrasi-eser-eksik', 'Faaliyetler'],
+    ['05-dr-ogretim-uyesi-tam', 'Sonuç'],
+    ['06-dr-ogretim-uyesi-doktora-tezi-eksik', 'Faaliyetler'],
+    ['07-ikinci-adimda-kilitli', 'Tarihler ve beyanlar'],
+    ['08-yeniden-atama', 'Sonuç'],
+    ['09-tavanlar-ve-mukerrer-kayitlar', 'Sonuç'],
+    ['10-eski-surum-ve-gecersiz-kod', 'Faaliyetler'],
+  ])('%s → %s', (ad, adim) => {
+    const kayit = ornekKayit(ad);
+    expect(ADIMLAR[ulasilabilirSonAdim(kayit.aday, raporHesapla(ks, kayit).rapor)]).toBe(adim);
   });
 });
 

@@ -135,19 +135,20 @@ Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Varsayılan y�
 
 ## Test verileri
 
-[ornekler/](ornekler/) klasöründe dokuz kurgusal örnek hesap dosyası vardır: ana sayfada **Kayıtlı hesabı yükle (JSON)** ile bir dosya seçince hesap dolu gelir.
+[ornekler/](ornekler/) klasöründe on kurgusal örnek hesap dosyası vardır: ana sayfada **Kayıtlı hesabı yükle (JSON)** ile bir dosya seçince hesap dolu gelir.
 
 | Dosya | Gösterdiği durum |
 |---|---|
-| `01` | Doçent, Mühendislik: zengin faaliyet listesiyle tüm koşullar sağlanır |
-| `02` | Aynı kadro ve alan, eksik koşullar |
-| `03` | Profesör, Mimarlık-Sosyal-Beşeri-İdari-Sağlık alanı |
-| `04` | Dr. Öğretim Üyesi: yalnızca yabancı dil eksik |
-| `05` | Tavanların işleyişi ve Ek-1 yazar çarpanları |
-| `06` | Eski kural seti sürümü ve geçersiz faaliyet kodu uyarıları |
-| `07` | Boş hesap (yalnızca kadro ve alan) |
+| `01` | Doçent, Mühendislik: bütün koşullar sağlanır (post-doktora, YDS) |
+| `02` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır (TOEFL denkliği) |
+| `03` | Profesör, Mühendislik: bütün koşullar sağlanır (YÖKDİL, Ar-Ge projesi) |
+| `04` | Profesör: başlıca eserlerin hiçbiri doçentlikten sonra değil |
+| `05` | Dr. Öğretim Üyesi: bütün koşullar sağlanır (tezden üretilen faaliyetler, Goethe) |
+| `06` | Dr. Öğretim Üyesi: doktora tezinden üretilmiş faaliyet yok |
+| `07` | 2. adımda kilit: kısa post-doktora ve süresi dolmuş KPDS |
 | `08` | Dr. Öğretim Üyesi yeniden atama (Madde 8) |
-| `09` | Beyana dayalı kurallar: mükerrer eser, aynı yayındaki atıflar, C-2 dizin beyanı, tek isimli patent |
+| `09` | Tavanlar ve mükerrer kayıtlar |
+| `10` | Eski kural seti sürümü ve geçersiz faaliyet kodu uyarıları |
 
 Her dosyanın beklenen toplam puanı ve sağlanan koşul sayısı, yönetici test hesabı ve panelde denenebilecek senaryolar [ornekler/README.md](ornekler/README.md) dosyasındadır; bu değerler `test/ornekler.test.js` ile doğrulanır.
 
