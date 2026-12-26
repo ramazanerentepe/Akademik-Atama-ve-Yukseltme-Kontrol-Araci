@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { KuralSeti } from '../../frontend/js/hesaplama/index.js';
 import { raporHesapla } from '../../frontend/js/hesap/hesap.js';
 import { baslangicDurumu } from '../../frontend/js/kayit.js';
-import { baslat, eksikAlanlar, ulasilabilirSonAdim } from '../../frontend/js/sayfalar/hesapla.js';
+import { adimEksikleri, eksikAdlari } from '../../frontend/js/hesap/eksikler.js';
+import { baslat, ulasilabilirSonAdim } from '../../frontend/js/sayfalar/hesapla.js';
 import {
   acikPencere, alan, alanVarMi, bekleyene, dosyaSec, dugme, dugmeVarMi, erisilebilirAciklama, fetchKur, kayitOku,
   kayitYaz, kuralSeti as kuralSetiJson, metinBul, ornekKayit, sayfaYukle, TAM_BEYANLAR, yaz,
@@ -80,7 +81,7 @@ describe('Hesap sihirbazı', () => {
     expect(neden()).toBe('');
     expect(ileri().hasAttribute('aria-describedby')).toBe(false);
     ileri().click();
-    expect(neden()).toMatch(/^Devam etmek için gerekli: Doktora tarihi · Sağlanması gereken koşullar: Madde 7, /);
+    expect(neden()).toMatch(/^Eksik: Doktora tarihi, Madde 7, /);
   });
 
   it('kart seçimi aria-pressed ile yansır; seçim değişince eskisi bırakılır', async () => {
@@ -101,7 +102,7 @@ describe('Hesap sihirbazı', () => {
     dugme('Profesör').click();
     dugme('Mühendislik').click();
     ileri().click();
-    expect(neden()).toMatch(/^Devam etmek için gerekli: Doktora tarihi, Doçentlik tarihi · Sağlanması gereken koşullar: Madde 7, /);
+    expect(neden()).toMatch(/^Eksik: Doktora tarihi, Doçentlik tarihi, Madde 7, /);
   });
 
   it('beyanda kısa etiket ve birim görünür, tam koşul metni ipucundadır; onaylar anahtardır', async () => {
@@ -150,7 +151,7 @@ describe('Hesap sihirbazı', () => {
     expect(etkinAdim()).toBe('Kadro ve alan');
   });
 
-  it('doçent + MUH: 2. adımda dil sınavı var, doçentlik/son atama yok; doktora tarihi olmadan ilerlenmez', async () => {
+  it('doçent + MUH: 2. adımda dil sınavı var, doçentlik/son atama yok; doktora tarihi eksik sayılır', async () => {
     await ac();
     dugme('Doçent').click();
     dugme('Mühendislik').click();
@@ -158,7 +159,7 @@ describe('Hesap sihirbazı', () => {
     expect(alanVarMi('Sınav')).toBe(true);
     expect(alanVarMi(/Doçentlik tarihi/)).toBe(false);
     expect(alanVarMi(/Son atama tarihi/)).toBe(false);
-    expect(ileri().disabled).toBe(true);
+    expect(neden()).toContain('Doktora tarihi');
     yaz(alan(/Doktora tarihi/), '2015-06-01');
     expect(neden()).not.toContain('Doktora tarihi');
   });
@@ -189,11 +190,11 @@ describe('Hesap sihirbazı', () => {
     const esik = veriEsik();
     expect(metinBul(`Her yıllık atama süresi için ${esik} puan aranır`).length).toBe(1);
     expect(erisilebilirAciklama(dugme('Son atamadan bu yana süre: açıklama'))).toMatch(new RegExp(`en az ${esik} puan aranır`));
-    expect(ileri().disabled).toBe(true);
+    expect(neden()).toContain('Son atama tarihi');
     yaz(son, '2022-09-01');
-    expect(neden()).toBe('Sağlanması gereken koşullar: Son atamadan bu yana süre (Madde 8)');
+    expect(neden()).toBe('Eksik: Son atamadan bu yana süre (Madde 8)');
     yaz(alan('Son atamadan bu yana süre'), '4');
-    expect(ileri().disabled).toBe(true); // açıklama zorunlu
+    expect(neden()).not.toBe(''); // açıklama zorunlu
     yaz(alan('Açıklama'), '2022’den beri');
     expect(neden()).toBe('');
     expect(ileri().disabled).toBe(false);
@@ -349,13 +350,16 @@ describe('JSON yükle (sihirbaz)', () => {
 });
 
 describe('Adım kuralları', () => {
-  it('eksikAlanlar ve ulasilabilirSonAdim', () => {
-    const aday = { ...baslangicDurumu().aday };
-    expect(eksikAlanlar(0, aday)).toEqual(['Kadro', 'Temel alan']);
-    expect(ulasilabilirSonAdim(aday)).toBe(0);
-    expect(ulasilabilirSonAdim({ ...aday, kadro: 'DOCENT', temelAlan: 'MUH' })).toBe(1);
-    expect(ulasilabilirSonAdim({ ...aday, kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2015-01-01' })).toBe(3);
-    expect(eksikAlanlar(1, { ...aday, kadro: 'DR_OGR_YENIDEN', doktoraTarihi: '2015-01-01' })).toEqual(['Son atama tarihi']);
+  it('adimEksikleri ve ulasilabilirSonAdim: kadro ve alan zorunlu, diğer adımlar onayla geçilir', () => {
+    const { aday } = baslangicDurumu();
+    const adlar = (adim, ek) => eksikAdlari(adimEksikleri(adim, { aday: { ...aday, ...ek } }));
+    expect(adlar(0, {})).toEqual(['Kadro', 'Temel alan']);
+    expect(ulasilabilirSonAdim({ aday }, new Set([0, 1, 2]))).toBe(0);
+    const secili = { ...aday, kadro: 'DOCENT', temelAlan: 'MUH' };
+    expect(ulasilabilirSonAdim({ aday: secili })).toBe(1);
+    expect(ulasilabilirSonAdim({ aday: secili }, new Set([1]))).toBe(3);
+    expect(ulasilabilirSonAdim({ aday: { ...secili, doktoraTarihi: '2015-01-01' } })).toBe(3);
+    expect(adlar(1, { kadro: 'DR_OGR_YENIDEN', doktoraTarihi: '2015-01-01' })).toEqual(['Son atama tarihi']);
   });
 });
 

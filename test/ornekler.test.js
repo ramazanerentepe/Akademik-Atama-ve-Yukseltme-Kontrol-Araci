@@ -30,7 +30,7 @@ const BEKLENEN = {
   '04-profesor-docentlik-sonrasi-eser-eksik.json': { kadro: 'PROFESOR', alan: 'MUH', toplam: 1033.5, saglanan: 9, kosul: 10, eksik: ['13a'], faaliyet: 18 },
   '05-dr-ogretim-uyesi-tam.json': { kadro: 'DR_OGR_UYESI', alan: 'MUH', toplam: 280.5, saglanan: 10, kosul: 10, eksik: [], faaliyet: 10 },
   '06-dr-ogretim-uyesi-doktora-tezi-eksik.json': { kadro: 'DR_OGR_UYESI', alan: 'MUH', toplam: 280.5, saglanan: 9, kosul: 10, eksik: ['9d'], faaliyet: 10 },
-  '07-ikinci-adimda-kilitli.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 105, saglanan: 2, kosul: 10, eksik: ['7', '11a', '11b', '11c', '11d', '11g', '11h', '11i'], faaliyet: 2 },
+  '07-ikinci-adimda-eksik.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 105, saglanan: 2, kosul: 10, eksik: ['7', '11a', '11b', '11c', '11d', '11g', '11h', '11i'], faaliyet: 2 },
   '08-yeniden-atama.json': { kadro: 'DR_OGR_YENIDEN', alan: 'MIM_SOS_SAG', toplam: 115, saglanan: 1, kosul: 1, eksik: [], faaliyet: 6 },
   '09-tavanlar-ve-mukerrer-kayitlar.json': { kadro: 'DOCENT', alan: 'MIM_SOS_SAG', toplam: 793, saglanan: 10, kosul: 10, eksik: [], faaliyet: 24 },
   '10-eski-surum-ve-gecersiz-kod.json': { kadro: 'DOCENT', alan: 'MUH', toplam: 79, saglanan: 4, kosul: 10, eksik: ['11a', '11c', '11d', '11e', '11g', '11h'], faaliyet: 3 },
@@ -144,7 +144,7 @@ describe('örnek hesap dosyaları', () => {
   });
 
   it('07: post-doktora 6 aydan kısa, KPDS süresi dolmuş', () => {
-    const ad = '07-ikinci-adimda-kilitli.json';
+    const ad = '07-ikinci-adimda-eksik.json';
     expect(kosulBul(ad, '7').altSonuclar.find((a) => a.maddeNo === '7.2')).toMatchObject({ mevcut: 4, gerekli: 6, saglandi: false });
     expect(kosulBul(ad, '11i').detay.dilSinavi).toMatchObject({ durum: 'SURESI_DOLMUS', karsilik: 88 });
   });

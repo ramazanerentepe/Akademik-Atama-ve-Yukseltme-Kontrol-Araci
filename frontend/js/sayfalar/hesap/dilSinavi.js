@@ -140,7 +140,7 @@ export function dilSinaviAlani(alan, sinavlar, beyanlar, onDegis) {
   durumuYaz();
   return el(
     'fieldset',
-    { sinif: 'beyan-grubu' },
+    { sinif: 'beyan-grubu', veri: { hedef: 'beyan-DIL_PUANI' } },
     el('legend', { sinif: 'beyan-grubu__baslik', metin: alan.etiket }),
     el(
       'p',

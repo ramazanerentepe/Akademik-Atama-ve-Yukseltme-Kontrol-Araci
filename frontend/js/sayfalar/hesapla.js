@@ -6,18 +6,17 @@ import { kuralSetiDeposuOlustur } from '../api.js';
 import { basvuruCubuguBagla } from '../bilesenler/basvuruCubugu.js';
 import { altCubukYuksekliginiIzle } from '../bilesenler/altCubuk.js';
 import { adimGostergesiBagla } from '../bilesenler/adimGostergesi.js';
+import { eksikUyarisiBagla } from '../bilesenler/eksikUyarisi.js';
 import { kabuguBagla } from '../bilesenler/kabuk.js';
 import { menuBagla } from '../bilesenler/menu.js';
 import { pencereAc, pencereKapat } from '../bilesenler/pencere.js';
 import { uyariKutusu } from '../bilesenler/uyari.js';
-import { beyanBilgisi } from '../hesap/etiketler.js';
+import { adimEksikleri, eksikAdlari } from '../hesap/eksikler.js';
 import { raporHesapla } from '../hesap/hesap.js';
-import { faaliyetTarihSiniri } from '../hesap/formAlanlari.js';
-import { adayTarihSiniri, tarihHatasi } from '../hesap/tarihSinirlari.js';
 import { jsonIndir, jsonYukle, UYARI_ANAHTARI } from '../jsonDosya.js';
 import { kayitDeposuOlustur, kayitSenkronla, SURUM_UYARISI } from '../kayit.js';
 import { profilDeposuOlustur } from '../profiller.js';
-import { oturumDeposu } from '../yardimcilar.js';
+import { el, oturumDeposu } from '../yardimcilar.js';
 import { faaliyetlerAdimi } from './hesap/faaliyetler.js';
 import { kadroAlanAdimi } from './hesap/kadroAlan.js';
 import { sonucAdimi } from './hesap/sonuc.js';
@@ -26,86 +25,23 @@ import { tarihBeyanAdimi } from './hesap/tarihBeyan.js';
 export const ADIMLAR = ['Kadro ve alan', 'Tarihler ve beyanlar', 'Faaliyetler', 'Sonuç'];
 
 /**
- * Adımda ilerlemek için eksik olan alanların adları. Sınır dışındaki tarih (dosyadan gelmiş ya da doktora tarihi
- * sonradan değişmiş olabilir) eksik sayılır.
- * @param {number} adim
- * @param {any} aday
- * @param {any[]} [faaliyetler]
- * @param {any[]} [turler] kural setindeki faaliyet türleri
+ * Gidilebilecek son adım: eksiği olup "eksik olarak devam et" denmemiş ilk adım; yoksa son adım. Kadro ve
+ * temel alan eksikken ilerlenemez (hangi koşulların aranacağı bunlara bağlıdır).
+ * @param {import('../hesap/eksikler.js').EksikGirdisi} girdi
+ * @param {Set<number>} [onaylanan] eksik geçilmesi onaylanan adımlar
  */
-export function eksikAlanlar(adim, aday, faaliyetler = [], turler = []) {
-  /** @param {'doktoraTarihi'|'docentlikTarihi'|'sonAtamaTarihi'} alan @param {string} ad */
-  const tarihEkle = (alan, ad) => {
-    if (!aday[alan]) eksik.push(ad);
-    else if (tarihHatasi(aday[alan], adayTarihSiniri(alan, aday))) eksik.push(`${ad} (geçersiz)`);
-  };
-  /** @type {string[]} */
-  const eksik = [];
-  if (adim === 0) {
-    if (!aday.kadro) eksik.push('Kadro');
-    if (!aday.temelAlan) eksik.push('Temel alan');
-  } else if (adim === 1) {
-    tarihEkle('doktoraTarihi', 'Doktora tarihi');
-    if (aday.kadro === 'PROFESOR') tarihEkle('docentlikTarihi', 'Doçentlik tarihi');
-    if (aday.kadro === 'DR_OGR_YENIDEN') tarihEkle('sonAtamaTarihi', 'Son atama tarihi');
-  } else if (adim === 2) {
-    const tur = new Map(turler.map((t) => [t.kod, t]));
-    const sayi = faaliyetler.filter((f) => tarihHatasi(f.tarih, faaliyetTarihSiniri(tur.get(f.kod), aday))).length;
-    if (sayi > 0) eksik.push(`tarihi geçersiz ${sayi} faaliyeti düzeltmek`);
-  }
-  return eksik;
-}
-
-/**
- * Yalnız 2. adımdaki beyanlarla sağlanabilen koşul mu? (beyan koşulu, bütün seçenekleri beyan olan koşul
- * ya da atama yılı beyanı / açıklaması girilmemiş koşul)
- * @param {any} sonuc
- * @returns {boolean}
- */
-function beyanKosuluMu(sonuc) {
-  if (sonuc.detay?.beyanKodu || sonuc.detay?.esikCarpaniEksik || sonuc.detay?.detayEksikleri?.length > 0) return true;
-  const altlar = sonuc.altSonuclar ?? [];
-  return altlar.length > 0 && altlar.every(beyanKosuluMu);
-}
-
-/**
- * Adımda ilerlemeyi engelleyen, sağlanmamış koşullar: 2. adımda beyan koşulları, 3. adımda bütün koşullar.
- * Rapor yoksa (hesaplama hatası) engel çıkmaz; hata Sonuç adımında gösterilir.
- * @param {number} adim
- * @param {any|null} rapor
- * @returns {string[]} kullanıcıya yazılacak adlar
- */
-export function eksikKosullar(adim, rapor) {
-  if (!rapor || (adim !== 1 && adim !== 2)) return [];
-  const eksik = rapor.kosulSonuclari.filter((/** @type {any} */ k) => !k.saglandi && (adim === 2 || beyanKosuluMu(k)));
-  return [
-    ...new Set(
-      eksik.map((/** @type {any} */ k) => {
-        const ad = adim === 1 ? beyanBilgisi(k.detay?.beyanKodu ?? k.detay?.carpanBeyani ?? (k.detay?.esikCarpaniEksik ? 'ATAMA_YIL' : ''))?.etiket : undefined;
-        return ad ? `${ad} (Madde ${k.maddeNo})` : `Madde ${k.maddeNo}`;
-      }),
-    ),
-  ];
-}
-
-/**
- * Gereksinimi karşılanmamış ilk adım (eksik alan ya da sağlanmamış koşul); hepsi hazırsa son adım.
- * @param {any} aday
- * @param {any|null} [rapor]
- * @param {any[]} [faaliyetler]
- * @param {any[]} [turler]
- */
-export function ulasilabilirSonAdim(aday, rapor = null, faaliyetler = [], turler = []) {
-  const eksik = ADIMLAR.findIndex((_, adim) => eksikAlanlar(adim, aday, faaliyetler, turler).length > 0 || eksikKosullar(adim, rapor).length > 0);
-  return eksik === -1 ? ADIMLAR.length - 1 : eksik;
+export function ulasilabilirSonAdim(girdi, onaylanan = new Set()) {
+  const duran = ADIMLAR.findIndex((_, adim) => (adim === 0 || !onaylanan.has(adim)) && adimEksikleri(adim, girdi).length > 0);
+  return duran === -1 ? ADIMLAR.length - 1 : duran;
 }
 
 /** Kaydı tümden değiştiren eylemler: açık adım görünümü yeniden kurulur. */
 const KAYIT_DEGISTIREN = new Set(['YUKLE', 'SIFIRLA', 'YENI_HESAP', 'TAZELE']);
 
 /**
- * Dört adımlı hesap sihirbazı. Sihirbaz her açılışta 1. adımdan başlar; bir değişiklik gereksinimi bozarsa
- * (ör. JSON yüklemesi) adım ilk eksik adıma çekilir.
+ * Dört adımlı hesap sihirbazı. Sihirbaz her açılışta 1. adımdan başlar. Eksiği olan adımdan ilk kez ilerlenirken
+ * sorulur; onaylanırsa eksik devam edilir ve geçilen adımların eksikleri üstteki uyarıda listelenir. Başka bir
+ * hesap yüklenince onaylar silinir ve adım ilk eksik adıma çekilir.
  * @param {{ depoSecenekleri?: Parameters<typeof kuralSetiDeposuOlustur>[0] }} [secenekler]
  */
 export function baslat({ depoSecenekleri } = {}) {
@@ -137,6 +73,12 @@ export function baslat({ depoSecenekleri } = {}) {
     ciz();
   });
 
+  const eksikUyariAlani = /** @type {HTMLElement} */ (document.getElementById('eksik-uyarisi'));
+  const eksikPenceresi = /** @type {HTMLDialogElement} */ (document.getElementById('eksik-penceresi'));
+  const eksikUyarisi = eksikUyarisiBagla(eksikUyariAlani, ADIMLAR, eksigeGit);
+  /** Eksik geçilmesi onaylanan adımlar; her adım için bir kez sorulur. @type {Set<number>} */
+  const onaylanan = new Set();
+
   let istenenAdim = 0;
   let hazir = false;
   /** Başlangıç sayfasından taşınan uyarı bir kez okunur ve silinir. */
@@ -159,8 +101,33 @@ export function baslat({ depoSecenekleri } = {}) {
     ciz();
     adimAlani.focus({ preventScroll: true });
     // Kullanıcı aşağı kaydırmışsa yeni adım, adım göstergesi görünecek biçimde baştan gösterilir.
-    if (adimAlani.getBoundingClientRect().top < 0) gosterge.kok.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+    const ust = eksikUyariAlani.hidden ? gosterge.kok : eksikUyariAlani;
+    if (adimAlani.getBoundingClientRect().top < 0) ust.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
   }
+
+  /**
+   * Eksiğin bulunduğu adıma geçer, alanını ortalar ve odağı içine verir.
+   * @param {import('../hesap/eksikler.js').Eksik} eksik
+   */
+  function eksigeGit(eksik) {
+    adimaGit(eksik.adim);
+    const yer = /** @type {HTMLElement|null} */ ([...adimAlani.querySelectorAll('[data-hedef]')].find((o) => /** @type {HTMLElement} */ (o).dataset.hedef === eksik.hedef) ?? null);
+    if (!yer) return;
+    // Dar ekranda koşullar kapalı canlı özettedir.
+    const kapali = yer.closest('details');
+    if (kapali) kapali.open = true;
+    yer.scrollIntoView?.({ block: 'center' });
+    const odak = /** @type {HTMLElement|null} */ (yer.querySelector('input:not([disabled]), select, textarea, button, [tabindex="0"]'));
+    odak?.focus({ preventScroll: true });
+  }
+
+  /** @returns {import('../hesap/eksikler.js').EksikGirdisi} */
+  const eksikGirdisi = () => ({
+    aday: kayit.durum.aday,
+    rapor: rapor().rapor,
+    faaliyetler: kayit.durum.faaliyetler,
+    turler: kuralSetiDeposu.durum.veri?.faaliyetTurleri,
+  });
 
   function rapor() {
     const { durum } = kayit;
@@ -191,6 +158,7 @@ export function baslat({ depoSecenekleri } = {}) {
       durum: kayit.durum,
       rapor: r,
       hata,
+      eksikSayisi: ADIMLAR.reduce((n, _, adim) => n + adimEksikleri(adim, eksikGirdisi()).length, 0),
       gonder: kayit.gonder,
       jsonIndir: (/** @type {string|null} */ s) => jsonIndir(kayit.durum, s),
       onFaaliyetlereDon: () => adimaGit(2),
@@ -231,16 +199,14 @@ export function baslat({ depoSecenekleri } = {}) {
     if (!hazir) return;
     const { veri } = kuralSetiDeposu.durum;
     const { durum } = kayit;
-    const { aday } = durum;
 
-    const guncelRapor = rapor().rapor;
-    const sinir = ulasilabilirSonAdim(aday, guncelRapor, durum.faaliyetler, veri?.faaliyetTurleri);
+    const girdi = eksikGirdisi();
+    const sinir = ulasilabilirSonAdim(girdi, onaylanan);
     if (istenenAdim > sinir) istenenAdim = sinir;
     const adim = istenenAdim;
     const sonAdim = adim === ADIMLAR.length - 1;
-    const eksik = eksikAlanlar(adim, aday, durum.faaliyetler, veri?.faaliyetTurleri);
-    const kosullar = eksikKosullar(adim, guncelRapor);
-    const kilitli = eksik.length > 0 || kosullar.length > 0;
+    const eksik = adimEksikleri(adim, girdi);
+    const oncekiler = ADIMLAR.slice(0, adim).flatMap((_, onceki) => adimEksikleri(onceki, girdi));
 
     // Kayıt başka bir kural seti sürümüyle düzenlenmişse uyarılır; kapatmak ya da düzenlemek damgayı yeniler.
     const surumEski = Boolean(veri?.guncellenmeTarihi && durum.kuralSetiGuncellenme && durum.kuralSetiGuncellenme !== veri.guncellenmeTarihi);
@@ -266,6 +232,10 @@ export function baslat({ depoSecenekleri } = {}) {
     }
 
     gosterge.guncelle(adim);
+    eksikUyarisi.guncelle(oncekiler);
+    // Sonuç adımına girince eksikler toplu olarak açık gelir; diğer adımlarda kapalıdır.
+    eksikUyariAlani.classList.toggle('eksik-uyarisi--tam', sonAdim);
+    if (gorunumAdimi !== adim) eksikUyarisi.ayarla(sonAdim && oncekiler.length > 0);
 
     if (!gorunum || gorunumAdimi !== adim || yenidenKur) {
       gorunum?.yokEt?.();
@@ -278,23 +248,34 @@ export function baslat({ depoSecenekleri } = {}) {
     }
 
     geri.disabled = adim === 0;
-    neden.textContent = [
-      eksik.length > 0 && `Devam etmek için gerekli: ${eksik.join(', ')}`,
-      kosullar.length > 0 && `Sağlanması gereken koşullar: ${kosullar.join(', ')}`,
-    ]
-      .filter(Boolean)
-      .join(' · ');
-    ileri.disabled = sonAdim || kilitli;
-    if (kilitli) ileri.setAttribute('aria-describedby', 'ileri-nedeni');
+    neden.textContent = eksik.length > 0 ? `${adim === 0 ? 'Devam etmek için gerekli' : 'Eksik'}: ${eksikAdlari(eksik).join(', ')}` : '';
+    ileri.disabled = sonAdim || (adim === 0 && eksik.length > 0);
+    if (eksik.length > 0) ileri.setAttribute('aria-describedby', 'ileri-nedeni');
     else ileri.removeAttribute('aria-describedby');
   }
+
+  /** Eksiği olan adımdan ilk kez ilerlenirken sorar. @param {import('../hesap/eksikler.js').Eksik[]} eksik */
+  function eksikSor(eksik) {
+    document.getElementById('eksik-pencere-listesi')?.replaceChildren(...eksikAdlari(eksik).map((ad) => el('li', { metin: ad })));
+    pencereAc(eksikPenceresi);
+  }
+  document.getElementById('eksik-don')?.addEventListener('click', () => pencereKapat(eksikPenceresi));
+  document.getElementById('eksik-devam')?.addEventListener('click', () => {
+    onaylanan.add(istenenAdim);
+    pencereKapat(eksikPenceresi);
+    adimaGit(istenenAdim + 1);
+  });
 
   geri.addEventListener('click', () => {
     if (istenenAdim > 0) adimaGit(istenenAdim - 1);
   });
   ileri.addEventListener('click', () => {
-    const sinir = ulasilabilirSonAdim(kayit.durum.aday, rapor().rapor, kayit.durum.faaliyetler, kuralSetiDeposu.durum.veri?.faaliyetTurleri);
-    if (istenenAdim < sinir) adimaGit(istenenAdim + 1);
+    const eksik = adimEksikleri(istenenAdim, eksikGirdisi());
+    if (eksik.length > 0 && !onaylanan.has(istenenAdim)) {
+      if (istenenAdim > 0) eksikSor(eksik);
+      return;
+    }
+    if (istenenAdim < ADIMLAR.length - 1) adimaGit(istenenAdim + 1);
   });
 
   menuBagla(
@@ -343,6 +324,8 @@ export function baslat({ depoSecenekleri } = {}) {
 
   kayit.abone((_durum, eylem) => {
     if (KAYIT_DEGISTIREN.has(eylem.tur)) yenidenKur = true;
+    // Başka bir hesaba geçildi; eksik devam onayları önceki hesaba aittir (TAZELE aynı hesabın başka sekmedeki halidir).
+    if (KAYIT_DEGISTIREN.has(eylem.tur) && eylem.tur !== 'TAZELE') onaylanan.clear();
     cubuk.guncelle();
     ciz();
   });

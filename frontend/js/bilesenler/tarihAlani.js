@@ -22,10 +22,10 @@ export function tarihSinirlariniYenile(kap) {
  * altında yazar ve '' (girilmemiş) bildirilir. Boşaltılınca da '' bildirilir.
  * @param {{
  *   etiketMetni: string, deger: string, zorunlu?: boolean, yardim?: string, onDegis: (deger: string) => void,
- *   sinir: () => import('../hesap/tarihSinirlari.js').TarihSiniri,
+ *   sinir: () => import('../hesap/tarihSinirlari.js').TarihSiniri, hedef?: string,
  * }} p
  */
-export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegis, sinir }) {
+export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegis, sinir, hedef }) {
   const kimlik = kimlikUret('tarih');
   const girdi = /** @type {HTMLInputElement} */ (
     el('input', {
@@ -40,7 +40,7 @@ export function tarihAlani({ etiketMetni, deger, zorunlu = false, yardim, onDegi
   const aciklama = el('p', { sinif: 'alan__yardim', id: `${kimlik}-yardim` });
   const kok = el(
     'div',
-    { sinif: 'alan' },
+    { sinif: 'alan', veri: hedef ? { hedef } : {} },
     el('label', { sinif: 'alan__etiket', for: kimlik }, etiketMetni, zorunlu && el('span', { sinif: 'alan__zorunlu', 'aria-hidden': 'true', metin: ' *' })),
     el('div', { sinif: 'alan__kutu' }, girdi),
     aciklama,

@@ -27,7 +27,7 @@ Kullanıcı kadrosunu (Dr. Öğretim Üyesi, Doçent, Profesör) ve temel alanı
 - Koşul kartları: her koşul için gerekli / mevcut / eksik değer, ilerleme çubuğu, sayılan faaliyetler ve eksik tarih ipuçları; alt koşullu (birinden biri, ikameli) maddeler iç içe gösterilir.
 - Sonuç raporu: kategori dökümü, tavana takılan ve hesaba katılmayan faaliyetler, yazdırma / PDF için ayrı baskı stili (yazar atfı baskıda korunur).
 - JSON indir / yükle; kural seti sürümü değiştiyse eski kayıtta uyarı, kural setinde artık olmayan kodlar için bilgi.
-- Adım kilidi: beyan koşulları sağlanmadan Faaliyetler adımına, bütün koşullar sağlanmadan Sonuç adımına geçilemez. Eksikler ve nedenleri alt çubukta ve canlı özette yazar.
+- Eksik ilerleme: eksiği olan adımdan ilk kez ilerlenirken sonucun olumsuz olacağı söylenip onay istenir. Devam edilirse geçilen adımların eksikleri ekranın üstündeki uyarıda, yeri ve nedeniyle listelenir; Sonuç adımında hepsi toplu görünür. Yalnızca kadro ve temel alan zorunludur.
 - Tarih sınırları: 01.01.1970 öncesi ve gelecek tarihler seçilemez; doçentlik, son atama, tez jürisi ve tez danışmanlığı doktoradan, proje bitişi başlangıçtan önce olamaz.
 - Başvuru profilleri: her başvuru ayrı tutulur, ad verilebilir ve aralarında geçilebilir; hepsi yalnızca tarayıcıda durur.
 - Madde 7 ayrıntıları: post-doktorada süre (en az 6 ay), üniversite türü ve adı; Ar-Ge projesinde kaynak, ekip, tarihler ve rol (yalnız yürütücü / araştırmacı sayılır). Sanayi işbirliğinde kuruluş adı, yayın adı ve yayın tarihi sorulur; diğer beyanlarda açıklama zorunludur.
@@ -130,7 +130,7 @@ Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Varsayılan y�
 1. **Kadro ve alan:** kadronuzu ve temel alanınızı seçin.
 2. **Tarihler ve beyanlar:** kadroya göre doktora, doçentlik ve son atama tarihlerini, kural setinin istediği beyanları girin.
 3. **Faaliyetler:** yayın, proje ve diğer faaliyetleri ekleyin; canlı özet koşulların durumunu gösterir.
-4. **Sonuç** (bütün koşullar sağlanınca açılır): her koşul için gerekli, mevcut ve eksik değeri görün; raporu yazdırın ya da JSON olarak indirin.
+4. **Sonuç:** eksiklerinizin toplu listesini ve her koşul için gerekli, mevcut ve eksik değeri görün; raporu yazdırın ya da JSON olarak indirin.
 
 **Verileri temizle** tarayıcıdaki kaydı siler. **Yeni başvuru** ayrı bir profil açar; önceki başvurular **Başvurularım** altında kalır ve yalnızca onayla silinir.
 
@@ -146,7 +146,7 @@ Sertifika kendinden imzalıdır; tarayıcı bir kez uyarı verir. Varsayılan y�
 | `04` | Profesör: başlıca eserlerin hiçbiri doçentlikten sonra değil |
 | `05` | Dr. Öğretim Üyesi: bütün koşullar sağlanır (tezden üretilen faaliyetler, Goethe) |
 | `06` | Dr. Öğretim Üyesi: doktora tezinden üretilmiş faaliyet yok |
-| `07` | 2. adımda kilit: kısa post-doktora ve süresi dolmuş KPDS |
+| `07` | 2. adımda eksik: kısa post-doktora ve süresi dolmuş KPDS |
 | `08` | Dr. Öğretim Üyesi yeniden atama (Madde 8) |
 | `09` | Tavanlar ve mükerrer kayıtlar |
 | `10` | Eski kural seti sürümü ve geçersiz faaliyet kodu uyarıları |

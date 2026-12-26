@@ -80,8 +80,7 @@ export function kosulDurumu(sonuc) {
 }
 
 /**
- * Canlı özetteki tek koşul satırı. Sağlanmayan koşulda nedenler de yazılır: Sonuç adımı kilitliyken aday
- * neyi düzelteceğini burada görür.
+ * Canlı özetteki tek koşul satırı. Sağlanmayan koşulda nedenler de yazılır; aday neyi düzelteceğini burada görür.
  * @param {any} sonuc
  * @param {(id: string) => string} [ad] faaliyet kimliğinden okunur ad
  */
@@ -91,6 +90,6 @@ export function kosulIlerleme(sonuc, ad = (id) => id) {
     if (sonuc.detay?.tarihAnalizi?.eserler.length > 0) nedenler.push(...tarihAnaliziSatirlari(sonuc.detay.tarihAnalizi, ad));
     nedenler.push(...(sonuc.detay?.uymayanlar ?? []).map((/** @type {any} */ u) => `${ad(u.id)}: ${u.nedenler.join(', ')}`));
   }
-  return el('div', { sinif: 'kosul-ilerleme', veri: { durum: sonuc.saglandi ? 'saglandi' : 'eksik' } }, kosulBasligi(sonuc), kosulDurumu(sonuc),
+  return el('div', { sinif: 'kosul-ilerleme', veri: { durum: sonuc.saglandi ? 'saglandi' : 'eksik', hedef: `kosul-${sonuc.maddeNo}` } }, kosulBasligi(sonuc), kosulDurumu(sonuc),
     nedenler.length > 0 && el('ul', { sinif: 'ufak kosul-nedenleri' }, nedenler.map((n) => el('li', { metin: n }))));
 }

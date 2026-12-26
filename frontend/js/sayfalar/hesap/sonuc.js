@@ -63,7 +63,7 @@ function tablo(etiketMetni, basliklar, hizalar, satirlar) {
  * Adım 4 — sonuç raporu: durum özeti, süzülebilir koşul kartları, faaliyet dökümü ve uyarılar.
  * Süzgece uymayan kartlar ekranda gizlenir, baskıda yine görünür.
  * @param {{
- *   veri: any, durum: any, rapor: any|null, hata: string|null,
+ *   veri: any, durum: any, rapor: any|null, hata: string|null, eksikSayisi?: number,
  *   jsonIndir: (kuralSetiGuncellenme: string|null) => void, onFaaliyetlereDon?: () => void,
  * }} baglam
  */
@@ -92,7 +92,8 @@ export function sonucAdimi(baglam) {
     }));
     const bulunan = new Map(satirlar.map((/** @type {any} */ f) => [f.id, f]));
     const saglanan = rapor.kosulSonuclari.filter((/** @type {any} */ k) => k.saglandi).length;
-    const tamam = rapor.tumuSaglandi;
+    // Koşullar sağlansa da eksik ya da geçersiz tarih varsa sonuç olumlu gösterilmez.
+    const tamam = rapor.tumuSaglandi && (b.eksikSayisi ?? 0) === 0;
     const toplam = rapor.kosulSonuclari.length;
     const yuzde = toplam > 0 ? (saglanan / toplam) * 100 : 100;
     const durumTuru = tamam ? 'basari' : 'uyari';
@@ -126,7 +127,7 @@ export function sonucAdimi(baglam) {
       el(
         'div',
         { sinif: 'ozet-bandi__orta' },
-        el('span', { sinif: `cip cip--buyuk cip--${durumTuru}` }, ikon(tamam ? 'onay-daire-bos' : 'hata', 'ikon--kucuk'), tamam ? 'Tüm koşullar sağlandı' : 'Eksik koşul var'),
+        el('span', { sinif: `cip cip--buyuk cip--${durumTuru}` }, ikon(tamam ? 'onay-daire-bos' : 'hata', 'ikon--kucuk'), tamam ? 'Tüm koşullar sağlandı' : rapor.tumuSaglandi ? 'Eksik bilgi var' : 'Eksik koşul var'),
         el('p', { metin: `${saglanan} / ${toplam} koşul sağlandı` }),
         el('p', { sinif: 'ozet-bandi__toplam sayi sonuc-genel-toplam', metin: sayiMetni(rapor.genelToplam) }),
         el('p', { sinif: 'ufak soluk', metin: 'genel toplam puan' }),

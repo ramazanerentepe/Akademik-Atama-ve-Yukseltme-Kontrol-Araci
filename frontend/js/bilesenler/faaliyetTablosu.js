@@ -186,7 +186,7 @@ export function faaliyetTablosu({ faaliyetler, rapor, kategoriler = [], turler =
       govde.append(
         el(
           'tr',
-          { role: 'row', veri: { id: f.id }, sinif: mukerrer ? 'faaliyet-tablosu__satir--mukerrer' : undefined },
+          { role: 'row', veri: { id: f.id, hedef: `faaliyet-${f.id}` }, sinif: mukerrer ? 'faaliyet-tablosu__satir--mukerrer' : undefined },
           el('td', { role: 'cell', sinif: 'faaliyet-tablosu__kod', metin: f.kod }),
           el(
             'td',

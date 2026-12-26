@@ -6,7 +6,7 @@ Siteyi hızlıca denemek için hazır, kurgusal hesap dosyaları. Hiçbiri gerç
 
 1. Siteyi açın (<https://localhost:8443>).
 2. Ana sayfada **Kayıtlı hesabı yükle (JSON)** düğmesine basın ve bu klasörden bir dosya seçin.
-3. Sihirbaz açılır; kadro, tarihler, beyanlar ve faaliyetler dolu gelir. **İleri** ile ilerleyin. Eksik koşul varken sonraki adım kilitlidir: aşağıdaki tabloda her dosyanın ulaştığı son adım yazar; takılan dosyalarda eksikler alt çubukta ve canlı özette görünür.
+3. Sihirbaz açılır; kadro, tarihler, beyanlar ve faaliyetler dolu gelir. **İleri** ile ilerleyin. Eksiği olan adımda **İleri** onay ister; **Eksik olarak devam et** ile Sonuç adımına kadar gidebilirsiniz. Tablodaki son sütun, soru çıkmadan ulaşılan adımdır.
 
 Ana sayfadan yüklenen hesap ayrı bir başvuru olarak eklenir, mevcut başvurunuz korunur; sunucuya hiçbir şey gönderilmez. Sihirbazdaki **JSON yükle** ise açık olan başvurunun yerine geçer.
 
@@ -14,7 +14,7 @@ Ana sayfadan yüklenen hesap ayrı bir başvuru olarak eklenir, mevcut başvurun
 
 Puanlar kural setinin ilk haline (`db/init/02_kural_seti.sql`) göre hesaplanmıştır; admin panelinde değer değiştirdiyseniz sonuçlar farklı çıkar (aşağıdaki senaryolara bakın). Aşağıdaki değerler `test/ornekler.test.js` testiyle doğrulanır.
 
-| Dosya | Gösterdiği durum | Toplam puan | Sağlanan koşul | Ulaşılan son adım |
+| Dosya | Gösterdiği durum | Toplam puan | Sağlanan koşul | Eksiksiz ulaşılan adım |
 |---|---|---|---|---|
 | `01-docent-muhendislik-tam.json` | Doçent, Mühendislik: bütün koşullar sağlanır. Teknik üniversitede 9 ay post-doktora, YDS, iki tek yazarlı başlıca eser | 667,5 | 10 / 10 | 4. Sonuç |
 | `02-docent-sosyal-toefl.json` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. Kuruluş ve yayın bilgileriyle sanayi işbirliği, TOEFL iBT 94 (denk puanı 75) ve belgede yazan geçerlilik tarihi | 660 | 10 / 10 | 4. Sonuç |
@@ -22,7 +22,7 @@ Puanlar kural setinin ilk haline (`db/init/02_kural_seti.sql`) göre hesaplanmı
 | `04-profesor-docentlik-sonrasi-eser-eksik.json` | 03 ile aynı hesap; yalnızca üçüncü başlıca eser doçentlikten önce. Canlı özette tarih analizi görünür | 1033,5 | 9 / 10 (eksik: 13a) | 3. Faaliyetler |
 | `05-dr-ogretim-uyesi-tam.json` | Dr. Öğretim Üyesi, Mühendislik: bütün koşullar sağlanır. Biri doktora, biri yüksek lisans tezinden iki faaliyet; BAP Öncelikli Alan projesi; Goethe C1 (denk puanı 75) | 280,5 | 10 / 10 | 4. Sonuç |
 | `06-dr-ogretim-uyesi-doktora-tezi-eksik.json` | 05 ile aynı hesap; tezden üretilen iki faaliyet de yüksek lisans tezinden | 280,5 | 9 / 10 (eksik: 9d) | 3. Faaliyetler |
-| `07-ikinci-adimda-kilitli.json` | Doçent, Mühendislik: 4 aylık post-doktora ve süresi dolmuş KPDS yüzünden Faaliyetler adımına geçilemez | 105 | 2 / 10 | 2. Tarihler ve beyanlar |
+| `07-ikinci-adimda-eksik.json` | Doçent, Mühendislik: 4 aylık post-doktora ve süresi dolmuş KPDS 2. adımda eksik sayılır | 105 | 2 / 10 | 2. Tarihler ve beyanlar |
 | `08-yeniden-atama.json` | Yeniden atama (Madde 8), 3 yıl için 75 puan. Son atamadan önceki makale sayılmaz; ders ve atıf puanı 5'er ile sınırlanır | 115 | 1 / 1 | 4. Sonuç |
 | `09-tavanlar-ve-mukerrer-kayitlar.json` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. İki kez girilen makale, sonradan makale olan bildiri ve aynı yayından gelen atıf tek sayılır; toplantı, atıf, N-3, hakemlik ve O tavanları işler; yeni baskı kitap ve tek isimli patent | 793 | 10 / 10 | 4. Sonuç |
 | `10-eski-surum-ve-gecersiz-kod.json` | Eski kural seti sürümüyle kaydedilmiş hesap ve artık olmayan bir faaliyet kodu (`A-9z`): sürüm uyarısı ve "Kural setinde artık bulunmayan 1 faaliyet var" bilgisi | 79 | 4 / 10 | 3. Faaliyetler |
@@ -44,7 +44,7 @@ Bu değerler yalnızca `.env.example` varsayılanlarını kopyalayarak kurulumda
 
 ## Admin panelinde denenebilecek senaryolar
 
-1. **Puan değiştirip sonucun değişmesini görme:** `01` dosyasını yükleyip sonucu not edin (667,5; 10 / 10). Admin panelinde **Puanlar** sayfasından bir türün puanını değiştirin (örneğin A-1a Q1: 60 puanı 30 yapın). Siteye dönüp `01` dosyasını yeniden yükleyin; toplam puan düşer, eşiğe yakın koşullar eksik kalıp **Sonuç** adımını kilitler ve kural seti sürümü değiştiği için eski kayıtlarda sürüm uyarısı görünür.
+1. **Puan değiştirip sonucun değişmesini görme:** `01` dosyasını yükleyip sonucu not edin (667,5; 10 / 10). Admin panelinde **Puanlar** sayfasından bir türün puanını değiştirin (örneğin A-1a Q1: 60 puanı 30 yapın). Siteye dönüp `01` dosyasını yeniden yükleyin; toplam puan düşer, eşiğe yakın koşullar eksik kalır ve kural seti sürümü değiştiği için eski kayıtlarda sürüm uyarısı görünür.
 2. **Tavan ve koşul eşiklerini değiştirme:** **Tavanlar** ve **Koşullar** sayfalarında değer değiştirip `09` ya da `02` dosyasıyla farkı izleyin.
 3. **Yeni yönetici ekleme:** **Adminler** sayfasından yeni bir hesap ekleyin (şifre 12-200 karakter, harf ve rakam içermeli, e-postayla aynı olmamalı); çıkış yapıp yeni hesapla giriş deneyin.
 4. **Şifre değiştirme:** **Hesabım** sayfasından şifrenizi değiştirin; çıkış yapıp yeni şifreyle girin.

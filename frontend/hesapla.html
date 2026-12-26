@@ -88,6 +88,8 @@
         <div id="yukleme-hatasi" hidden></div>
         <div id="surum-uyarisi" hidden></div>
 
+        <section class="eksik-uyarisi yazdirma-gizle" id="eksik-uyarisi" aria-label="Eksikler" hidden></section>
+
         <nav class="kart kart--sikisik yazdirma-gizle" aria-label="Adımlar">
           <ol class="adimlar" id="adim-gostergesi"></ol>
         </nav>
@@ -119,6 +121,18 @@
     <div class="pencere__eylemler">
       <button type="button" class="dugme" id="temizle-vazgec" data-ilk-odak>Vazgeç</button>
       <button type="button" class="dugme dugme--tehlike" id="temizle-onay">Temizle</button>
+    </div>
+  </dialog>
+
+  <dialog class="pencere" id="eksik-penceresi" aria-labelledby="eksik-baslik" aria-describedby="eksik-metin">
+    <h2 class="pencere__baslik" id="eksik-baslik">Eksik bilgileriniz var</h2>
+    <div class="pencere__govde yigin yigin--dar">
+      <p class="pencere__metin" id="eksik-metin">Bu adımda eksikler var. Eksik devam ederseniz sonuç olumsuz olacak. Eksiklerinizin hepsini Sonuç ekranında toplu görmek için yine de devam etmek istiyor musunuz?</p>
+      <ul class="kucuk eksik-pencere-listesi" id="eksik-pencere-listesi"></ul>
+    </div>
+    <div class="pencere__eylemler">
+      <button type="button" class="dugme" id="eksik-devam">Eksik olarak devam et</button>
+      <button type="button" class="dugme dugme--ana" id="eksik-don" data-ilk-odak>Dön ve tamamla</button>
     </div>
   </dialog>
 

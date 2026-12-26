@@ -37,7 +37,7 @@ function beyanAlani(alan, deger, onDegis, aciklama = null) {
     const aciklamaKabi = el('div', { sinif: 'beyan-onay__aciklama', hidden: deger !== true }, aciklama);
     return el(
       'div',
-      { role: 'group', 'aria-label': alan.etiket, sinif: 'beyan-onay' },
+      { role: 'group', 'aria-label': alan.etiket, sinif: 'beyan-onay', veri: { hedef: `beyan-${alan.kod}` } },
       el(
         'div',
         { sinif: 'beyan-onay__satir' },
@@ -67,7 +67,7 @@ function beyanAlani(alan, deger, onDegis, aciklama = null) {
   });
   return el(
     'div',
-    { sinif: 'alan' },
+    { sinif: 'alan', veri: { hedef: `beyan-${alan.kod}` } },
     el('label', { sinif: 'alan__etiket', for: kimlik, metin: alan.etiket }),
     el('div', { sinif: 'alan__kutu' }, girdi, alan.birim && el('span', { sinif: 'alan__ek', metin: alan.birim }), ipucuDugmesi(alan.etiket, alan.aciklama)),
     alan.yardim && el('p', { sinif: 'alan__yardim', id: yardimKimligi, metin: alan.yardim }),
@@ -128,7 +128,7 @@ function beyanGrubu(alanlar, beyanlar, onDegis) {
 
   return el(
     'fieldset',
-    { sinif: 'beyan-grubu' },
+    { sinif: 'beyan-grubu', veri: { hedef: `kosul-${maddeNo}` } },
     el('legend', { sinif: 'beyan-grubu__baslik', metin: baslik }),
     el('p', { sinif: 'kucuk soluk beyan-grubu__aciklama' }, 'Seçeneklerden birinin sağlanması yeterlidir.', ipucuDugmesi(baslik, aciklama)),
     alanlar.map((a) => {
@@ -140,7 +140,7 @@ function beyanGrubu(alanlar, beyanlar, onDegis) {
         const hata = el('p', { sinif: 'alan__hata', role: 'status' });
         const hatayiYaz = (/** @type {any} */ deger) => {
           const az = typeof deger === 'number' && deger < (a.enAz ?? 0);
-          hata.textContent = az ? `${enAz} olmalıdır; ${sayiMetni(deger)} ${a.birim ?? ''} ile devam edilemez` : '';
+          hata.textContent = az ? `${enAz} olmalıdır; ${sayiMetni(deger)} ${a.birim ?? ''} yeterli değil` : '';
           hata.hidden = !az;
         };
         hatayiYaz(sayilar.get(a.kod));
@@ -187,7 +187,7 @@ export function tarihBeyanAdimi(baglam) {
         zorunlu: true,
         yardim: 'Diplomadaki ya da mezuniyet belgesindeki tarih',
         deger: aday.doktoraTarihi,
-        sinir: () => adayTarihSiniri('doktoraTarihi', guncelTarihler),
+        sinir: () => adayTarihSiniri('doktoraTarihi', guncelTarihler), hedef: 'doktoraTarihi',
         onDegis: (doktoraTarihi) => adayDegis({ doktoraTarihi }),
       }),
     ];
@@ -198,7 +198,7 @@ export function tarihBeyanAdimi(baglam) {
           zorunlu: true,
           yardim: 'Doçentlik unvanının alındığı tarih',
           deger: aday.docentlikTarihi,
-          sinir: () => adayTarihSiniri('docentlikTarihi', guncelTarihler),
+          sinir: () => adayTarihSiniri('docentlikTarihi', guncelTarihler), hedef: 'docentlikTarihi',
           onDegis: (docentlikTarihi) => adayDegis({ docentlikTarihi }),
         }),
       );
@@ -210,7 +210,7 @@ export function tarihBeyanAdimi(baglam) {
           zorunlu: true,
           yardim: 'Madde 8 yalnız bu tarihten sonraki faaliyetleri sayar',
           deger: aday.sonAtamaTarihi,
-          sinir: () => adayTarihSiniri('sonAtamaTarihi', guncelTarihler),
+          sinir: () => adayTarihSiniri('sonAtamaTarihi', guncelTarihler), hedef: 'sonAtamaTarihi',
           onDegis: (sonAtamaTarihi) => adayDegis({ sonAtamaTarihi }),
         }),
       );

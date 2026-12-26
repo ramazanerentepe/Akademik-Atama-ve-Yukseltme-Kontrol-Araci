@@ -5,7 +5,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { faaliyetDogrula, faaliyetTarihSiniri, formAlanlari } from '../../frontend/js/hesap/formAlanlari.js';
 import { adayTarihSiniri, belgeGecerlilikSiniri, gecmisSiniri, tarihHatasi } from '../../frontend/js/hesap/tarihSinirlari.js';
-import { baslat, eksikAlanlar } from '../../frontend/js/sayfalar/hesapla.js';
+import { adimEksikleri } from '../../frontend/js/hesap/eksikler.js';
+import { baslat } from '../../frontend/js/sayfalar/hesapla.js';
 import {
   acikPencere, alan, dugme, dugmeVarMi, erisilebilirAciklama, fetchKur, kayitOku, kayitYaz, kuralSeti, sayfaYukle, TAM_BEYANLAR, turBul, yaz,
 } from './yardimcilar/ortam.js';
@@ -115,9 +116,11 @@ describe('2. adımdaki tarihler', () => {
     expect(kayitOku().aday.beyanlar.ARGE_BITIS).toBe('2023-05-01');
   });
 
-  it('dosyadan gelen sınır dışı tarih adımı kilitler', () => {
+  it('dosyadan gelen sınır dışı tarih eksik sayılır', () => {
     const aday = { kadro: 'PROFESOR', doktoraTarihi: '2090-01-01', docentlikTarihi: '1900-01-01' };
-    expect(eksikAlanlar(1, aday)).toEqual(['Doktora tarihi (geçersiz)', 'Doçentlik tarihi (geçersiz)']);
+    expect(adimEksikleri(1, { aday }).map((e) => [e.ad, e.nedenler[0]])).toEqual([
+      ['Doktora tarihi', 'Gelecek bir tarih seçilemez'], ['Doçentlik tarihi', '01.01.1970 öncesi seçilemez'],
+    ]);
   });
 });
 
@@ -141,23 +144,23 @@ describe('faaliyet tarihi', () => {
     expect(hata('A-1a', '2016-01-01')).toBeUndefined();
   });
 
-  it('doktora tarihi sonradan ileri alınınca önceki tez görevi listede işaretlenir ve kilitler', async () => {
+  it('doktora tarihi sonradan ileri alınınca önceki tez görevi listede işaretlenir ve eksik sayılır', async () => {
     const juri = { id: 'j', kod: 'I-1', baslik: 'Eski tez', secenek: 'turkce', tarih: '2016-01-01', yazarSayisi: 1, yazarSirasi: 1, miktar: 1, baslicaEser: false, ozellikler: {} };
     await adim2({ kadro: 'DOCENT', doktoraTarihi: '2015-06-01', beyanlar: TAM_BEYANLAR }, [juri]);
     yaz(alan(/Doktora tarihi/), '2017-02-10');
     ileri().click();
     expect(document.querySelector('tr[data-id="j"]').textContent).toContain('Tarihi düzeltin: Doktora tarihi (10.02.2017) öncesi seçilemez');
-    expect(neden()).toContain('tarihi geçersiz 1 faaliyeti düzeltmek');
+    expect(neden()).toContain('Eski tez (I-1)');
     dugme('Düzenle: Eski tez').click();
     expect(alan('Tarih', acikPencere()).min).toBe('2017-02-10');
   });
 
-  it('formda takvim sınırlıdır ve neden hemen görünür; listedeki geçersiz kayıt işaretlenir ve kilitler', async () => {
+  it('formda takvim sınırlıdır ve neden hemen görünür; listedeki geçersiz kayıt işaretlenir ve eksik sayılır', async () => {
     const kayit = { id: 'a', kod: 'D-1', baslik: 'İleri tarihli', secenek: 'standart', tarih: '2030-01-01', yazarSayisi: 1, yazarSirasi: 1, miktar: 1, baslicaEser: false, ozellikler: {} };
     await adim2({ kadro: 'DOCENT', doktoraTarihi: '2015-06-01', beyanlar: TAM_BEYANLAR }, [kayit]);
     ileri().click();
     expect(document.querySelector('tr[data-id="a"]').textContent).toContain('Tarihi düzeltin: Gelecek bir tarih seçilemez');
-    expect(neden()).toContain('tarihi geçersiz 1 faaliyeti düzeltmek');
+    expect(neden()).toContain('İleri tarihli (D-1)');
     if (!dugmeVarMi(/^A-1a\b/)) dugme(/^A —/).click();
     dugme(/^A-1a\b/).click();
     const tarih = alan('Tarih', acikPencere());
