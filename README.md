@@ -33,7 +33,7 @@ Kullanıcı kadrosunu (Dr. Öğretim Üyesi, Doçent, Profesör) ve temel alanı
 - Madde 7 ayrıntıları: post-doktorada süre (en az 6 ay), üniversite türü ve adı; Ar-Ge projesinde kaynak, ekip, tarihler ve rol (yalnız yürütücü / araştırmacı sayılır). Diğer beyanlara isteğe bağlı açıklama yazılabilir.
 - Tezden üretilen faaliyetler (Madde 9d, 10d) faaliyet formundaki "Kendi lisansüstü tezimden" bilgisiyle sayılır.
 - Başlıca eserlerde doçentlik tarihine göre analiz (Madde 13a, 14a).
-- Yabancı dil sınavı (Madde 2.6): KPDS, ÜDS, YDS, e-YDS, YÖKDİL ya da eşdeğer kabul edilen 15 sınavdan biri seçilir. Puan ÖSYM Eşdeğerlikler Dokümanı'na (11.03.2025) göre çevrilir; sonuç sınav tarihinden itibaren 5 yıl geçerlidir, süresi dolan puan sayılmaz.
+- Yabancı dil sınavı (Madde 2.6): KPDS, ÜDS, YDS, e-YDS, YÖKDİL ya da eşdeğer kabul edilen 15 sınavdan biri seçilir. Puan ÖSYM Eşdeğerlikler Dokümanı'na (11.03.2025) göre çevrilir ve kaç puan sayıldığı ekranda yazar; sonuç sınav tarihinden itibaren 5 yıl geçerlidir, süresi dolan puan sayılmaz.
 - Beyana dayalı kurallar:
   - aynı eserin farklı faaliyetlerde ikinci kez girilmesi (eser kimliği beyanı) tek sayılır,
   - bir esere aynı yayından gelen atıflar (atıf yapan yayın beyanı) tek atıf sayılır,

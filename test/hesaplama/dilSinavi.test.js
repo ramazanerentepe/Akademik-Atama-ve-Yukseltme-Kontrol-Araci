@@ -16,7 +16,7 @@ describe('dilSinaviDegerlendir', () => {
   test.each(['YDS', 'E_YDS', 'KPDS', 'UDS', 'YOKDIL'])('%s puanı doğrudan sayılır', (kod) => {
     expect(degerlendir({ DIL_SINAVI: kod, DIL_PUANI: 72.5, ...TARIH })).toEqual({
       durum: 'GECERLI', sinav: json.dilSinavlari.find((/** @type {any} */ s) => s.kod === kod).ad,
-      karsilik: 72.5, puan: 72.5, gecerlilikSonu: '2030-05-01', dogrudan: true,
+      sonuc: '72,5', karsilik: 72.5, puan: 72.5, gecerlilikSonu: '2030-05-01', dogrudan: true,
     });
   });
 

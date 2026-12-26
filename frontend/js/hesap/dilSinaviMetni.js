@@ -4,28 +4,49 @@
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
 import { sayiMetni, tarihYaz } from '../yardimcilar.js';
 
+/** @typedef {ReturnType<typeof import('../hesaplama/dilSinavi.js').dilSinaviDegerlendir>} DilDegerlendirmesi */
+
 /**
- * Yabancı dil sınavı değerlendirmesinin kullanıcıya gösterilen açıklaması (form ve sonuç kartı).
- * @param {ReturnType<typeof import('../hesaplama/dilSinavi.js').dilSinaviDegerlendir>} d
+ * Yabancı dil sınavı değerlendirmesinin iki parçası: `ana` sonucun kaç puan sayıldığını (ya da eksiği),
+ * `ek` geçerliliğini ya da neden sayılmadığını söyler.
+ * @param {DilDegerlendirmesi} d
+ * @returns {{ ana: string, ek: string|null }}
+ */
+export function dilSinaviMetinleri(d) {
+  switch (d.durum) {
+    case 'SINAV_YOK':
+      return { ana: 'Yabancı dil sınavı seçilmedi', ek: null };
+    case 'SONUC_YOK':
+      return { ana: `${d.sinav} sonucu girilmedi`, ek: null };
+    case 'SONUC_GECERSIZ':
+      return { ana: `Girilen puan ${d.sinav} puan aralığında değil`, ek: null };
+    case 'KARSILIK_YOK':
+      return { ana: `${d.sinav} puanınızın (${d.sonuc}) KPDS/ÜDS/YDS/e-YDS karşılığı yok`, ek: 'puan sayılmıyor' };
+    default:
+  }
+  const puan = sayiMetni(d.karsilik);
+  // Düzey adındaki parantez ("C1 · Gut (80-89)") iç içe düşmesin.
+  const beyan = (d.sonuc ?? '').replace(/ \((.*)\)$/, ', $1');
+  const sonuc = d.dogrudan ? `${d.sinav} puanınız` : `${d.sinav} ${/^[\d,]+$/.test(d.sonuc ?? '') ? 'puanınız' : 'sonucunuz'} (${beyan})`;
+  const denk = d.dogrudan ? `${sonuc} ${puan}` : `${sonuc} ${puan} puana denk`;
+  switch (d.durum) {
+    case 'TARIH_YOK':
+      return { ana: denk, ek: 'sayılması için sınav tarihini girin' };
+    case 'TARIH_ILERI':
+      return { ana: denk, ek: 'sınav tarihi başvuru tarihinden sonra olduğu için sayılmıyor' };
+    case 'SURESI_DOLMUS':
+      return { ana: denk, ek: `geçerliliği ${tarihYaz(d.gecerlilikSonu)} tarihinde dolduğu için sayılmıyor` };
+    default:
+      return { ana: `${sonuc} ${puan} puan olarak sayılıyor`, ek: `${tarihYaz(d.gecerlilikSonu)} tarihine kadar geçerli` };
+  }
+}
+
+/**
+ * Aynı bilginin tek satırı (sonuç kartı ve canlı özet).
+ * @param {DilDegerlendirmesi} d
  * @returns {string}
  */
 export function dilSinaviMetni(d) {
-  switch (d.durum) {
-    case 'SINAV_YOK':
-      return 'Yabancı dil sınavı seçilmedi';
-    case 'SONUC_YOK':
-      return `${d.sinav} sonucu girilmedi`;
-    case 'SONUC_GECERSIZ':
-      return `Girilen puan ${d.sinav} puan aralığında değil`;
-    case 'KARSILIK_YOK':
-      return `Bu ${d.sinav} puanının KPDS/ÜDS/YDS/e-YDS karşılığı yok`;
-    case 'TARIH_YOK':
-      return 'Sınav tarihi girilmedi; geçerlilik süresi hesaplanamıyor';
-    case 'TARIH_ILERI':
-      return 'Sınav tarihi başvuru tarihinden sonra';
-    case 'SURESI_DOLMUS':
-      return `${d.sinav} sonucunun geçerliliği ${tarihYaz(d.gecerlilikSonu)} tarihinde doldu; puan sayılmıyor`;
-    default:
-      return `${d.sinav}: ${d.dogrudan ? 'puan' : 'KPDS/ÜDS/YDS/e-YDS puanı'} ${sayiMetni(d.karsilik)}, ${tarihYaz(d.gecerlilikSonu)} tarihine kadar geçerli`;
-  }
+  const { ana, ek } = dilSinaviMetinleri(d);
+  return ek ? `${ana}, ${ek}` : ana;
 }

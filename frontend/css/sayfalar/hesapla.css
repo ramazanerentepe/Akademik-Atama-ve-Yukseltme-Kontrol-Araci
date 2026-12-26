@@ -370,8 +370,26 @@ textarea.alan__girdi {
   color: var(--uyari-metin, inherit);
 }
 
+.dil-sinavi__durum {
+  padding: var(--a-3) var(--a-4);
+  border-radius: var(--kose);
+  background: var(--uyari-zemin);
+  color: var(--uyari-metin);
+}
+
 .dil-sinavi__durum[data-durum='gecerli'] {
-  color: var(--basari-metin, inherit);
+  background: var(--basari-zemin);
+  color: var(--basari-metin);
+}
+
+.dil-sinavi__durum[data-durum='bos'] {
+  padding: 0;
+  background: none;
+  color: var(--metin-soluk);
+}
+
+.dil-sinavi__durum p {
+  margin: 0;
 }
 
 .puan-onizleme {

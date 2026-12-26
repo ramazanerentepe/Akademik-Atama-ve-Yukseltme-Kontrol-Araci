@@ -5,7 +5,7 @@
 import { ipucuDugmesi } from '../../bilesenler/ipucu.js';
 import { secimAlani } from '../../bilesenler/secimAlani.js';
 import { tarihAlani, tarihSinirlariniYenile } from '../../bilesenler/tarihAlani.js';
-import { dilSinaviMetni } from '../../hesap/dilSinaviMetni.js';
+import { dilSinaviMetinleri } from '../../hesap/dilSinaviMetni.js';
 import { belgeGecerlilikSiniri, gecmisSiniri } from '../../hesap/tarihSinirlari.js';
 import { dilSinaviDegerlendir } from '../../hesaplama/dilSinavi.js';
 import { el, kimlikUret, sayiMetni, yerlestir } from '../../yardimcilar.js';
@@ -47,7 +47,9 @@ function puanAlani({ sinav, deger, onDegis }) {
 export function dilSinaviAlani(alan, sinavlar, beyanlar, onDegis) {
   const yerel = { ...beyanlar };
   const alanlar = el('div', { sinif: 'izgara izgara--2-md' });
-  const durum = el('p', { sinif: 'kucuk dil-sinavi__durum', role: 'status' });
+  const anaSatir = el('p', { sinif: 'kalin' });
+  const ekSatir = el('p', { sinif: 'kucuk' });
+  const durum = el('div', { sinif: 'dil-sinavi__durum', role: 'status' }, anaSatir, ekSatir);
   const seciliSinav = () => sinavlar.find((s) => s.kod === yerel.DIL_SINAVI);
 
   /** @param {string} kod @param {any} deger */
@@ -61,11 +63,14 @@ export function dilSinaviAlani(alan, sinavlar, beyanlar, onDegis) {
   function durumuYaz() {
     const bugun = new Date(new Date().toISOString().slice(0, 10));
     const sonuc = dilSinaviDegerlendir(sinavlar, yerel, bugun);
-    durum.dataset.durum = sonuc.durum === 'GECERLI' ? 'gecerli' : 'eksik';
-    durum.textContent =
+    durum.dataset.durum = sonuc.durum === 'GECERLI' ? 'gecerli' : seciliSinav() ? 'eksik' : 'bos';
+    const { ana, ek } =
       sonuc.durum === 'SINAV_YOK' && typeof yerel.DIL_PUANI === 'number'
-        ? `Kayıtlı puanın (${sayiMetni(yerel.DIL_PUANI)}) sayılması için sınavı ve tarihini seçin`
-        : dilSinaviMetni(sonuc);
+        ? { ana: `Kayıtlı puanın (${sayiMetni(yerel.DIL_PUANI)}) sayılması için sınavı ve tarihini seçin`, ek: null }
+        : dilSinaviMetinleri(sonuc);
+    anaSatir.textContent = ana;
+    ekSatir.textContent = ek ? `${ek.charAt(0).toLocaleUpperCase('tr')}${ek.slice(1)}` : '';
+    ekSatir.hidden = !ek;
   }
 
   /** @param {string} kod */
@@ -112,7 +117,7 @@ export function dilSinaviAlani(alan, sinavlar, beyanlar, onDegis) {
         ? secimAlani({
             etiketMetni: `${sinav.ad} sonucu`,
             deger: yerel.DIL_DUZEYI,
-            secenekler: sinav.denklikler.map((d) => el('option', { value: d.kod, metin: d.etiket })),
+            secenekler: sinav.denklikler.map((d) => el('option', { value: d.kod, metin: `${d.etiket} = ${sayiMetni(d.puan)} puan` })),
             onDegis: (kod) => yaz('DIL_DUZEYI', kod || undefined),
           })
         : puanAlani({ sinav, deger: yerel.DIL_PUANI, onDegis: (puan) => yaz('DIL_PUANI', puan) }),

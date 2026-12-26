@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Ramazan Eren Tepe
 // Ek şartlar (AGPL-3.0 md. 7): LICENSE-EK-SARTLAR
+import { sayiYaz } from './sayi.js';
 
 /**
  * @typedef {{ kod: string, etiket: string, altSinir: number|null, puan: number }} DilDenkligi
@@ -26,20 +27,21 @@ function beyanTarihi(deger) {
  * Puanlı sınavda puanı aşmayan en yüksek denklik satırı geçerlidir (ara değer hesaplanmaz).
  * @param {DilSinavi} sinav
  * @param {Object<string, any>} beyanlar
- * @returns {{ durum: DilDurumu, karsilik: number|null }}
+ * @returns {{ durum: DilDurumu, karsilik: number|null, sonuc: string|null }} `sonuc`: beyan edilen puan ya da düzeyin adı
  */
 function karsilikBul(sinav, beyanlar) {
   if (sinav.giris === 'DUZEY') {
     const satir = sinav.denklikler.find((d) => d.kod === beyanlar.DIL_DUZEYI);
-    return satir ? { durum: 'GECERLI', karsilik: satir.puan } : { durum: 'SONUC_YOK', karsilik: null };
+    return satir ? { durum: 'GECERLI', karsilik: satir.puan, sonuc: satir.etiket } : { durum: 'SONUC_YOK', karsilik: null, sonuc: null };
   }
   const puan = beyanlar.DIL_PUANI;
-  if (typeof puan !== 'number' || !Number.isFinite(puan)) return { durum: 'SONUC_YOK', karsilik: null };
-  if (puan < 0 || (sinav.ustPuan !== null && puan > sinav.ustPuan)) return { durum: 'SONUC_GECERSIZ', karsilik: null };
-  if (sinav.dil === null) return { durum: 'GECERLI', karsilik: puan };
+  if (typeof puan !== 'number' || !Number.isFinite(puan)) return { durum: 'SONUC_YOK', karsilik: null, sonuc: null };
+  const sonuc = sayiYaz(puan);
+  if (puan < 0 || (sinav.ustPuan !== null && puan > sinav.ustPuan)) return { durum: 'SONUC_GECERSIZ', karsilik: null, sonuc };
+  if (sinav.dil === null) return { durum: 'GECERLI', karsilik: puan, sonuc };
   const uyanlar = sinav.denklikler.filter((d) => d.altSinir !== null && d.altSinir <= puan);
-  if (uyanlar.length === 0) return { durum: 'KARSILIK_YOK', karsilik: null };
-  return { durum: 'GECERLI', karsilik: Math.max(...uyanlar.map((d) => d.puan)) };
+  if (uyanlar.length === 0) return { durum: 'KARSILIK_YOK', karsilik: null, sonuc };
+  return { durum: 'GECERLI', karsilik: Math.max(...uyanlar.map((d) => d.puan)), sonuc };
 }
 
 /**
@@ -50,12 +52,12 @@ function karsilikBul(sinav, beyanlar) {
  * @param {DilSinavi[]} sinavlar
  * @param {Object<string, any>} beyanlar DIL_SINAVI, DIL_SINAV_TARIHI, DIL_PUANI ya da DIL_DUZEYI, DIL_GECERLILIK_SONU
  * @param {Date} basvuruTarihi
- * @returns {{ durum: DilDurumu, sinav: string|null, karsilik: number|null, puan: number, gecerlilikSonu: string|null, dogrudan: boolean }}
+ * @returns {{ durum: DilDurumu, sinav: string|null, sonuc: string|null, karsilik: number|null, puan: number, gecerlilikSonu: string|null, dogrudan: boolean }}
  *   `dogrudan`: puan denklik tablosu kullanılmadan sayıldı
  */
 export function dilSinaviDegerlendir(sinavlar, beyanlar, basvuruTarihi) {
   const sinav = sinavlar.find((s) => s.kod === beyanlar.DIL_SINAVI);
-  if (!sinav) return { durum: 'SINAV_YOK', sinav: null, karsilik: null, puan: 0, gecerlilikSonu: null, dogrudan: false };
+  if (!sinav) return { durum: 'SINAV_YOK', sinav: null, sonuc: null, karsilik: null, puan: 0, gecerlilikSonu: null, dogrudan: false };
 
   const sinavTarihi = beyanTarihi(beyanlar.DIL_SINAV_TARIHI);
   let son = sinav.dil === null ? null : beyanTarihi(beyanlar.DIL_GECERLILIK_SONU);
@@ -64,7 +66,8 @@ export function dilSinaviDegerlendir(sinavlar, beyanlar, basvuruTarihi) {
     son.setUTCFullYear(son.getUTCFullYear() + sinav.gecerlilikYil);
   }
 
-  let { durum, karsilik } = karsilikBul(sinav, beyanlar);
+  const { karsilik, sonuc, ...bulunan } = karsilikBul(sinav, beyanlar);
+  let { durum } = bulunan;
   if (durum === 'GECERLI') {
     if (son === null) durum = 'TARIH_YOK';
     else if (sinavTarihi !== null && sinavTarihi > basvuruTarihi) durum = 'TARIH_ILERI';
@@ -73,6 +76,7 @@ export function dilSinaviDegerlendir(sinavlar, beyanlar, basvuruTarihi) {
   return {
     durum,
     sinav: sinav.ad,
+    sonuc,
     karsilik,
     puan: durum === 'GECERLI' && karsilik !== null ? karsilik : 0,
     gecerlilikSonu: son === null ? null : son.toISOString().slice(0, 10),
