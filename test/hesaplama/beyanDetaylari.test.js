@@ -99,3 +99,31 @@ describe('Madde 13a, 14a: başlıca eserlerin tarih analizi', () => {
     expect(s.detay.tarihAnalizi.eserler.map((/** @type {any} */ e) => e.durum)).toEqual(['once', 'once', 'tarihsiz']);
   });
 });
+
+describe('zorunlu açıklamalar', () => {
+  const kuralSeti = JSON.parse(readFileSync(new URL('../frontend/yardimcilar/kuralSeti.json', import.meta.url), 'utf8'));
+
+  test('dil sınavı dışındaki bütün beyanlarda ayrıntı aranır; 7.2 ve 7.3 dışında açıklama zorunludur', () => {
+    for (const k of kuralSeti.kosullar) {
+      const kod = k.parametreler.beyanKodu ?? k.parametreler.esikCarpaniBeyan;
+      if (!kod || kod === 'DIL_PUANI') continue;
+      const detaylar = (k.parametreler.detaylar ?? []).map((/** @type {any} */ d) => d.kod);
+      expect(detaylar.length, k.maddeNo).toBeGreaterThan(0);
+      expect(detaylar.includes(`${kod}_ACIKLAMA`), k.maddeNo).toBe(!['7.2', '7.3'].includes(k.maddeNo));
+    }
+  });
+
+  test('Madde 7.1: kuruluş, yayın adı, yayın tarihi ve açıklama', () => {
+    const tam = { SANAYI_ISBIRLIGI: true, SANAYI_KURULUS: 'K', SANAYI_YAYIN_ADI: 'Y', SANAYI_YAYIN_TARIHI: '2024-01-01', SANAYI_ISBIRLIGI_ACIKLAMA: 'A' };
+    expect(madde7(tam).saglandi).toBe(true);
+    for (const kod of Object.keys(tam).slice(1)) expect(madde7({ ...tam, [kod]: '' }).saglandi, kod).toBe(false);
+    expect(madde7({ ...tam, SANAYI_YAYIN_TARIHI: '2027-05-02' }).saglandi).toBe(false);
+  });
+
+  test('Madde 8: puan yetse de atama süresinin açıklaması yoksa sağlanmaz; puan hesabı değişmez', () => {
+    const f = [{ id: 'a', kod: 'A-1b', tarih: '2024-01-01' }];
+    const aday = { kadro: 'DR_OGR_YENIDEN', sonAtamaTarihi: '2023-01-01' };
+    expect(kosul('8', { ...aday, beyanlar: { ATAMA_YIL: 1 } }, f)).toMatchObject({ gerekli: 25, mevcut: 40, saglandi: false });
+    expect(kosul('8', { ...aday, beyanlar: { ATAMA_YIL: 1, ATAMA_YIL_ACIKLAMA: 'Bir yıl' } }, f).saglandi).toBe(true);
+  });
+});

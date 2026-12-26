@@ -62,6 +62,9 @@ const BEYANLAR = {
   SANAYI_ISBIRLIGI: { etiket: 'Sanayi işbirliği yayını', yardim: 'Sanayi, kamu kurumu ya da meslek odasıyla ortak yayın' },
   POSTDOK_AY: { etiket: 'Post-doktora süresi', secenek: 'Post-doktora', birim: 'ay', yardim: 'Araştırma / teknik üniversitelerdeki süre' },
   ARGE_PROJESI: { etiket: 'Ar-Ge projesi', yardim: 'TÜBİTAK / TÜSEB / AB / TUB ya da BAP projesi' },
+  SANAYI_KURULUS: { etiket: 'Kuruluş adı', yardim: 'İşbirliği yapılan sanayi kuruluşu, kamu kurumu ya da meslek odası' },
+  SANAYI_YAYIN_ADI: { etiket: 'Yayın adı' },
+  SANAYI_YAYIN_TARIHI: { etiket: 'Yayın tarihi', tip: 'tarih' },
   POSTDOK_UNIVERSITE_TURU: {
     etiket: 'Üniversite türü',
     secenekler: { arastirma: 'Araştırma üniversitesi', teknik: 'Teknik üniversite', yurtDisi: 'Yurt dışında üniversite' },
@@ -93,12 +96,29 @@ const BEYANLAR = {
   LISANSUSTU_PROGRAMI_VAR: { etiket: 'Bölümde lisansüstü program var', yardim: 'Yoksa TİK üyeliği ya da tez savunması aranır' },
 };
 
+/** Zorunlu açıklamalarda ne yazılacağı (beyan kodu → yardım metni). @type {Object<string, string>} */
+const ACIKLAMA_YARDIMLARI = {
+  SANAYI_ISBIRLIGI: 'Kuruluşta çalışan yazarı ve işbirliğini yazın',
+  DERS_VEYA_TEZ: 'Verdiğiniz dersleri ya da yönettiğiniz tezleri yazın',
+  LISANSUSTU_TEZ_YONETIMI: 'Yönettiğiniz tezleri ve tamamlananı yazın',
+  TIK_UYELIGI_PROGRAMSIZ: 'Üye olduğunuz komitelerin tezlerini yazın',
+  TEZ_SAVUNMASI_PROGRAMSIZ: 'Katıldığınız tez savunmalarını yazın',
+  LISANSUSTU_PROGRAMI_VAR: 'Bölümdeki lisansüstü programı yazın',
+  DOCENTLIK_SONRASI_CALISMA_YIL: 'Doçentlikten sonra çalıştığınız kurumları ve süreleri yazın',
+  ATAMA_YIL: 'Atama dönemlerinizi ve sürelerini yazın',
+};
+
+const ACIKLAMA_EKI = '_ACIKLAMA';
+
 /**
  * Beyan kodunun kısa etiketi, birimi ve yardım metni; sözlükte yoksa `undefined`.
  * @param {string} kod
  * @returns {BeyanBilgisi | undefined}
  */
 export function beyanBilgisi(kod) {
+  if (kod.endsWith(ACIKLAMA_EKI)) {
+    return { etiket: 'Açıklama', tip: 'uzunMetin', yardim: ACIKLAMA_YARDIMLARI[kod.slice(0, -ACIKLAMA_EKI.length)] };
+  }
   return Object.hasOwn(BEYANLAR, kod) ? BEYANLAR[kod] : undefined;
 }
 
@@ -106,7 +126,7 @@ export function beyanBilgisi(kod) {
  * Adayın beyana yazdığı açıklamanın saklandığı anahtar.
  * @param {string} kod
  */
-export const aciklamaKodu = (kod) => `${kod}_ACIKLAMA`;
+export const aciklamaKodu = (kod) => `${kod}${ACIKLAMA_EKI}`;
 
 /**
  * Beyan ayrıntısının okunur değeri: seçimde etiket, tarihte GG.AA.YYYY. Boş ya da metin olmayan değerde ''.

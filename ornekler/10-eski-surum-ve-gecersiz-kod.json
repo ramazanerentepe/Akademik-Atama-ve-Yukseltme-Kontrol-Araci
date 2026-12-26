@@ -17,6 +17,7 @@
       "ARGE_DURUM": "tamamlandi",
       "ARGE_BITIS": "2024-04-01",
       "DERS_VEYA_TEZ": true,
+      "DERS_VEYA_TEZ_ACIKLAMA": "Her dönem en az bir lisans dersi.",
       "DIL_SINAVI": "E_YDS",
       "DIL_SINAV_TARIHI": "2024-09-14",
       "DIL_PUANI": 68.75

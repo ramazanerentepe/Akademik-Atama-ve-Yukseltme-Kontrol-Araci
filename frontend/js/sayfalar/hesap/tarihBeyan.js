@@ -14,7 +14,7 @@ import { dilSinaviAlani } from './dilSinavi.js';
  * @param {{ kod: string, etiket: string, aciklama: string, tip: 'sayi'|'onay'|'dilSinavi', birim?: string, yardim?: string }} alan
  * @param {any} deger
  * @param {(kod: string, deger: any) => void} onDegis
- * @param {Node|null} [aciklama] beyan işaretliyken açılan açıklama alanı
+ * @param {Node|null} [aciklama] beyan yapılınca (işaretlenince ya da süre girilince) açılan ayrıntı alanları
  */
 function beyanAlani(alan, deger, onDegis, aciklama = null) {
   const kimlik = kimlikUret(`beyan-${alan.kod}`);
@@ -60,13 +60,18 @@ function beyanAlani(alan, deger, onDegis, aciklama = null) {
       value: deger ?? '',
     })
   );
-  girdi.addEventListener('input', () => onDegis(alan.kod, girdi.value === '' ? undefined : Number(girdi.value)));
+  const aciklamaKabi = el('div', { sinif: 'beyan-onay__aciklama', hidden: typeof deger !== 'number' }, aciklama);
+  girdi.addEventListener('input', () => {
+    onDegis(alan.kod, girdi.value === '' ? undefined : Number(girdi.value));
+    aciklamaKabi.hidden = girdi.value === '';
+  });
   return el(
     'div',
     { sinif: 'alan' },
     el('label', { sinif: 'alan__etiket', for: kimlik, metin: alan.etiket }),
     el('div', { sinif: 'alan__kutu' }, girdi, alan.birim && el('span', { sinif: 'alan__ek', metin: alan.birim }), ipucuDugmesi(alan.etiket, alan.aciklama)),
     alan.yardim && el('p', { sinif: 'alan__yardim', id: yardimKimligi, metin: alan.yardim }),
+    aciklama && aciklamaKabi,
   );
 }
 
@@ -244,7 +249,9 @@ export function tarihBeyanAdimi(baglam) {
                   alan,
                   aday.beyanlar[alan.kod],
                   beyanDegis,
-                  alan.tip === 'onay' ? beyanAciklamasi(alan.kod, aday.beyanlar, beyanDegis) : null,
+                  alan.detaylar
+                    ? beyanDetayAlanlari(alan.detaylar, aday.beyanlar, beyanDegis)
+                    : alan.tip === 'onay' ? beyanAciklamasi(alan.kod, aday.beyanlar, beyanDegis) : null,
                 ),
               ),
             ),

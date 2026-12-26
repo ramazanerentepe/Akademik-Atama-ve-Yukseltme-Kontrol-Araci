@@ -110,13 +110,42 @@ describe('Madde 7 ayrıntıları', () => {
     expect(ileri().disabled).toBe(true);
   });
 
-  it('beyan işaretlenince açıklama alanı açılır ve kayda yazılır', async () => {
-    await adim2({ ARGE_PROJESI: true, DERS_VEYA_TEZ: false });
-    const onay = alan('Ders verme ya da tez yönetimi');
-    expect(alanVarMi('Açıklamanız (isteğe bağlı)')).toBe(false);
-    onay.click();
-    yaz(alan('Açıklamanız (isteğe bağlı)'), 'Lisans dersleri');
+  it('beyan işaretlenince zorunlu açıklama açılır; yazılana kadar kilitler', async () => {
+    await adim2({ ARGE_PROJESI: true, DERS_VEYA_TEZ: false, DERS_VEYA_TEZ_ACIKLAMA: undefined });
+    expect(alanVarMi('Açıklama')).toBe(false);
+    alan('Ders verme ya da tez yönetimi').click();
+    expect(alan('Açıklama').required).toBe(true);
+    expect(neden()).toBe('Sağlanması gereken koşullar: Ders verme ya da tez yönetimi (Madde 11f)');
+    yaz(alan('Açıklama'), '   ');
+    expect(ileri().disabled).toBe(true);
+    yaz(alan('Açıklama'), 'Lisans dersleri');
     expect(kayitOku().aday.beyanlar.DERS_VEYA_TEZ_ACIKLAMA).toBe('Lisans dersleri');
+    expect(ileri().disabled).toBe(false);
+  });
+
+  it('sanayi işbirliğinde kuruluş, yayın adı, yayın tarihi ve açıklama zorunludur', async () => {
+    await adim2({ SANAYI_ISBIRLIGI: true });
+    const eksikler = () => [...grup().querySelectorAll('.beyan-detay__eksikler')].find((u) => u.closest('.beyan-grubu__deger').hidden === false).textContent;
+    expect(eksikler()).toBe('Kuruluş adı girilmediYayın adı girilmediYayın tarihi girilmediAçıklama girilmedi');
+    yaz(alan('Kuruluş adı'), 'Örnek Sanayi A.Ş.');
+    yaz(alan('Yayın adı'), 'Ortak makale');
+    yaz(alan('Yayın tarihi'), '2090-01-01');
+    yaz(alan('Açıklama', grup()), 'İkinci yazar kuruluşta mühendis');
+    expect(eksikler()).toBe('Yayın tarihi girilmedi');
+    expect(ileri().disabled).toBe(true);
+    yaz(alan('Yayın tarihi'), '2023-05-01');
+    expect(ileri().disabled).toBe(false);
+  });
+
+  it('doçentlik sonrası süre girilince açıklama açılır ve zorunludur', async () => {
+    await ac({ surum: 1, aday: { kadro: 'PROFESOR', temelAlan: 'MUH', doktoraTarihi: '2010-01-01', docentlikTarihi: '2016-01-01', beyanlar: { ...TAM_BEYANLAR, LISANSUSTU_TEZ_YONETIMI: true, LISANSUSTU_TEZ_YONETIMI_ACIKLAMA: 'İki tez' } }, faaliyetler: [] });
+    ileri().click();
+    expect(alanVarMi(/^Doçentlik sonrası/)).toBe(true);
+    yaz(alan('Doçentlik sonrası çalışma süresi'), '8');
+    expect(neden()).toBe('Sağlanması gereken koşullar: Doçentlik sonrası çalışma süresi (Madde 13h)');
+    const kutu = alan('Doçentlik sonrası çalışma süresi').closest('.alan');
+    yaz(alan('Açıklama', kutu), '2016’dan beri aynı bölümde');
+    expect(ileri().disabled).toBe(false);
   });
 });
 

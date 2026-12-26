@@ -12,7 +12,7 @@ import { arananDetaylar, detayEksikleri } from '../../hesaplama/beyanDetaylari.j
 import { el, yerlestir } from '../../yardimcilar.js';
 
 /**
- * Beyan edilen durumu adayın kendi sözüyle anlattığı isteğe bağlı alan; sonuç raporunda yazılır.
+ * Kural setinde zorunlu ayrıntısı olmayan beyanda (ör. yabancı dilde eğitim veren bölüm) isteğe bağlı açıklama.
  * @param {string} kod beyan kodu
  * @param {Object<string, any>} beyanlar
  * @param {(kod: string, deger: any) => void} onDegis
@@ -29,7 +29,7 @@ export function beyanAciklamasi(kod, beyanlar, onDegis) {
 }
 
 /**
- * Beyanın ayrıntı alanları (Madde 7.2, 7.3): kural setindeki `detaylar` sırasıyla. Koşullu ayrıntı (ör. bitiş
+ * Beyanın zorunlu ayrıntı alanları (ör. Madde 7 bilgileri, açıklama): kural setindeki `detaylar` sırasıyla. Koşullu ayrıntı (ör. bitiş
  * tarihi) yalnız gerektiğinde açılır; eksik ya da uygun olmayan ayrıntılar altta yazılır.
  * @param {import('../../hesaplama/beyanDetaylari.js').BeyanDetayi[]} detaylar
  * @param {Object<string, any>} beyanlar
@@ -50,7 +50,7 @@ export function beyanDetayAlanlari(detaylar, beyanlar, onDegis) {
   /** @param {import('../../hesaplama/beyanDetaylari.js').BeyanDetayi} detay */
   function alanKur({ kod, sonra }) {
     const bilgi = beyanBilgisi(kod);
-    const ortak = { etiketMetni: bilgi?.etiket ?? kod, yardim: bilgi?.yardim, deger: yerel[kod], onDegis: (/** @type {string} */ d) => yaz(kod, d) };
+    const ortak = { etiketMetni: bilgi?.etiket ?? kod, yardim: bilgi?.yardim, zorunlu: true, deger: yerel[kod], onDegis: (/** @type {string} */ d) => yaz(kod, d) };
     if (bilgi?.secenekler) {
       return secimAlani({ ...ortak, secenekler: Object.entries(bilgi.secenekler).map(([d, ad]) => el('option', { value: d, metin: ad })) });
     }
@@ -70,5 +70,5 @@ export function beyanDetayAlanlari(detaylar, beyanlar, onDegis) {
     durum.hidden = eksikler.length === 0;
   }
   durumuYaz();
-  return el('div', { sinif: 'yigin yigin--dar beyan-detay' }, el('div', { sinif: 'izgara izgara--2-md' }, alanlar.map((a) => a.kap)), durum);
+  return el('div', { sinif: 'yigin yigin--dar beyan-detay' }, el('div', { sinif: alanlar.length > 1 ? 'izgara izgara--2-md' : undefined }, alanlar.map((a) => a.kap)), durum);
 }

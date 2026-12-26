@@ -180,11 +180,12 @@ Betikler yalnızca kural seti tablolarını günceller (`adminler`'e dokunmaz), 
 | `2026-12-26-yabanci-dil-sinavlari.sql` | Yeni `dil_sinavlari` ve `dil_sinavi_denklikleri` tabloları: KPDS, ÜDS, YDS, e-YDS ve 15 eşdeğer sınav, KPDS/ÜDS/YDS/e-YDS karşılıkları (ÖSYM Eşdeğerlikler Dokümanı, 11.03.2025) ve 5 yıllık geçerlilik. Yeni sürüm bu tabloları okur: betiği **imajları yeniden derlemeden önce** çalıştırın |
 | `2026-12-26b-beyan-detaylari.sql` | Madde 7.2 ve 7.3 ayrıntıları (üniversite; proje kaynağı, ekibi, tarihleri, rolü); Madde 9d / 10d tezden üretilen faaliyetlerin faaliyet kayıtlarından sayılması (ayrı beyan koşulu kaldırılır) |
 | `2026-12-26c-yokdil.sql` | YÖKDİL merkezi sınavlara eklenir: puanı doğrudan sayılır, 5 yıl geçerlidir |
+| `2026-12-26d-zorunlu-aciklamalar.sql` | Madde 7.1'de kuruluş adı, yayın adı ve yayın tarihi; ayrıntısı sorulmayan beyanlarda zorunlu açıklama |
 
 Önce [yedek alın](#yedekleme), sonra betiği (örnekte en yenisi) çalıştırıp kural seti önbelleğini silin:
 
 ```bash
-docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot akademik_puan' < db/guncellemeler/2026-12-26c-yokdil.sql
+docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot akademik_puan' < db/guncellemeler/2026-12-26d-zorunlu-aciklamalar.sql
 docker compose exec redis sh -c 'REDISCLI_AUTH="$REDIS_SIFRE" redis-cli --no-auth-warning DEL kural-seti:v1'
 ```
 

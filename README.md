@@ -30,7 +30,7 @@ Kullanıcı kadrosunu (Dr. Öğretim Üyesi, Doçent, Profesör) ve temel alanı
 - Adım kilidi: beyan koşulları sağlanmadan Faaliyetler adımına, bütün koşullar sağlanmadan Sonuç adımına geçilemez. Eksikler ve nedenleri alt çubukta ve canlı özette yazar.
 - Tarih sınırları: 01.01.1970 öncesi ve gelecek tarihler seçilemez; doçentlik, son atama, tez jürisi ve tez danışmanlığı doktoradan, proje bitişi başlangıçtan önce olamaz.
 - Başvuru profilleri: her başvuru ayrı tutulur, ad verilebilir ve aralarında geçilebilir; hepsi yalnızca tarayıcıda durur.
-- Madde 7 ayrıntıları: post-doktorada süre (en az 6 ay), üniversite türü ve adı; Ar-Ge projesinde kaynak, ekip, tarihler ve rol (yalnız yürütücü / araştırmacı sayılır). Diğer beyanlara isteğe bağlı açıklama yazılabilir.
+- Madde 7 ayrıntıları: post-doktorada süre (en az 6 ay), üniversite türü ve adı; Ar-Ge projesinde kaynak, ekip, tarihler ve rol (yalnız yürütücü / araştırmacı sayılır). Sanayi işbirliğinde kuruluş adı, yayın adı ve yayın tarihi sorulur; diğer beyanlarda açıklama zorunludur.
 - Tezden üretilen faaliyetler (Madde 9d, 10d) faaliyet formundaki "Kendi lisansüstü tezimden" bilgisiyle sayılır.
 - Başlıca eserlerde doçentlik tarihine göre analiz (Madde 13a, 14a).
 - Yabancı dil sınavı (Madde 2.6): KPDS, ÜDS, YDS, e-YDS, YÖKDİL ya da eşdeğer kabul edilen 15 sınavdan biri seçilir. Puan ÖSYM Eşdeğerlikler Dokümanı'na (11.03.2025) göre çevrilir ve kaç puan sayıldığı ekranda yazar; sonuç sınav tarihinden itibaren 5 yıl geçerlidir, süresi dolan puan sayılmaz.

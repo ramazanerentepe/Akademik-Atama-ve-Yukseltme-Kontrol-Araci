@@ -193,6 +193,9 @@ describe('Hesap sihirbazı', () => {
     yaz(son, '2022-09-01');
     expect(neden()).toBe('Sağlanması gereken koşullar: Son atamadan bu yana süre (Madde 8)');
     yaz(alan('Son atamadan bu yana süre'), '4');
+    expect(ileri().disabled).toBe(true); // açıklama zorunlu
+    yaz(alan('Açıklama'), '2022’den beri');
+    expect(neden()).toBe('');
     expect(ileri().disabled).toBe(false);
   });
 

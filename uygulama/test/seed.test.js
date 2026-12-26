@@ -578,7 +578,7 @@ const B_F = ['B', 'C', 'D', 'E', 'F'];
 /** Madde 2.6: en az 65, tamamen yabancı dille eğitim yapılan bölümde 85. */
 const DIL = { beyanKodu: 'DIL_PUANI', dilSinavi: true, beklenen: { min: 65, alternatif: { beyanKodu: 'YABANCI_DIL_BOLUM', esit: true, min: 85 } } };
 /** @param {string} beyanKodu */
-const onay = (beyanKodu) => ({ beyanKodu, beklenen: { esit: true } });
+const onay = (beyanKodu) => ({ beyanKodu, beklenen: { esit: true }, detaylar: [{ kod: `${beyanKodu}_ACIKLAMA` }] });
 
 /**
  * @param {string} maddeNo @param {string} tip @param {boolean} tuketir @param {Object<string, any>} parametreler
@@ -592,7 +592,12 @@ const alt = (maddeNo, parametreler) => ({ maddeNo, tip: 'BEYAN', parametreler })
 /** Madde 7: 7.1, 7.2 ve 7.3'ten biri (yeniden atama hariç her kadroda). */
 const MADDE_7 = kosul('7', 'BIRINDEN_BIRI', false, {}, {
   altlar: [
-    alt('7.1', onay('SANAYI_ISBIRLIGI')),
+    alt('7.1', {
+      ...onay('SANAYI_ISBIRLIGI'),
+      detaylar: [
+        { kod: 'SANAYI_KURULUS' }, { kod: 'SANAYI_YAYIN_ADI' }, { kod: 'SANAYI_YAYIN_TARIHI', tarih: true }, { kod: 'SANAYI_ISBIRLIGI_ACIKLAMA' },
+      ],
+    }),
     alt('7.2', { beyanKodu: 'POSTDOK_AY', beklenen: { min: 6 }, detaylar: [{ kod: 'POSTDOK_UNIVERSITE_TURU' }, { kod: 'POSTDOK_UNIVERSITE' }] }),
     alt('7.3', {
       ...onay('ARGE_PROJESI'),
@@ -611,7 +616,7 @@ const MADDE_7 = kosul('7', 'BIRINDEN_BIRI', false, {}, {
 /** Madde 8: son atama tarihinden sonra, her atama yılı için 25 puan. */
 const MADDE_8 = kosul('8', 'MIN_PUAN', false, {
   kodlar: [...A4, 'A-3a', 'A-3b', 'A-4a', 'B-1', 'B-2', 'C-1', 'C-2', 'D-1', 'E-1', 'F-1', 'H-1', 'G-1', 'G-2'],
-  esik: 25, esikCarpaniBeyan: 'ATAMA_YIL', tarihSiniri: 'sonAtama',
+  esik: 25, esikCarpaniBeyan: 'ATAMA_YIL', tarihSiniri: 'sonAtama', detaylar: [{ kod: 'ATAMA_YIL_ACIKLAMA' }],
 }, { referansToplam: true });
 /**
  * Metin o havuz için "…puanlanmamış" demediği hâlde önceki bir koşul tüketiyorsa tüketen koşul
@@ -619,7 +624,9 @@ const MADDE_8 = kosul('8', 'MIN_PUAN', false, {
  */
 const GORUR = { kullanilanlarDahil: true };
 /** Madde 2.7: doçentlikten sonra en az 5 yıl. */
-const BES_YIL = { beyanKodu: 'DOCENTLIK_SONRASI_CALISMA_YIL', beklenen: { min: 5 } };
+const BES_YIL = {
+  beyanKodu: 'DOCENTLIK_SONRASI_CALISMA_YIL', beklenen: { min: 5 }, detaylar: [{ kod: 'DOCENTLIK_SONRASI_CALISMA_YIL_ACIKLAMA' }],
+};
 const TEZ_YONETIMI = onay('LISANSUSTU_TEZ_YONETIMI');
 const TIK = onay('TIK_UYELIGI_PROGRAMSIZ');
 const SAVUNMA = onay('TEZ_SAVUNMASI_PROGRAMSIZ');
@@ -911,7 +918,7 @@ describe('kosullar.json', () => {
     ];
     const aday = {
       kadro: 'DOCENT', temelAlan: 'MUH', doktoraTarihi: '2018-06-01', basvuruTarihi: '2027-05-01',
-      beyanlar: { POSTDOK_AY: 6, POSTDOK_UNIVERSITE_TURU: 'teknik', POSTDOK_UNIVERSITE: 'Örnek Teknik Üniversitesi', DERS_VEYA_TEZ: true, DIL_SINAVI: 'YDS', DIL_SINAV_TARIHI: '2025-04-06', DIL_PUANI: 70 },
+      beyanlar: { POSTDOK_AY: 6, POSTDOK_UNIVERSITE_TURU: 'teknik', POSTDOK_UNIVERSITE: 'Örnek Teknik Üniversitesi', DERS_VEYA_TEZ: true, DERS_VEYA_TEZ_ACIKLAMA: 'Dersler', DIL_SINAVI: 'YDS', DIL_SINAV_TARIHI: '2025-04-06', DIL_PUANI: 70 },
     };
     const rapor = motor.calistir(faaliyetler, aday);
     expect(rapor.uyarilar).toEqual([]);
@@ -936,9 +943,12 @@ describe('kosullar.json', () => {
 
   test('Madde 13f ve 14e: tez yönetimi ya da lisansüstü programı olmayan bölümde TİK / savunma', async () => {
     const motor = new HesaplamaMotoru(KuralSeti.jsondanOlustur(kuralSetiJsonu(await seedDepolar().kuralSeti.satirlari())));
-    /** @param {string} alan @param {string} madde @param {Object<string, any>} beyanlar */
+    /** Beyanlar zorunlu açıklamalarıyla verilir. @param {string} alan @param {string} madde @param {Object<string, any>} beyanlar */
     const saglandi = (alan, madde, beyanlar) => motor
-      .calistir([], { kadro: 'PROFESOR', temelAlan: alan, basvuruTarihi: '2027-05-01', beyanlar })
+      .calistir([], {
+        kadro: 'PROFESOR', temelAlan: alan, basvuruTarihi: '2027-05-01',
+        beyanlar: { ...beyanlar, ...Object.fromEntries(Object.keys(beyanlar).map((k) => [`${k}_ACIKLAMA`, 'Açıklama'])) },
+      })
       .kosulSonuclari.filter((s) => s.maddeNo === madde).map((s) => s.saglandi);
     expect(saglandi('MUH', '13f', {})).toEqual([false]);
     expect(saglandi('MUH', '13f', { LISANSUSTU_TEZ_YONETIMI: true })).toEqual([true]);
@@ -957,7 +967,7 @@ describe('kosullar.json', () => {
       { id: 'sonra', kod: 'A-2a', tarih: '2024-03-10' }, // 30
       { id: 'tarihsiz', kod: 'D-1' }, // 20, tarih yok
     ];
-    const aday = { kadro: 'DR_OGR_YENIDEN', temelAlan: 'MUH', basvuruTarihi: '2027-05-01', beyanlar: { ATAMA_YIL: 1 } };
+    const aday = { kadro: 'DR_OGR_YENIDEN', temelAlan: 'MUH', basvuruTarihi: '2027-05-01', beyanlar: { ATAMA_YIL: 1, ATAMA_YIL_ACIKLAMA: 'Bir yıl' } };
     const [sonuc] = motor.calistir(faaliyetler, { ...aday, sonAtamaTarihi: '2023-09-01' }).kosulSonuclari;
     expect([sonuc.gerekli, sonuc.mevcut, sonuc.kullanilanlar, sonuc.saglandi]).toEqual([25, 30, ['sonra'], true]);
     // Son atama tarihi girilmezse hiçbir faaliyet sayılmaz.

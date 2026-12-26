@@ -6,14 +6,14 @@ import { el, kimlikUret } from '../yardimcilar.js';
 
 /**
  * Etiketli açılır seçim; ilk seçenek boş "Seçin"dir ve '' bildirir.
- * @param {{ etiketMetni: string, deger: any, secenekler: Node[], yardim?: string, onDegis: (deger: string) => void }} p
+ * @param {{ etiketMetni: string, deger: any, secenekler: Node[], yardim?: string, zorunlu?: boolean, onDegis: (deger: string) => void }} p
  */
-export function secimAlani({ etiketMetni, deger, secenekler, yardim, onDegis }) {
+export function secimAlani({ etiketMetni, deger, secenekler, yardim, zorunlu = false, onDegis }) {
   const kimlik = kimlikUret('secim');
   const secici = /** @type {HTMLSelectElement} */ (
     el(
       'select',
-      { id: kimlik, sinif: 'alan__girdi', 'aria-describedby': yardim ? `${kimlik}-yardim` : undefined },
+      { id: kimlik, sinif: 'alan__girdi', required: zorunlu, 'aria-describedby': yardim ? `${kimlik}-yardim` : undefined },
       el('option', { value: '', metin: 'Seçin' }),
       secenekler,
     )
@@ -25,7 +25,7 @@ export function secimAlani({ etiketMetni, deger, secenekler, yardim, onDegis }) 
   return el(
     'div',
     { sinif: 'alan' },
-    el('label', { sinif: 'alan__etiket', for: kimlik, metin: etiketMetni }),
+    el('label', { sinif: 'alan__etiket', for: kimlik }, etiketMetni, zorunlu && el('span', { sinif: 'alan__zorunlu', 'aria-hidden': 'true', metin: ' *' })),
     el('div', { sinif: 'alan__kutu' }, secici),
     yardim && el('p', { sinif: 'alan__yardim', id: `${kimlik}-yardim`, metin: yardim }),
   );

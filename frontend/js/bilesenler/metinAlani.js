@@ -6,9 +6,9 @@ import { el, kimlikUret } from '../yardimcilar.js';
 
 /**
  * Etiketli metin girdisi; `cokSatir` ise metin kutusu.
- * @param {{ etiketMetni: string, deger: any, yardim?: string, cokSatir?: boolean, onDegis: (deger: string) => void }} p
+ * @param {{ etiketMetni: string, deger: any, yardim?: string, zorunlu?: boolean, cokSatir?: boolean, onDegis: (deger: string) => void }} p
  */
-export function metinAlani({ etiketMetni, deger, yardim, cokSatir = false, onDegis }) {
+export function metinAlani({ etiketMetni, deger, yardim, zorunlu = false, cokSatir = false, onDegis }) {
   const kimlik = kimlikUret('metin');
   const girdi = /** @type {HTMLInputElement|HTMLTextAreaElement} */ (
     el(cokSatir ? 'textarea' : 'input', {
@@ -17,7 +17,7 @@ export function metinAlani({ etiketMetni, deger, yardim, cokSatir = false, onDeg
       type: cokSatir ? undefined : 'text',
       rows: cokSatir ? 2 : undefined,
       maxlength: cokSatir ? 1000 : 200,
-      'aria-describedby': yardim ? `${kimlik}-yardim` : undefined,
+      required: zorunlu, 'aria-describedby': yardim ? `${kimlik}-yardim` : undefined,
       value: typeof deger === 'string' ? deger : '',
     })
   );
@@ -25,7 +25,7 @@ export function metinAlani({ etiketMetni, deger, yardim, cokSatir = false, onDeg
   return el(
     'div',
     { sinif: 'alan' },
-    el('label', { sinif: 'alan__etiket', for: kimlik, metin: etiketMetni }),
+    el('label', { sinif: 'alan__etiket', for: kimlik }, etiketMetni, zorunlu && el('span', { sinif: 'alan__zorunlu', 'aria-hidden': 'true', metin: ' *' })),
     el('div', { sinif: 'alan__kutu' }, girdi),
     yardim && el('p', { sinif: 'alan__yardim', id: `${kimlik}-yardim`, metin: yardim }),
   );

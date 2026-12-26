@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "kuralSetiGuncellenme": "2026-12-26T14:00:00.000Z",
   "aday": {
     "kadro": "DOCENT",
     "temelAlan": "MIM_SOS_SAG",
@@ -9,7 +9,10 @@
     "sonAtamaTarihi": "",
     "beyanlar": {
       "SANAYI_ISBIRLIGI": true,
-      "SANAYI_ISBIRLIGI_ACIKLAMA": "Belediyenin imar müdürlüğünden bir uzmanla ortak yazılan A-1b makalesi.",
+      "SANAYI_KURULUS": "Örnek Büyükşehir Belediyesi",
+      "SANAYI_YAYIN_ADI": "Mahalle ölçeğinde yürünebilirlik",
+      "SANAYI_YAYIN_TARIHI": "2019-07-30",
+      "SANAYI_ISBIRLIGI_ACIKLAMA": "İkinci yazar belediyenin imar müdürlüğünde şehir plancısı.",
       "DERS_VEYA_TEZ": true,
       "DERS_VEYA_TEZ_ACIKLAMA": "2023 güzünden beri iki lisans, bir yüksek lisans dersi veriyorum.",
       "DIL_SINAVI": "TOEFL_IBT",

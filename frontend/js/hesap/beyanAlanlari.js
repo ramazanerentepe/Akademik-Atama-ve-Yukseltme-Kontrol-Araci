@@ -79,6 +79,7 @@ export function beyanAlanlari(kuralSetiVeri, kadro, temelAlan) {
         `Son atamadan bu yana geçen yıl sayısı (Madde 8: her yıllık atama süresi için ${esikMetni} aranır)`,
         'sayi',
         `Her yıllık atama süresi için ${Number.isFinite(p.esik) ? `${p.esik} puan` : 'belirli bir puan'} aranır`,
+        p.detaylar ? { detaylar: p.detaylar } : {},
       );
     }
   }

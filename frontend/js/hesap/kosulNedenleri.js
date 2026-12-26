@@ -69,9 +69,10 @@ export function eksikNedenleri(sonuc) {
  * @returns {string[]}
  */
 export function beyanSatirlari(detay, beyanlar) {
-  if (!detay?.beyanKodu || !detay.deger) return [];
+  const beyanKodu = detay?.beyanKodu ?? detay?.carpanBeyani;
+  if (!beyanKodu || !detay.deger) return [];
   const satirlar = [];
-  for (const kod of [...(detay.detayKodlari ?? []), aciklamaKodu(detay.beyanKodu)]) {
+  for (const kod of new Set([...(detay.detayKodlari ?? []), aciklamaKodu(beyanKodu)])) {
     const metin = beyanDegerMetni(kod, beyanlar[kod]);
     if (metin) satirlar.push(`${beyanBilgisi(kod)?.etiket ?? 'Açıklama'}: ${metin}`);
   }

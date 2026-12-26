@@ -17,7 +17,7 @@ Puanlar kural setinin ilk haline (`db/init/02_kural_seti.sql`) göre hesaplanmı
 | Dosya | Gösterdiği durum | Toplam puan | Sağlanan koşul | Ulaşılan son adım |
 |---|---|---|---|---|
 | `01-docent-muhendislik-tam.json` | Doçent, Mühendislik: bütün koşullar sağlanır. Teknik üniversitede 9 ay post-doktora, YDS, iki tek yazarlı başlıca eser | 667,5 | 10 / 10 | 4. Sonuç |
-| `02-docent-sosyal-toefl.json` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. Açıklamalı sanayi işbirliği beyanı, TOEFL iBT 94 (denk puanı 75) ve belgede yazan geçerlilik tarihi | 660 | 10 / 10 | 4. Sonuç |
+| `02-docent-sosyal-toefl.json` | Doçent, Mimarlık-Sosyal alanı: bütün koşullar sağlanır. Kuruluş ve yayın bilgileriyle sanayi işbirliği, TOEFL iBT 94 (denk puanı 75) ve belgede yazan geçerlilik tarihi | 660 | 10 / 10 | 4. Sonuç |
 | `03-profesor-muhendislik-tam.json` | Profesör, Mühendislik: bütün koşullar sağlanır. Süren AB projesinde araştırmacı, YÖKDİL, biri doçentlik sonrası üç başlıca eser | 1033,5 | 10 / 10 | 4. Sonuç |
 | `04-profesor-docentlik-sonrasi-eser-eksik.json` | 03 ile aynı hesap; yalnızca üçüncü başlıca eser doçentlikten önce. Canlı özette tarih analizi görünür | 1033,5 | 9 / 10 (eksik: 13a) | 3. Faaliyetler |
 | `05-dr-ogretim-uyesi-tam.json` | Dr. Öğretim Üyesi, Mühendislik: bütün koşullar sağlanır. Biri doktora, biri yüksek lisans tezinden iki faaliyet; BAP Öncelikli Alan projesi; Goethe C1 (denk puanı 75) | 280,5 | 10 / 10 | 4. Sonuç |

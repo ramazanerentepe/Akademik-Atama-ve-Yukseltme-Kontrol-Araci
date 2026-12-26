@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "kuralSetiGuncellenme": "2026-12-26T13:00:00.000Z",
+  "kuralSetiGuncellenme": "2026-12-26T14:00:00.000Z",
   "aday": {
     "kadro": "DR_OGR_YENIDEN",
     "temelAlan": "MIM_SOS_SAG",
@@ -8,7 +8,8 @@
     "docentlikTarihi": "",
     "sonAtamaTarihi": "2023-02-20",
     "beyanlar": {
-      "ATAMA_YIL": 3
+      "ATAMA_YIL": 3,
+      "ATAMA_YIL_ACIKLAMA": "Şubat 2023’te üç yıllığına atandım."
     }
   },
   "faaliyetler": [

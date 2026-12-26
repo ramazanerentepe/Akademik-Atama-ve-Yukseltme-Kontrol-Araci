@@ -203,6 +203,7 @@ export const TAM_BEYANLAR = Object.freeze({
   ARGE_BASLANGIC: '2024-01-01',
   ARGE_DURUM: 'devam',
   DERS_VEYA_TEZ: true,
+  DERS_VEYA_TEZ_ACIKLAMA: 'Lisans dersleri',
   DIL_SINAVI: 'YDS',
   DIL_SINAV_TARIHI: '2026-04-05',
   DIL_PUANI: 80,

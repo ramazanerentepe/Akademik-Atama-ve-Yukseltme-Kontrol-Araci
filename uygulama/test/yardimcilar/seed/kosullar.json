@@ -26,7 +26,22 @@
       "beyanKodu": "SANAYI_ISBIRLIGI",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "SANAYI_KURULUS"
+        },
+        {
+          "kod": "SANAYI_YAYIN_ADI"
+        },
+        {
+          "kod": "SANAYI_YAYIN_TARIHI",
+          "tarih": true
+        },
+        {
+          "kod": "SANAYI_ISBIRLIGI_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -146,7 +161,22 @@
       "beyanKodu": "SANAYI_ISBIRLIGI",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "SANAYI_KURULUS"
+        },
+        {
+          "kod": "SANAYI_YAYIN_ADI"
+        },
+        {
+          "kod": "SANAYI_YAYIN_TARIHI",
+          "tarih": true
+        },
+        {
+          "kod": "SANAYI_ISBIRLIGI_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -266,7 +296,22 @@
       "beyanKodu": "SANAYI_ISBIRLIGI",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "SANAYI_KURULUS"
+        },
+        {
+          "kod": "SANAYI_YAYIN_ADI"
+        },
+        {
+          "kod": "SANAYI_YAYIN_TARIHI",
+          "tarih": true
+        },
+        {
+          "kod": "SANAYI_ISBIRLIGI_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -390,7 +435,12 @@
       ],
       "esik": 25,
       "esikCarpaniBeyan": "ATAMA_YIL",
-      "tarihSiniri": "sonAtama"
+      "tarihSiniri": "sonAtama",
+      "detaylar": [
+        {
+          "kod": "ATAMA_YIL_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": true,
@@ -977,7 +1027,12 @@
       "beyanKodu": "DERS_VEYA_TEZ",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "DERS_VEYA_TEZ_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1220,7 +1275,12 @@
       "beyanKodu": "DERS_VEYA_TEZ",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "DERS_VEYA_TEZ_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1476,7 +1536,12 @@
       "beyanKodu": "LISANSUSTU_TEZ_YONETIMI",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "LISANSUSTU_TEZ_YONETIMI_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1495,7 +1560,12 @@
       "beyanKodu": "TIK_UYELIGI_PROGRAMSIZ",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "TIK_UYELIGI_PROGRAMSIZ_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1514,7 +1584,12 @@
       "beyanKodu": "TEZ_SAVUNMASI_PROGRAMSIZ",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "TEZ_SAVUNMASI_PROGRAMSIZ_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1558,7 +1633,12 @@
       "beyanKodu": "DOCENTLIK_SONRASI_CALISMA_YIL",
       "beklenen": {
         "min": 5
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "DOCENTLIK_SONRASI_CALISMA_YIL_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1758,7 +1838,12 @@
       "beyanKodu": "LISANSUSTU_PROGRAMI_VAR",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "LISANSUSTU_PROGRAMI_VAR_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1777,7 +1862,12 @@
       "beyanKodu": "TIK_UYELIGI_PROGRAMSIZ",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "TIK_UYELIGI_PROGRAMSIZ_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1796,7 +1886,12 @@
       "beyanKodu": "TEZ_SAVUNMASI_PROGRAMSIZ",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "TEZ_SAVUNMASI_PROGRAMSIZ_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1815,7 +1910,12 @@
       "beyanKodu": "LISANSUSTU_TEZ_YONETIMI",
       "beklenen": {
         "esit": true
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "LISANSUSTU_TEZ_YONETIMI_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,
@@ -1859,7 +1959,12 @@
       "beyanKodu": "DOCENTLIK_SONRASI_CALISMA_YIL",
       "beklenen": {
         "min": 5
-      }
+      },
+      "detaylar": [
+        {
+          "kod": "DOCENTLIK_SONRASI_CALISMA_YIL_ACIKLAMA"
+        }
+      ]
     },
     "tuketir": false,
     "referansToplam": false,

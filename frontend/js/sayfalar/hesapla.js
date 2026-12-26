@@ -58,12 +58,12 @@ export function eksikAlanlar(adim, aday, faaliyetler = [], turler = []) {
 
 /**
  * Yalnız 2. adımdaki beyanlarla sağlanabilen koşul mu? (beyan koşulu, bütün seçenekleri beyan olan koşul
- * ya da atama yılı beyanı girilmemiş koşul)
+ * ya da atama yılı beyanı / açıklaması girilmemiş koşul)
  * @param {any} sonuc
  * @returns {boolean}
  */
 function beyanKosuluMu(sonuc) {
-  if (sonuc.detay?.beyanKodu || sonuc.detay?.esikCarpaniEksik) return true;
+  if (sonuc.detay?.beyanKodu || sonuc.detay?.esikCarpaniEksik || sonuc.detay?.detayEksikleri?.length > 0) return true;
   const altlar = sonuc.altSonuclar ?? [];
   return altlar.length > 0 && altlar.every(beyanKosuluMu);
 }
@@ -81,7 +81,7 @@ export function eksikKosullar(adim, rapor) {
   return [
     ...new Set(
       eksik.map((/** @type {any} */ k) => {
-        const ad = adim === 1 ? beyanBilgisi(k.detay?.beyanKodu ?? (k.detay?.esikCarpaniEksik ? 'ATAMA_YIL' : ''))?.etiket : undefined;
+        const ad = adim === 1 ? beyanBilgisi(k.detay?.beyanKodu ?? k.detay?.carpanBeyani ?? (k.detay?.esikCarpaniEksik ? 'ATAMA_YIL' : ''))?.etiket : undefined;
         return ad ? `${ad} (Madde ${k.maddeNo})` : `Madde ${k.maddeNo}`;
       }),
     ),
