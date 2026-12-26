@@ -20,6 +20,6 @@ export class OransalTavan extends Tavan {
   /** @override */
   uygula(liste, baglam) {
     if (baglam.toplamEsik === null || baglam.toplamEsik === undefined) return;
-    this.kirp(this.kapsamdakiler(liste, baglam), this.oran * baglam.toplamEsik);
+    this.kirp(this.oncelikliKapsamdakiler(liste, baglam), this.oran * baglam.toplamEsik);
   }
 }

@@ -21,7 +21,7 @@ export class KategoriTavani extends Tavan {
 
   /** @override */
   uygula(liste, baglam) {
-    let sayilacaklar = this.kapsamdakiler(liste, baglam);
+    let sayilacaklar = this.oncelikliKapsamdakiler(liste, baglam);
     if (this.pencereYil !== null) {
       const sinir = new Date(baglam.referansTarihi);
       sinir.setUTCFullYear(sinir.getUTCFullYear() - this.pencereYil);

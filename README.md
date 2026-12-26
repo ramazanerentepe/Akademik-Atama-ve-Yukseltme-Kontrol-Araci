@@ -21,12 +21,16 @@ Kullanıcı kadrosunu (Dr. Öğretim Üyesi, Doçent, Profesör) ve temel alanı
 - Dört adımlı sihirbaz: kadro ve alan → tarihler ve beyanlar → faaliyetler → sonuç.
 - Canlı özet: faaliyet eklendikçe toplam puan ve koşulların durumu anında güncellenir.
 - Faaliyet seçici (arama ile), türe göre değişen form alanları ve kaydetmeden önce puan önizlemesi.
+- Biri yeterli olan beyanlarda (Madde 7, 13f, 14e) tek seçim; süre gibi ek alanlar yalnızca seçeneği seçilince açılır.
+- Adet koşullarında (11b, 12b, 13b, 14b) hangi eserin kullanılacağını aday seçer; seçim yoksa en yüksek puanlısı kullanılır.
+- Tez savunma jürisi ve TİK üyeliklerinde (H-2, H-3) tarih ile öğretim üyelerinin adları istenir: yüksek lisans 3, doktora 5, TİK 3.
 - Koşul kartları: her koşul için gerekli / mevcut / eksik değer, ilerleme çubuğu, sayılan faaliyetler ve eksik tarih ipuçları; alt koşullu (birinden biri, ikameli) maddeler iç içe gösterilir.
 - Sonuç raporu: kategori dökümü, tavana takılan ve hesaba katılmayan faaliyetler, yazdırma / PDF için ayrı baskı stili (yazar atfı baskıda korunur).
 - JSON indir / yükle; kural seti sürümü değiştiyse eski kayıtta uyarı, kural setinde artık olmayan kodlar için bilgi.
 - Beyana dayalı kurallar:
   - aynı eserin farklı faaliyetlerde ikinci kez girilmesi (eser kimliği beyanı) tek sayılır,
   - bir esere aynı yayından gelen atıflar (atıf yapan yayın beyanı) tek atıf sayılır,
+  - aynı toplantıda sunulan bildirilerden türüne bakılmaksızın en çok ikisi değerlendirilir; fazlası adet koşullarında da sayılmaz,
   - başlıca eser seçenekleri: tescilli tek isimli patent ya da en az iki patent, ilk sırada yazarlık, 3 adet A-3b / D-1, C-2 (BKCI / Scopus) dizin beyanı.
 
 **Yönetim paneli** (`/admin/`)

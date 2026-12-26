@@ -53,7 +53,7 @@ export function faaliyetFormunuAc({ tur, kuralSetiVeri, kuralSeti, aday, baslang
         return {
           ...alan,
           zorunlu: true,
-          yardim: 'Tarih zorunludur. Son atama veya doktora tarihinden sonraki faaliyetler ilgili koşullarda değerlendirilir.',
+          yardim: 'Makalenin yayımlandığı (diğer çalışmalarda tescil, sunum veya tamamlanma) tarihi girin; başvuru tarihinden sonra olamaz. Son atama ya da doktora mezuniyetinizden sonraki çalışmalar ilgili şartlarda sayılır.',
         };
       }
       return alan;

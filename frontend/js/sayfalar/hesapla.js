@@ -18,7 +18,7 @@ import { kadroAlanAdimi } from './hesap/kadroAlan.js';
 import { sonucAdimi } from './hesap/sonuc.js';
 import { tarihBeyanAdimi } from './hesap/tarihBeyan.js';
 
-export const ADIMLAR = ['Kadro ve alan', 'Tarihler ve beyanlar', 'Faaliyetler', 'Sonuç'];
+export const ADIMLAR = ['Kadro ve alan', 'Tarihler ve beyanlar', 'Akademik Çalışmalar', 'Sonuç'];
 
 /**
  * Adımda ilerlemek için eksik olan alanların adları.
@@ -31,9 +31,9 @@ export function eksikAlanlar(adim, aday) {
     if (!aday.kadro) eksik.push('Kadro');
     if (!aday.temelAlan) eksik.push('Temel alan');
   } else if (adim === 1) {
-    if (!aday.doktoraTarihi) eksik.push('Doktora tarihi');
-    if (aday.kadro === 'PROFESOR' && !aday.docentlikTarihi) eksik.push('Doçentlik tarihi');
-    if (aday.kadro === 'DR_OGR_YENIDEN' && !aday.sonAtamaTarihi) eksik.push('Son atama tarihi');
+    if (!aday.doktoraTarihi) eksik.push('Doktora mezuniyet tarihi (başvurduğunuz alanla ilgili)');
+    if (aday.kadro === 'PROFESOR' && !aday.docentlikTarihi) eksik.push('Doçentlik unvanını aldığınız tarih');
+    if (aday.kadro === 'DR_OGR_YENIDEN' && !aday.sonAtamaTarihi) eksik.push('En son atama veya görev uzatma tarihi');
   }
   return eksik;
 }

@@ -203,7 +203,7 @@ export function faaliyetSecici({ kategoriler, turler, baslicaEserKodlari = new S
     el(
       'div',
       { sinif: 'alan secici' },
-      el('label', { sinif: 'alan__etiket', for: girdiKimligi, metin: 'Faaliyet ara (kod ya da ad)' }),
+      el('label', { sinif: 'alan__etiket', for: girdiKimligi, metin: 'Tablo 1 içindeki makale, bildiri, kitap, atıf, proje veya patent kaydını ara (kod veya ad)' }),
       el('div', { sinif: 'alan__kutu' }, girdi),
       liste,
     ),

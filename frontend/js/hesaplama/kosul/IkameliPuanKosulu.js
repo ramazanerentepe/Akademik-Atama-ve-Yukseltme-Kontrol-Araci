@@ -9,14 +9,17 @@ import { Kosul } from './Kosul.js';
 /**
  * Ana faaliyetlerin puanı `esik`e yetmezse eksik kısım `ikameFiltre`'ye uyan başka
  * faaliyetlerle tamamlanır. `altEsik` verilirse sayılan faaliyetlerin tarih sınırına
- * uyanlarının toplamı da `altEsik.esik`e ulaşmalıdır. `kullanilanlarDahil` yalnız ana
+ * uyanlarının toplamı da `altEsik.esik`e ulaşmalıdır. `altEsik.onceAna` ise (Madde 12d) ana puan varken
+ * alt eşik yalnız ana faaliyetlerle aranır ve karşılanmadan ikame yapılmaz; hiç ana puan yoksa koşulun
+ * tamamı ikameyle sağlanabilir. `kullanilanlarDahil` yalnız ana
  * adaylara uygulanır; tüketen koşulda ikame adayları kullanılmış eserleri görmez.
  */
 export class IkameliPuanKosulu extends Kosul {
   /**
    * @param {ConstructorParameters<typeof Kosul>[0] & {esik: number,
    *   ikameFiltre: import('../modeller/Filtre.js').Filtre,
-   *   altEsik?: {esik: number, tarihSiniri: 'doktora'|'docentlik'|'sonAtama'}|null}} p
+   *   altEsik?: {esik: number, tarihSiniri: 'doktora'|'docentlik'|'sonAtama',
+   *     onceAna?: boolean}|null}} p
    */
   constructor(p) {
     super(p);
@@ -55,11 +58,12 @@ export class IkameliPuanKosulu extends Kosul {
       if (this.tuketir && anaToplam >= this.esik) break;
     }
 
+    const ikameEngeli = this.altEsik?.onceAna === true && anaToplam > 0 && altEsikMevcut < this.altEsik.esik;
     let eksik = Math.max(0, yuvarla(this.esik - anaToplam));
     let ikameKatki = 0;
     /** @type {string[]} */
     const ikameIdler = [];
-    if (eksik > 0) {
+    if (eksik > 0 && !ikameEngeli) {
       const anaKume = new Set(anaIdler);
       const ikameAdaylar = tarihOnce(havuz
         .uygunlar(this.ikameFiltre, aday, { kullanilanlarDahil: !this.tuketir })
@@ -89,6 +93,7 @@ export class IkameliPuanKosulu extends Kosul {
         ana: anaToplam,
         ikame: ikameKatki,
         altEsikMevcut: this.altEsik === null ? null : altEsikMevcut,
+        ...(ikameEngeli ? { ikameEngeli: { gerekli: this.altEsik?.esik, mevcut: altEsikMevcut } } : {}),
       },
     });
   }

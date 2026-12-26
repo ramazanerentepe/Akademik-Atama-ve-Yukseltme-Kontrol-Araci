@@ -18,6 +18,8 @@ export class PuanliFaaliyet {
     this.puan = this.hamPuan;
     /** @type {string[]} */
     this.notlar = [];
+    /** Değerlendirme dışı kalan faaliyet raporda 0 puanla görünür ama hiçbir koşulda (adet dahil) sayılmaz. */
+    this.degerlendirmeDisi = false;
   }
 
   get id() {
@@ -41,6 +43,16 @@ export class PuanliFaaliyet {
     const yeni = yuvarla(yeniPuan);
     if (yeni >= this.puan) return;
     this.puan = yeni;
+    this.notlar.push(neden);
+  }
+
+  /**
+   * Faaliyeti değerlendirme dışı bırakır: puanı 0 olur ve havuzda görünmez.
+   * @param {string} neden
+   */
+  disla(neden) {
+    this.puan = 0;
+    this.degerlendirmeDisi = true;
     this.notlar.push(neden);
   }
 }

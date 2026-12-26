@@ -21,6 +21,10 @@ function ekSatirlar(sonuc, ad) {
     if (detay.altEsikMevcut != null) satir += ` (alt eşikte sayılan: ${sayiMetni(detay.altEsikMevcut)})`;
     satirlar.push(satir);
   }
+  if (detay.ikameEngeli) {
+    const { mevcut, gerekli } = detay.ikameEngeli;
+    satirlar.push(`Sınır tarihinden sonraki puan ${sayiMetni(mevcut)} / ${sayiMetni(gerekli)}: bu sınır sağlanmadan A kategorisinden ekleme yapılmaz`);
+  }
   if ('altSartGerekli' in detay) {
     satirlar.push(`Alt şart: ${sayiMetni(detay.altSartMevcut)} / ${sayiMetni(detay.altSartGerekli)}`);
   }

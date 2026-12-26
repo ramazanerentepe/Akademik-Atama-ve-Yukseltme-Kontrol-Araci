@@ -20,13 +20,19 @@ export class MinAdetKosulu extends Kosul {
   }
 
   /**
-   * Tüketen koşulda önce alt şarta uyan en yüksek puanlılar, sonra kalanlar puana göre
-   * `adet`e tamamlanır; yalnızca seçilenler tüketilir.
+   * Tüketen koşulda hangi eserin kullanılacağını aday seçer: "adet koşulunda kullan" beyanlı
+   * (`ozellikler.adetteKullan`) eserler öne alınır, seçim yoksa ya da eksikse en yüksek puanlılar
+   * kullanılır. Alt şarta uyanlar önce gelir; yalnızca seçilenler tüketilir.
    * @param {import('../modeller/Havuz.js').Havuz} havuz
    * @param {import('../modeller/Aday.js').Aday|null} aday
    */
   degerlendir(havuz, aday) {
-    const adaylar = this.adaylar(havuz, aday);
+    const uygunlar = this.adaylar(havuz, aday);
+    const isaretli = (/** @type {import('../modeller/PuanliFaaliyet.js').PuanliFaaliyet} */ pf) =>
+      pf.faaliyet.ozellik('adetteKullan') === true;
+    const adaylar = this.tuketir
+      ? [...uygunlar.filter(isaretli), ...uygunlar.filter((pf) => !isaretli(pf))]
+      : uygunlar;
     let secilen = adaylar;
     if (this.tuketir) {
       const altKodlar = this.altSart === null ? [] : this.altSart.kodlar;

@@ -7,8 +7,8 @@ import { sayiYaz } from '../sayi.js';
 
 /**
  * Kapsamdaki faaliyetleri bir özellik değerine (ör. toplantı) göre gruplar; her grupta
- * puanı en yüksek `maxAdet` faaliyet kalır, diğerleri 0'a kırpılır. Özellik değeri
- * olmayan faaliyetler sınırlanmaz.
+ * puanı en yüksek `maxAdet` faaliyet değerlendirilir; diğerleri değerlendirme dışı kalır
+ * (0 puan, adet koşullarında da sayılmaz). Özellik değeri olmayan faaliyetler sınırlanmaz.
  */
 export class GrupAdetTavani extends Tavan {
   /**
@@ -36,7 +36,7 @@ export class GrupAdetTavani extends Tavan {
       // Array.prototype.sort kararlıdır: eşit puanda giriş sırası korunur.
       const sirali = [...grup].sort((a, b) => b.puan - a.puan);
       for (const pf of sirali.slice(this.maxAdet)) {
-        pf.kirp(0, `${this.aciklama}: ${sayiYaz(pf.puan)} → 0`);
+        pf.disla(`${this.aciklama}: ${sayiYaz(pf.puan)} → 0`);
       }
     }
   }

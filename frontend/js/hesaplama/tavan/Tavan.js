@@ -13,15 +13,26 @@ import { sayiYaz, yuvarla } from '../sayi.js';
  */
 export class Tavan {
   /**
-   * @param {{kapsam: import('../modeller/Filtre.js').Filtre, aciklama?: string, kadro?: string|null}} alanlar
+   * `kadro` verilirse tavan yalnız o kadroda, `haricKadrolar` verilirse o kadrolar dışında uygulanır.
+   * @param {{kapsam: import('../modeller/Filtre.js').Filtre, aciklama?: string, kadro?: string|null,
+   *   haricKadrolar?: string[]}} alanlar
    */
-  constructor({ kapsam, aciklama = '', kadro = null }) {
+  constructor({ kapsam, aciklama = '', kadro = null, haricKadrolar = [] }) {
     if (new.target === Tavan) {
       throw new TypeError('Tavan soyut bir sınıftır, doğrudan oluşturulamaz');
     }
     this.kapsam = kapsam;
     this.aciklama = aciklama;
     this.kadro = kadro;
+    this.haricKadrolar = haricKadrolar;
+  }
+
+  /**
+   * @param {string} kadro
+   * @returns {boolean}
+   */
+  kadrodaGecerliMi(kadro) {
+    return (!this.kadro || this.kadro === kadro) && !this.haricKadrolar.includes(kadro);
   }
 
   /**
@@ -42,6 +53,22 @@ export class Tavan {
    */
   kapsamdakiler(liste, baglam) {
     return liste.filter((pf) => this.kapsam.eslesir(pf, baglam.aday));
+  }
+
+  /**
+   * Kapsamdaki faaliyetler, toplamı sınırlayan tavanlar için. Yeniden atamada (Madde 8) yalnız son atamadan
+   * sonraki faaliyetler sayıldığından onlar öne alınır; sınırı eski faaliyetler doldurmaz.
+   * @protected
+   * @param {import('../modeller/PuanliFaaliyet.js').PuanliFaaliyet[]} liste
+   * @param {TavanBaglami} baglam
+   * @returns {import('../modeller/PuanliFaaliyet.js').PuanliFaaliyet[]}
+   */
+  oncelikliKapsamdakiler(liste, baglam) {
+    const kapsamdakiler = this.kapsamdakiler(liste, baglam);
+    if (baglam.aday?.kadro !== 'DR_OGR_YENIDEN') return kapsamdakiler;
+    const sayilir = (/** @type {import('../modeller/PuanliFaaliyet.js').PuanliFaaliyet} */ pf) =>
+      pf.faaliyet.sonrasindaMi(baglam.aday.sonAtamaTarihi);
+    return [...kapsamdakiler.filter(sayilir), ...kapsamdakiler.filter((pf) => !sayilir(pf))];
   }
 
   /**

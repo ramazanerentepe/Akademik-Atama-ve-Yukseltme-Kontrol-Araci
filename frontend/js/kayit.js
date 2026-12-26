@@ -140,7 +140,7 @@ function sayiVeya(x, varsayilan) {
 /**
  * Beyana dayalı kurallarla gelen isteğe bağlı alanlar: yalnız kayıtta varsa normalleştirilir, böylece
  * eski kayıtlar olduğu gibi kalır. Metin olmayan `eserKimligi` / `atifYapanYayin` atılır,
- * `tekIsimli` mantıksal değere çevrilir.
+ * `tekIsimli` ve `adetteKullan` mantıksal değere çevrilir, metin olmayan jüri üyesi adları atılır.
  * @param {Object<string, any>} f
  * @param {Object<string, any>} ozellikler
  */
@@ -149,7 +149,12 @@ function istegeBagliAlanlar(f, ozellikler) {
   const ek = {};
   if (typeof f.eserKimligi === 'string') ek.eserKimligi = f.eserKimligi;
   if ('atifYapanYayin' in ozellikler && typeof ozellikler.atifYapanYayin !== 'string') delete ozellikler.atifYapanYayin;
-  if ('tekIsimli' in ozellikler) ozellikler.tekIsimli = ozellikler.tekIsimli === true;
+  for (const ad of ['tekIsimli', 'adetteKullan']) {
+    if (ad in ozellikler) ozellikler[ad] = ozellikler[ad] === true;
+  }
+  for (const ad of Object.keys(ozellikler)) {
+    if (/^juriUyesi\d+$/.test(ad) && typeof ozellikler[ad] !== 'string') delete ozellikler[ad];
+  }
   return ek;
 }
 

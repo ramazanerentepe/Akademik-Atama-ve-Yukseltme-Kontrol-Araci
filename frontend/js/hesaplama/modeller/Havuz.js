@@ -6,7 +6,8 @@ import { yuvarla } from '../sayi.js';
 
 /**
  * Puanlanmış faaliyetlerin havuzu. Yalnızca puanlanmış faaliyetler girer;
- * puanlanmayan faaliyet havuzda yoktur, dolayısıyla hiçbir toplamda sayılmaz.
+ * puanlanmayan ya da değerlendirme dışı kalan (`degerlendirmeDisi`) faaliyet havuzda yoktur,
+ * dolayısıyla hiçbir toplamda ve adet koşulunda sayılmaz.
  * Başka bir koşulda kullanılan faaliyetler `kullan` ile işaretlenir.
  */
 export class Havuz {
@@ -14,7 +15,7 @@ export class Havuz {
    * @param {import('./PuanliFaaliyet.js').PuanliFaaliyet[]} liste
    */
   constructor(liste) {
-    this.liste = liste;
+    this.liste = liste.filter((pf) => !pf.degerlendirmeDisi);
     /** @type {Set<string>} */
     this.kullanilanlar = new Set();
   }

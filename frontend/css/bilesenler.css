@@ -482,7 +482,8 @@ select.alan__girdi {
   cursor: pointer;
 }
 
-.onay input[type='checkbox']:not(.anahtar) {
+.onay input[type='checkbox']:not(.anahtar),
+.onay input[type='radio'] {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
